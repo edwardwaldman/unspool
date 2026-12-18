@@ -1,0 +1,30 @@
+{
+ "id": "exam-mocks-snap-macbeth",
+ "status": "not_queued",
+ "activation": "Not queued anywhere. Only the owner, or the posting session acting on the owner's own words, can queue it. See POSTS.md.",
+ "file": "social/exam-season/mocks-snap-macbeth.mp4",
+ "family": "exam-snap",
+ "theme": "UK January mocks",
+ "format": "snap",
+ "duration_s": 14,
+ "size": "1080x1920",
+ "on_screen_text": [
+  "English Lit mock. Quotes just won't stick.",
+  "Snap a page of your notes",
+  "First reel in about 13 seconds",
+  "Swipe your reels in a feed",
+  "Then a quick quiz to check you got it",
+  "Photo of a page titled \"Macbeth quotes\"",
+  "REEL 1: Vaulting ambition (Act 1, Scene 7)",
+  "REEL 2: Out, damned spot! (Act 5, Scene 1)",
+  "REEL 3: Guilt and blood (a motif)",
+  "QUICK CHECK: Who says \"Out, damned spot!\"? [Macbeth / Banquo / Lady Macbeth] answer: Lady Macbeth",
+  "Try it on your own notes:",
+  "Snap a page.",
+  "Get study reels",
+  "in a feed, with a quiz.",
+  "First reel in about 13 seconds.",
+  "unspool.cc"
+ ],
+ "made_with": "scripts/social/exam-season.mjs (ffmpeg only: flat brand shapes, brand fonts, the brand's Maya cut-outs, synthesized audio; no voice, no AI images or audio)"
+}

@@ -1,0 +1,28 @@
+{
+ "id": "exam-mocks-tip-blurting",
+ "status": "not_queued",
+ "activation": "Not queued anywhere. Only the owner, or the posting session acting on the owner's own words, can queue it. See POSTS.md.",
+ "file": "social/exam-season/mocks-tip-blurting.mp4",
+ "family": "exam-tip",
+ "theme": "UK January mocks",
+ "format": "tip",
+ "duration_s": 14,
+ "size": "1080x1920",
+ "on_screen_text": [
+  "Mocks soon? Try blurting, done properly.",
+  "The blurting method",
+  "(it's retrieval practice)",
+  "1. Read one page of your notes.",
+  "2. Close it. Write down all you remember.",
+  "3. Check it. Add what you missed in a new colour.",
+  "4. Do it again a few days later.",
+  "Recall first. Then check.",
+  "Let Unspool write the quiz:",
+  "Snap a page.",
+  "Get study reels",
+  "in a feed, with a quiz.",
+  "First reel in about 13 seconds.",
+  "unspool.cc"
+ ],
+ "made_with": "scripts/social/exam-season.mjs (ffmpeg only: flat brand shapes, brand fonts, the brand's Maya cut-outs, synthesized audio; no voice, no AI images or audio)"
+}

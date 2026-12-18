@@ -1,26 +1,30 @@
-## AI-content labelling: what each platform requires (rules read on 17 Dec 2026)
+## AI-content labelling: what each platform requires
+
+From the 17 Dec research note `short-video-growth.md` (section 2), which quotes and links each platform's own page.
 
 **Short answer: none of these 20 reels needs an AI label on any platform, and none should get one.** Every frame is
-drawn by ffmpeg from flat shapes, the brand fonts and the brand's own cartoon figure (Maya, a rendered 3D toy, not a
-photo). The sound is synthesized from sine tones and seeded noise. There is no voice, no AI image, video, voice or
-music, and the files carry no metadata (so no C2PA "made with AI" credentials). The on-screen copy and captions were
-drafted with AI help, which every platform below treats as production help, not AI content.
+drawn by ffmpeg from flat shapes, the brand fonts and the brand's own cartoon figure (Maya, cut-outs rendered from the
+3D toy in `brand/ads/life-of-a-textbook/`, not a photo and not an AI image). The sound is synthesized from sine tones
+and seeded noise. There is no voice, no AI image, video, voice or music, and the files carry no metadata (so no C2PA
+"made with AI" credentials). The on-screen copy and captions were drafted with AI help: YouTube lists AI help with
+scripts and captions as not needing disclosure, and TikTok's and Instagram's rules key on realistic images, video
+and audio.
 
 | Platform | What the platform requires | These reels | When posting |
 |---|---|---|---|
-| TikTok | Creators must label AI-generated or significantly edited content that shows realistic-looking scenes or people; unlabelled content may be removed, restricted or labelled (Community Guidelines, Integrity and Authenticity, effective 24 Sep 2026). Labelling unaltered content as AI-generated is itself against the Terms. Uploads with C2PA Content Credentials can be labelled automatically. | Not AI-generated, nothing realistic | Leave "AI-generated content" **off** |
-| Instagram and Facebook (Meta) | Disclosure with Meta's AI tool is required for organic posts with a photorealistic image or video, or realistic-sounding audio, created or materially edited with AI. Cartoons, digital art and animation don't need it. Undisclosed content that needed a label can lose recommendations (Transparency Center, "Transparency for AI-Generated Media", updated 2 Dec 2026). | Non-photorealistic animation, synthesized beeps | Don't add the "AI content" label |
-| YouTube Shorts | Creators must disclose realistic AI-generated or altered content under Attributes, "AI use". Not needed for non-realistic or animated content, or for production help such as AI help with a script, title or captions. AI-generated music must be disclosed (YouTube Help, "Disclosing use of GenAI content"). Since May 2026 YouTube may also label undisclosed photorealistic AI content automatically (YouTube blog, 27 May 2026). | Animation; the music bed is ffmpeg tones, not AI music | Answer **No** to "AI use" |
-| EU AI Act, Art. 50 | From 2 Aug 2026, deep fakes, and AI-generated text published to inform the public on matters of public interest, must be disclosed (the text duty does not apply when a person reviews it and takes editorial responsibility). | Not a deep fake, not public-interest text, and the owner approves every post | Nothing extra (my reading, not legal advice) |
+| TikTok | Label AI-generated or heavily edited content that "shows realistic-looking scenes or people"; unlabelled content "may be removed, restricted, or labeled" (Community Guidelines, Integrity and Authenticity, released 25 Aug 2026, in force from 24 Sep 2026). The help page asks creators to "label all AI-generated content that contains realistic images, audio, and video", says the label "won't affect the distribution of your video", and labels uploads that carry C2PA Content Credentials automatically. | Not AI-generated, nothing realistic, no C2PA metadata | Leave "AI-generated content" **off** |
+| Instagram | Since 3 Dec 2026: "If someone could reasonably mistake AI-generated content for a real photo, video, or audio recording, it needs a label." An unlabelled post becomes ineligible for recommendations, and repeat offenders can lose recommendations across their profile. Cartoons, animation and clearly stylised work are exempt (PetaPixel, 3 Dec 2026). | Flat animation and synthesized beeps; nothing AI-generated | No AI label |
+| Facebook | Not covered by the research note. The rules above all key on AI-generated content, and nothing in these files is AI-generated. | The same files as Instagram | No AI label |
+| YouTube Shorts | Disclosure is required only for realistic content: a real person saying something they didn't, altered real events or places, realistic scenes that didn't happen, or AI music that is the focus of the video. Scripts and captions are listed as not needing it, and disclosing "won't limit a video's audience" (YouTube Help, answer 14328491). | Animation; the sound bed is ffmpeg tones, not AI music | Answer **No** to the altered or synthetic (AI) content question |
+| EU AI Act, Art. 50 | In force since 2 Aug 2026: providers of AI systems must mark the synthetic audio, images, video and text those systems make in a machine-readable way (grace period for systems already on the market ended 2 Dec 2026) (`trust-safety-ai-content.md` and `launch-priorities.md`, citing the Commission's FAQ and Mayer Brown). | These files are not the output of an AI system | Nothing extra (a reading of the research notes, not legal advice) |
 
 If a later version adds an AI voiceover, AI music or AI-made people or places, label it on every platform: the
-TikTok toggle, Meta's "AI content" disclosure and YouTube's "AI use: Yes". (On Instagram, since 3 Dec 2026, an
-unlabelled realistic AI post loses recommendations, and repeat cases can cost the whole profile its recommendations;
-`short-video-growth.md`, citing PetaPixel.)
+TikTok toggle, Instagram's and Facebook's AI label, and Yes to YouTube's altered or synthetic (AI) content question. On Instagram an
+unlabelled realistic AI post loses recommendations, and repeat cases can cost the whole profile its recommendations.
 
 **A different label that is required: TikTok's commercial disclosure.** Posts that promote your own brand must turn
-on content disclosure, "Your brand" (shown as "Promotional content"). TikTok says it does not affect distribution,
-and undisclosed posts may be removed or restricted (TikTok Support, "Promoting a brand, product or service", via
+on content disclosure, "Your brand" (shown as "Promotional content"). TikTok says it "won't affect the distribution",
+and undisclosed posts "may be removed or restricted" (TikTok Support, "Promoting a brand, product or service", via
 `short-video-growth.md`). The autoposter already sends `isBrandOrganic: true`. Turn it on for every TikTok post
 below; each post's "Settings when posting" line says so.
 
@@ -31,17 +35,17 @@ below; each post's "Settings when posting" line says so.
 | Views, average watch time and the share who watched to the end, likes, comments, shares, saves, follows, per post | Each platform's analytics; the autoposter's `collect` scores them against the account's own average (`social/README.md`) | 48 h after each post, the autoposter's scoring window |
 | Which format works: the average 48 h score of the five bar, snap, tip and quiz reels, per platform | Same scores, grouped by `format` in `posts.json` | After week 2 and at the end of January |
 | Does the UK audience exist? Score and top countries of the 10 UK-themed reels against the 10 US-themed ones | Platform analytics (audience by country) | After week 2 |
-| Taps on the bio or channel link | TikTok and Instagram profile analytics (link taps); YouTube has no per-Short link count | Weekly |
-| Visits, sign-ups and first uploads from social | The owner panel's social attribution: visits that landed on `/go?utm_source=<platform>` | Weekly, against December's baseline |
+| Clicks on the bio or channel link | The platforms' profile analytics, where they report link clicks | Weekly |
+| Visits, sign-ups and first uploads from social | The owner panel's sources (`src/components/owner/owner-panel.tsx`: a visit is credited to its link's `utm_source` first), counting visits that landed on `/go?utm_source=<platform>` | Weekly, against December's baseline |
 | Score comments on the quiz reels ("2/3", "3/3") | Comments | 48 h |
 | Early read: views and likes per 1,000 views against the account's median | Platform analytics | 3 h and 24 h after each post (a post under about half the median at 3 h rarely recovers, per `short-video-growth.md`, inferred there) |
-| Clicks to the site per 1,000 views, per format | Link taps over views | Weekly; rank the formats on this, not on views |
+| Clicks to the site per 1,000 views, per format | Link clicks over views | Weekly; rank the formats on this, not on views |
 
 **A tracking gap to know about:** the site's own visit log keeps `utm_source` and drops every other parameter
-(`src/components/analytics/track.ts`, `landingPath()`: "Only utm_source is kept"). So `utm_campaign=exam_jan27`
-will not appear in the owner panel: January's visits from TikTok can be counted, but not split into exam-season
-posts and other posts. The bio links make that split impossible on TikTok and Instagram anyway (one link for every
-post), so the per-reel comparison has to come from the platforms' own numbers. See decision 3.
+(`src/components/analytics/track.ts`, `landingPath()`; the privacy page says the same). So `utm_campaign=exam_jan27`
+will not appear in the owner panel: January's visits from TikTok can be counted, but not split into exam-season posts
+and other posts. One bio link serves every post on TikTok and Instagram anyway, so the per-reel comparison has to come
+from the platforms' own numbers. See decision 3.
 
 **Stop rules (from PR #4 and `short-video-growth.md`):** if a format's first two posts on a platform both score under
 0.8 of that account's average at 48 h, give its remaining slots on that platform to the best format so far, and
@@ -51,39 +55,41 @@ video did not convert (`short-video-growth.md`). The day's total stays the same 
 
 ## Platform notes
 
-- **Links.** Links in TikTok and Instagram captions are not clickable, so their CTA link is the **bio link**, set to
-  that platform's UTM link from 2 to 31 January. A TikTok bio link needs 1,000 followers or a Verified Business
-  Account. Instagram allows 5 bio links; clickable links on reels need a paid Meta One subscription and are not
-  available to teens (`short-video-growth.md`). YouTube makes URLs in Shorts descriptions and comments
-  non-clickable (YouTube Help, "Sharing links with your audiences"); its CTA link is the **channel profile link**, and
-  the description names unspool.cc as plain text. Facebook's link is in the post text. I have not verified whether a
-  link in a Facebook Reel's text is clickable; check it on the first Facebook post, and if it is not, put the link in
-  the first comment.
+- **Links.** A link in a TikTok or Instagram caption is not a clickable link for this account (on Instagram,
+  clickable links on reels need a paid Meta One subscription and are not available to teens), so their CTA link is
+  the **bio link**, set to that platform's UTM link from 2 to 31 January. A TikTok bio link needs 1,000 followers or a
+  Verified Business Account; Instagram allows 5 bio links. YouTube makes URLs in Shorts descriptions and comments
+  non-clickable, while channel profile links are clickable (YouTube Help, "Sharing links with your audiences"); its CTA
+  link is the **channel profile link**, and the description names unspool.cc as plain text. Facebook's link is in the
+  post text. I have not verified whether a link in a Facebook Reel's text is clickable; check it on the first
+  Facebook post, and if it is not, put the link in the first comment. (Sources: `short-video-growth.md`, section 2.)
 - **All links land on `/go`,** the page the site keeps for social and ad traffic (`src/app/go/page.tsx`: "link it as
-  /go?utm_source=tiktok"). It answered 200 on 17 Dec. `unspool.cc` redirects to `www.unspool.cc` (308) and keeps the
-  query string, so the links use `www` directly.
-- **Alt text.** Instagram's alt-text box is for photos, not Reels; TikTok offers alt text on photo posts only; YouTube
-  has none. So every caption carries an "Image description:" with the alt text. Facebook gets the same.
+  /go?utm_source=tiktok"). On 18 Dec 2026 `https://www.unspool.cc/go?utm_source=tiktok&utm_campaign=exam_jan27`
+  answered 200, and the same URL on `unspool.cc` redirected (308) to `www.unspool.cc` with the query string kept, so
+  the links use `www` directly.
+- **Alt text.** Every caption carries the alt text as an "Image description:", so it reaches people using a screen
+  reader on any platform. If the app shows an alt-text or accessibility field for the post, paste the same text there
+  too.
 - **Captions and sound.** There is no speech, so auto-captions add nothing. Everything is on screen as text, and the
   synthesized bed only sets the pace, so the reels work with the sound off.
 - **Cadence.** These posts replace regular slots, so they add nothing to the daily totals. YouTube gets at most one
   exam-season Short a day, all different topics, in line with the research's suggested cap of about 3 varied Shorts a
   day. Every reel has its own tempo and pitches, and every bar reel its own timing, so no two files share one sound bed.
-- **Hashtags** come from `social/tag-bank.json` (checked 6 Dec 2026; its refresh was due 13 Dec, so it is a week
-  stale). Four per post on TikTok, Instagram and Facebook, three on YouTube. The bank lists `#gcse`, `#alevel` and
-  `#midterms` but keeps them out of the regular ads: midterms as out of season (they are back in season in January)
-  and the UK tags as "not our audience". The UK reels use them on purpose, as a test of a UK audience (decision 2).
-  Instagram's bank has only four tags; `#gcse`, `#alevel`, `#school` and `#examprep` on Instagram are outside it.
-  Instagram allows at most 5 hashtags a post; these use 4.
-  `#ap` is avoided: in the bank's YouTube sample it means Andhra Pradesh, not AP courses.
+- **Hashtags** come from `social/tag-bank.json` (checked 6 Dec 2026; its refresh was due 13 Dec, so it is stale).
+  Four per post on TikTok, Instagram and Facebook, three on YouTube. The bank lists `#gcse`, `#alevel` and `#midterms`
+  but keeps them out of the regular ads: `#midterms` as out of season ("revisit in spring"; January has US high schools'
+  mid-year exams, inferred) and the UK tags as "not our audience". The UK reels use them on purpose, as a test of a UK
+  audience (decision 2). Instagram's bank has only four tags; `#gcse`, `#alevel`, `#school` and `#examprep` on
+  Instagram are outside it. Instagram allows at most 5 hashtags a post; these use 4. `#ap` is avoided: in the bank's
+  YouTube sample it means Andhra Pradesh state exams or arithmetic progression, not AP courses.
 - **Children's advertising (UK).** Many GCSE students are under 16. The calls to action say "make study reels", never
   "buy" or "ask your parents", in line with the CAP Code's rule against directly urging children to buy.
 
 ## Things to decide before activating
 
-1. **Confirm the speed line.** Check reel 1's typical upload-to-playable time in the owner panel. "About 13 seconds"
-   matches the 17 Dec production average (13.6 s). If it has moved above about 15 s, change the one string and
-   re-render. My pick: confirm it on 2 Jan, the day before the first post.
+1. **Confirm the speed line.** Check reel 1's typical upload-to-playable time for a photo in the owner panel. The
+   reels say "about 13 seconds", the figure in the QA brief and the 17 Dec research. If it has moved above about
+   15 s, change the one string and re-render. My pick: confirm it on 2 Jan, the day before the first post.
 2. **The UK reels test a new audience.** The tag bank calls UK exam tags "not our audience". My pick: run the 10 UK
    reels as planned and judge them after week 2 by score and UK share of views; if they fall under the stop rule, give
    their weeks 3 to 4 slots to US reels.
@@ -91,11 +97,12 @@ video did not convert (`short-video-growth.md`). The day's total stays the same 
    on it) and also keep `utm_campaign` in the visit log, a small change outside this branch (`track.ts`
    `landingPath()` plus one line of the privacy page, which says only `utm_source` is recorded). Without it,
    measure January's social visits against December's.
-4. **Families and cooldown.** The autoposter keeps an ad family off a platform for 7 days
-   (`family_cooldown_days: 7`). The JSON files use one family per format (`exam-bar`, `exam-snap`, `exam-tip`,
-   `exam-quiz`), and the calendar repeats a format on a platform within 7 days, so the calendar only works as
-   owner-ordered posts, or if each reel gets its own family (as the posting branch does for its timing-challenge ads).
-   My pick: one family per reel.
+4. **Families, cooldown and slot times.** The autoposter keeps an ad family off a platform for 7 days
+   (`family_cooldown_days: 7`, per PR #4's QUEUE-PLAN). The JSON files use one family per format (`exam-bar`,
+   `exam-snap`, `exam-tip`, `exam-quiz`), and the calendar repeats a format on a platform within 7 days; the UK slots
+   are also not times the autoposter (America/New_York) already uses. So the calendar only works as owner-ordered
+   posts, or if each reel gets its own family (as the posting branch does for its timing-challenge ads). My pick: one
+   family per reel, scheduled by hand at the times below.
 5. **Bio and channel links.** Set the TikTok and Instagram bio links and the YouTube channel link to their UTM links
    on 2 Jan, and put them back after 31 Jan.
 6. **Free-plan line in captions.** `short-video-growth.md` suggests "3 free reels a day at unspool.cc" as the call to
@@ -112,55 +119,59 @@ Study science (on screen as plain claims; never cited on screen):
 
 - **Testing beats rereading.** Roediger, H. L., & Karpicke, J. D. (2006). Test-enhanced learning: Taking memory tests
   improves long-term retention. *Psychological Science, 17*(3), 249-255. doi:10.1111/j.1467-9280.2006.01693.x.
-  Experiment 2 (180 undergraduates, prose passages): a week later, students who had one study period and three recall
-  tests recalled 61% of the passage's ideas, against 56% for three study periods and one test, and 40% for four
-  study periods. Five minutes after learning the order was reversed (83%, 78%, 71%), which is why rereading feels
-  better than it is. Read on 17 Dec 2026 from the authors' PDF. The authors' 2018 reflection (*Perspectives on
-  Psychological Science, 13*(2), 236-241) says the four-period group read the passage about 14 times, so the reel's
-  labels say "4 study sessions", not "read it 4 times". Used in `midterm-tip-reread`, and behind "Testing yourself
-  beats rereading". Meta-analyses back the general claim: Rowland (2014), *Psychological Bulletin, 140*(6),
-  1432-1463; Adesope, Trevisan & Sundararajan (2017), *Review of Educational Research, 87*(3), 659-701.
+  Experiment 2 compared four study periods (SSSS), three study periods and a test (SSST), and one study period and
+  three recall tests (STTT) on a prose passage. A week later the STTT group recalled 61% of the passage and the SSSS
+  group 40%, with SSST in between; five minutes after learning the order was reversed, which is why rereading feels
+  better than it is (figures as given in Washington University in St. Louis's release on the paper, March 2006,
+  re-checked on 18 Dec 2026; the 17 Dec research notes cite the paper itself). The SSSS group read the passage
+  repeatedly within each period, so the reel's labels say "4 study sessions", not "read it 4 times", and its hook
+  asks "Rereading your notes again?". Used in `midterm-tip-reread`, and behind "Testing yourself beats rereading".
+  The meta-analyses agree: Adesope, Trevisan & Sundararajan (2017), *Review of Educational Research, 87*(3), 659-701
+  (272 effects; practice tests against rereading g = 0.51, per `quiz-and-retrieval.md`); Rowland (2014),
+  *Psychological Bulletin, 140*(6), 1432-1463.
 - **Highlighting and rereading rated low, practice testing and spacing rated high.** Dunlosky, J., Rawson, K. A.,
   Marsh, E. J., Nathan, M. J., & Willingham, D. T. (2013). Improving students' learning with effective learning
-  techniques. *Psychological Science in the Public Interest, 14*(1), 4-58. doi:10.1177/1529100612453266. It rated 10 techniques; practice testing
-  and distributed practice "high utility"; highlighting/underlining, rereading, summarization, the keyword
-  mnemonic and imagery for text "low utility". Used in `gcse-tip-highlighting`.
+  techniques. *Psychological Science in the Public Interest, 14*(1), 4-58. doi:10.1177/1529100612453266. It rated 10
+  techniques: practice testing and distributed practice "high utility"; highlighting/underlining, rereading,
+  summarization, the keyword mnemonic and imagery for text "low utility". Used in `gcse-tip-highlighting`.
 - **Spacing.** Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., & Rohrer, D. (2006). Distributed practice in verbal
   recall tasks: A review and quantitative synthesis. *Psychological Bulletin, 132*(3), 354-380.
-  doi:10.1037/0033-2909.132.3.354. Across 317 experiments, with total study time equated, spaced practice gave better
-  recall than massed practice at every retention interval they looked at. Cepeda et al. (2008), *Psychological Science,
-  19*(11), 1095-1102: the best gap between sessions grows with how long you need to remember. Used in
-  `ap-tip-spacing` and `gcse-tip-may-10` ("Same hours, more remembered", "Spread out, you remember more later").
+  doi:10.1037/0033-2909.132.3.354. With total study time held equal, spaced practice gave better recall than massed
+  practice. Cepeda et al. (2008), *Psychological Science, 19*(11), 1095-1102: the best gap between sessions grows
+  with how long you need to remember (`quiz-and-retrieval.md`). Used in `ap-tip-spacing` and `gcse-tip-may-10`
+  ("Same hours, more remembered", "Spread out, you remember more later").
 - **Blurting.** "Blurting" is students' name for free recall on a blank page, not a research term. The reel's four
   steps add the parts the research says matter: recalling from memory (Karpicke, J. D., & Blunt, J. R. (2011),
-  *Science, 331*(6018), 772-775, doi:10.1126/science.1199327: retrieval practice beat concept mapping), checking against the notes (Butler, A. C.,
-  & Roediger, H. L. (2008), *Memory & Cognition, 36*(3), 604-616: feedback adds to the benefit of testing), and coming
-  back days later (spacing, above). Used in `mocks-tip-blurting`.
-- Read again on 17 Dec 2026 from the publisher or author pages: Roediger & Karpicke (2006), Dunlosky et al. (2013),
-  Cepeda et al. (2006) and Karpicke & Blunt (2011). Rowland (2014), Adesope et al. (2017), Cepeda et al. (2008) and
-  Butler & Roediger (2008) are standard references given from memory; check one before quoting it anywhere more
-  formal than these notes.
+  *Science, 331*(6018), 772-775, doi:10.1126/science.1199327: retrieval practice beat concept mapping), checking
+  against the notes (Butler, A. C., & Roediger, H. L. (2008), *Memory & Cognition, 36*(3), 604-616: feedback adds to
+  the benefit of testing and removes the risk of learning a wrong answer; `quiz-and-retrieval.md`), and coming back
+  days later (spacing, above). Used in `mocks-tip-blurting`.
+- Rowland (2014), Cepeda et al. (2006) and Karpicke & Blunt (2011) are standard references given from memory, not
+  re-read in this run; check one before quoting it anywhere more formal than these notes.
 
-Exam dates:
+Exam dates (re-checked on 18 Dec 2026):
 
-- GCSE and A-level: JCQ, "Key dates in the examination cycle, June 2027 examination series": first exam on the common
-  timetable 10 May 2027 (GCSE and GCE), last GCSE exam 18 June, last GCE exam 22 June, contingency day 23 June.
-  <https://www.jcq.org.uk/wp-content/uploads/sites/2/2026/05/Key_Dates_June2027_FINAL.pdf> (AQA's 2026-27 calendar
-  gives the same 10 May start.) Speaking tests and coursework deadlines come earlier, which is why the reel says
-  "exams start", not "everything starts".
-- AP: College Board, AP Central, "2027 AP Exam Dates": May 3-7 and May 10-14, 2027; late testing May 17-21.
+- GCSE, AS and A level: first exam on the common timetable Monday 10 May 2027; last GCSE exam 18 June, last GCE exam
+  22 June, contingency day 23 June. JCQ, "Key dates in the examination cycle, June 2027 examination series"
+  <https://www.jcq.org.uk/wp-content/uploads/sites/2/2026/05/Key_Dates_June2027_FINAL.pdf>, and GOV.UK, "What people
+  working in schools and colleges need to know about the exam and assessment season". Speaking tests and coursework
+  deadlines come earlier, which is why the reel says "exams start", not "everything starts". (Scotland's exams are
+  on a different timetable and are not GCSEs or A levels.)
+- AP: College Board, AP Central, "Exam dates": May 3-7 and May 10-14, 2027; late testing May 17-21.
   <https://apcentral.collegeboard.org/exam-administration-ordering-scores/exam-dates>
 - UK mocks and US midterms have no national dates, so no reel gives one. The calendar puts the UK mock reels in the
-  first two weeks back and the US midterm reels in mid-January, when many schools hold them (my inference; it varies
-  by school).
+  first two weeks back and the US midterm reels in mid-January, when many schools hold them (my inference, as in
+  `exam-prep-behaviour.md` and `short-video-growth.md`). It varies by school: one school's published schedule in
+  the research has its mocks on 22 Feb to 12 Mar 2027, and US high schools' January exams are mid-year exams that
+  some call midterms and some call semester finals, which is why the theme says "midterms and finals".
 
 Quiz and card facts (each checked; the wrong options are plainly wrong):
 
 - Chemistry: a neutral solution is pH 7; hydrogen burns with a squeaky pop (the lit-splint test); Na is sodium.
-- Biology: osmosis is the diffusion of water from a dilute to a concentrated solution through a partially permeable
-  membrane (the GCSE definition; the potato-in-sugar-or-salt practical measures the change in mass); aerobic
-  respiration happens mostly in mitochondria (glycolysis is in the cytoplasm, hence "mostly"); chloroplasts do
-  photosynthesis; red blood cells carry oxygen.
+- Biology: osmosis is the diffusion of water from a dilute to a more concentrated solution through a partially
+  permeable membrane (the GCSE definition; the potato practical measures the change in mass); aerobic respiration
+  happens mostly in mitochondria (glycolysis is in the cytoplasm, hence "mostly"); chloroplasts do photosynthesis;
+  red blood cells carry oxygen.
 - Macbeth: "Out, damned spot!" is Lady Macbeth, Act 5 Scene 1; "vaulting ambition" is Macbeth, Act 1 Scene 7.
 - Psychology: the multi-store model is Atkinson & Shiffrin (1968), working memory Baddeley & Hitch (1974),
   eyewitness testimony Loftus & Palmer (1974); vision is processed mainly in the occipital lobe; Pavlov's dogs show
@@ -173,18 +184,13 @@ Quiz and card facts (each checked; the wrong options are plainly wrong):
 - Calculus: x^3 becomes 3x^2 (power rule); chain rule: derivative of the outside, times the derivative of the inside;
   product rule (fg)' = f'g + fg'; the derivative of sin x is cos x.
 
-Platform rules (read on 17 Dec 2026):
+Platform rules (all via the 17 Dec research note `short-video-growth.md`, which links each page):
 
-- TikTok: Community Guidelines, Integrity and Authenticity (released 25 Aug 2026, effective 24 Sep 2026); Support,
-  "AI-generated content"; Accessibility page (alt text on photo posts).
-- Meta: Transparency Center, "Transparency for AI-Generated Media" (updated 2 Dec 2026); Community Standards,
-  Misinformation.
-- YouTube: Help, "Disclosing use of GenAI content" (answer 14328491); blog, "Improving AI labels for viewers and
-  creators" (27 May 2026); Help, "Sharing links with your audiences" (answer 13748639).
-- Instagram alt text on Reels: Instagram documents alt text for photo posts only (Instagram Help Center; summary by
-  AltText.ai, 12 Oct 2026).
-- EU AI Act Article 50 dates: the 17 Dec research note `launch-priorities.md` (not in this repo), citing Mayer Brown
-  (30 Jul 2026).
-- Growth, cadence, link and commercial-disclosure rules: the 17 Dec research note `short-video-growth.md` (not in this
-  repo), which links each source.
+- TikTok: Community Guidelines, Integrity and Authenticity (released 25 Aug 2026, in force 24 Sep 2026); Support,
+  "AI-generated content"; Support, "Promoting a brand, product or service"; link-in-bio FAQ.
+- Instagram: PetaPixel, 3 Dec 2026, on the AI-label rule; Meta Help on Meta One links; Socialfyy on the 5-hashtag cap.
+- YouTube: Help, "Disclosing use of GenAI content" (answer 14328491); Help, "Sharing links with your audiences"
+  (answer 13748639); Spam policy (answer 2801973).
+- EU AI Act Article 50: the 17 Dec research notes `trust-safety-ai-content.md` and `launch-priorities.md` (not in
+  this repo).
 - UK CAP Code, section 5 (children): no direct exhortation to children to buy.

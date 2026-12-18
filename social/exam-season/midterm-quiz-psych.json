@@ -1,0 +1,24 @@
+{
+ "id": "exam-midterm-quiz-psych",
+ "status": "not_queued",
+ "activation": "Not queued anywhere. Only the owner, or the posting session acting on the owner's own words, can queue it. See POSTS.md.",
+ "file": "social/exam-season/midterm-quiz-psych.mp4",
+ "family": "exam-quiz",
+ "theme": "US midterms and finals",
+ "format": "quiz",
+ "duration_s": 14,
+ "size": "1080x1920",
+ "on_screen_text": [
+  "Psych midterm warm-up: can you get 3/3?",
+  "QUESTION 1 OF 3: Which lobe mainly processes vision? [Frontal / Occipital / Temporal] answer: Occipital",
+  "QUESTION 2 OF 3: Pavlov's dogs show which kind of learning? [Classical conditioning / Operant conditioning / Observational learning] answer: Classical conditioning",
+  "QUESTION 3 OF 3: Who ran the 1960s obedience studies? [Asch / Zimbardo / Milgram] answer: Milgram",
+  "Get a quiz from your own notes:",
+  "Snap a page.",
+  "Get study reels",
+  "in a feed, with a quiz.",
+  "First reel in about 13 seconds.",
+  "unspool.cc"
+ ],
+ "made_with": "scripts/social/exam-season.mjs (ffmpeg only: flat brand shapes, brand fonts, the brand's Maya cut-outs, synthesized audio; no voice, no AI images or audio)"
+}

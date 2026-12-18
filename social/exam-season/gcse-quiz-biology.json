@@ -1,0 +1,24 @@
+{
+ "id": "exam-gcse-quiz-biology",
+ "status": "not_queued",
+ "activation": "Not queued anywhere. Only the owner, or the posting session acting on the owner's own words, can queue it. See POSTS.md.",
+ "file": "social/exam-season/gcse-quiz-biology.mp4",
+ "family": "exam-quiz",
+ "theme": "GCSE/A-level revision",
+ "format": "quiz",
+ "duration_s": 14,
+ "size": "1080x1920",
+ "on_screen_text": [
+  "GCSE Biology: can you get 3/3 before the timer?",
+  "QUESTION 1 OF 3: Where does aerobic respiration mostly happen? [Ribosomes / Mitochondria / Nucleus] answer: Mitochondria",
+  "QUESTION 2 OF 3: Which organelle does photosynthesis? [Chloroplast / Vacuole / Cell wall] answer: Chloroplast",
+  "QUESTION 3 OF 3: What do red blood cells carry? [Antibodies / Hormones / Oxygen] answer: Oxygen",
+  "Get a quiz from your own notes:",
+  "Snap a page.",
+  "Get study reels",
+  "in a feed, with a quiz.",
+  "First reel in about 13 seconds.",
+  "unspool.cc"
+ ],
+ "made_with": "scripts/social/exam-season.mjs (ffmpeg only: flat brand shapes, brand fonts, the brand's Maya cut-outs, synthesized audio; no voice, no AI images or audio)"
+}

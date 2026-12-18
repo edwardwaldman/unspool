@@ -47,10 +47,10 @@ const POSTS = [
   { slug: "midterm-tip-reread", date: "2027-01-06", aud: "us", fb: true,
     yt: "Rereading vs testing yourself: what you remember a week later | study tips",
     caption: "rereading feels like studying. in one classic study, students who studied a passage once and then recalled it 3 times remembered more of it a week later (61%) than students who studied it in 4 sessions (40%) 🧠 how do you study for midterms?",
-    alt: "Text: Rereading your notes 4 times? Watch this. A cartoon student looks up. Then: One classic study: how much of a passage students recalled a week later. Two bars grow: 4 study sessions, 40% (coral), and 1 study session plus 3 recall tests, 61% (lime). Text: Testing yourself beats rereading. End card: Let Unspool write the quiz. Snap a page. Get study reels in a feed, with a quiz. unspool.cc." },
+    alt: "Text: Rereading your notes again? Watch this. A cartoon student looks up. Then: One classic study: how much of a passage students recalled a week later. Two bars grow: 4 study sessions, 40% (coral), and 1 study session plus 3 recall tests, 61% (lime). Text: Testing yourself beats rereading. End card: Let Unspool write the quiz. Snap a page. Get study reels in a feed, with a quiz. unspool.cc." },
   { slug: "mocks-tip-blurting", date: "2027-01-07", aud: "uk", fb: true,
     yt: "The blurting method, done properly | GCSE & A-level revision tips",
-    caption: "blurting works because it's retrieval practice, but only if you check it and come back to it 🧠 which subject are you blurting first?",
+    caption: "blurting is retrieval practice: you pull it out of your head instead of rereading. it works best when you check what you missed and come back to it a few days later 🧠 which subject are you blurting first?",
     alt: "Text: Mocks soon? Try blurting, done properly. A cartoon student looks up. Then: The blurting method (it's retrieval practice), with four numbered steps: 1, read one page of your notes. 2, close it and write down all you remember. 3, check it and add what you missed in a new colour. 4, do it again a few days later. Text: Recall first. Then check. End card with unspool.cc." },
   { slug: "mocks-quiz-chemistry", date: "2027-01-10", aud: "uk", fb: false,
     yt: "GCSE Chemistry mock warm-up: 3 quick questions",
@@ -120,14 +120,22 @@ const POSTS = [
 
 // ---------- time ----------
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const pad = (n) => String(n).padStart(2, "0");
-// A slot: hh:mm on `date` in the audience's zone; returns both ET and UK labels.
+const dayLabel = (d) => `${DAYS[d.getUTCDay()]} ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}`;
+const hhmm = (d) => `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}`;
+// A slot: hh:mm on `date` in the audience's zone; returns both ET and UK labels. The month comes from the date
+// itself: a US evening post on 31 Jan is after midnight on 1 Feb in the UK.
 function slot(date, aud, [h, m]) {
   const [Y, M, D] = date.split("-").map(Number);
   const utc = Date.UTC(Y, M - 1, D, h + (aud === "us" ? 5 : 0), m); // EST = UTC-5; GMT = UTC+0
   const et = new Date(utc - 5 * 3600e3), uk = new Date(utc);
-  const label = (d) => `${DAYS[d.getUTCDay()]} ${d.getUTCDate()} Jan ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}`;
-  return { utc: new Date(utc).toISOString().replace(".000", ""), et: label(et), uk: label(uk) };
+  return {
+    utc: new Date(utc).toISOString().replace(".000", ""),
+    et: `${dayLabel(et)} ${hhmm(et)}`,
+    uk: `${dayLabel(uk)} ${hhmm(uk)}`,
+    uk_next_day: uk.getUTCDate() !== et.getUTCDate(),
+  };
 }
 
 // ---------- build ----------
@@ -152,7 +160,7 @@ for (const p of POSTS) {
     else text = `${p.caption}\n\nMake study reels from a photo of your notes: ${link}\n\n${desc}\n\n${hash(pl)}`;
     const where = pl === "tiktok" || pl === "instagram" ? "bio link" : pl === "youtube" ? "channel profile link (links in Shorts descriptions are not clickable)" : "in the post text";
     const settings = { tiktok: "Content disclosure: Your brand ON (promoting our own app). AI-generated content: OFF.", instagram: "AI label: none (not photorealistic, no realistic audio).",
-      youtube: "Attributes, AI use: No. Made for kids: No.", facebook: "AI label: none (not photorealistic, no realistic audio)." }[pl];
+      youtube: "Altered or synthetic (AI) content: No. Made for kids: No.", facebook: "AI label: none (not photorealistic, no realistic audio)." }[pl];
     return { platform: pl, ...when, ...(pl === "youtube" ? { title: p.yt } : {}), text, cta_link: link, cta_link_goes: where, settings, hashtags: (pl === "facebook" ? tags.instagram : tags[pl]) };
   });
   reels.push({ slug: p.slug, file: info.file, theme: info.theme, format: info.format, duration_s: info.duration_s, audience: p.aud === "uk" ? "UK" : "US",
@@ -165,7 +173,7 @@ const esc = (s) => s.replace(/\|/g, "\\|");
 const md = [];
 md.push(readFileSync(path.join(ROOT, "scripts/social/exam-season-posts/head.md"), "utf8").trimEnd(), "");
 md.push("## 4-week calendar, 2 to 31 January 2027", "");
-md.push("One reel a day on 20 of the 30 days. Every reel goes to TikTok and Instagram Reels. YouTube Shorts gets the 15 that are not games: `short-video-growth.md` puts the stop-bar format on TikTok and Reels, and YouTube's mass-production policy is the account's biggest risk, so YouTube gets at most one exam-season Short a day, each a different topic. Facebook gets the 10 tips and product demos. UK-themed reels go out in the UK evening and US-themed reels in the US evening. Times are the posting session's own evening slots (TikTok 19:00, Instagram 19:30, YouTube 19:21, Facebook 16:30) on the audience's clock. UK = ET + 5 h all month (GMT and EST; no clock change in January). A US evening slot is after midnight in the UK, so its UK date is the next day. Optional test from `short-video-growth.md`: once a week, move one TikTok post to 07:30 on the audience's clock and compare it with the 19:00 slot.", "");
+md.push("One reel a day on 20 of the 30 days. Every reel goes to TikTok and Instagram Reels. YouTube Shorts gets the 15 that are not games: `short-video-growth.md` puts the stop-bar format on TikTok and Reels, and YouTube's mass-production policy is the account's biggest risk, so YouTube gets at most one exam-season Short a day, each a different topic. Facebook gets the 10 tips and product demos. UK-themed reels go out in the UK evening and US-themed reels in the US evening. The clock times are the posting session's own slots (TikTok 19:00, Instagram 19:30, YouTube 19:21, Facebook 16:30, from `social/stop-bar/QUEUE-PLAN.md` in PR #4), read on the audience's clock: US reels at those times ET, UK reels at those times UK time (14:00 to 14:30 ET, 11:30 ET on Facebook). The autoposter runs on America/New_York, so the UK slots are not ones it already uses; they have to be scheduled as owner-ordered posts (see decision 4). UK = ET + 5 h all month (GMT and EST; no clock change in January). A US evening slot is after midnight in the UK, so its UK date is the next day. Optional test from `short-video-growth.md`: once a week, move one TikTok post to 07:30 on the audience's clock and compare it with the 19:00 slot.", "");
 const weeks = [["Week 1", "2027-01-02", "2027-01-10", "UK mocks back after the break; US semester review starts"], ["Week 2", "2027-01-11", "2027-01-17", "UK mocks; US midterms"], ["Week 3", "2027-01-18", "2027-01-24", "US midterms and semester finals; GCSE and A-level revision"], ["Week 4", "2027-01-25", "2027-01-31", "AP prep starts with the new semester; GCSE countdown to 10 May"]];
 for (const [name, from, to, focus] of weeks) {
   md.push(`### ${name}: ${from.slice(8).replace(/^0/, "")} to ${to.slice(8).replace(/^0/, "")} Jan (${focus})`, "");
@@ -173,15 +181,15 @@ for (const [name, from, to, focus] of weeks) {
   for (const r of reels.filter((x) => { const d = POSTS.find((p) => p.slug === x.slug).date; return d >= from && d <= to; })) {
     const d = POSTS.find((p) => p.slug === r.slug).date;
     const [Y, M, D] = d.split("-").map(Number);
-    const day = `${DAYS[new Date(Date.UTC(Y, M - 1, D)).getUTCDay()]} ${D} Jan`;
-    const cell = (pl) => { const p = r.posts.find((x) => x.platform === pl); return p ? `${p.et.slice(-5)} / ${p.uk.replace(" Jan", "")}` : "-"; };
+    const day = dayLabel(new Date(Date.UTC(Y, M - 1, D)));
+    const cell = (pl) => { const p = r.posts.find((x) => x.platform === pl); return p ? `${p.et.slice(-5)} / ${p.uk.slice(-5)}${p.uk_next_day ? " (+1)" : ""}` : "-"; };
     md.push(`| ${day} | \`${r.slug}\` | ${r.format} | ${r.audience} | ${cell("tiktok")} | ${cell("instagram")} | ${cell("youtube")} | ${cell("facebook")} |`);
   }
   md.push("");
 }
-md.push("Days with no row have no exam-season post. Every cell **replaces** the regular ad the posting session would put in the nearest slot that day on that platform; the day's total per platform does not change (the rule from `social/stop-bar/QUEUE-PLAN.md` in PR #4).", "");
+md.push("(+1) = the next day in the UK. Days with no row have no exam-season post. Every cell **replaces** the regular ad the posting session would put in the nearest slot that day on that platform; the day's total per platform does not change (the rule from `social/stop-bar/QUEUE-PLAN.md` in PR #4).", "");
 md.push("## The 20 posts", "");
-md.push("Each reel's file, on-screen text and QA result are in `social/exam-season/<slug>.json` and `qa.json`; `posts.json` has everything below in machine-readable form. Captions are lower-case on purpose (the house style in PR #4's captions). The image description goes in the caption because none of these platforms has an alt-text field for video (sources in the notes).", "");
+md.push("Each reel's file, on-screen text and QA result are in `social/exam-season/<slug>.json` and `qa.json`; `posts.json` has everything below in machine-readable form. Captions are lower-case on purpose (the house style in PR #4's captions). Every caption carries the reel's alt text as an \"Image description:\", so the description travels with the post on every platform; if the app offers an alt-text or accessibility field when posting, paste the same alt text there too.", "");
 reels.forEach((r, i) => {
   md.push(`### ${i + 1}. \`${r.slug}\` (${r.theme}, ${r.format}, ${r.audience})`, "");
   md.push(`- **File:** \`${r.file}\` (${r.duration_s} s)`);
@@ -202,7 +210,7 @@ md.push(readFileSync(path.join(ROOT, "scripts/social/exam-season-posts/tail.md")
 const qa = JSON.parse(readFileSync(path.join(DIR, "qa.json"), "utf8"));
 const total = qa.reels.reduce((n, r) => n + r.bytes, 0);
 md.push("## How the reels were made and checked", "");
-md.push(`Command: \`node scripts/social/exam-season.mjs --frames <dir>\` (${qa.ffmpeg}). Every reel passed every check on its first render; the full results are in \`qa.json\`. All ${qa.reels.length} files together: ${total.toLocaleString("en-US")} bytes (${(total / 1e6).toFixed(1)} MB).`, "");
+md.push(`Command: \`node scripts/social/exam-season.mjs --frames <dir>\` (${qa.ffmpeg.replace(/ Copyright.*$/, "")}). ${qa.reels.every((r) => r.pass) ? "Every reel passed every check" : "NOT every reel passed"}${qa.reels.every((r) => r.attempt === 1) ? " on its first render" : ""}${qa.dropped.length ? ` (${qa.dropped.length} dropped: ${qa.dropped.map((d) => d.slug).join(", ")})` : ""}; the full results are in \`qa.json\`. All ${qa.reels.length} files together: ${total.toLocaleString("en-US")} bytes (${(total / 1e6).toFixed(1)} MB).`, "");
 md.push("| Reel | Bytes | Video | Duration | Audio mean / peak | Text box, all 420 frames (x / y) | Brightest pixel outside the safe area | Frames without text / blank |", "|---|---|---|---|---|---|---|---|");
 for (const r of qa.reels) {
   const p = r.probe;

@@ -130,7 +130,7 @@ const REELS = [
     cards: [["Why the", "New Deal", "the Great Depression"], ["Relief, recovery,", "reform", "the 3 Rs"], ["Social", "Security", "signed in 1935"]],
     quiz: { q: ["Which president", "launched the New Deal?"], o: ["Herbert Hoover", "Franklin D. Roosevelt", "Harry Truman"], a: 1 } },
   { slug: "midterm-tip-reread", theme: "US midterms and finals", format: "tip", kind: "bars",
-    hook: [["Rereading", "ink"], ["your notes", "ink"], ["4 times? Watch this.", "lime"]],
+    hook: [["Rereading", "ink"], ["your notes again?", "ink"], ["Watch this.", "lime"]],
     title: ["One classic study:", "how much of a passage", "students recalled a week later"],
     bars: [{ label: ["4 study", "sessions"], value: 40, color: "coral" }, { label: ["1 study session", "+ 3 recall tests"], value: 61, color: "lime" }],
     footer: ["Testing yourself", "beats rereading."] },
@@ -264,7 +264,8 @@ function compile(cv, ctx, work, mask) {
     } else if (it.k === "text") {
       const x = it.x === undefined ? "(w-text_w)/2" : it.x;
       chain.push(`drawtext=fontfile=${it.font}.ttf:textfile=${textFile(work, it.text)}:expansion=none:fontsize=${it.size}` +
-        `:fontcolor=${mask ? "white" : col(it.color)}:x='${x}':y='${it.y}'` + (it.alpha ? `:alpha='${it.alpha}'` : "") + `:enable='${en(it.on)}'`);
+        `:fontcolor=${mask ? "white" : col(it.color)}:x='${x}':y='${it.y}'` + (it.ya ? `:y_align=${it.ya}` : "") +
+        (it.alpha ? `:alpha='${it.alpha}'` : "") + `:enable='${en(it.on)}'`);
     } else if (it.k === "sub") {
       flush();
       over(compile(it.canvas, ctx, work, mask), it.x, it.y, it.on);
@@ -284,10 +285,15 @@ function compile(cv, ctx, work, mask) {
 
 // ---------- shared pieces ----------
 const fadeIn = (t0, d = 0.25) => `min(1,max(0,(t-${num(t0)})/${d}))`;
+// Multi-line headlines sit on one baseline grid (y_align=font): with drawtext's default, each line's top is its own
+// tallest glyph, so a line with no capitals or ascenders ("warm-up:") rides up and the spacing looks uneven.
+// The font's ascent puts the ink a little lower than the old default, so y starts ASCENT_PAD higher.
+const ASCENT_PAD = 0.23; // Unbounded 700: a capital's top sits 0.23 x size below y with y_align=font (measured with bbox)
 function headLines(main, work, lines, { y = 290, want = 84, on, maxW = MAX_TEXT_W, font = "head", pitchK = 1.22 }) {
   const size = fit(work, font, want, lines.map((l) => l[0]), maxW);
   const pitch = Math.round(size * pitchK);
-  lines.forEach(([text, color], i) => main.text({ font, size, color, text, y: y + i * pitch, on }));
+  const top = y - Math.round(size * ASCENT_PAD);
+  lines.forEach(([text, color], i) => main.text({ font, size, color, text, y: top + i * pitch, ya: "font", on }));
   return { size, bottom: y + lines.length * pitch };
 }
 function wordmark(main) {
