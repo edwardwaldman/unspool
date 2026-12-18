@@ -1,10 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { buildSegments, type Segment } from "@/lib/segments";
 import type { ReelScript } from "@/lib/schema";
 import type { SegmentAudioDTO } from "@/lib/spool-types";
 import type { VideoTimeline } from "@/lib/video/types";
+import { QUIZ_WAIT_MS, quizEventDetail, quizStep, quizWaitPlan, quizWaitSeconds, type QuizOutcome } from "@/lib/quiz-wait";
 import { estimateDuration, estimateWordFractions, splitWords } from "@/lib/timing";
 import { playbackSession, unlockReelAudio } from "./audio-session";
 import {
@@ -26,11 +27,14 @@ import {
 } from "./voice";
 import { getPrefs, rateOf, setPrefs, usePrefs } from "./prefs";
 import { awaitLine, holdBeforeNext } from "./stream-wait";
+import { track } from "../analytics/track";
 
-/** How long the quiz waits for a tap before revealing the answer (7 s made ~15 s reels run ~20 s, Dec 11; 3 s since the owner asked for a shorter quiz, Dec 13). */
-export const QUIZ_WAIT_MS = 1500;
-/** Recording: how long the quiz question shows before the right answer is picked. */
-const RECORD_QUIZ_MS = 2200;
+/**
+ * How long the quiz waits for a tap before revealing the answer (1.5 s since the owner asked for a shorter quiz, Dec 13),
+ * how long a recording's quiz shows before its right answer is picked, and the switch quiz_wait_seconds that makes the
+ * wait longer and calm: src/lib/quiz-wait.ts.
+ */
+export { QUIZ_WAIT_MS };
 /** Seconds of a clip kept before its first word (voice clips open with ~0.2-0.4 s of silence). */
 const LEAD = 0.06;
 /** Seconds after the last word's (estimated) end before the next line starts: a natural breath, not a second of air. */
@@ -57,7 +61,43 @@ function recordMark(seg: number, key: string) {
   (window.__reelMarks ??= []).push({ seg, key, at: performance.now() });
 }
 
-export type QuizState = { selected: number | null; revealed: boolean; waiting: boolean };
+export type QuizState = {
+  selected: number | null;
+  revealed: boolean;
+  waiting: boolean;
+  /**
+   * Switch quiz_wait_seconds on (src/lib/quiz-wait.ts): the card waits `ms` for a tap under a calm ring and offers
+   * "Show answer" (`show`). Absent with the switch off, in recordings and in silent previews: the card as before.
+   */
+  wait?: { ms: number; show: () => void };
+  /** The answer was shown with nothing picked: by the "Show answer" tap, or when the wait ran out. */
+  shown?: "tap" | "timer";
+};
+
+// The quiz wait switch (GET /api/quiz-wait, read from app_settings at most once a minute), asked once per page load: 0
+// (the quiz as before) until it answers, and for good if it can't.
+let quizWaitS = 0;
+let quizWaitAsked = false;
+const quizWaitSubs = new Set<() => void>();
+function subscribeQuizWait(cb: () => void) {
+  quizWaitSubs.add(cb);
+  if (!quizWaitAsked && typeof window !== "undefined") {
+    quizWaitAsked = true;
+    fetch("/api/quiz-wait")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((b: { seconds?: unknown } | null) => {
+        const s = quizWaitSeconds(b?.seconds);
+        if (!s) return;
+        quizWaitS = s;
+        for (const f of quizWaitSubs) f();
+      })
+      .catch(() => undefined);
+  }
+  return () => {
+    quizWaitSubs.delete(cb);
+  };
+}
+const noSubscribe = () => () => undefined;
 
 /** What a tap on the reel means, decided when the finger lands (it runs a beat later, after the double-tap window). */
 export type TapIntent = "play" | "pause" | "replay";
@@ -123,6 +163,8 @@ type Snapshot = {
   lineWaiting: boolean;
   quiz: QuizState;
   quizWaitLeft: number;
+  /** The wait the quiz countdown runs for (fixed once it starts). */
+  quizWaitMs: number;
 };
 
 type Engine = {
@@ -133,6 +175,8 @@ type Engine = {
   last: number;
   quiz: QuizState;
   waitingSince: number;
+  /** How long this quiz waits for an answer, fixed when its countdown starts (QUIZ_WAIT_MS, or the switch's wait). */
+  waitMs: number;
   speaking: boolean;
   speechDone: boolean;
   durations: number[];
@@ -173,6 +217,7 @@ function freshEngine(durations: number[]): Engine {
     last: 0,
     quiz: { selected: null, revealed: false, waiting: false },
     waitingSince: 0,
+    waitMs: QUIZ_WAIT_MS,
     speaking: false,
     speechDone: false,
     durations,
@@ -321,6 +366,14 @@ export function usePlayback(opts: {
   // arriving (it started reading over the real voice on a brand-new reel whose clips landed a moment later).
   const voiceless = !audio || Object.values(audio).every((a) => !a?.url);
   const prefs = usePrefs();
+  // The quiz wait switch: never for silent previews or recordings (whose quiz keeps its own timing).
+  const waitAsk = !silent && !record;
+  const waitSeconds = useSyncExternalStore(waitAsk ? subscribeQuizWait : noSubscribe, () => (waitAsk ? quizWaitS : 0), () => 0);
+  const waitPlan = useMemo(() => quizWaitPlan({ seconds: waitSeconds, record, silent }), [waitSeconds, record, silent]);
+  const waitPlanRef = useRef(waitPlan);
+  useLayoutEffect(() => {
+    waitPlanRef.current = waitPlan;
+  }, [waitPlan]);
   // Keyed on the script's content: a refetch that hands over an equal script as a new object must not restart the
   // reel (every poll did, while the rest of the document was still being made).
   const scriptSig = useMemo(() => JSON.stringify(script), [script]);
@@ -416,7 +469,8 @@ export function usePlayback(opts: {
       buffering: e.playing && e.buffering,
       lineWaiting: e.lineWaiting,
       quiz: e.quiz,
-      quizWaitLeft: e.quiz.waiting ? Math.max(0, 1 - (performance.now() - e.waitingSince) / QUIZ_WAIT_MS) : 1,
+      quizWaitLeft: e.quiz.waiting ? Math.max(0, 1 - (performance.now() - e.waitingSince) / e.waitMs) : 1,
+      quizWaitMs: e.quiz.waiting ? e.waitMs : waitPlanRef.current.ms,
     };
   }, []);
   const [snap, setSnap] = useState<Snapshot>(() => ({
@@ -433,6 +487,7 @@ export function usePlayback(opts: {
     lineWaiting: false,
     quiz: { selected: null, revealed: false, waiting: false },
     quizWaitLeft: 1,
+    quizWaitMs: QUIZ_WAIT_MS,
   }));
   /** The lock screen / Control Center shows the active reel's real state. */
   const syncSession = useCallback(() => {
@@ -686,6 +741,7 @@ export function usePlayback(opts: {
       if (!e.quiz.waiting) {
         e.quiz = { ...e.quiz, waiting: true };
         e.waitingSince = performance.now();
+        e.waitMs = waitPlanRef.current.ms;
         e.buffering = false;
         e.lineWaiting = false;
       }
@@ -824,10 +880,30 @@ export function usePlayback(opts: {
     [segments, playClip, render, stopAll, startOf, syncSession],
   );
 
-  const answer = useCallback(
-    (choice: number) => {
+  /**
+   * The visit log: how this quiz ended (quiz_answered, quiz_revealed), the same with the switch off as on, so the two can
+   * be compared (src/lib/quiz-wait.ts quizEventDetail). Never for silent previews or recordings. Call it before the
+   * quiz's state changes.
+   */
+  const report = useCallback(
+    (outcome: QuizOutcome) => {
+      if (silent || record) return;
+      const e = engine.current;
+      // Seconds since the question was read, not counting a pause (null: answered while it was still being read).
+      const at = !e.playing && e.pausedAt ? e.pausedAt : performance.now();
+      const afterMs = e.quiz.waiting ? at - e.waitingSince : null;
+      const waitMs = e.quiz.waiting ? e.waitMs : waitPlanRef.current.ms;
+      track(outcome === "tap" || outcome === "timer" ? "quiz_revealed" : "quiz_answered", quizEventDetail({ reel: script.index, outcome, afterMs, waitMs }));
+    },
+    [silent, record, script.index],
+  );
+
+  /** An answer picked (`choice`), or the answer shown with nothing picked (`null`: "Show answer"). */
+  const reveal = useCallback(
+    (choice: number | null) => {
       const e = engine.current;
       if (e.quiz.revealed) return;
+      report(choice === null ? "tap" : choice === script.quiz.answer ? "right" : "wrong");
       // The answer is a tap: if the phone was waiting for one (the page reloaded at the question), this is it. Left
       // blocked, the next tap on the reel "started" the playing reel instead of pausing it.
       unlockAll();
@@ -835,7 +911,7 @@ export function usePlayback(opts: {
         e.blocked = false;
         if (getPrefs().autoMuted) setPrefs({ muted: false, autoMuted: false });
       }
-      e.quiz = { selected: choice, revealed: true, waiting: false };
+      e.quiz = choice === null ? { selected: null, revealed: true, waiting: false, shown: "tap" } : { selected: choice, revealed: true, waiting: false };
       if (!e.playing && !holdRef.current && !hidden()) {
         e.playing = true;
         e.pausedAt = 0;
@@ -852,8 +928,13 @@ export function usePlayback(opts: {
       render();
       syncSession();
     },
-    [segments, stopAll, render, syncSession],
+    [segments, stopAll, render, syncSession, report, script.quiz.answer],
   );
+  const answer = useCallback((choice: number) => reveal(choice), [reveal]);
+  /** "Show answer" (switch quiz_wait_seconds on): the answer and its explanation now, with nothing picked. */
+  const showAnswer = useCallback(() => {
+    if (activeRef.current) reveal(null);
+  }, [reveal]);
 
   // Frame loop.
   useEffect(() => {
@@ -880,16 +961,18 @@ export function usePlayback(opts: {
         return;
       }
       if (e.quiz.waiting) {
-        if (record && now - e.waitingSince > RECORD_QUIZ_MS) {
-          // On camera: a beat to read the question, then the right answer gets picked.
-          e.quiz = { selected: script.quiz.answer, revealed: true, waiting: false };
+        const next = quizStep({ waitedMs: now - e.waitingSince, waitMs: e.waitMs, record });
+        if (next === "wait") render();
+        else {
+          // On camera ("pick"): a beat to read the question, then the right answer gets picked. Otherwise the wait ran out.
+          if (next === "pick") e.quiz = { selected: script.quiz.answer, revealed: true, waiting: false };
+          else {
+            report("timer");
+            e.quiz = { selected: null, revealed: true, waiting: false, shown: "timer" };
+          }
           const explain = segments.findIndex((s) => s.kind === "explain");
           startSeg(explain >= 0 ? explain : Math.min(segments.length - 1, e.seg + 1));
-        } else if (now - e.waitingSince > QUIZ_WAIT_MS) {
-          e.quiz = { selected: null, revealed: true, waiting: false };
-          const explain = segments.findIndex((s) => s.kind === "explain");
-          startSeg(explain >= 0 ? explain : Math.min(segments.length - 1, e.seg + 1));
-        } else render();
+        }
         return;
       }
       if (vt) {
@@ -1095,7 +1178,7 @@ export function usePlayback(opts: {
       document.removeEventListener("visibilitychange", kick);
       window.removeEventListener("pageshow", kick);
     };
-  }, [active, finishSeg, initialDurations, render, segments, startSeg, vt, record, script.quiz.answer, me, interrupt, refusedFor, sayLine, silent, startOf, syncSession, playClip]);
+  }, [active, finishSeg, initialDurations, render, segments, startSeg, vt, record, script.quiz.answer, me, interrupt, refusedFor, sayLine, silent, startOf, syncSession, playClip, report]);
 
   // Start from the top whenever the reel snaps into view (the first time after a reload, where it was); stop when it
   // leaves.
@@ -1169,6 +1252,7 @@ export function usePlayback(opts: {
       stopSpeech();
       e.speechDone = true;
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only the prefs the sound depends on (rateOf reads speed and boost), not every pref change
   }, [prefs.muted, prefs.speed, prefs.boost, silent, vt, me, stopSpeech]);
 
   /** A tap on the reel (or the play gate, or the mute button while a phone waits for its first tap). */
@@ -1338,6 +1422,8 @@ export function usePlayback(opts: {
   }, [hold, active, pauseNow, playNow]);
 
   const segment = segments[snap.seg] ?? segments[0];
+  // With the switch on, the card gets its wait and "Show answer"; off, the quiz's state exactly as before.
+  const quiz = useMemo<QuizState>(() => (waitPlan.calm ? { ...snap.quiz, wait: { ms: snap.quizWaitMs, show: showAnswer } } : snap.quiz), [waitPlan.calm, snap.quiz, snap.quizWaitMs, showAnswer]);
   return {
     segments,
     seg: snap.seg,
@@ -1355,7 +1441,7 @@ export function usePlayback(opts: {
     lineWaiting: snap.lineWaiting,
     voiceless: !silent && !record && !vt && voiceless,
     deviceVoice: deviceVoiceOn,
-    quiz: snap.quiz,
+    quiz,
     quizWaitLeft: snap.quizWaitLeft,
     toggle,
     setPlaying,

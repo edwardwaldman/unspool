@@ -17,6 +17,9 @@ const NAMES = new Set([
 ]);
 const MAX_BODY = 16_384;
 const MAX_BATCH = 50;
+// The end-of-reel quiz (src/lib/quiz-wait.ts quizEventDetail): answered, or its answer shown by "Show answer" or the timer.
+// Their own line, so names added to the list above merge.
+for (const name of ["quiz_answered", "quiz_revealed"]) NAMES.add(name);
 /** Events kept per visit; the rest are dropped (in SQL, so parallel beacons can't overshoot). */
 const MAX_EVENTS = 300;
 const DAY_MS = 864e5;
