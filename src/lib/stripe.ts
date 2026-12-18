@@ -48,17 +48,69 @@ export async function ensureCustomer(profile: Profile, email: string | null) {
     // charged: make a fresh one instead of failing every checkout.
     try {
       const c = await getStripe().customers.retrieve(profile.stripe_customer_id);
-      if (!("deleted" in c && c.deleted)) return profile.stripe_customer_id;
+      if (!("deleted" in c && c.deleted)) {
+        await syncCustomerEmail(profile.id, profile.stripe_customer_id, c);
+        return profile.stripe_customer_id;
+      }
     } catch (err) {
       if ((err as { code?: string }).code !== "resource_missing") throw err;
     }
   }
+  const address = email ?? profile.email ?? undefined;
   const customer = await getStripe().customers.create({
-    email: email ?? profile.email ?? undefined,
-    metadata: { user_id: profile.id },
+    email: address,
+    metadata: { user_id: profile.id, ...(address ? { account_email: address } : {}) },
   });
   await adminClient().from("profiles").update({ stripe_customer_id: customer.id }).eq("id", profile.id);
   return customer.id;
+}
+
+/**
+ * What to change on a Stripe customer so it follows the account's email (null: nothing). Checkout shows the customer's
+ * email locked and Stripe sends its receipts there, and an email change in Manage account never reached it. The
+ * customer's email follows the account's unless it was changed in the billing portal since we last set it: the account
+ * email last seen is kept in the customer's metadata (account_email). Customers from before this have none: theirs follows.
+ */
+export function customerEmailUpdate(
+  c: { email?: string | null; metadata?: Record<string, string> | null },
+  accountEmail: string | null | undefined,
+): { email?: string; metadata: { account_email: string } } | null {
+  const email = accountEmail?.trim();
+  if (!email) return null;
+  const same = (a?: string | null, b?: string | null) => (a ?? "").trim().toLowerCase() === (b ?? "").trim().toLowerCase();
+  const seen = c.metadata?.account_email;
+  if (seen && same(seen, email)) return null;
+  const follows = !seen || !c.email || same(c.email, seen);
+  return follows && !same(c.email, email) ? { email, metadata: { account_email: email } } : { metadata: { account_email: email } };
+}
+
+/**
+ * Keep the account's Stripe customer on the account's current email: Supabase Auth's own, not a sign-in token's,
+ * which can be an hour old. Called at checkout and after every email-link sign-in (an email change ends with one).
+ * Never throws.
+ */
+export async function syncCustomerEmail(userId: string, customerId?: string | null, known?: Stripe.Customer | Stripe.DeletedCustomer): Promise<void> {
+  try {
+    if (!stripeConfigured() || !userId) return;
+    const db = adminClient();
+    let id = customerId ?? null;
+    if (!id) {
+      const { data } = await db.from("profiles").select("stripe_customer_id").eq("id", userId).maybeSingle<{ stripe_customer_id: string | null }>();
+      id = data?.stripe_customer_id ?? null;
+    }
+    if (!id) return;
+    const { data: auth } = await db.auth.admin.getUserById(userId);
+    const c = known ?? (await getStripe().customers.retrieve(id));
+    if ("deleted" in c && c.deleted) return;
+    // Only a customer this app made for this account (ensureCustomer has always tagged it with metadata.user_id). One
+    // that reached the profile another way, such as the customer Stripe made for someone else who paid the plan, keeps
+    // its own email.
+    if (c.metadata?.user_id !== userId) return;
+    const update = customerEmailUpdate(c, auth?.user?.email);
+    if (update) await getStripe().customers.update(id, update);
+  } catch (err) {
+    console.error("[stripe] couldn't update the customer's email", err);
+  }
 }
 
 function periodEnd(sub: Stripe.Subscription): string | null {

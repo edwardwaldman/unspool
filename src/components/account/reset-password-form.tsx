@@ -1,17 +1,22 @@
 "use client";
 
 import Link from "next/link";
-import type { UserResponse } from "@supabase/supabase-js";
+import type { AuthError, UserResponse } from "@supabase/supabase-js";
 import { useEffect, useState } from "react";
 import { supabaseConfigured } from "@/lib/config";
+import { markLinkRequested } from "@/lib/link-pending";
 import { supabaseBrowser } from "../auth/supabase-browser";
 import { openAuth } from "../auth/auth-store";
 import { toast } from "../ui/toast";
 import { PasswordInput } from "./password-input";
 import { PASSWORD_HINT, passwordProblem, withTimeout } from "./password-rules";
 
-/** New password for the signed-in recovery session; no old password needed. */
-export function ResetPasswordForm() {
+/**
+ * New password for the signed-in recovery session; no old password needed. `fromLink` (worked out on the server, see
+ * lib/recovery-session.ts) says the session came from a reset link: any other signed-in session is offered one instead,
+ * or Manage account, which asks for the current password.
+ */
+export function ResetPasswordForm({ fromLink }: { fromLink: boolean }) {
   const [email, setEmail] = useState<string | null | undefined>(supabaseConfigured ? undefined : null);
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
@@ -41,6 +46,7 @@ export function ResetPasswordForm() {
       </div>
     );
   }
+  if (!fromLink) return <NotFromResetLink email={email} />;
   if (done) {
     return (
       <div className="mt-8 border-t border-line pt-6">
@@ -67,6 +73,8 @@ export function ResetPasswordForm() {
       setBusy(false);
       if (error) {
         if (error.code === "same_password") return setPwErr("Pick a password you haven't used here.");
+        // Supabase asking for the current password or a fresh sign-in: this session is no longer a recent reset.
+        if (error.code === "current_password_required" || error.code === "reauthentication_needed") return setErr(RESEND);
         return setErr(error.message);
       }
       setDone(true);
@@ -115,5 +123,50 @@ export function ResetPasswordForm() {
         {busy ? "Saving" : "Set new password"}
       </button>
     </form>
+  );
+}
+
+const RESEND = "Your reset link has run out. Reload this page to email yourself a new one.";
+
+/** Signed in, but not from a reset link: send one (it signs this browser in for the new password), or use Manage account. */
+function NotFromResetLink({ email }: { email: string }) {
+  const [busy, setBusy] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  const send = async () => {
+    setErr(null);
+    setBusy(true);
+    try {
+      markLinkRequested();
+      const redirectTo = `${window.location.origin}/auth/callback?next=${encodeURIComponent("/reset")}`;
+      const { error } = await withTimeout<{ error: AuthError | null }>((await supabaseBrowser()).auth.resetPasswordForEmail(email, { redirectTo }));
+      if (error) setErr(error.message);
+      else setSent(true);
+    } catch {
+      setErr("Couldn't reach the server, try again.");
+    }
+    setBusy(false);
+  };
+  return (
+    <div className="mt-8 border-t border-line pt-6" data-testid="reset-needs-link">
+      <p className="text-[15px]">This page sets a new password from a reset link.</p>
+      <p className="mt-1 text-[13.5px] leading-relaxed text-muted">
+        You&apos;re signed in as <b className="font-semibold text-ink">{email}</b>. To change your password, open Manage account on your profile: it asks for your
+        current one. Forgot it? We&apos;ll email you a reset link, and opening it brings you back here.
+      </p>
+      {sent ? (
+        <p className="mt-4 rounded-[12px] bg-thread/[0.08] px-3.5 py-2.5 text-[13px] leading-relaxed text-thread" role="status">
+          Check {email} for the link. It expires in an hour.
+        </p>
+      ) : (
+        <button type="button" onClick={send} disabled={busy} className="btn-primary mt-6 w-full py-3.5 text-[15px] disabled:opacity-60">
+          {busy ? "Sending" : "Email me a reset link"}
+        </button>
+      )}
+      {err && <p className="mt-2 text-[13px] text-coral">{err}</p>}
+      <Link href="/profile" className="mt-4 inline-flex min-h-[44px] items-center text-[14px] text-muted hover:text-ink">
+        Go to your profile
+      </Link>
+    </div>
   );
 }

@@ -198,7 +198,7 @@ export default function PrivacyPage() {
           <LegalH3>Password resets, email changes and sign-in links</LegalH3>
           <p>When you start a sign-up, an Apple or Google sign-in, a password reset or an email change, your browser sets a cookie saying it asked for a sign-in link (for up to 24 hours), and another remembering the page to return to (for 15 minutes). When the link is opened in that browser, you are signed in straight away; if it is opened anywhere else, we show a confirmation page first, so nobody can be signed into an account without knowing it. An email change is confirmed through a link sent by email.</p>
           <LegalH3>Signing out</LegalH3>
-          <p>Signing out removes this device’s notification subscription from your account, deletes any file parked in the browser and text drafts saved in the tab, ends your session, and replaces the anonymous cookie, so the next person using the browser starts fresh. Player settings, saved reels, streaks and game scores stay in the browser until you clear them.</p>
+          <p>Signing out removes this device’s notification subscription from your account, deletes any file parked in the browser and text drafts saved in the tab, ends your session on that device (your other devices stay signed in), and replaces the anonymous cookie, so the next person using the browser starts fresh. Player settings, saved reels, streaks and game scores stay in the browser until you clear them.</p>
           <LegalH3>Uploading a file</LegalH3>
           <ul>
             <li>Before the upload, our server checks your limits (using your account ID, a hashed version of your network address, our usage log and rate-limit records) and creates a document record with the file name, size, type, your account ID (or anonymous ID) and the hashed network address. Your browser then uploads the file directly into private storage at Supabase using a one-time signed upload link.</li>
@@ -495,8 +495,8 @@ export default function PrivacyPage() {
               ["Push subscriptions", "Until you turn notifications off, sign out on that device, the subscription stops working, or you delete your account"],
               ["Records of your agreement to our Terms", "Until you delete your account"],
               ["Unsubscribe list", "Kept so we don’t email you updates again"],
-              ["Billing records (plan, status, purchases) in our database", "Until you delete your account; Stripe keeps payment records for the periods the law requires of it"],
-              ["Trial records (card fingerprint, account and subscription that used a trial)", "The fingerprint is kept, unlinked from your account when you delete it, so one card can’t start a new free trial on another account"],
+              ["Billing records in our database (plan, status, purchases, credit ledger, checkout steps)", "Your plan and its status: until you delete your account. Purchase records (amount, currency, date and Stripe’s reference for the payment) are kept for accounting and tax, without your account ID. Records of checkout steps lose your account ID when you delete your account. Credit-ledger entries stay under the deleted account’s ID, which then matches no account. Stripe keeps its own records of you as a customer (your email and any payment method you saved) and of your payments, under its own policy and for the periods the law requires of it"],
+              ["Trial records (card fingerprint, account and subscription that used a trial)", "The fingerprint is kept so one card can’t start a new free trial on another account; when you delete your account it is unlinked from your account and its subscription. The record of which subscription was your account’s trial stays under the deleted account’s ID, so a trial email still scheduled can be called off"],
               ["Signed links to audio and video", "Expire after about an hour in the app, and about 20 minutes on public share pages"],
               ["Server logs at our hosting provider", "A short period set by the provider"],
               ["Admin action records", "Kept as a security record of what was changed and when"],
@@ -511,18 +511,18 @@ export default function PrivacyPage() {
           <LegalH3>Deleting a document</LegalH3>
           <p>Deleting a document removes its file, its extracted text, all of its reels, voiceovers, images and videos (including any downloaded video file we stored), its Share Links (which stop working) and its place on any Team’s training list. Credits spent on it aren’t returned.</p>
           <LegalH3>Deleting your account</LegalH3>
-          <p>Open Manage account, choose Delete account and confirm. For your protection we ask you to have signed in within the last day, and to type DELETE. When you confirm, we:</p>
+          <p>Open Manage account, choose Delete account and confirm. For your protection we ask you to have signed in within the last day, and to type DELETE. Deleting your account doesn’t cancel a subscription or trial that would still renew: cancel it first in the billing portal (Manage subscription), and until you do, the app won’t let you delete the account (see the <Link href="/terms#auto-renewal">Terms</Link>). When you confirm, we:</p>
           <ul>
-            <li>cancel any active subscription straight away (unused time and credits are not refunded);</li>
+            <li>close any checkout page you left open, so it can’t be paid, and end straight away a subscription you already canceled whose paid time hasn’t run out (unused time and credits are not refunded);</li>
             <li>delete all your documents as described above, with all their files;</li>
             <li>delete your account, profile, Teams memberships and progress, push subscriptions and records of your agreement to our Terms;</li>
             <li>remove your email address, account ID, IP address, visitor ID and referrer from the visit log;</li>
             <li>unlink your usage records from you (they are cleared within 3 days); and</li>
             <li>sign you out on that device and clear your drafts, parked files and notifications there.</li>
           </ul>
-          <p>Some information isn’t deleted, for the reasons given: your card’s fingerprint, unlinked from you, to stop repeat free trials; payment records Stripe must keep by law; the unsubscribe list; admin and security records; and anything we must keep for a legal reason or an ongoing dispute or investigation. Deleted data leaves our provider’s backups when they roll over. Copies of reels that other people already downloaded, recorded or forwarded are outside our control.</p>
+          <p>Some information isn’t deleted, for the reasons given: your card’s fingerprint, unlinked from you, to stop repeat free trials; purchase records, without your account ID, for accounting and tax; credit-ledger entries and the record of which subscription was your trial, under the deleted account’s ID (<See id="retention" />); payment records Stripe must keep by law, and Stripe’s own customer record; the unsubscribe list; admin and security records; and anything we must keep for a legal reason or an ongoing dispute or investigation. Deleted data leaves our provider’s backups when they roll over. Copies of reels that other people already downloaded, recorded or forwarded are outside our control.</p>
           <LegalH3>If you can’t sign in</LegalH3>
-          <p>Email <Mail to={CONTACT} /> from the address on your account and we will verify the request and delete the account for you.</p>
+          <p>Email <Mail to={CONTACT} /> from the address on your account and we will verify the request and delete the account for you. When we delete it, we cancel any subscription or trial it still has, without a refund.</p>
         </Section>
 
         <Section id="security">
@@ -533,7 +533,7 @@ export default function PrivacyPage() {
             <li><strong>Encryption at rest.</strong> Our database and file storage provider encrypts stored data.</li>
             <li><strong>Locked-down data.</strong> Database tables and storage buckets are not accessible from browsers at all; every access goes through our server, which checks who you are and what you may see. Files are kept in private storage and shown through links that expire after about an hour (about 20 minutes on public pages).</li>
             <li><strong>Passwords and payments.</strong> Passwords are handled by our sign-in provider and stored only as secure hashes. We never see or store your full card number: card details are entered on Stripe’s pages.</li>
-            <li><strong>Session protection.</strong> Sign-in cookies are secure and HTTP-only, cross-site requests to our API are refused, the site can’t be framed by other sites, a content security policy limits where pages can load code from, and email sign-in links only work silently in the browser that asked for them.</li>
+            <li><strong>Session protection.</strong> Sign-in cookies only travel over HTTPS and are left off requests that other sites make in the background. They are not HTTP-only, because the sign-in code on our pages reads them, so a content security policy limits where our pages can load code from. Cross-site requests to our API are refused, the site can’t be framed by other sites, and email sign-in links only work silently in the browser that asked for them.</li>
             <li><strong>Abuse controls.</strong> Rate limits on uploads, retries, edits, checkout, team joins, share pages, link previews and other endpoints (our sign-in provider limits sign-in attempts); checks that uploaded files are what they claim to be before they are opened; limits on file size, pages and processing time; and content checks.</li>
             <li><strong>Operator access.</strong> The admin panel is limited to the operator’s account; actions that change accounts or the site need a fresh confirmation and are logged.</li>
             <li><strong>Secrets.</strong> API keys and service credentials are kept on the server, never sent to browsers, and never stored in our code repository.</li>
