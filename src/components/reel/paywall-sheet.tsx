@@ -163,8 +163,16 @@ function DemoGate({ open, onUpload }: { open: boolean; onUpload: () => void }) {
   }, [open]);
   if (!open) return null;
   return (
-    <div role="dialog" aria-modal aria-label="Sign up" className="fixed inset-0 z-[60] flex items-center justify-center overflow-hidden bg-paper/90 px-4 backdrop-blur-[3px]" onWheel={(e) => e.preventDefault()}>
-      <BigUpload onClick={onUpload} demoLink={false} />
+    <div role="dialog" aria-modal aria-labelledby="demo-gate-title" className="fixed inset-0 z-[60] flex flex-col overflow-y-auto overflow-x-hidden bg-paper/90 px-4 backdrop-blur-[3px]" onWheel={(e) => e.preventDefault()}>
+      {/* Centred, and scrolls rather than clips on a short phone. */}
+      <div className="my-auto w-full pt-10">
+        {/* Says why the reels stopped: the gate was an upload button with no heading, straight after reel 3. */}
+        <div className="mx-auto w-full max-w-[520px] text-center md:mb-8">
+          <div className="label">That&apos;s the sample</div>
+          <h2 id="demo-gate-title" className="mt-2 font-display text-[26px] leading-[1.1] text-ink md:text-[34px]">Now make reels from your own notes.</h2>
+        </div>
+        <BigUpload onClick={onUpload} demoLink={false} />
+      </div>
     </div>
   );
 }

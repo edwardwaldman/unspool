@@ -75,7 +75,7 @@ export function LaunchCard() {
               </div>
               <div className="min-w-0">
                 <div className="font-display text-[21px] leading-tight text-ink">Unspooling</div>
-                <div className="truncate text-[13.5px] text-muted">{launch.title}</div>
+                <div className="truncate text-[14px] text-muted">{launch.title}</div>
               </div>
             </div>
 
@@ -113,13 +113,14 @@ export function LaunchCard() {
             </div>
             {/* Footer: what it's on right now, a moving line, and the privacy promise */}
             <div className="shrink-0 border-t border-white/[0.06] px-6 pb-5 pt-3">
-              <div className="flex items-center justify-between gap-3 text-[12px]">
+              <div className="flex items-center justify-between gap-3 text-[13px]">
                 <span className="min-w-0 truncate font-semibold text-ink">{steps[step]}…</span>
               </div>
               <div className="relative mt-2 h-1 overflow-hidden rounded-full bg-white/[0.08]">
                 <motion.span className="absolute inset-y-0 w-1/3 rounded-full bg-thread" animate={{ left: ["-35%", "105%"] }} transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }} />
               </div>
-              <div className="mt-2 text-[11px] text-muted">Private to you. Never used to train AI.</div>
+              {/* The privacy promise at 13px (it was 11px): it's read while waiting on someone's own notes. */}
+              <div className="mt-2 text-[13px] text-muted">Private to you. Never used to train AI.</div>
             </div>
           </motion.div>
         </motion.div>
