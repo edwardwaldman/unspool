@@ -44,14 +44,26 @@ function signature(r: ReelDTO) {
  * video URLs each time; handing the player new URLs every 2 s restarted the reel being watched while the rest
  * of the document was still generating.
  */
-/** When each reel object was first handed to the player. Its signed links expire after an hour (lib/spool.ts), so a
- * kept object is swapped for the fresh one after a while (the player keys on content, so swapping doesn't restart
- * anything). Shorter than the 40-minute re-fetch below: at 45 minutes that re-fetch kept the 40-minute-old objects, and
- * their links ran out at 60 minutes, 20 minutes before the next one. */
+/** When each reel object was first handed to the player. Its signed links expire an hour after signing (the server
+ * may hand out one signed up to 10 minutes earlier), so a kept object is swapped for the fresh one after 30 minutes
+ * (the player keys on content, so swapping doesn't restart anything). */
 const born = new WeakMap<ReelDTO, number>();
 export const RESIGN_MS = 30 * 60e3;
-/** A settled spool is still fetched this often while open, for fresh media links. */
-export const REFRESH_MS = 40 * 60e3;
+/**
+ * The whole spool is fetched again at least this often, even while polls answer "unchanged" or nothing is being made,
+ * so a kept reel is swapped within 30 + 15 minutes: its links (at most 10 minutes old when sent) never run out on screen.
+ * (It used to be 40 minutes against a 45-minute swap, so a reel kept at the 40-minute fetch played links that had
+ * expired at 60 until the fetch at 80.)
+ */
+export const REFRESH_MS = 15 * 60e3;
+/** While polling, the viewer (usage meter, tier) is refreshed this often; an unlock or a purchase reloads at once. */
+const VIEWER_MS = 20_000;
+/** Failed fetches back off from 4 s to a minute (with jitter); after this many in a row with nothing on screen, an
+ * error with Retry replaces the loading screen (it used to spin on "reading your document" for good). */
+const BACKOFF_MS = 4000;
+const BACKOFF_MAX_MS = 60_000;
+const FAILS_BEFORE_ERROR = 3;
+const OFFLINE = "Couldn't reach Unspool. Check your connection.";
 
 export function keepStable(prev: SpoolDTO | null, next: SpoolDTO): SpoolDTO {
   next.reels.forEach((r) => born.set(r, Date.now()));
@@ -69,6 +81,15 @@ export function keepStable(prev: SpoolDTO | null, next: SpoolDTO): SpoolDTO {
   return same && rest(prev) === rest(next) ? prev : { ...next, reels };
 }
 
+/** The same viewer as the one on screen (a new object every refresh re-rendered the whole player for nothing). */
+const sameViewer = (a: ViewerDTO | null, b: ViewerDTO | null) => a === b || (a !== null && b !== null && JSON.stringify(a) === JSON.stringify(b));
+
+/**
+ * A failed load: `status` 0 for a network error or an answer that wasn't a spool. `stalled`: it has failed several
+ * times in a row (it keeps retrying, backing off), so the page can say so instead of a loading screen that never ends.
+ */
+export type SpoolError = { status: number; message: string; failures: number; stalled: boolean };
+
 /**
  * Fetch a spool and keep polling while its reels are still being generated. `url`: where it comes from, when not the
  * owner's /api/documents/<id> (a team's training: /api/teams/<team>/watch/<id>).
@@ -77,20 +98,42 @@ export function useSpool(id: string, opts: { keepPolling?: boolean; url?: string
   const url = opts.url ?? `/api/documents/${id}`;
   const [spool, setSpool] = useState<SpoolDTO | null>(null);
   const [viewer, setViewer] = useState<ViewerDTO | null>(null);
-  const [error, setError] = useState<{ status: number; message: string } | null>(null);
+  const [error, setError] = useState<SpoolError | null>(null);
   const [nonce, setNonce] = useState(0);
   const keep = useRef(opts.keepPolling);
   useEffect(() => {
     keep.current = opts.keepPolling;
   }, [opts.keepPolling]);
+  // When the whole spool last arrived (for the tab-return refresh below).
+  const fullAt = useRef(0);
 
   useEffect(() => {
     let cancelled = false;
     let loadedOnce = false;
     let timer: ReturnType<typeof setTimeout> | null = null;
     const mountedAt = Date.now();
+    // The spool on screen and the version the server gave for it: sent back on each poll, it answers "unchanged" in a
+    // few bytes until something changes, instead of the whole spool with every media link signed again.
+    let last: SpoolDTO | null = null;
+    let version: string | null = null;
+    let loadedAt = 0;
+    let viewerAt = 0;
+    let failures = 0;
     const schedule = (ms: number) => {
       if (!cancelled) timer = setTimeout(load, ms);
+    };
+    const fail = (status: number, message: string, retry: boolean) => {
+      failures++;
+      setError({ status, message, failures, stalled: failures >= FAILS_BEFORE_ERROR });
+      if (retry) schedule(Math.min(BACKOFF_MAX_MS, BACKOFF_MS * 2 ** (failures - 1)) * (0.8 + Math.random() * 0.4));
+    };
+    const next = (s: SpoolDTO) => {
+      if (!settled(s) || keep.current) schedule(settled(s) ? 2000 : waitingForFirst(s) && Date.now() - mountedAt < FIRST_REEL_FAST_FOR_MS ? FIRST_REEL_POLL_MS : 1200);
+      // Free drip: refetch when the next free reel can be unlocked, so the countdown flips to "ready".
+      else if (s.nextFreeUnlockAt && Date.parse(s.nextFreeUnlockAt) > Date.now()) schedule(Math.min(REFRESH_MS, Math.max(1000, Date.parse(s.nextFreeUnlockAt) - Date.now() + 1500)));
+      // Everything made: still re-fetch while it's open, so media links (signed for an hour) are renewed before they
+      // run out mid-session.
+      else schedule(REFRESH_MS);
     };
     // Hidden tab or locked phone: don't poll every second for nobody (server load and cost); fetch the moment it's
     // back on screen instead.
@@ -108,26 +151,40 @@ export function useSpool(id: string, opts: { keepPolling?: boolean; url?: string
     async function load() {
       if (document.hidden && loadedOnce) return whenVisible();
       loadedOnce = true;
+      const now = Date.now();
+      const poll = Boolean(last && version) && now - loadedAt < REFRESH_MS;
+      const query = poll ? `?v=${encodeURIComponent(version!)}${now - viewerAt >= VIEWER_MS ? "&viewer=1" : ""}` : "";
       try {
-        const res = await fetch(url, { cache: "no-store" });
-        const body = await res.json().catch(() => ({}));
+        const res = await fetch(`${url}${query}`, { cache: "no-store" });
+        const body = (await res.json().catch(() => null)) as
+          | { spool?: SpoolDTO; viewer?: ViewerDTO | null; v?: string; unchanged?: boolean; error?: string }
+          | null;
         if (cancelled) return;
-        if (!res.ok) {
-          setError({ status: res.status, message: body.error ?? "Couldn't load this spool." });
-          if (res.status !== 404 && res.status !== 503) schedule(4000);
-          return;
+        if (!res.ok) return fail(res.status, body?.error ?? "Couldn't load this spool.", res.status !== 404 && res.status !== 503);
+        if (body?.unchanged && last) {
+          failures = 0;
+          setError(null);
+          if (body.viewer !== undefined) {
+            viewerAt = now;
+            const v = body.viewer;
+            setViewer((prev) => (sameViewer(prev, v) ? prev : v));
+          }
+          return next(last);
         }
+        // A 200 that isn't a spool (a captive portal or a proxy's page): a failure, not a crash in keepStable.
+        if (!body?.spool || !Array.isArray(body.spool.reels)) return fail(0, OFFLINE, true);
+        const fresh = body.spool;
+        failures = 0;
+        last = fresh;
+        version = body.v ?? null;
+        loadedAt = viewerAt = fullAt.current = now;
         setError(null);
-        setSpool((prev) => keepStable(prev, body.spool));
-        setViewer(body.viewer);
-        if (!settled(body.spool) || keep.current) schedule(settled(body.spool) ? 2000 : waitingForFirst(body.spool) && Date.now() - mountedAt < FIRST_REEL_FAST_FOR_MS ? FIRST_REEL_POLL_MS : 1200);
-        // Free drip: refetch when the next free reel can be unlocked, so the countdown flips to "ready".
-        else if (body.spool.nextFreeUnlockAt && Date.parse(body.spool.nextFreeUnlockAt) > Date.now()) schedule(Math.min(REFRESH_MS, Math.max(1000, Date.parse(body.spool.nextFreeUnlockAt) - Date.now() + 1500)));
-        // Everything made: still re-fetch every 40 minutes while it's open, so media links (signed for an hour) are
-        // renewed before they run out mid-session.
-        else schedule(REFRESH_MS);
+        setSpool((prev) => keepStable(prev, fresh));
+        const v = body.viewer ?? null;
+        setViewer((prev) => (sameViewer(prev, v) ? prev : v));
+        next(fresh);
       } catch {
-        schedule(4000);
+        if (!cancelled) fail(0, OFFLINE, true);
       }
     }
     schedule(0);
@@ -139,14 +196,11 @@ export function useSpool(id: string, opts: { keepPolling?: boolean; url?: string
   }, [id, url, nonce]);
 
   const reload = useCallback(() => setNonce((n) => n + 1), []);
-  // Back to a tab left open a long time (polling stopped once the reels were made): fetch again for fresh links.
-  const loadedAt = useRef(0);
-  useEffect(() => {
-    if (spool) loadedAt.current = Date.now();
-  }, [spool]);
+  // Back to a tab left open a long time (polling stopped once the reels were made, and a background tab's timers
+  // run late): fetch again for fresh links.
   useEffect(() => {
     const onVis = () => {
-      if (!document.hidden && loadedAt.current && Date.now() - loadedAt.current > RESIGN_MS) reload();
+      if (!document.hidden && fullAt.current && Date.now() - fullAt.current > REFRESH_MS) reload();
     };
     document.addEventListener("visibilitychange", onVis);
     return () => document.removeEventListener("visibilitychange", onVis);

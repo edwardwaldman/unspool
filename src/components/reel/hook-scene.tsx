@@ -3,7 +3,7 @@
 import { Person2D } from "./people-2d";
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { COLOR_VAR, markupWords } from "@/lib/markup";
+import { markupWords } from "@/lib/markup";
 import type { HighlightColor } from "@/lib/schema";
 import dynamic from "next/dynamic";
 import { threadHex } from "./accent";
@@ -14,8 +14,8 @@ import { useLoop, useReelLive } from "./reel-live";
 const Soup3D = dynamic(() => import("./soup-3d"), { ssr: false });
 import { sentenceCase } from "./text";
 
-// The opening beat of a reel: a kinetic headline that builds word by word and lands accent "hits" on
-// its key words as the voiceover reaches them, and an animated hook graphic that reacts to those hits.
+// The opening beat of a reel: which headline words get accent "hits" as the voiceover reaches them
+// (useHitCount), and an animated hook graphic that reacts to those hits.
 // Flat shapes and solid colors only; every animation is a transform or opacity change.
 
 const INK = "#08110e";
@@ -54,77 +54,6 @@ function useHits(headline: string, beatText: string, words: number[]) {
 export function useHitCount(headline: string, beatText: string, words: number[], fraction: number) {
   const hits = useHits(headline, beatText, words);
   return hits.reduce((n, h) => (h.at !== null && fraction >= h.at ? n + 1 : n), 0);
-}
-
-const STAGGER = 0.045;
-const START = 0.26;
-
-/**
- * The reel's headline on its opening beat: a flat accent bar sweeps across, then each word rises out
- * of its own mask with a little overshoot; marked words get a solid accent block when they're spoken.
- */
-export function KineticHeadline({ headline, beatText, words, fraction }: { headline: string; beatText: string; words: number[]; fraction: number }) {
-  const reduce = useReducedMotion();
-  const hits = useHits(headline, beatText, words);
-  return (
-    <h2
-      className="relative font-hook font-extrabold leading-[1.12] tracking-[-0.025em] text-white"
-      style={{ fontSize: "min(29px, 6.7cqw, 4.1cqh)" }}
-      aria-label={hits.map((h) => h.text).join(" ")}
-    >
-      {!reduce && (
-        <span aria-hidden className="pointer-events-none absolute -inset-x-5 inset-y-0 overflow-hidden">
-          <motion.span
-            className="absolute inset-0 block bg-thread"
-            initial={{ x: "-101%" }}
-            animate={{ x: ["-101%", "0%", "0%", "101%"] }}
-            transition={{ duration: 0.62, times: [0, 0.38, 0.5, 1], ease: [0.7, 0, 0.3, 1] }}
-          />
-        </span>
-      )}
-      <span aria-hidden>
-        {hits.map((h, i) => {
-          const lit = h.at !== null && fraction >= h.at;
-          const color = h.color ? COLOR_VAR[h.color] : "var(--thread)";
-          return (
-            <span key={i}>
-              <span className="inline-block overflow-hidden px-[0.06em] pb-[0.1em] align-top [margin-bottom:-0.1em]">
-                <motion.span
-                  className="relative inline-block"
-                  initial={reduce ? false : { y: "115%", rotate: 7, scale: 0.86 }}
-                  animate={{ y: "0%", rotate: 0, scale: 1 }}
-                  transition={{ type: "spring", stiffness: 520, damping: 26, mass: 0.7, delay: START + i * STAGGER }}
-                >
-                  <motion.span
-                    className="relative inline-block"
-                    style={{ color: h.color ? color : "#ffffff" }}
-                    initial={false}
-                    animate={{ scale: lit && !reduce ? [1, 1.14, 1] : 1 }}
-                    transition={{ duration: 0.32, ease: "easeOut" }}
-                  >
-                    {h.text}
-                    {/* The hit: a solid block wipes across the word, carrying the word in ink. */}
-                    {h.at !== null && (
-                      <motion.span
-                        aria-hidden
-                        className="absolute inset-y-0 -left-[0.08em] -right-[0.08em] block whitespace-nowrap px-[0.08em]"
-                        style={{ background: color, color: INK }}
-                        initial={false}
-                        animate={{ clipPath: lit ? "inset(0 0% 0 0)" : "inset(0 100% 0 0)" }}
-                        transition={reduce ? { duration: 0 } : { duration: 0.2, ease: [0.2, 0.9, 0.2, 1] }}
-                      >
-                        {h.text}
-                      </motion.span>
-                    )}
-                  </motion.span>
-                </motion.span>
-              </span>{" "}
-            </span>
-          );
-        })}
-      </span>
-    </h2>
-  );
 }
 
 /** A tag stamped onto the frame: drops in large and tilted, lands with a hard stop. */
