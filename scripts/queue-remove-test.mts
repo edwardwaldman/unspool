@@ -31,6 +31,8 @@ mock.module(here("../src/lib/spool.ts"), {
   namedExports: {
     buildSpool: async () => ({}),
     deleteDocument: async (doc: { id: string }) => void deleted.push(doc.id),
+    // The route also imports spoolVersion (qa/polling-perf); DELETE never calls it.
+    spoolVersion: () => "v0",
   },
 });
 mock.module(here("../src/lib/credits.ts"), { namedExports: { viewerDTO: async () => ({}) } });
