@@ -31,6 +31,11 @@ export type ReelDTO = {
   audio?: Record<string, SegmentAudioDTO>;
   /** A rendered MP4 of this reel, once reels are rendered as video. Like script/audio, only sent for playable reels. */
   videoUrl?: string;
+  /**
+   * Failed with every generation attempt used: the retry route refuses it (429 retry_limit), so the card offers no
+   * Try again for it.
+   */
+  outOfTries?: boolean;
   /** Where each segment sits in the video, so the player can follow the video's clock (sent with videoUrl). */
   video?: VideoTimeline;
 };
@@ -57,6 +62,11 @@ export type SpoolDTO = {
   createdAt: string;
   reels: ReelDTO[];
   demo?: boolean;
+  /**
+   * Failed for good before any reel was planned (a file that can't be read, a trial file over the page limit, an
+   * upload that never arrived: documents.no_retry): the retry route refuses it (409), so the card offers no Try again.
+   */
+  noRetry?: boolean;
   /** The owner's Pro reel style, sent only to the document's own (Pro/Ultra) owner; absent = the default look. */
   style?: ReelStyle;
 };

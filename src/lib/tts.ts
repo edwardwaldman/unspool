@@ -557,13 +557,20 @@ export async function synthesizeReel(
      * read each other's. Ignored by the other voices.
      */
     around?: { before?: string[]; after?: string[] };
+    /**
+     * When the job has to be saving (ms since the epoch): no line request starts after it, and the lines voiced so far
+     * are returned. The reel is then saved short of the rest, which voice repair adds later, instead of the fallbacks
+     * running on into the job's time limit and losing the whole reel.
+     */
+    deadline?: number;
   } = {},
 ): Promise<(TtsResult | null)[]> {
   const out: (TtsResult | null)[] = lines.map(() => null);
   const provider = ttsProvider();
   if (provider === "none" || !lines.length) return out;
   const missing = () => out.map((r, i) => (r ? -1 : i)).filter((i) => i >= 0);
-  const { split, stream, onLine, around, ...voice } = opts;
+  const { split, stream, onLine, around, deadline, ...voice } = opts;
+  const late = () => deadline !== undefined && Date.now() >= deadline;
   // As the halves of a split take read each other: the same joined text.
   const before = around?.before?.length ? joinLines(around.before).text : undefined;
   const after = around?.after?.length ? joinLines(around.after).text : undefined;
@@ -583,19 +590,25 @@ export async function synthesizeReel(
     }
   };
 
-  const elevenLines = async () => {
-    await mapLimit(missing(), 3, async (i) => {
+  /** The ElevenLabs take was refused as busy (429): its lines are then voiced one at a time (see below). */
+  let tooBusy = false;
+  /** `width` lines at a time. */
+  const elevenLines = async (width = 3) => {
+    await mapLimit(missing(), width, async (i) => {
+      if (late()) return;
       put(i, await once("elevenlabs", () => elevenlabsSpeech(lines[i], { ...voice, previous: lines[i - 1] ?? around?.before?.at(-1), next: lines[i + 1] ?? around?.after?.[0] })));
     });
   };
   const openaiLines = async () => {
     // A reel is about 9 to 12 lines: all of them at once, not in two rounds.
     await mapLimit(missing(), 12, async (i) => {
+      if (late()) return;
       put(i, await once("openai", () => openaiSpeech(lines[i])));
     });
   };
   const inworldLines = async () => {
     await mapLimit(missing(), 4, async (i) => {
+      if (late()) return;
       put(i, await once("inworld", () => inworldSpeech(lines[i], { language: voice.language, previous: lines[i - 1], log: voice.log })));
     });
   };
@@ -649,8 +662,12 @@ export async function synthesizeReel(
       lastTtsError = `elevenlabs: ${(err as Error).message?.slice(0, 300) ?? ""}`;
       console.error(`[tts] elevenlabs ${at ? "split take" : "one-take"} failed, voicing line by line`, (err as Error).message?.slice(0, 300));
       skipEleven = accountProblem(err as Error);
+      // Busy (429: too many requests at once on the account, shared by every reel being voiced): the missing lines one
+      // at a time. Three at a time per reel added to the load that was just refused (concurrent_limit_exceeded was
+      // the top production error, Dec 10-13), and every other reel's fallback did the same.
+      tooBusy = /\(429\)/.test((err as Error).message ?? "");
     }
-    if (missing().length && !skipEleven) await elevenLines();
+    if (missing().length && !skipEleven) await elevenLines(tooBusy ? 1 : 3);
     await fallBack("elevenlabs");
     return out;
   }
