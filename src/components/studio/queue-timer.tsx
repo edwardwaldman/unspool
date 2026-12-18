@@ -139,8 +139,24 @@ export function QueuedNotice({ nextAt, name }: { nextAt: string | null; /** The 
  * A Skip the wait button goes straight to checkout. When it reaches zero the page reloads, and the next queued upload shows a Ready button
  * (nothing starts on its own: src/lib/queue.ts).
  */
-/** `onReady` runs when the free reel is ready and they tap the lime "Ready now" button (the studio opens the file picker). */
-export function QueueTimer({ nextAt, queued, onReady, pending = false }: { nextAt: string | null; queued: number; onReady: () => void; pending?: boolean }) {
+/**
+ * `onReady` runs when the free reel is ready and they tap the lime "Ready now" button: the studio makes the queued upload
+ * whose turn has come (`mode` "make"), or else opens the file picker. `mode` "waiting": a queued upload waits for the
+ * one being set up, so there's nothing to tap yet (the Studio reads itself again until its turn comes).
+ */
+export function QueueTimer({
+  nextAt,
+  queued,
+  onReady,
+  pending = false,
+  mode = "pick",
+}: {
+  nextAt: string | null;
+  queued: number;
+  onReady: () => void;
+  pending?: boolean;
+  mode?: "pick" | "make" | "waiting";
+}) {
   const router = useRouter();
   const left = useCountdown(nextAt);
   const fired = useRef(false);
@@ -191,19 +207,28 @@ export function QueueTimer({ nextAt, queued, onReady, pending = false }: { nextA
       </div>
     );
   }
+  // The free reel is there, but the queued upload waits for the one being set up: say so (no button to tap yet).
+  if (mode === "waiting") {
+    return (
+      <div className="flex min-h-[62px] items-center justify-between gap-3 rounded-[16px] border border-line py-2.5 pl-4 pr-4" data-testid="queue-timer" data-mode="waiting">
+        <div className="text-[12.5px] font-semibold text-muted">Next free reel</div>
+        <div className="text-right text-[13px] text-muted">After the one being made</div>
+      </div>
+    );
+  }
   // Ready: the row stays an outlined box and only "Ready now" is a lime button, which starts the upload the free reel is waiting for.
   return (
-    <div className="flex items-center justify-between gap-3 rounded-[16px] border border-line py-2.5 pl-4 pr-2.5" data-testid="queue-timer">
+    <div className="flex items-center justify-between gap-3 rounded-[16px] border border-line py-2.5 pl-4 pr-2.5" data-testid="queue-timer" data-mode={mode}>
       <div className="text-[12.5px] font-semibold text-muted">Next free reel</div>
       <button
         type="button"
         onClick={onReady}
         disabled={pending}
-        aria-label="Next free reel ready now: upload a document"
+        aria-label={mode === "make" ? "Next free reel ready now: make your queued upload" : "Next free reel ready now: upload a document"}
         className="min-h-[40px] shrink-0 rounded-full bg-thread px-5 text-[14px] font-semibold text-paper transition-[opacity,transform] hover:opacity-90 active:scale-[0.97] disabled:opacity-60"
         data-testid="timer-ready"
       >
-        {pending ? "Opening..." : "Ready now"}
+        {pending ? (mode === "make" ? "Starting..." : "Opening...") : "Ready now"}
       </button>
     </div>
   );
