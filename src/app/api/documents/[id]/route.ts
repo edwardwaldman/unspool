@@ -26,7 +26,8 @@ export async function GET(req: Request, ctx: RouteContext<"/api/documents/[id]">
   viewerOut?.catch(() => undefined);
   const doc = await loadDocument(id, viewer, { ownerMayView: true });
   if (!doc) return error(404, "Not found");
-  const spool = await buildSpool(doc, viewer, { heal: true });
+  // reuseLinks: links signed in the last 10 minutes are handed out again; this page renews them (use-spool).
+  const spool = await buildSpool(doc, viewer, { heal: true, reuseLinks: true });
   const v = spoolVersion(spool);
   // Nothing changed since that version: say so in a few bytes, instead of every reel and every link again.
   if (sent === v) return json({ unchanged: true, v, ...(viewerOut ? { viewer: await viewerOut } : {}) });

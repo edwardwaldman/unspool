@@ -27,18 +27,23 @@ const SIGNED_URL_TTL = 60 * 60;
  * with all the paths again), only for the browser to keep the links it had. Reused, a link still has at least 50 of its
  * 60 minutes left, which covers the client's 30 + 15 above. It only ever goes to someone this request already allowed
  * to play that reel, exactly as a freshly signed one would.
+ * Only where buildSpool is asked to (`reuseLinks`: the document route, whose page renews its links as above). Pages that
+ * load a spool once and keep it (All spools, a team's training) get freshly signed links, the full hour, as before.
  */
 const SIGNED_REUSE_MS = 10 * 60e3;
 const SIGNED_CACHE_MAX = 5000;
 const signedCache = new Map<string, { url: string; at: number }>();
 
-/** Signed links for `paths` in `bucket`, reusing recent ones; a path whose signing failed is left out (as before). */
-async function signedUrls(bucket: string, paths: string[]): Promise<Map<string, string>> {
+/**
+ * Signed links for `paths` in `bucket`, reusing recent ones when `reuse`; a path whose signing failed is left out (as
+ * before). Every link signed here is remembered, for a later caller that reuses.
+ */
+async function signedUrls(bucket: string, paths: string[], reuse: boolean): Promise<Map<string, string>> {
   const out = new Map<string, string>();
   const now = Date.now();
   const missing: string[] = [];
   for (const path of new Set(paths)) {
-    const hit = signedCache.get(`${bucket}/${path}`);
+    const hit = reuse ? signedCache.get(`${bucket}/${path}`) : undefined;
     if (hit && now - hit.at < SIGNED_REUSE_MS) out.set(path, hit.url);
     else missing.push(path);
   }
@@ -102,7 +107,7 @@ async function settleUploads(docs: DocumentRow[]) {
 }
 
 /** Build the client view of a document: titles/hooks for all reels, full script + audio only where unlocked. */
-export async function buildSpool(doc: DocumentRow, viewer: Viewer, opts: { heal?: boolean } = {}): Promise<SpoolDTO> {
+export async function buildSpool(doc: DocumentRow, viewer: Viewer, opts: { heal?: boolean; reuseLinks?: boolean } = {}): Promise<SpoolDTO> {
   await settleUploads([doc]);
   const db = adminClient();
   const unlocked = isUnlocked(doc, viewer);
@@ -141,10 +146,11 @@ export async function buildSpool(doc: DocumentRow, viewer: Viewer, opts: { heal?
   );
   // Rendered videos: signed only for playable (unlocked or free) reels; locked reels never get one.
   const videoPaths = visible.flatMap((r) => (r.status === "ready" && r.video_path && r.video_meta ? [r.video_path] : []));
-  // Side by side (they were one after the other), and only the links not signed in the last 10 minutes.
+  // Side by side (they were one after the other); with `reuseLinks`, only the links not signed in the last 10 minutes.
+  const reuse = Boolean(opts.reuseLinks);
   const [urls, videoUrls] = await Promise.all([
-    paths.length ? signedUrls("audio", paths) : new Map<string, string>(),
-    videoPaths.length ? signedUrls(VIDEO_BUCKET, videoPaths) : new Map<string, string>(),
+    paths.length ? signedUrls("audio", paths, reuse) : new Map<string, string>(),
+    videoPaths.length ? signedUrls(VIDEO_BUCKET, videoPaths, reuse) : new Map<string, string>(),
   ]);
 
   const reels: ReelDTO[] = rows.map((r) => {

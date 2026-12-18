@@ -6,7 +6,8 @@
 //   asks for the viewer gets it; a stale or missing version gets the whole spool, in the same shape as before;
 // - the version changes when the spool would (a reel made, a line voiced, the document's status) and not when only the
 //   signed links would;
-// - links signed in the last 10 minutes are reused: a second fetch signs nothing, a new reel signs only its own clips;
+// - links signed in the last 10 minutes are reused where asked (the document route): a second fetch signs nothing, a
+//   new reel signs only its own clips; without the option (All spools, a team's training) every link is signed again;
 // - "has this account made a reel" is one row (no exact count), and isn't asked again once it's yes.
 import { register } from "node:module";
 
@@ -113,7 +114,7 @@ const viewer: Viewer = { userId: null, email: null, profile: null, anonToken: an
 // ---- The spool and its version ----
 {
   const before = callsNow();
-  const spool = await buildSpool(state.doc as never, viewer);
+  const spool = await buildSpool(state.doc as never, viewer, { reuseLinks: true });
   const made = diff(before, callsNow());
   const r1 = spool.reels[0];
   check(Boolean(r1.audio?.b0.url?.startsWith("https://supabase.test/storage/v1/object/sign/audio/")) && Boolean(r1.videoUrl?.includes("/object/sign/videos/")), "full spool: reel 1's clips and video come signed");
@@ -121,11 +122,17 @@ const viewer: Viewer = { userId: null, email: null, profile: null, anonToken: an
   check(made["sign:audio"] === 1 && made["sign:videos"] === 1, `full spool: audio and video signed once each (${JSON.stringify(made)})`);
 
   const beforeAgain = callsNow();
-  const again = await buildSpool(state.doc as never, viewer);
+  const again = await buildSpool(state.doc as never, viewer, { reuseLinks: true });
   const spentAgain = diff(beforeAgain, callsNow());
   check(!spentAgain["sign:audio"] && !spentAgain["sign:videos"], `links signed in the last 10 minutes are reused: nothing signed again (${JSON.stringify(spentAgain)})`);
   check(again.reels[0].audio?.b0.url === r1.audio?.b0.url && again.reels[0].videoUrl === r1.videoUrl, "reused links are the very same links");
   check(JSON.stringify(again) === JSON.stringify(spool), "the second spool is identical to the first");
+  // Callers that don't ask to reuse (All spools and a team's training load once and keep their links) still get links
+  // signed now, a full hour, as before this change.
+  const beforePlain = callsNow();
+  const plain = await buildSpool(state.doc as never, viewer);
+  const spentPlain = diff(beforePlain, callsNow());
+  check(spentPlain["sign:audio"] === 1 && spentPlain["sign:videos"] === 1 && plain.reels[0].audio?.b0.url !== r1.audio?.b0.url, `without reuseLinks every link is signed again (${JSON.stringify(spentPlain)})`);
 
   const a = spoolVersion(spool);
   check(a.length > 10 && spoolVersion(again) === a, "version: the same spool gives the same version");
@@ -135,16 +142,16 @@ const viewer: Viewer = { userId: null, email: null, profile: null, anonToken: an
   state.reels[2] = { ...state.reels[2], status: "ready", script_json: script(3), audio_paths: { b0: clip(3, "b0") } };
   const n = signedPaths.length;
   const beforeNew = callsNow();
-  const withThree = await buildSpool(state.doc as never, viewer);
+  const withThree = await buildSpool(state.doc as never, viewer, { reuseLinks: true });
   check(spoolVersion(withThree) !== a, "version: changes when a reel is made");
   check(diff(beforeNew, callsNow())["sign:audio"] === 1 && signedPaths.slice(n).join() === `${DOC}/3/b0-1.mp3`, "a newly made reel signs only its own clips");
   check(Boolean(withThree.reels[2].audio?.b0.url), "the new reel's clip is signed");
 
   state.reels[2] = { ...state.reels[2], audio_paths: { b0: clip(3, "b0"), b1: clip(3, "b1") } };
-  const voiced = await buildSpool(state.doc as never, viewer);
+  const voiced = await buildSpool(state.doc as never, viewer, { reuseLinks: true });
   check(spoolVersion(voiced) !== spoolVersion(withThree), "version: changes when a line's voice lands");
   state.doc = { ...state.doc, status: "ready" };
-  const settled = await buildSpool(state.doc as never, viewer);
+  const settled = await buildSpool(state.doc as never, viewer, { reuseLinks: true });
   check(spoolVersion(settled) !== spoolVersion(voiced), "version: changes with the document's status");
 }
 
