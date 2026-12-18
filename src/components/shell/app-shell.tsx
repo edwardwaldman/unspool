@@ -76,6 +76,10 @@ export function AppShell({
     barShownRef.current = v;
     setBarShownState(v);
   };
+  // True while the bar is in only because keyboard focus landed on it (not because of a scroll).
+  const shownByFocus = useRef(false);
+  // The content's scroller, to tell whether the page is still at the top.
+  const mainRef = useRef<HTMLElement>(null);
 
   return (
     <div
@@ -118,8 +122,17 @@ export function AppShell({
           feed || workbench ? `hidden lg:flex ${workbench ? "ipad:lg:hidden" : ""}` : "flex"
         } ${barShown || workbench ? "translate-y-0" : "-translate-y-full"}`}
         // Tabbing onto its links brings the bar in: they were focusable while it sat off screen, so keyboard focus
-        // went somewhere nobody could see (WCAG 2.4.7 / 2.4.11).
-        onFocusCapture={() => setBarShown(true)}
+        // went somewhere nobody could see (WCAG 2.4.7 / 2.4.11). Tabbing on past it, still at the top of the page, sends
+        // it away again: left in, it covered the next stop, the landing's own logo link under it.
+        onFocusCapture={() => {
+          if (!barShownRef.current) shownByFocus.current = true;
+          setBarShown(true);
+        }}
+        onBlurCapture={(e) => {
+          if (!shownByFocus.current || e.currentTarget.contains(e.relatedTarget)) return;
+          shownByFocus.current = false;
+          if ((mainRef.current?.scrollTop ?? 0) <= 12) setBarShown(false);
+        }}
       >
         <Link href="/" className="inline-block origin-left ipad:scale-[1.35]">
           <Wordmark size={24} />
@@ -163,6 +176,7 @@ export function AppShell({
 
       {/* Content */}
       <main
+        ref={mainRef}
         className={`relative flex min-h-0 min-w-0 flex-1 ${workbench ? "" : feed ? "items-center justify-center lg:py-5" : "overflow-y-auto"}`}
         onScroll={(e) => setBarShown(e.currentTarget.scrollTop > 12)}
         onWheel={(e) => {

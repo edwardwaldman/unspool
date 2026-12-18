@@ -18,6 +18,22 @@ const typing = (t: EventTarget | null) => t instanceof HTMLInputElement || t ins
 const openSheets: object[] = [];
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
+/** A pop-up that isn't a sheet is open over this one: the sign-up pop-up, opened by the demo's Edit or Share's "Create
+ * a free account" while the sheet stays open. Its fields keep their own Tab order (the sheet used to pull Tab back to
+ * itself, so the password field couldn't be reached from the email field). */
+function coveredByPopup(box: HTMLElement) {
+  const own = Number(getComputedStyle(box).zIndex) || 0;
+  return [...document.querySelectorAll<HTMLElement>('[role="dialog"][aria-modal="true"], [role="alertdialog"]')].some((d) => {
+    if (box.contains(d) || !d.getClientRects().length) return false;
+    // Its stacking order is that of the nearest box with a z-index (the pop-up's full-screen backdrop).
+    for (let el: HTMLElement | null = d; el; el = el.parentElement) {
+      const z = getComputedStyle(el).zIndex;
+      if (z !== "auto") return Number(z) > own;
+    }
+    return false;
+  });
+}
+
 type SheetProps = {
   open: boolean;
   onClose: () => void;
@@ -99,7 +115,7 @@ function SheetBody({ onClose, children, label, locked = false, above, z = 60, ma
       if (e.key === "Tab" && !e.altKey && !e.ctrlKey && !e.metaKey) {
         // Tab and Shift+Tab go round the sheet's own buttons and links: before, they walked off into the page behind it.
         const box = root.current;
-        if (!box) return;
+        if (!box || coveredByPopup(box)) return;
         const items = [...box.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((el) => el.getClientRects().length > 0);
         const at = document.activeElement;
         const inside = at instanceof Node && box.contains(at);
