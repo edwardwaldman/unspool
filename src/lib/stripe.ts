@@ -349,12 +349,15 @@ export async function syncSubscription(sub: Stripe.Subscription) {
   const { override, period } = sameSub ? upgradeAllowance(cur, update, sub) : { override: null, period: null };
   Object.assign(update, { allowance_override: override, allowance_period: period });
   // The new period isn't paid for yet: the account keeps the one it had (and a trial its trial limits) until it is.
+  // The interval too: the period's length comes from it, so a yearly plan switching to weekly at its renewal stays on
+  // its last yearly week, not on a "week" that began a year ago.
   if (cur && (await unpaidNewPeriod(sub, cur, update.current_period_start as string | null))) {
     console.warn("[stripe] new period not paid yet; keeping the current one", sub.id);
     Object.assign(update, {
       current_period_start: cur.current_period_start,
       current_period_end: cur.current_period_end ?? null,
       subscription_status: cur.subscription_status,
+      billing_interval: cur.billing_interval,
       allowance_override: cur.allowance_override,
       allowance_period: cur.allowance_period,
     });

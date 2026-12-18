@@ -7,6 +7,7 @@
 // - a renewal synced while its invoice is still a draft keeps the paid week's period (and its allowance); invoice.paid
 //   then opens the new week;
 // - a trial that turned active with its first invoice still a draft keeps the trial's limits until that invoice is paid;
+// - a yearly plan switched to weekly at its renewal keeps its last yearly week until the first weekly invoice is paid;
 // - a renewal whose charge fails (past_due) drops paid access as before;
 // - nothing is held back when the invoice is already paid, when it's for nothing ($0), when it can't be read (opens as
 //   before), for an upgrade inside the same period, or for a different (new) subscription.
@@ -267,6 +268,24 @@ const week2 = week1 + 7 * DAY;
   stripeSub("active", week2, week2 + 7 * DAY, invoice("in_new", "open", 399, "subscription_create", "sub_new"), "plus", "sub_new");
   await subUpdated("sub_new");
   check(profile().stripe_subscription_id === "sub_new" && profile().current_period_start === iso(week2), "a different subscription: written as Stripe has it");
+}
+
+// 5. A yearly plan switched to weekly at its renewal (the switch waits for the end of the paid year), the first week's
+// invoice still a draft: the account stays on its last yearly week, not on a "week" that began a year ago.
+{
+  const yearStart = now() - 365 * DAY - 600;
+  const yearEnd = yearStart + 365 * DAY;
+  reset("active", yearStart, yearEnd);
+  Object.assign(profile(), { billing_interval: "year" });
+  const lastSlice = yearStart + Math.floor((now() - yearStart) / (7 * DAY)) * 7 * DAY;
+  stripeSub("active", yearEnd, yearEnd + 7 * DAY, invoice("in_weekly", "draft", 399));
+  await subUpdated();
+  check(profile().billing_interval === "year" && profile().current_period_start === iso(yearStart), `yearly to weekly, first week unpaid: still on the yearly period (${profile().billing_interval})`);
+  check(ent().periodStart === iso(lastSlice), `entitlement: the last yearly week, not a week from a year ago (${ent().periodStart})`);
+  const paid = { ...stripeState.invoices.get("in_weekly")!, status: "paid", amount_paid: 399 };
+  stripeState.invoices.set("in_weekly", paid);
+  await deliver("invoice.paid", paid);
+  check(profile().billing_interval === "week" && ent().periodStart === iso(yearEnd), "the first weekly charge paid: the weekly period opens");
 }
 
 for (const cb of ((globalThis as { __afterCallbacks?: (() => unknown)[] }).__afterCallbacks ?? [])) await cb();
