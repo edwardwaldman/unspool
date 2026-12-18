@@ -9,6 +9,7 @@ import { adminClient } from "./supabase/admin";
 import { removeDownloads } from "./reel-download";
 import { streamingMap } from "./reel-stream";
 import { refundUnreadableUpload } from "./usage";
+import { uploadGivenUpAfterMs } from "./upload-rules";
 import { VIDEO_BUCKET } from "./video/types";
 import type { Viewer } from "./viewer";
 
@@ -23,16 +24,14 @@ type ReelLite = Pick<
   "id" | "index" | "title" | "hook" | "status" | "error" | "script_json" | "audio_paths" | "started_at" | "video_path" | "video_meta"
 >;
 
-/** Build the client view of a document: titles/hooks for all reels, full script + audio only where unlocked. */
-const STALE_UPLOAD_MS = 15 * 60e3;
-/** An upload whose file never arrived (tab closed, connection dropped) is failed instead of "Uploading" forever. */
 /** A document still "uploading" this long after it was created gets checked against storage. */
 const CHECK_UPLOAD_MS = 20e3;
 
 /**
  * Settle documents stuck on "uploading". The browser uploads the file, then calls /start; if that call never
  * lands (tab closed or reloaded, a dropped connection), the file is in storage but nothing starts it. So:
- * file there -> start unspooling it now; still no file after 15 minutes -> mark the upload failed.
+ * file there -> start unspooling it now; still no file once uploadGivenUpAfterMs has passed (15 minutes, longer for a
+ * big file) -> mark the upload failed.
  */
 async function settleUploads(docs: DocumentRow[]) {
   const waiting = docs.filter((d) => d.status === "uploading" && Date.now() - Date.parse(d.created_at) > CHECK_UPLOAD_MS);
@@ -50,7 +49,7 @@ async function settleUploads(docs: DocumentRow[]) {
       const { data: moved } = await db.from("documents").update({ status: "uploaded" }).eq("id", d.id).eq("status", "uploading").select("id").maybeSingle();
       Object.assign(d, { status: "uploaded" });
       if (moved) await dispatch({ name: "process", documentId: d.id });
-    } else if (Date.now() - Date.parse(d.created_at) > STALE_UPLOAD_MS) {
+    } else if (Date.now() - Date.parse(d.created_at) > uploadGivenUpAfterMs(d.file_size)) {
       const error = "The upload didn't finish. Please upload the file again.";
       // no_retry: the upload slot is given back below, so a file sent later through the old signed URL must not be
       // processed through /retry for free (it was: retry re-ran a document whose upload had been refunded).
@@ -63,6 +62,7 @@ async function settleUploads(docs: DocumentRow[]) {
   }
 }
 
+/** Build the client view of a document: titles/hooks for all reels, full script + audio only where unlocked. */
 export async function buildSpool(doc: DocumentRow, viewer: Viewer, opts: { heal?: boolean } = {}): Promise<SpoolDTO> {
   await settleUploads([doc]);
   const db = adminClient();

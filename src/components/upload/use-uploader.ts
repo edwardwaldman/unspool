@@ -6,7 +6,7 @@ import { track } from "../analytics/track";
 import { openAuth } from "../auth/auth-store";
 import { getSessionUser, useSessionUser } from "../auth/use-session";
 import { toast } from "../ui/toast";
-import { sweepStash, RESUME_PARAM, takeStashedFile } from "./file-stash";
+import { readResumeParam, sweepStash, takeStashedFile } from "./file-stash";
 import { isHeic, shrinkImage } from "./shrink-image";
 import { beginLaunch, endLaunch, holdFile, isPromptFile, startPrompt, startUpload, validateFile, warmUploads } from "./upload-store";
 
@@ -126,15 +126,11 @@ export function ResumeStashedUpload() {
   const done = useRef(false);
   useEffect(() => {
     if (done.current || user === null) return;
-    const url = new URL(window.location.href);
-    const flagged = url.searchParams.has(RESUME_PARAM);
+    // The one-time code is read before the flag comes off the address bar (readResumeParam).
+    const { flagged, code, rest } = readResumeParam(window.location.href);
     if (!user && !flagged) return;
     done.current = true;
-    if (flagged) {
-      url.searchParams.delete(RESUME_PARAM);
-      window.history.replaceState(window.history.state, "", url);
-    }
-    const code = url.searchParams.get(RESUME_PARAM);
+    if (flagged) window.history.replaceState(window.history.state, "", rest);
     void sweepStash();
     void takeStashedFile(code).then((got) => {
       if (!got) return;
