@@ -22,6 +22,10 @@ const MAX_BATCH = 50;
 /** Events kept per visit; the rest are dropped (in SQL, so parallel beacons can't overshoot). */
 const MAX_EVENTS = 300;
 const DAY_MS = 864e5;
+// For the owner's retention page (lib/retention.ts): a reel watched to its end, a quiz answered (detail "reel:1" right,
+// "reel:0" wrong), and a return to a tab left open (detail: minutes since the visit began, as event times stop at a
+// day). On their own line so the list above can grow in other changes without a conflict.
+for (const name of ["reel_completed", "quiz_answered", "return_visit"]) NAMES.add(name);
 
 const noContent = () => new Response(null, { status: 204 });
 

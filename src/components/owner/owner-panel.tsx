@@ -514,6 +514,9 @@ export function OwnerPanel() {
           <Link href="/owner/schedule" className="btn-secondary whitespace-nowrap px-4 py-2 text-[14px]" data-testid="schedule-link">
             Ad schedule
           </Link>
+          <Link href="/owner/retention" className="btn-secondary whitespace-nowrap px-4 py-2 text-[14px]" data-testid="retention-link">
+            Retention
+          </Link>
           <button type="button" onClick={() => setTerminalMode(true)} className="btn-secondary hidden whitespace-nowrap px-4 py-2 font-mono text-[14px] lg:inline-flex" data-testid="terminal-toggle">
             &gt;_ Terminal
           </button>
