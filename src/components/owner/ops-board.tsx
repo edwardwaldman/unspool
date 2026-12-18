@@ -1,154 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { ago, arr, liveness, newest, num, safeUrl, stamp, str, time, tokens, useNow, useOps, type Agent, type Pr, type Snapshot, type Stamped, type Workflow } from "./ops-data";
 
 // The owner's live "Agents" board (/owner/ops): what Claude's workflows and agents are doing right now, the pull
 // requests they opened, the report emails sent and how loaded their machine is. The agents' machine pushes a snapshot
 // about once a minute (POST /api/owner/ops); this page reads it every 15 s while it's on screen. Only https links to
 // this repo on GitHub and to the site itself are ever clickable: never *.vercel.app, where anyone can deploy a page.
-
-type Agent = { label: string; phase: string; since: string | null; outputTokens: number };
-type Workflow = {
-  id: string;
-  name: string;
-  description: string;
-  status: "running" | "done" | "failed";
-  startedAt: string | null;
-  lastActivityAt: string | null;
-  agentsStarted: number;
-  agentsDone: number;
-  running: Agent[];
-  outputTokens: number;
-  links: { label: string; url: string }[];
-};
-type Pr = {
-  number: number;
-  title: string;
-  branch: string;
-  url: string;
-  updatedAt: string;
-  draft: boolean;
-  checks: { passed: number; failed: number; pending: number };
-  preview: { state: string; url: string | null } | null;
-};
-type Stamped = { at: string };
-type Snapshot = {
-  v: 1;
-  at: string;
-  machine: { load1: number; cpus: number; memAvailMb: number; memTotalMb: number; diskAvailGb: number; diskTotalGb: number };
-  totals: { workflowsRunning: number; workflowsDone: number; agentsRunning: number; agentsDone: number; outputTokens: number; outputTokensLastHour: number; prsOpen: number };
-  workflows: Workflow[];
-  prs: Pr[];
-  emails: (Stamped & { subject: string })[];
-  notes: (Stamped & { text: string })[];
-  history: (Stamped & { agentsRunning: number; outputTokens: number })[];
-};
-
-const LIVE_MS = 150_000;
-const FROZEN_MS = 10 * 60_000;
-const POLL_MS = 15_000;
-
-/** Plain objects only: a null or a primitive in a list would throw in render and blank the page. */
-const arr = <T,>(x: unknown): T[] => (Array.isArray(x) ? (x.filter((v) => v !== null && typeof v === "object" && !Array.isArray(v)) as T[]) : []);
-const num = (x: unknown) => (typeof x === "number" && Number.isFinite(x) ? x : 0);
-const str = (x: unknown) => (typeof x === "string" ? x : "");
-const time = (x: unknown) => (typeof x === "string" ? Date.parse(x) : NaN);
-const newest = <T extends Stamped>(xs: T[]) => [...xs].sort((a, b) => (time(b.at) || 0) - (time(a.at) || 0));
-
-/** Only https links to this repo on GitHub and to the site itself. Never *.vercel.app: anyone can deploy there. */
-function safeUrl(u: unknown): string | null {
-  if (typeof u !== "string") return null;
-  try {
-    const url = new URL(u);
-    if (url.protocol !== "https:" || url.username || url.password || url.port) return null;
-    const h = url.hostname;
-    const p = url.pathname;
-    if (h === "github.com" && (p === "/edwardwaldman/unspool" || p.startsWith("/edwardwaldman/unspool/"))) return url.href;
-    if (h === "www.unspool.cc" || h === "unspool.cc") return url.href;
-    return null;
-  } catch {
-    return null;
-  }
-}
-
-const ago = (iso: unknown, now: number) => {
-  const t = time(iso);
-  if (!Number.isFinite(t)) return "–";
-  const s = Math.max(0, Math.round((now - t) / 1000));
-  if (s < 60) return `${s} s`;
-  const m = Math.round(s / 60);
-  if (m < 60) return `${m} min`;
-  return `${Math.floor(m / 60)} h ${m % 60} min`;
-};
-const tokens = (n: number) => (n >= 999_500 ? `${(n / 1e6).toFixed(1)}M` : n >= 999.5 ? `${Math.round(n / 1e3)}k` : String(Math.round(n)));
-const stamp = (iso: unknown, now: number) => {
-  const t = time(iso);
-  if (!Number.isFinite(t)) return "";
-  const d = new Date(t);
-  const today = new Date(now).toDateString() === d.toDateString();
-  return d.toLocaleString([], today ? { hour: "numeric", minute: "2-digit" } : { weekday: "short", hour: "numeric", minute: "2-digit" });
-};
-
-function useOps() {
-  const [snap, setSnap] = useState<Snapshot | null>(null);
-  const [updatedAt, setUpdatedAt] = useState<string | null>(null);
-  const [loaded, setLoaded] = useState(false);
-  const [err, setErr] = useState<string | null>(null);
-  /** Server clock minus this device's, from the response's Date header, so "Live" doesn't depend on the device clock. */
-  const [skewMs, setSkewMs] = useState(0);
-  const seq = useRef(0);
-  const load = useCallback(async () => {
-    const mine = ++seq.current;
-    try {
-      const res = await fetch("/api/owner/ops", { cache: "no-store" });
-      if (res.status === 404 || res.status === 403) {
-        // Signed out or locked while the page was open: back to the Face ID door, as the owner panel does.
-        window.location.replace("/owner/unlock");
-        return;
-      }
-      const body = (await res.json().catch(() => null)) as { payload?: unknown; updatedAt?: string | null; error?: string } | null;
-      if (mine !== seq.current) return; // a newer request already answered
-      if (!res.ok || !body || typeof body !== "object" || !("updatedAt" in body)) {
-        setErr(`${body?.error ?? `Couldn't load the board (${res.status})`}. Retrying…`);
-        return;
-      }
-      const server = Date.parse(res.headers.get("date") ?? "");
-      if (Number.isFinite(server)) setSkewMs(server - Date.now());
-      setErr(null);
-      setLoaded(true);
-      const p = body.payload as Snapshot | null;
-      setSnap(p && typeof p === "object" && p.v === 1 ? p : null);
-      setUpdatedAt(typeof body.updatedAt === "string" ? body.updatedAt : null);
-    } catch {
-      if (mine === seq.current) setErr("Couldn't reach the site. Retrying…");
-    }
-  }, []);
-  useEffect(() => {
-    const tick = () => {
-      if (document.visibilityState === "visible") void load();
-    };
-    const first = setTimeout(tick, 0);
-    const t = setInterval(tick, POLL_MS);
-    document.addEventListener("visibilitychange", tick);
-    window.addEventListener("focus", tick);
-    return () => {
-      clearTimeout(first);
-      clearInterval(t);
-      document.removeEventListener("visibilitychange", tick);
-      window.removeEventListener("focus", tick);
-    };
-  }, [load]);
-  return { snap, updatedAt, loaded, err, skewMs, load };
-}
-
-function useNow(everyMs = 5000) {
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    const t = setInterval(() => setNow(Date.now()), everyMs);
-    return () => clearInterval(t);
-  }, [everyMs]);
-  return now;
-}
+// The Advanced and Terminal views (?view=advanced, ?view=terminal) read the same snapshot through ops-data.ts.
 
 function Tile({ value, label, note, tone = "ink" }: { value: string; label: string; note?: string; tone?: "ink" | "thread" | "coral" }) {
   const color = tone === "thread" ? "text-thread" : tone === "coral" ? "text-coral" : "text-ink";
@@ -199,6 +57,8 @@ function Spark({ points }: { points: Snapshot["history"] }) {
 function StatusPill({ status }: { status: unknown }) {
   if (status === "running") return <span className="shrink-0 rounded-full border border-thread px-2 py-0.5 text-[11.5px] text-thread">Running</span>;
   if (status === "failed") return <span className="shrink-0 rounded-full border border-coral px-2 py-0.5 text-[11.5px] text-coral">Failed</span>;
+  // Finished, but some agents never returned a result (cut off by a usage limit, say).
+  if (status === "stopped") return <span className="shrink-0 rounded-full border border-butter px-2 py-0.5 text-[11.5px] text-butter">Stopped</span>;
   return <span className="shrink-0 rounded-full border border-line px-2 py-0.5 text-[11.5px] text-muted">Done</span>;
 }
 
@@ -220,7 +80,7 @@ function WorkflowCard({ w, now }: { w: Workflow; now: number }) {
         <span className="shrink-0 tabular-nums">
           {num(w.agentsDone)} of {num(w.agentsStarted)} agents done
         </span>
-        <Bar value={num(w.agentsDone)} max={Math.max(1, num(w.agentsStarted))} tone={w.status === "failed" ? "coral" : w.status === "done" ? "sage" : "thread"} />
+        <Bar value={num(w.agentsDone)} max={Math.max(1, num(w.agentsStarted))} tone={w.status === "failed" ? "coral" : w.status === "done" || w.status === "stopped" ? "sage" : "thread"} />
       </div>
       <div className="mt-1 text-[12px] text-muted">
         {w.startedAt ? `started ${ago(w.startedAt, now)} ago · last activity ${ago(w.lastActivityAt, now)} ago` : "not started yet"} · {tokens(num(w.outputTokens))} tokens written
@@ -313,9 +173,7 @@ export function OpsBoard() {
       </div>
     );
   }
-  const age = updatedAt ? serverNow - time(updatedAt) : Infinity;
-  const frozen = serverNow - time(snap.at) > FROZEN_MS;
-  const live = age < LIVE_MS && !frozen;
+  const { live, frozen } = liveness(snap, updatedAt, serverNow);
   const t = snap.totals && typeof snap.totals === "object" ? snap.totals : ({} as Snapshot["totals"]);
   const m = snap.machine && typeof snap.machine === "object" ? snap.machine : ({} as Snapshot["machine"]);
   const workflows = arr<Workflow>(snap.workflows).slice(0, 100);
