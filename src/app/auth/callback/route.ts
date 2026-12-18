@@ -102,6 +102,9 @@ async function signIn(url: URL, p: { code: string | null; tokenHash: string | nu
         if (claimed?.length) await attachAnonymousUpload(userId, await clientIpHash());
       });
   }
+  // An email change ends here (its last link), and Stripe kept the old address: checkout showed it, locked, and receipts
+  // went there. Brought up to date once the redirect is sent, for an account that has a Stripe customer.
+  after(() => import("@/lib/stripe").then((m) => m.syncCustomerEmail(userId)).catch((err) => console.error("[auth] stripe email sync failed", err)));
   const res = NextResponse.redirect(new URL(next, url.origin), 303);
   res.cookies.delete(NEXT_COOKIE);
   res.cookies.delete(LINK_PENDING_COOKIE);
