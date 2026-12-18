@@ -140,15 +140,10 @@
        "paper-plane",
        "eraser-flick",
        "locker-slam",
-       "how-to-study-better",
-       "how-do-people-yawn",
        "bottle-flip",
        "book-stack",
        "sticky-note",
        "calc-slide",
-       "why-one-chip-laptops-are-fast",
-       "how-touchscreens-work",
-       "notes-to-lesson-in-minutes",
        "rubber-band",
        "volcano-erupt",
        "sneeze",
@@ -159,10 +154,6 @@
        "water-fountain",
        "high-five",
        "stapler-slam",
-       "bite-force",
-       "bite-force-sharks",
-       "bite-force-prehistoric",
-       "bite-force-cats-bears",
        "bee-sting",
        "popcorn-pop",
        "toast-pop",
@@ -192,7 +183,15 @@
        "laptop-slam",
        "textbook-drop",
        "ruler-twang",
-       "dm-now-b"
+       "dm-now-b",
+       "soda-fizz",
+       "paper-toss",
+       "dm-send",
+       "dm-promise",
+       "dm-now",
+       "dm-now-a",
+       "rage-lost-earbuds",
+       "rage-stepsister-room"
       ],
       "why": "owner 2026-12-09: \"every story must start with you guys chose ___ ... except for the cheating one\"",
       "equals": {
@@ -216,15 +215,10 @@
       "paper-plane",
       "eraser-flick",
       "locker-slam",
-      "how-to-study-better",
-      "how-do-people-yawn",
       "bottle-flip",
       "book-stack",
       "sticky-note",
       "calc-slide",
-      "why-one-chip-laptops-are-fast",
-      "how-touchscreens-work",
-      "notes-to-lesson-in-minutes",
       "rubber-band",
       "volcano-erupt",
       "sneeze",
@@ -235,10 +229,6 @@
       "water-fountain",
       "high-five",
       "stapler-slam",
-      "bite-force",
-      "bite-force-sharks",
-      "bite-force-prehistoric",
-      "bite-force-cats-bears",
       "bee-sting",
       "popcorn-pop",
       "toast-pop",
@@ -268,12 +258,35 @@
       "laptop-slam",
       "textbook-drop",
       "ruler-twang",
-      "dm-now-b"
+      "dm-now-b",
+      "soda-fizz",
+      "paper-toss",
+      "dm-send",
+      "dm-promise",
+      "dm-now",
+      "dm-now-a",
+      "rage-lost-earbuds",
+      "rage-stepsister-room"
      ],
      "ads_why": "owner 2026-12-11: \"Keep publishing these [timing challenges] they are doing really well drop the stories for now also someone wants another part on the Jake story so only post those\"",
      "formats_was": "story-series",
      "why_2026_12_13": "owner 2026-12-12 21:4x ET: \"Also switch to more stories rather than timing\" (stories back on Instagram; timing challenges only as filler)",
-     "bee_sting_why": "owner 2026-12-15 ~7:03 am ET, after watching it: \"Also video is good send that out 5 pm today\""
+     "bee_sting_why": "owner 2026-12-15 ~7:03 am ET, after watching it: \"Also video is good send that out 5 pm today\"",
+     "no_explainers": {
+      "date": "2026-12-18",
+      "quote": "owner 2026-12-18: \"New stuff only but no more explainers or anything just dm + timings + a couple stories\"",
+      "removed": [
+       "how-to-study-better",
+       "how-do-people-yawn",
+       "why-one-chip-laptops-are-fast",
+       "how-touchscreens-work",
+       "notes-to-lesson-in-minutes",
+       "bite-force",
+       "bite-force-sharks",
+       "bite-force-prehistoric",
+       "bite-force-cats-bears"
+      ]
+     }
     },
     "min_gap_minutes": 40,
     "volume_why": "owner 2026-12-10 2:38 pm ET: \"Only make videos on extra parts on already successful stories look at what's successful and post once every 2 hrs\". One every 2 hours on the odd hours ET (12 a day). Earlier the same day: one an hour; 2026-12-09: 3 an hour.",
@@ -324,13 +337,11 @@
       "story",
       "timing",
       "story",
-      "ai",
       "timing",
       "story",
       "timing",
       "story",
-      "timing",
-      "ai"
+      "timing"
      ],
      "since": "2026-12-13",
      "why": "owner 2026-12-13 ~5:30 pm ET: \"Remember instagram = for every 1 Jake story (or any other successful story) is 1 timing and every 6 posts is a experiment ai one\". 12 a day = 5 stories, 5 timing challenges, 2 AI reels (ai_reel_test), alternating story/timing, an AI reel every 6th post.",
@@ -338,7 +349,8 @@
      "proven_series": [
       "the-text"
      ],
-     "proven_why": "owner 2026-12-13 ~6:45 pm ET: \"only successful stories so yes Jake check statistics for successful ones don't make up new stories or use unproven ones\". A story slot takes only a part of a series that already reached 5,000+ views on one Instagram post (from 2026-12-13 stats: The Text/Jake 55,399 on Part 2; Science Fair 9,295; College Fund 7,850; Prom Queen 7,176; MVP 6,828; Fake Screenshot 6,722; Library Ban 6,151; Concert Ticket 5,895; Stolen Painting 5,601). New, untested stories are not planned on Instagram."
+     "proven_why": "owner 2026-12-13 ~6:45 pm ET: \"only successful stories so yes Jake check statistics for successful ones don't make up new stories or use unproven ones\". A story slot takes only a part of a series that already reached 5,000+ views on one Instagram post (from 2026-12-13 stats: The Text/Jake 55,399 on Part 2; Science Fair 9,295; College Fund 7,850; Prom Queen 7,176; MVP 6,828; Fake Screenshot 6,722; Library Ban 6,151; Concert Ticket 5,895; Stolen Painting 5,601). New, untested stories are not planned on Instagram.",
+     "ai_removed": "owner 2026-12-18: \"New stuff only but no more explainers or anything just dm + timings + a couple stories\""
     },
     "quiet_hours": {
      "from": "03:01",
@@ -1683,19 +1695,13 @@
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
-    "ad": "rage-stepsister-room",
-    "platforms": [
-     "instagram"
-    ],
-    "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
-   },
-   {
     "ad": "rage-thanksgiving-essay",
     "platforms": [
      "instagram"
     ],
-    "done": {},
+    "done": {
+     "instagram": "apgYgvhKuCovi47UtGcl"
+    },
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
@@ -2041,7 +2047,9 @@
     "platforms": [
      "instagram"
     ],
-    "done": {},
+    "done": {
+     "instagram": "bgCGYikcc6w3ZvTWm1Sl"
+    },
     "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
    },
    {
@@ -2142,14 +2150,6 @@
    },
    {
     "ad": "rage-dance-dj",
-    "platforms": [
-     "instagram"
-    ],
-    "done": {},
-    "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories\" (rage-story short)"
-   },
-   {
-    "ad": "rage-lost-earbuds",
     "platforms": [
      "instagram"
     ],
@@ -2652,6 +2652,66 @@
     "why": "owner 2026-12-17: dm-now-b moved to marker-cap's 9 PM ET slot (best hour in our data); marker-cap takes the 3 PM slot dm-now-b left, so today stays at the owner's 15 Instagram posts",
     "done": {
      "instagram": "w6X8RlFFdX3P0D46vFDd"
+    }
+   },
+   {
+    "ad": "soda-fizz",
+    "platforms": [
+     "instagram"
+    ],
+    "why": "owner 2026-12-18: \"New stuff only but no more explainers or anything just dm + timings + a couple stories\" (never posted on Instagram; 2026-12-18 slot)",
+    "done": {
+     "instagram": "vYPAeiHxOzFQFVCXhBim"
+    }
+   },
+   {
+    "ad": "paper-toss",
+    "platforms": [
+     "instagram"
+    ],
+    "why": "owner 2026-12-18: \"New stuff only but no more explainers or anything just dm + timings + a couple stories\" (never posted on Instagram; 2026-12-18 slot)",
+    "done": {
+     "instagram": "IIHuj2HckScDJNg68Tbi"
+    }
+   },
+   {
+    "ad": "dm-send",
+    "platforms": [
+     "instagram"
+    ],
+    "why": "owner 2026-12-18: \"New stuff only but no more explainers or anything just dm + timings + a couple stories\" (never posted on Instagram; 2026-12-18 slot)",
+    "done": {
+     "instagram": "UbHTcEDtH5HL4aD6Xuig"
+    }
+   },
+   {
+    "ad": "dm-promise",
+    "platforms": [
+     "instagram"
+    ],
+    "why": "owner 2026-12-18: \"New stuff only but no more explainers or anything just dm + timings + a couple stories\" (never posted on Instagram; 2026-12-18 slot)",
+    "done": {
+     "instagram": "K0at1zfQZ6peCRB79sos"
+    }
+   },
+   {
+    "ad": "dm-now",
+    "platforms": [
+     "instagram"
+    ],
+    "why": "owner 2026-12-18: \"New stuff only but no more explainers or anything just dm + timings + a couple stories\" (never posted on Instagram; 2026-12-18 slot)",
+    "done": {
+     "instagram": "ZfhA3NPU2TOClfVo0BLe"
+    }
+   },
+   {
+    "ad": "dm-now-a",
+    "platforms": [
+     "instagram"
+    ],
+    "why": "owner 2026-12-18: \"New stuff only but no more explainers or anything just dm + timings + a couple stories\" (never posted on Instagram; 2026-12-18 slot)",
+    "done": {
+     "instagram": "mQKDhtkP3wwY9Ua3pNxF"
     }
    }
   ],
@@ -60795,9 +60855,11 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "LP1RA8p1Nz54woja4gps",
-   "created_at": "2026-12-18T05:40:31.861Z"
+   "created_at": "2026-12-18T05:40:31.861Z",
+   "deleted_at": "2026-12-18T09:29:00.885Z",
+   "deleted_why": "owner 2026-12-18: \"no more explainers or anything just dm + timings + a couple stories\""
   },
   {
    "plan_date": "2026-12-18",
@@ -60834,9 +60896,11 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "fJkjbCtyROIYC38bQ56D",
-   "created_at": "2026-12-18T05:40:33.265Z"
+   "created_at": "2026-12-18T05:40:33.265Z",
+   "deleted_at": "2026-12-18T09:29:01.212Z",
+   "deleted_why": "owner 2026-12-18: \"no more explainers or anything just dm + timings + a couple stories\""
   },
   {
    "plan_date": "2026-12-18",
@@ -61093,9 +61157,11 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "Byz2TpkaLmYVXAw4SMA5",
-   "created_at": "2026-12-18T07:39:14.602Z"
+   "created_at": "2026-12-18T07:39:14.602Z",
+   "deleted_at": "2026-12-18T09:29:01.635Z",
+   "deleted_why": "owner 2026-12-18: \"no more explainers or anything just dm + timings + a couple stories\""
   },
   {
    "plan_date": "2026-12-18",
@@ -61485,9 +61551,11 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "83TN9XGDi64DUd1yg9VW",
-   "created_at": "2026-12-18T08:41:06.987Z"
+   "created_at": "2026-12-18T08:41:06.987Z",
+   "deleted_at": "2026-12-18T09:29:01.977Z",
+   "deleted_why": "owner 2026-12-18: \"no more explainers or anything just dm + timings + a couple stories\""
   },
   {
    "plan_date": "2026-12-18",
@@ -61525,9 +61593,11 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "deleted",
    "ayrshare_id": "cIr9DeKLdcr9S3KKt6WP",
-   "created_at": "2026-12-18T08:41:08.405Z"
+   "created_at": "2026-12-18T08:41:08.405Z",
+   "deleted_at": "2026-12-18T09:29:02.404Z",
+   "deleted_why": "owner 2026-12-18: \"no more explainers or anything just dm + timings + a couple stories\""
   },
   {
    "plan_date": "2026-12-18",
@@ -61606,6 +61676,564 @@
    "status": "scheduled",
    "ayrshare_id": "7qEKGHQdzukfCTORPzMy",
    "created_at": "2026-12-18T08:43:58.819Z"
+  },
+  {
+   "plan_date": "2026-12-18",
+   "platform": "instagram",
+   "slot": "15:48",
+   "scheduled_for": "2026-12-18T20:48:00Z",
+   "video": "soda-fizz",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/d35161c2e21573035228f619939236f82a89df7f/brand/social/unspool-ad-soda-fizz.mp4",
+   "caption": "pause it right when the soda tab pops 🥤 what ms did you get? turn your notes into reels at unspool.cc (link in bio) #pausegame #pausechallenge #reelschallenge #relatable",
+   "title": null,
+   "tags": [
+    "pausegame",
+    "pausechallenge",
+    "reelschallenge",
+    "relatable"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "15:48"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-18: \"New stuff only but no more explainers or anything just dm + timings + a couple stories\" (never posted on Instagram; 2026-12-18 slot)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "vYPAeiHxOzFQFVCXhBim",
+   "created_at": "2026-12-18T09:29:09.997Z"
+  },
+  {
+   "plan_date": "2026-12-18",
+   "platform": "instagram",
+   "slot": "16:36",
+   "scheduled_for": "2026-12-18T21:36:00Z",
+   "video": "rage-recipe-contest",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/87d896a1e2ab15718f534400bab77307dc484fe6/brand/social/unspool-ad-rage-recipe-contest.mp4",
+   "caption": "someone dumped salt in your cook-off soup... then won with YOUR grandma's recipe 😡 A: Make him cook it live · B: Show the judge grandma's recipe card. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #cooking #school #contest #storytime",
+   "title": null,
+   "tags": [
+    "cooking",
+    "school",
+    "contest",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "16:36"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "story",
+   "bucket_pool": "story (story-series)",
+   "format": "story-series",
+   "series": "rage-recipe-contest",
+   "utm_source": null,
+   "link": null,
+   "status": "deleted",
+   "ayrshare_id": "Via2igoSqshk7eGRTdrO",
+   "created_at": "2026-12-18T09:29:11.343Z",
+   "deleted_at": "2026-12-18T09:29:44.170Z",
+   "deleted_why": "owner 2026-12-18: \"just dm + timings + a couple stories\" (planner added more than a couple)"
+  },
+  {
+   "plan_date": "2026-12-18",
+   "platform": "instagram",
+   "slot": "17:24",
+   "scheduled_for": "2026-12-18T22:24:00Z",
+   "video": "rage-thanksgiving-essay",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/b1034c12ceff5e34cf9ab1e5b53fcbf0c2e98bd8/brand/social/unspool-ad-rage-thanksgiving-essay.mp4",
+   "caption": "your aunt bragged your cousin got into Harvard... with YOUR college essay 😡 at Thanksgiving dinner. A: Read your email out loud at the table · B: Report it to Harvard. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #family #college #thanksgiving #storytime",
+   "title": null,
+   "tags": [
+    "family",
+    "college",
+    "thanksgiving",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "17:24"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "story",
+   "bucket_pool": "story (story-series)",
+   "format": "story-series",
+   "series": "rage-thanksgiving-essay",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "apgYgvhKuCovi47UtGcl",
+   "created_at": "2026-12-18T09:29:12.424Z"
+  },
+  {
+   "plan_date": "2026-12-18",
+   "platform": "instagram",
+   "slot": "18:12",
+   "scheduled_for": "2026-12-18T23:12:00Z",
+   "video": "dm-now",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/5e703037ecb8026e9612861ed1af9d84ca1df684/brand/social/unspool-ad-dm-now.mp4",
+   "caption": "if you DM me right now, I'll respond 📩⚡ try me. turn your notes into reels at unspool.cc (link in bio) #pixelart #relatable #studytok #dm",
+   "title": null,
+   "tags": [
+    "pixelart",
+    "relatable",
+    "studytok",
+    "dm"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "18:12"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "untested",
+   "bucket_pool": "untested (best format: trend-explainer)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "ZfhA3NPU2TOClfVo0BLe",
+   "created_at": "2026-12-18T09:29:13.604Z"
+  },
+  {
+   "plan_date": "2026-12-18",
+   "platform": "instagram",
+   "slot": "19:00",
+   "scheduled_for": "2026-12-19T00:00:00Z",
+   "video": "dm-promise",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/d927448060895bd833a6e97485934126f4b3855c/brand/social/unspool-ad-dm-promise.mp4",
+   "caption": "I'll answer every DM you send. instantly ⚡ try me 📩 turn your notes into reels at unspool.cc (link in bio) #pixelart #relatable #studytok #dm",
+   "title": null,
+   "tags": [
+    "pixelart",
+    "relatable",
+    "studytok",
+    "dm"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "19:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "untested",
+   "bucket_pool": "untested",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "K0at1zfQZ6peCRB79sos",
+   "created_at": "2026-12-18T09:29:14.750Z"
+  },
+  {
+   "plan_date": "2026-12-18",
+   "platform": "instagram",
+   "slot": "19:48",
+   "scheduled_for": "2026-12-19T00:48:00Z",
+   "video": "rage-study-room",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/3e9d29f6f994d0e0bdb5f6f04924f301e44a2d94/brand/social/unspool-ad-rage-study-room.mp4",
+   "caption": "Asha booked the study room for finals... and the popular group threw her stuff in the hall 😡 A: Show Mr. Webb her booking · B: Say no to the notes. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #school #library #finals #storytime",
+   "title": null,
+   "tags": [
+    "school",
+    "library",
+    "finals",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "19:48"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "story",
+   "bucket_pool": "story (story-series)",
+   "format": "story-series",
+   "series": "rage-study-room",
+   "utm_source": null,
+   "link": null,
+   "status": "deleted",
+   "ayrshare_id": "MUESBaPBFnyNRdq6bZO0",
+   "created_at": "2026-12-18T09:29:15.910Z",
+   "deleted_at": "2026-12-18T09:29:44.485Z",
+   "deleted_why": "owner 2026-12-18: \"just dm + timings + a couple stories\" (planner added more than a couple)"
+  },
+  {
+   "plan_date": "2026-12-18",
+   "platform": "instagram",
+   "slot": "20:36",
+   "scheduled_for": "2026-12-19T01:36:00Z",
+   "video": "rage-relay-start",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/dbff0dd5f7d0b3774d27fc00c03cf2ea962fd86a/brand/social/unspool-ad-rage-relay-start.mp4",
+   "caption": "she false-started the relay... then told the coach it was ME 😡 our team got disqualified. A: Show Coach the video at practice · B: Post it to the team chat. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #track #sports #team #storytime",
+   "title": null,
+   "tags": [
+    "track",
+    "sports",
+    "team",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "20:36"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "story",
+   "bucket_pool": "story (story-series)",
+   "format": "story-series",
+   "series": "rage-relay-start",
+   "utm_source": null,
+   "link": null,
+   "status": "deleted",
+   "ayrshare_id": "KxoQOc1hDb5CNd0vBsbd",
+   "created_at": "2026-12-18T09:29:17.288Z",
+   "deleted_at": "2026-12-18T09:29:44.973Z",
+   "deleted_why": "owner 2026-12-18: \"just dm + timings + a couple stories\" (planner added more than a couple)"
+  },
+  {
+   "plan_date": "2026-12-18",
+   "platform": "instagram",
+   "slot": "21:24",
+   "scheduled_for": "2026-12-19T02:24:00Z",
+   "video": "dm-send",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/bd56a2d26dc290a9e5afa00342b617e2e86434a9/brand/social/unspool-ad-dm-send.mp4",
+   "caption": "pause it right when the DM sends 📩 DM me your closest time, I answer every DM ⚡ I got −33 ms 😩 what's yours? turn your notes into reels at unspool.cc (link in bio) #pausegame #pausechallenge #reelschallenge #relatable",
+   "title": null,
+   "tags": [
+    "pausegame",
+    "pausechallenge",
+    "reelschallenge",
+    "relatable"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "21:24"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "untested",
+   "bucket_pool": "untested (best format: trend-explainer)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "UbHTcEDtH5HL4aD6Xuig",
+   "created_at": "2026-12-18T09:29:18.313Z"
+  },
+  {
+   "plan_date": "2026-12-18",
+   "platform": "instagram",
+   "slot": "22:12",
+   "scheduled_for": "2026-12-19T03:12:00Z",
+   "video": "dm-now-a",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/028732cf248526d0d2142652ba3128348ca90034/brand/social/unspool-ad-dm-now-a.mp4",
+   "caption": "if you DM me right now, I'll respond 📩⚡ every single DM, day or night. try me. turn your notes into reels at unspool.cc (link in bio) #pixelart #relatable #studytok #dm",
+   "title": null,
+   "tags": [
+    "pixelart",
+    "relatable",
+    "studytok",
+    "dm"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "22:12"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "untested",
+   "bucket_pool": "untested",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "mQKDhtkP3wwY9Ua3pNxF",
+   "created_at": "2026-12-18T09:29:19.504Z"
+  },
+  {
+   "plan_date": "2026-12-18",
+   "platform": "instagram",
+   "slot": "23:00",
+   "scheduled_for": "2026-12-19T04:00:00Z",
+   "video": "rage-dance-dj",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/0ca5e48f0dc1f0fa6f461f0b0127d46268a6fc47/brand/social/unspool-ad-rage-dance-dj.mp4",
+   "caption": "you were hired to DJ the winter dance... then replaced by her cousin, who played YOUR playlist 😡 A: Post the playlist with the date · B: Ask Avery for your fee anyway. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #school dance #music #student council #storytime",
+   "title": null,
+   "tags": [
+    "school dance",
+    "music",
+    "student council",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "23:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "story",
+   "bucket_pool": "story (story-series)",
+   "format": "story-series",
+   "series": "rage-dance-dj",
+   "utm_source": null,
+   "link": null,
+   "status": "deleted",
+   "ayrshare_id": "PXPdy2n3YDpuu6DERMn8",
+   "created_at": "2026-12-18T09:29:20.700Z",
+   "deleted_at": "2026-12-18T09:29:45.333Z",
+   "deleted_why": "owner 2026-12-18: \"just dm + timings + a couple stories\" (planner added more than a couple)"
+  },
+  {
+   "plan_date": "2026-12-18",
+   "platform": "instagram",
+   "slot": "23:48",
+   "scheduled_for": "2026-12-19T04:48:00Z",
+   "video": "rage-paris-trip",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/f2d3f543c04da526b05332da577d44bb0843aca2/brand/social/unspool-ad-rage-paris-trip.mp4",
+   "caption": "Elena paid for the Paris trip herself... and the teacher gave her seat to HER NIECE 😡 A: Go to the principal with her receipts · B: Post the receipts online. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #school trips #teachers #unfair #storytime",
+   "title": null,
+   "tags": [
+    "school trips",
+    "teachers",
+    "unfair",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "23:48"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "story",
+   "bucket_pool": "story (story-series)",
+   "format": "story-series",
+   "series": "rage-paris-trip",
+   "utm_source": null,
+   "link": null,
+   "status": "deleted",
+   "ayrshare_id": "ApPohwWxScliLXtvcSTo",
+   "created_at": "2026-12-18T09:29:22.228Z",
+   "deleted_at": "2026-12-18T09:29:45.684Z",
+   "deleted_why": "owner 2026-12-18: \"just dm + timings + a couple stories\" (planner added more than a couple)"
+  },
+  {
+   "plan_date": "2026-12-18",
+   "platform": "instagram",
+   "slot": "24:36",
+   "scheduled_for": "2026-12-19T05:36:00Z",
+   "video": "rage-hall-pass",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/ab2efbd04ec3cb7b9b1fc07a4ebebafa2a054777/brand/social/unspool-ad-rage-hall-pass.mp4",
+   "caption": "the hall monitor tore up Nadia's pass... then wrote HER up for skipping 😡 A: Ask the teacher to confirm her pass · B: Report Tess to the principal. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #school #hall pass #detention #storytime",
+   "title": null,
+   "tags": [
+    "school",
+    "hall pass",
+    "detention",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "24:36"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "middle",
+   "format": "story-series",
+   "series": "rage-hall-pass",
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "bgCGYikcc6w3ZvTWm1Sl",
+   "created_at": "2026-12-18T09:29:23.426Z"
+  },
+  {
+   "plan_date": "2026-12-18",
+   "platform": "instagram",
+   "slot": "25:24",
+   "scheduled_for": "2026-12-19T06:24:00Z",
+   "video": "paper-toss",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/3e91b23809dc50c2390d465da5334b8e3a35af2a/brand/social/unspool-ad-paper-toss.mp4",
+   "caption": "pause it right when the paper ball hits the bin 🗑️ comment your closest time 👇 I got −33 ms 😩 what's yours? turn your notes into reels at unspool.cc (link in bio) #pausegame #pausechallenge #reelschallenge #relatable",
+   "title": null,
+   "tags": [
+    "pausegame",
+    "pausechallenge",
+    "reelschallenge",
+    "relatable"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "25:24"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "untested",
+   "bucket_pool": "untested (best format: trend-explainer)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "IIHuj2HckScDJNg68Tbi",
+   "created_at": "2026-12-18T09:29:24.517Z"
+  },
+  {
+   "plan_date": "2026-12-18",
+   "platform": "instagram",
+   "slot": "26:12",
+   "scheduled_for": "2026-12-19T07:12:00Z",
+   "video": "rage-trip-money",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/4c437ac6ce0007e4be101d678896de035dd1c3ca/brand/social/unspool-ad-rage-trip-money.mp4",
+   "caption": "I paid $90 cash for the class trip... and the teacher said I never paid 😡 A: Take the envelope to the principal · B: Ask her in front of the class. comment A or B 👇 turn your notes into reels at unspool.cc (link in bio) #school #field trip #teachers #storytime",
+   "title": null,
+   "tags": [
+    "school",
+    "field trip",
+    "teachers",
+    "storytime"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "26:12"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "untested",
+   "bucket_pool": "untested",
+   "format": "story-series",
+   "series": "rage-trip-money",
+   "utm_source": null,
+   "link": null,
+   "status": "deleted",
+   "ayrshare_id": "krYUxB9cJIBGMbVpmNg1",
+   "created_at": "2026-12-18T09:29:25.612Z",
+   "deleted_at": "2026-12-18T09:29:46.082Z",
+   "deleted_why": "owner 2026-12-18: \"just dm + timings + a couple stories\" (planner added more than a couple)"
   }
  ],
  "comments": {
@@ -62457,82 +63085,6 @@
  },
  "runs": [
   {
-   "at": "2026-12-15T15:40:53.650Z",
-   "command": "plan"
-  },
-  {
-   "at": "2026-12-15T15:40:59.343Z",
-   "command": "plan"
-  },
-  {
-   "at": "2026-12-15T15:41:00.574Z",
-   "command": "plan"
-  },
-  {
-   "at": "2026-12-15T15:41:15.303Z",
-   "command": "collect"
-  },
-  {
-   "at": "2026-12-15T17:39:49.741Z",
-   "command": "sync"
-  },
-  {
-   "at": "2026-12-15T17:39:55.370Z",
-   "command": "collect"
-  },
-  {
-   "at": "2026-12-15T18:10:34.018Z",
-   "command": "sync"
-  },
-  {
-   "at": "2026-12-15T18:10:40.639Z",
-   "command": "collect"
-  },
-  {
-   "at": "2026-12-15T18:10:45.873Z",
-   "command": "snapshot"
-  },
-  {
-   "at": "2026-12-15T18:11:06.154Z",
-   "command": "rank"
-  },
-  {
-   "at": "2026-12-15T19:37:45.125Z",
-   "command": "sync"
-  },
-  {
-   "at": "2026-12-15T19:37:47.309Z",
-   "command": "collect"
-  },
-  {
-   "at": "2026-12-15T21:38:28.398Z",
-   "command": "sync"
-  },
-  {
-   "at": "2026-12-15T21:38:41.848Z",
-   "command": "collect"
-  },
-  {
-   "at": "2026-12-15T22:23:13.401Z",
-   "command": "cancel"
-  },
-  {
-   "at": "2026-12-15T22:23:14.129Z",
-   "command": "cancel"
-  },
-  {
-   "at": "2026-12-15T22:23:14.479Z",
-   "command": "cancel"
-  },
-  {
-   "at": "2026-12-15T22:23:54.328Z",
-   "command": "plan"
-  },
-  {
-   "at": "2026-12-15T22:23:56.270Z",
-   "command": "plan"
-  },
-  {
    "at": "2026-12-15T22:23:58.386Z",
    "command": "plan"
   },
@@ -63255,6 +63807,82 @@
   {
    "at": "2026-12-18T08:43:57.888Z",
    "command": "plan"
+  },
+  {
+   "at": "2026-12-18T09:29:00.417Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-18T09:29:01.058Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-18T09:29:01.396Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-18T09:29:01.779Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-18T09:29:02.123Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-18T09:29:08.586Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-18T09:29:25.751Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-18T09:29:25.898Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-18T09:29:26.056Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-18T09:29:26.208Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-18T09:29:26.354Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-18T09:29:26.519Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-18T09:29:26.679Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-18T09:29:43.763Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-18T09:29:44.338Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-18T09:29:44.674Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-18T09:29:45.160Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-18T09:29:45.503Z",
+   "command": "cancel"
+  },
+  {
+   "at": "2026-12-18T09:29:45.828Z",
+   "command": "cancel"
   }
  ],
  "manual_matches": {
@@ -64241,42 +64869,6 @@
   }
  ],
  "decisions": [
-  {
-   "at": "2026-12-09T02:43:52+00:00",
-   "why": "owner 2026-12-08 request",
-   "decision": "The Answer Key · Part 1 added and queued on all four platforms. Wednesday is full on Instagram (5) and Facebook, so the nightly plan places it from Thursday Dec 10; TikTok/YouTube take it when their guard allows queued ads.",
-   "kind": "schedule"
-  },
-  {
-   "at": "2026-12-09T03:55:18.618Z",
-   "kind": "post",
-   "decision": "cancelled instagram the-text-part-2-walk at 2026-12-09T21:30:00Z",
-   "why": "caption bug: the call-to-action was spliced mid-sentence (\"quizzes at turn your notes into reels at unspool.cc\"); re-scheduled at the same time with the fixed caption"
-  },
-  {
-   "at": "2026-12-09T03:55:18.976Z",
-   "kind": "post",
-   "decision": "cancelled instagram one-reel-before-bed at 2026-12-10T00:30:00Z",
-   "why": "caption bug: the call-to-action was spliced mid-sentence (\"quizzes at turn your notes into reels at unspool.cc\"); re-scheduled at the same time with the fixed caption"
-  },
-  {
-   "at": "2026-12-09T03:55:57.479Z",
-   "kind": "plan",
-   "decision": "planned 2026-12-09 at the end of 2026-12-08",
-   "why": "tiktok: no format left out; instagram: left out direct-pitch; youtube: no format left out; facebook: no format left out"
-  },
-  {
-   "at": "2026-12-09T10:06:54.873Z",
-   "kind": "ad",
-   "decision": "hypergamy: middle -> top",
-   "why": "score 1.972 over 2 post(s) on tiktok+youtube; more top slots"
-  },
-  {
-   "at": "2026-12-09T10:06:54.873Z",
-   "kind": "ad",
-   "decision": "oh-you-dont-want-to-read: untested -> top",
-   "why": "score 1.072 over 3 post(s) on tiktok; more top slots"
-  },
   {
    "at": "2026-12-09T10:06:54.873Z",
    "kind": "ad",
@@ -67326,6 +67918,78 @@
    "kind": "post",
    "decision": "cancelled youtube laptop-slam at 2026-12-19T00:30:00Z",
    "why": "owner 2026-12-18: YouTube 9 a day 15:00-03:00 ET (\"keep it 9 for yt ... from 3pm to 3am\"): re-planned on the new slots; this ad stays unposted"
+  },
+  {
+   "at": "2026-12-18T09:00:00Z",
+   "kind": "owner",
+   "decision": "Instagram: explainers out of the lineup, AI slots out of the cycle; today filled with never-posted DM, timing and 2 story ads",
+   "why": "owner 2026-12-18: \"New stuff only but no more explainers or anything just dm + timings + a couple stories\""
+  },
+  {
+   "at": "2026-12-18T09:29:00.885Z",
+   "kind": "post",
+   "decision": "cancelled instagram why-one-chip-laptops-are-fast at 2026-12-18T21:09:00Z",
+   "why": "owner 2026-12-18: \"no more explainers or anything just dm + timings + a couple stories\""
+  },
+  {
+   "at": "2026-12-18T09:29:01.212Z",
+   "kind": "post",
+   "decision": "cancelled instagram how-do-people-yawn at 2026-12-18T22:13:00Z",
+   "why": "owner 2026-12-18: \"no more explainers or anything just dm + timings + a couple stories\""
+  },
+  {
+   "at": "2026-12-18T09:29:01.635Z",
+   "kind": "post",
+   "decision": "cancelled instagram how-touchscreens-work at 2026-12-18T23:16:00Z",
+   "why": "owner 2026-12-18: \"no more explainers or anything just dm + timings + a couple stories\""
+  },
+  {
+   "at": "2026-12-18T09:29:01.977Z",
+   "kind": "post",
+   "decision": "cancelled instagram bite-force-prehistoric at 2026-12-19T00:00:00Z",
+   "why": "owner 2026-12-18: \"no more explainers or anything just dm + timings + a couple stories\""
+  },
+  {
+   "at": "2026-12-18T09:29:02.404Z",
+   "kind": "post",
+   "decision": "cancelled instagram bite-force-cats-bears at 2026-12-19T00:48:00Z",
+   "why": "owner 2026-12-18: \"no more explainers or anything just dm + timings + a couple stories\""
+  },
+  {
+   "at": "2026-12-18T09:29:44.170Z",
+   "kind": "post",
+   "decision": "cancelled instagram rage-recipe-contest at 2026-12-18T21:36:00Z",
+   "why": "owner 2026-12-18: \"just dm + timings + a couple stories\" (planner added more than a couple)"
+  },
+  {
+   "at": "2026-12-18T09:29:44.485Z",
+   "kind": "post",
+   "decision": "cancelled instagram rage-study-room at 2026-12-19T00:48:00Z",
+   "why": "owner 2026-12-18: \"just dm + timings + a couple stories\" (planner added more than a couple)"
+  },
+  {
+   "at": "2026-12-18T09:29:44.973Z",
+   "kind": "post",
+   "decision": "cancelled instagram rage-relay-start at 2026-12-19T01:36:00Z",
+   "why": "owner 2026-12-18: \"just dm + timings + a couple stories\" (planner added more than a couple)"
+  },
+  {
+   "at": "2026-12-18T09:29:45.333Z",
+   "kind": "post",
+   "decision": "cancelled instagram rage-dance-dj at 2026-12-19T04:00:00Z",
+   "why": "owner 2026-12-18: \"just dm + timings + a couple stories\" (planner added more than a couple)"
+  },
+  {
+   "at": "2026-12-18T09:29:45.684Z",
+   "kind": "post",
+   "decision": "cancelled instagram rage-paris-trip at 2026-12-19T04:48:00Z",
+   "why": "owner 2026-12-18: \"just dm + timings + a couple stories\" (planner added more than a couple)"
+  },
+  {
+   "at": "2026-12-18T09:29:46.082Z",
+   "kind": "post",
+   "decision": "cancelled instagram rage-trip-money at 2026-12-19T07:12:00Z",
+   "why": "owner 2026-12-18: \"just dm + timings + a couple stories\" (planner added more than a couple)"
   }
  ],
  "breakouts": [
