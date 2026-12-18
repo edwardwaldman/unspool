@@ -1,49 +1,49 @@
 {
- "updated_at": "2026-12-17T19:37:30.737Z",
+ "updated_at": "2026-12-18T01:38:36.559Z",
  "date_et": "2026-12-17",
  "note": "Posts that went live (Ayrshare status posted), by platform. today and date_et use New York time. Refreshed every time the autoposter syncs (at least every 2 hours).",
  "totals": {
-  "today": 11,
-  "scheduled_today": 24,
-  "last_7_days": 205,
-  "all_time": 307
+  "today": 30,
+  "scheduled_today": 4,
+  "last_7_days": 217,
+  "all_time": 326
  },
  "platforms": {
   "tiktok": {
    "name": "TikTok",
-   "today": 2,
-   "scheduled_today": 2,
-   "last_7_days": 26,
-   "all_time": 45,
-   "last_post_at": "2026-12-17T17:30:00Z",
-   "next_post_at": "2026-12-17T20:30:00Z"
+   "today": 4,
+   "scheduled_today": 0,
+   "last_7_days": 27,
+   "all_time": 47,
+   "last_post_at": "2026-12-18T00:00:00Z",
+   "next_post_at": null
   },
   "instagram": {
    "name": "Instagram",
-   "today": 1,
-   "scheduled_today": 15,
-   "last_7_days": 85,
-   "all_time": 125,
-   "last_post_at": "2026-12-17T05:00:00Z",
-   "next_post_at": "2026-12-17T20:00:00Z"
+   "today": 13,
+   "scheduled_today": 3,
+   "last_7_days": 93,
+   "all_time": 137,
+   "last_post_at": "2026-12-18T01:30:00Z",
+   "next_post_at": "2026-12-18T02:00:00Z"
   },
   "youtube": {
    "name": "YouTube",
-   "today": 6,
-   "scheduled_today": 6,
-   "last_7_days": 60,
-   "all_time": 77,
-   "last_post_at": "2026-12-17T19:06:00Z",
-   "next_post_at": "2026-12-17T20:24:00Z"
+   "today": 10,
+   "scheduled_today": 1,
+   "last_7_days": 64,
+   "all_time": 81,
+   "last_post_at": "2026-12-18T00:21:00Z",
+   "next_post_at": "2026-12-18T02:56:00Z"
   },
   "facebook": {
    "name": "Facebook",
-   "today": 2,
-   "scheduled_today": 1,
-   "last_7_days": 34,
-   "all_time": 60,
-   "last_post_at": "2026-12-17T17:30:00Z",
-   "next_post_at": "2026-12-17T21:30:00Z"
+   "today": 3,
+   "scheduled_today": 0,
+   "last_7_days": 33,
+   "all_time": 61,
+   "last_post_at": "2026-12-17T21:30:00Z",
+   "next_post_at": null
   }
  }
 }
