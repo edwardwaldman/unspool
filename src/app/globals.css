@@ -241,3 +241,24 @@ em.font-display {
 button:not(:disabled) { transition-property: color, background-color, border-color, opacity, transform, box-shadow; }
 button:not(:disabled):active { transform: scale(0.97); }
 [data-testid="thread-game"] button:active, [data-no-press] :is(button):active, button[data-no-press]:active { transform: none; }
+
+/* Keyboard focus: one clear lime ring on anything without a focus style of its own, instead of each browser's
+   default ring on the dark green. Mouse clicks and taps don't draw it; fields keep their lime border (.field); a
+   component's own outline classes still win. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--thread);
+    outline-offset: 2px;
+  }
+}
+
+/* Reduce Motion: the pinging, pulsing and bouncing loops stop (motion components follow the setting through
+   <ReducedMotion>). Unlayered, so it beats the animate-* utilities. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-ping,
+  .animate-pulse,
+  .animate-bounce,
+  .shimmer {
+    animation: none;
+  }
+}
