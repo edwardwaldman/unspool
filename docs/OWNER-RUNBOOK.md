@@ -5,8 +5,10 @@ requests, the settings production needs, the scheduled jobs, how to merge and un
 pages, the Supabase email templates, and a 15-minute weekly check.
 
 - **Checked against:** production commit `e6ab78d` (live on Vercel since about 20:13 UTC on 17 Dec 2026) and the pull
-  requests open that evening. When the code changes, a section here can go stale. Each section names the file it came
-  from, so it can be checked again.
+  requests open that evening. Rechecked on 18 Dec, about 01:00 UTC: production is now at `db7359a` (live since about
+  20:24 UTC on 17 Dec), which adds only an email-logo guide and image on top of `e6ab78d`, and three more pull requests
+  (#24-#26) are open. When the code changes, a section here can go stale. Each section names the file it came from, so
+  it can be checked again.
 - **The open pull requests**, with their merge order, are in [`docs/PR-INDEX.md`](PR-INDEX.md).
 - **Words used here:**
   - A **pull request** (PR) is a proposed change.
@@ -56,6 +58,7 @@ first: it only reads.
 | Lifecycle emails (arrives with PR #15) | `app_settings.lifecycle_emails` | SQL only | Next daily cleanup run (the 04:00 UTC hour) |
 | "Ask a parent to pay" (arrives with PR #18) | `app_settings.parent_pay_enabled` | SQL only | Next page load |
 | Quiz "Why", missed-question review, share card, study streak (arrive with PR #21) | `app_settings.engagement_flags` | SQL only | Within 60 seconds |
+| Referral invites (arrive with PR #26) | `app_settings.referrals` | SQL only | Within 30 seconds (up to 5 minutes just after its migration is applied) |
 | Limits and prices | Vercel environment variables | Vercel settings, then a redeploy | After the redeploy ([section 3](#3-environment-variables)) |
 
 ### 1.1 The settings row (`public.app_settings`)
@@ -72,6 +75,7 @@ There is exactly one row (`id = true`). Its columns (from `supabase/migrations/*
 | `lifecycle_emails` | **Not live yet. Arrives with PR #15 and its migration.** On: the daily cleanup job sends the "Your reels are waiting" and "Pick up where you left off" emails. | Off | SQL below. Only after PR #15 is merged and its migration is applied. |
 | `engagement_flags` | **Not live yet. Arrives with PR #21 and its migration.** Four switches, each `true` or missing: `quiz_why` (a "Why:" line after each quiz answer), `quiz_review` (missed questions asked again at the end of the last reel), `share_card` ("Share what you learned" image card), `streak` (account study streak, one missed day a week forgiven). Anything but a literal `true` means off. | `{}` (all off) | SQL below. Only after PR #21 is merged and its migration is applied. |
 | `parent_pay_enabled` | **Not live yet. Arrives with PR #18 and its migration.** On: a student who answers "No card" after leaving checkout can send a parent a pay link. Off: the box is hidden and every link stops working at once; nothing is deleted. | Off | SQL below. Only after PR #18 is merged and its migration is applied. |
+| `referrals` | **Not live yet. Arrives with PR #26 and its migration.** On (`"enabled": true`): each account gets an invite link (`/i/<code>`) on a card in the Studio. A friend who makes a new account through it, and the person who invited them, each get `reward` free reels (default 3) once one of the friend's reels has been made, never at sign-up. At most `monthly_cap` rewards (default 10) per inviter per calendar month, Eastern time. Off: no card, no invite cookie, no reward, and `/i/<code>` goes to the home page. Anything but a literal `true` for `enabled` means off. **Before turning it on:** the Terms say arriving through a link earns no rewards, so they and the Privacy Policy need a referral section first (PR #26 explains). | `{}` (off) | SQL below. Only after PR #26 is merged, its migration is applied and the Terms are updated. |
 | `updated_at` | When the row last changed. | | Automatic |
 
 ```sql
@@ -100,6 +104,11 @@ update public.app_settings set parent_pay_enabled = false where id;
 -- Engagement switches (only after PR #21 is merged AND its migration is applied). One at a time:
 update public.app_settings set engagement_flags = engagement_flags || '{"quiz_why": true}'::jsonb where id;
 update public.app_settings set engagement_flags = engagement_flags - 'quiz_why' where id;
+
+-- Referral invites (only after PR #26 is merged AND its migration is applied AND the Terms say so).
+-- On, with 3 free reels each and at most 10 rewards per inviter a month; then off again, keeping the numbers:
+update public.app_settings set referrals = '{"enabled": true, "reward": 3, "monthly_cap": 10}'::jsonb where id;
+update public.app_settings set referrals = referrals || '{"enabled": false}'::jsonb where id;
 ```
 
 ### 1.2 Reel pipeline flags (`pipeline_flags`)
@@ -134,8 +143,8 @@ in `scripts/reel-lab/`).
 | Flag | What it does | Default | Values |
 |---|---|---|---|
 | `jit_reels` | Paid reels after the first few are made just ahead of the viewer instead of all at once, so reels nobody reaches aren't made yet. | **On** | `false` turns it off |
-| `jit_first` | With `jit_reels`: reels made straight away, before anything is watched. | 3 | a whole number |
-| `jit_ahead` | With `jit_reels`: reels kept ready beyond the furthest one reached. | 3 | a whole number |
+| `jit_first` | With `jit_reels`: reels made straight away, before anything is watched. | 3 | a whole number, 1-20 |
+| `jit_ahead` | With `jit_reels`: reels kept ready beyond the furthest one reached. | 3 | a whole number, 1-20 |
 | `durable_timings` | Saves each step's timing and token use to `pipeline_timings`. The **Reel speed** card is built from these. | **On** | `false` turns it off (the speed card then stops updating) |
 | `lean_writer` | The writer skips the picture prompt and 3D scene when reels are flat and no video is made. | Off | `true` |
 | `writer_no_thinking` | The writer answers without thinking first (only with the fastest writer model). | Off | `true` |
@@ -170,7 +179,7 @@ in `scripts/reel-lab/`).
 | `reel_two_sees_reel_one` | Reel 2's writer sees what reel 1 said and doesn't teach it again. A/B first. | Off | `true` |
 | `planner_no_thinking` | The planner answers without thinking (fastest planner model only), so its first reels arrive sooner. | Off | `true` |
 | `plan_retry_keeps_reel_one` | A plan sent back only for its reel count keeps reels 1 and 2 word for word, so reel 1 isn't redone (seen live: +15 s). | Off | `true` |
-| `plan_no_escalate` | A plan with too many reels stays on its own model for the third try and is cut to 15, instead of moving to the slowest model (12-52 s). | Off | `true` |
+| `plan_no_escalate` | A plan with too many reels stays on its own model for the third try and is cut to 15, instead of moving to the strongest (and slowest) model (12-52 s). | Off | `true` |
 | `inline_process_start` | A document is processed in the request that started it, not a separate background job, which skips the job's start-up time. | Off | `true` |
 | `prevoice_reel_one` | Reel 1's voice starts as soon as its script is written, while research and planning carry on. A draft that is dropped wastes one voice take. | Off | `true` |
 | `voice_split_take` | Reel 1's voice is made in two halves at once: about 6 s instead of 10. `"half"` splits in the middle; it's slightly faster, but the second half reads 8-16% slower. | Off | `true` or `"half"` |
@@ -201,7 +210,8 @@ device once signed in. You and your owner-test accounts are never counted.
 switches itself off and new customers pay $3.99 again. Subscribers who signed up earlier stay at $3.99. The other four
 rows' on/off state wasn't read in this run. Open `/owner/experiments` to see them.
 
-**How to change a test.** On `https://www.unspool.cc/owner/experiments`, every button asks you to confirm first:
+**How to change a test.** On `https://www.unspool.cc/owner/experiments`, every button that changes the site for
+everyone asks you to confirm first. The preview buttons only change your own browser, so they don't ask:
 
 | You want | Press | What happens |
 |---|---|---|
@@ -250,9 +260,11 @@ Rules the code follows (`src/lib/experiments.ts`, `src/lib/experiment-results.ts
 **Rule of thumb:** a migration is applied by hand in the Supabase SQL Editor ([How to run SQL](#how-to-run-sql-used-throughout))
 after its pull request is merged and the production deployment shows **Ready**. Merging never applies it.
 
-All five pull-request migrations below are safe to apply after the merge. The code behind each one works or stays
-switched off until the migration is in. None has been run on production. The agents that wrote #10's and #15's files
-tried them on a throwaway local database.
+All six pull-request migrations below are safe to apply after the merge. The code behind each one works or stays
+switched off until the migration is in. None has been run on production (rechecked 18 Dec: none of their tables
+exists there yet). The agents that wrote #10's, #15's and #26's files tried them on a throwaway local database, and
+#6's, #15's, #18's, #21's and #26's files were applied together to one more throwaway database on 18 Dec without an
+error.
 
 Already done: production commit `e6ab78d` (the owner panel's **Agents** board) came with
 `20261217200000_ops_board.sql`. It's already applied: Supabase's history lists `ops_board`.
@@ -264,19 +276,20 @@ Already done: production commit `e6ab78d` (the owner panel's **Agents** board) c
 | 3 | `supabase/migrations/20261217213700_lifecycle_emails.sql` | #15 (`qa/lifecycle`) | Adds the `lifecycle_emails` switch (off), a `profiles.time_zone` column, the `lifecycle_emails` log table and the function that claims each email before it's sent. | **Applying it sends nothing.** Emails start only when you turn the switch on ([1.1](#11-the-settings-row-publicapp_settings)). |
 | 4 | `supabase/migrations/20261217201000_parent_pay_links.sql` | #18 (`qa/parent-pay`) | Adds the `parent_pay_enabled` switch (off) and the `parent_pay_links` table: server only, nothing granted to signed-in or signed-out users. | Applying it shows nobody anything until you turn the switch on. |
 | 5 | `supabase/migrations/20261217200000_engagement_switches_study_days.sql` | #21 (`qa/engagement`) | Adds the `engagement_flags` switches (all off) and the server-only `study_days` table for the streak. | Applying it changes nothing anyone sees until you turn a switch on. **Its number is the same as production's `ops_board` file** (see below). |
+| 6 | `supabase/migrations/20261217200000_referrals.sql` | #26 (`qa/referrals`) | Adds the `referrals` switch (off), the server-only `referral_codes` and `referrals` tables, and two server-only functions: one claims a friend's referral, one pays the reward. | Applying it shows nobody anything until you turn the switch on. **Its number is also the same as `ops_board`'s** (see below). |
 
-Apply each one after its own pull request merges, in whatever order they merge: the five are independent of each
-other. In the merge order in [`docs/PR-INDEX.md`](PR-INDEX.md), that's #10's file first, then #6's, #18's, #15's and
-#21's.
+Apply each one after its own pull request merges, in whatever order they merge: the six are independent of each
+other. In the merge order in [`docs/PR-INDEX.md`](PR-INDEX.md), that's #10's file first, then #6's, #18's, #15's,
+#21's and #26's.
 
-**#21's file has the same number as production's `ops_board` file** (`20261217200000`). That doesn't matter in the
-SQL Editor. The Supabase command-line tool keys migrations by that number, though, so rename #21's file (for example
-to `20261217200500_…`) on its branch before it merges. #15 had the same problem with #18 and has already renamed its
-file.
+**#21's and #26's files have the same number as production's `ops_board` file** (`20261217200000`). That doesn't
+matter in the SQL Editor. The Supabase command-line tool keys migrations by that number, though, so rename both on
+their branches before they merge, each to its own new number: for example #21's to `20261217200500_…` and #26's to
+`20261217202600_…`. #15 had the same problem with #18 and has already renamed its file.
 
-The other open pull requests add no migrations (checked with `git diff` against each branch's merge base, 17 Dec,
-about 20:20 UTC). Pull requests opened later may add more: [`docs/PR-INDEX.md`](PR-INDEX.md) has a "Migration" note
-for each one.
+The other open pull requests add no migrations (checked with `git diff` against each branch's merge base: 17 Dec,
+about 20:20 UTC, and again for all 26 open pull requests on 18 Dec, about 01:00 UTC). Pull requests opened later may
+add more: [`docs/PR-INDEX.md`](PR-INDEX.md) has a "Migration" note for each one.
 
 **How to apply one:**
 
@@ -289,6 +302,7 @@ for each one.
    - #15: `select lifecycle_emails from public.app_settings where id;` should say `false`.
    - #18: `select parent_pay_enabled from public.app_settings where id;` should say `false`.
    - #21: `select engagement_flags from public.app_settings where id;` should say `{}`.
+   - #26: `select referrals from public.app_settings where id;` should say `{}`.
 
 > **Don't use `supabase db push` on this project.** The migration history Supabase keeps doesn't match the files in
 > the repo:
@@ -297,8 +311,8 @@ for each one.
 > - Nine files have no history entry at all, though their changes are visibly there. For example, the rate-limit,
 >   owner-audit, trial, unsubscribe and terms-acceptance tables exist.
 >
-> `db push` would treat every file as new. Paste files in the SQL Editor, as above. (The history was read on 17 Dec
-> with Supabase's migration list. Changes pasted in the SQL Editor don't show up in it.)
+> `db push` would treat every file as new. Paste files in the SQL Editor, as above. (The history was read on 17 Dec,
+> and again on 18 Dec, with Supabase's migration list. Changes pasted in the SQL Editor don't show up in it.)
 
 ---
 
@@ -312,7 +326,7 @@ Names only. Values never go in this file or anywhere else in the repo.
 
 ### 3.1 What production has now
 
-**Read from Vercel on 17 Dec 2026 (names only)**:
+**Read from Vercel on 17 Dec 2026, and again on 18 Dec with the same result (names only)**:
 
 | Set in Vercel | Production | Previews |
 |---|---|---|
@@ -333,7 +347,8 @@ database, so that's a decision for you, not a default.
 
 The required ones are needed for the site to work at all. "Missing" means not set in production on 17 Dec. These are
 all 91 names the code in `src/` reads. The only new one in an open pull request is `ENGAGEMENT_SWITCHES` (#21). It's
-for local development only: production ignores it, so don't set it in Vercel (checked 17 Dec, about 20:20 UTC).
+for local development only: production ignores it, so don't set it in Vercel (checked 17 Dec, about 20:20 UTC, and
+again for all 26 open pull requests on 18 Dec, about 01:00 UTC).
 
 **Required (all set):**
 
@@ -429,8 +444,8 @@ The push job doesn't record what it sent.
 | `/api/cron/cleanup` | `17 4 * * *`: in the 04:00 UTC hour every day (about 11 PM ET in winter) | Deletes signed-out uploads never unlocked after 7 days. Trims old logs: the usage log after 3 days (an account's upload rows stay, stripped of IP hash and document link), rate-limit hits after 2 days, content strikes after 31 days, the visit log after 90 days. Refreshes the temp-mail domain block list. Removes stored files whose document is gone. Re-reads subscriptions Stripe never sent an update for. Adds missing voiceover to reels saved without it. |
 | `/api/cron/push` | `43 20 * * *`: in the 20:00 UTC hour every day (about 3-4 PM ET in winter) | At most one push per account that turned on notifications: "Your free reel is ready" if a queued upload's turn has come, otherwise the "Daily refresh" nudge for accounts with reels. |
 
-No open pull request changes `vercel.json`, so no new job is coming. Pull requests that change what the cleanup job
-does (the schedule itself stays the same):
+No open pull request changes `vercel.json` (rechecked for all 26 on 18 Dec), so no new job is coming. Pull requests
+that change what the cleanup job does (the schedule itself stays the same):
 - **#5** (`qa/email`) adds a retry for welcome emails that failed to send.
 - **#15** (`qa/lifecycle`) adds the lifecycle emails step, which does nothing while its switch is off.
 
@@ -506,8 +521,8 @@ Things to know:
   say it's on Hobby. So roll back as soon as you spot the problem, before anything else is merged.
 - **After a rollback, merges stop going live.** Vercel turns off automatic production updates until you undo it. To
   undo: **Overview** → **Manage** on the Production Deployment tile → pick the deployment to put live → **Confirm**.
-- **Database changes aren't rolled back.** A migration you applied stays. Today's five are safe with the older code:
-  they only add things the older code doesn't read, and #10's keeps the same function signature.
+- **Database changes aren't rolled back.** A migration you applied stays. The six in today's pull requests are safe
+  with the older code: they only add things the older code doesn't read, and #10's keeps the same function signature.
 - **Environment variables aren't re-read.** The rolled-back deployment keeps the values it was built with.
 - **To undo a merge for good:** the merged pull request on GitHub has a **Revert** button. It opens a new pull request
   that removes the change. Merge that one and production redeploys without it.
