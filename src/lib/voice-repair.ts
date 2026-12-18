@@ -27,8 +27,14 @@ export const needsVoice = (a: AudioMap | null) => {
 export const fullyVoiced = (a: AudioMap | null) => Object.keys(a ?? {}).length > 0 && !needsVoice(a);
 
 /**
- * Called after a reel is saved with any line missing its voice: alerts once when it starts (and again at 5 reels in a
- * row), and queues the repair for when the service answers again.
+ * Called after a reel is saved with any line missing its voice: alerts when it starts, and again every hour it stays
+ * down, and queues the repair for when the service answers again.
+ *
+ * Once an hour by a shared claim, whichever reel gets there first. It used to alert only when this reel was the newest
+ * ready reel and the silent streak was exactly 1 or 5, which a burst of silent reels finishing together (a document's
+ * reels are made in parallel, each after a health check of 1.5 s or more) never satisfied: the newest one already
+ * counted 2 or more, and with 6 rows read the streak never came back to 5. Any other update to a ready reel (a
+ * download, an edit) took over the newest row too.
  */
 export async function alertIfVoiceDown(reelId: string) {
   // A reel can come out short of a line because of its own text (a line the voice service refuses), which any user
@@ -40,12 +46,9 @@ export async function alertIfVoiceDown(reelId: string) {
   }
   const to = emailConfigured() ? ownerEmails() : [];
   if (!to.length && !textAlertsConfigured()) return;
-  const { data } = await adminClient().from("reels").select("id,audio_paths").eq("status", "ready").order("updated_at", { ascending: false }).limit(6);
-  const rows = (data ?? []) as Pick<ReelRow, "id" | "audio_paths">[];
-  if (rows[0]?.id !== reelId) return;
-  let streak = 0;
-  while (streak < rows.length && needsVoice(rows[streak].audio_paths)) streak++;
-  if (streak !== 1 && streak !== 5) return;
+  // Null (the claim itself failed) counts as no: an alert per silent reel would be a flood.
+  if ((await claimRate("voice-down-alert", 1, 3600)) !== true) return;
+  console.warn("[voice] reels are coming out silent: alerting the owner", reelId);
   const credits = /credit|quota|billing|insufficient/i.test(lastTtsError);
   const fix = credits
     ? "The voice account is out of credits. Add credits to the voice provider named in the error below (ElevenLabs: https://elevenlabs.io/app/subscription, OpenAI: https://platform.openai.com/settings/organization/billing)."

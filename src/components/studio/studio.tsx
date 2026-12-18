@@ -4,7 +4,7 @@ import { X, Flame } from "lucide-react";
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { ReelStyle } from "@/lib/reel-style";
 import { fileLabel, fileTone, reelTint } from "../reel/accent";
 import { ChevronDown, PlusIcon, Wordmark } from "../ui/icons";
@@ -28,14 +28,13 @@ import { PICK_EVENT, WelcomeTour } from "./welcome-tour";
 import { ReelStylePanel, StyleUpsell } from "./reel-style-panel";
 import { DailyRefresh, type DailyRefreshQ } from "./daily-refresh";
 import { NotifyCard } from "../push/notify-ui";
+import { InviteCard } from "../referral/invite-card";
 
 export type StudioDoc = {
   id: string;
   name: string;
-  fileName: string;
+  /** The badge's type: a file's extension, or "prompt" / "paste" for a typed topic or a paste. */
   fileType: string;
-  /** The stored file type (prompt, paste, pdf, ...), for the library grid's chip. */
-  rawType: string;
   status: string;
   /** Why it failed, in plain words (failed documents only). */
   error?: string | null;
@@ -48,8 +47,6 @@ export type StudioDoc = {
   readyCount: number;
   headline: string | null;
   hook: string | null;
-  /** Every reel of the document, in order (the library, per document). */
-  reels: { index: number; title: string; status: string; headline: string | null; locked: boolean }[];
 };
 
 export type StudioProps = {
@@ -78,6 +75,67 @@ function docStatus(d: StudioDoc): { label: string; tone: string } {
 }
 
 const TYPES_HINT = "PDF, Word, slides, text or a photo of your notes";
+
+/**
+ * A list that follows the server's documents, minus the ones removed here since. Copied into state once, a list never
+ * changed after router.refresh() (the Studio coming back after a while, a countdown running out, a failed Ready), so a
+ * spool that finished while away showed nowhere and a stale queue row could remove a document that was being made.
+ */
+function useListed(docs: StudioDoc[]) {
+  const [removed, setRemoved] = useState<ReadonlySet<string>>(() => new Set());
+  const items = useMemo(() => (removed.size ? docs.filter((d) => !removed.has(d.id)) : docs), [docs, removed]);
+  return [items, (id: string) => setRemoved((r) => new Set(r).add(id))] as const;
+}
+
+/** Still being set up: uploading, reading or planning (src/lib/queue.ts MAKING). */
+const SETTING_UP = ["uploading", "uploaded", "extracting", "planning"];
+const LIVE_EVERY_MS = 10_000;
+const LIVE_FOR_MS = 5 * 60_000;
+
+/**
+ * While a document is still being set up, the Studio reads itself again every 10 s (while it's on screen, for 5 minutes
+ * at most). Nothing re-read it before: a queued upload stayed on "Waiting for the one being made" with no Ready button
+ * long after its turn had come, and the one being made stayed "Unspooling", until a reload.
+ */
+function useLiveStudio(docs: StudioDoc[]) {
+  const router = useRouter();
+  const live = docs.some((d) => SETTING_UP.includes(d.status));
+  useEffect(() => {
+    if (!live) return;
+    const until = Date.now() + LIVE_FOR_MS;
+    const tick = () => {
+      if (Date.now() > until) return window.clearInterval(timer);
+      if (!document.hidden) router.refresh();
+    };
+    const timer = window.setInterval(tick, LIVE_EVERY_MS);
+    // Back on screen (another app, another tab): read it now rather than at the next tick.
+    const onShow = () => !document.hidden && Date.now() <= until && router.refresh();
+    document.addEventListener("visibilitychange", onShow);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", onShow);
+    };
+  }, [live, router]);
+}
+
+/** Tap Ready on a queued upload: make it now, and open its reels (the server says no when its turn hasn't come). */
+function useMakeQueued() {
+  const router = useRouter();
+  const [starting, setStarting] = useState<string | null>(null);
+  const make = async (d: StudioDoc) => {
+    setStarting(d.id);
+    const res = await fetch(`/api/documents/${d.id}/make`, { method: "POST" }).catch(() => null);
+    const body = res ? await res.json().catch(() => ({})) : {};
+    if (res?.ok) return router.push(`/s/${d.id}`);
+    toast(body.error ?? "Couldn't start it. Try again.", 4000);
+    setStarting(null);
+    router.refresh();
+  };
+  return { starting, make };
+}
+
+/** The oldest upload waiting in the queue (the one the next free reel goes to). */
+const oldestQueued = (docs: StudioDoc[]) => docs.filter((d) => d.status === "queued").sort((a, b) => a.createdAt.localeCompare(b.createdAt))[0];
 
 /** The hidden file input + opener (same flow as every other upload button: sign-up and limits live in useUploader). */
 function usePicker() {
@@ -241,38 +299,35 @@ function Greeting({ name }: { name?: string | null }) {
 /** Still being made / waiting in the queue: queued uploads get a big row with their own countdown and a way to
  * remove one added by accident, plus "Unlock the reels now" (the free trial, or Plus once the trial is used). */
 /** The oldest upload still waiting in the queue (the one the next free reel goes to). */
-const nextQueuedName = (docs: StudioDoc[]) => docs.filter((d) => d.status === "queued").sort((a, b) => a.createdAt.localeCompare(b.createdAt))[0]?.name ?? null;
+const nextQueuedName = (docs: StudioDoc[]) => oldestQueued(docs)?.name ?? null;
 
 function ActiveList({ docs, nextAt, ready, flush = false }: { docs: StudioDoc[]; nextAt: string | null; /** A queued upload may be started now. */ ready: boolean; /** Desktop: no own width or side padding (the column sets them). */ flush?: boolean }) {
   const credits = useCredits();
-  const [items, setItems] = useState(docs);
+  const router = useRouter();
+  const [items, drop] = useListed(docs);
   const left = useCountdown(nextAt);
   const queued = items.some((d) => d.status === "queued");
   const [skipOpen, setSkipOpen] = useState(false);
   const remove = async (id: string) => {
     if (!window.confirm("Remove this from your queue?")) return;
-    const res = await fetch(`/api/documents/${id}`, { method: "DELETE" }).catch(() => null);
+    // Only while it's still queued (the server checks): it may have started from another tab meanwhile.
+    const res = await fetch(`/api/documents/${id}?queued=1`, { method: "DELETE" }).catch(() => null);
     if (res?.ok) {
-      setItems((list) => list.filter((d) => d.id !== id));
+      drop(id);
       toast("Removed from your queue");
-    } else toast("Couldn't remove it. Try again.");
+    } else if (res?.status === 409) {
+      const body = await res.json().catch(() => ({}));
+      toast(body.error ?? "That upload isn't waiting in your queue any more.", 4000);
+    } else return toast("Couldn't remove it. Try again.");
+    // The timer's "N uploads queued", the next one's turn and this row's state come from the server: read them again.
+    router.refresh();
   };
   // Ready: the oldest queued upload, once its turn has come. It is only made when they tap Ready (nothing starts on its own).
   const waiting = items.filter((d) => d.status === "queued").sort((a, b) => a.createdAt.localeCompare(b.createdAt));
   const next = ready ? waiting[0] : undefined;
   const rest = waiting.filter((d) => d !== next);
   const making = items.filter((d) => d.status !== "queued");
-  const [starting, setStarting] = useState<string | null>(null);
-  const router = useRouter();
-  const make = async (d: StudioDoc) => {
-    setStarting(d.id);
-    const res = await fetch(`/api/documents/${d.id}/make`, { method: "POST" }).catch(() => null);
-    const body = res ? await res.json().catch(() => ({})) : {};
-    if (res?.ok) return router.push(`/s/${d.id}`);
-    toast(body.error ?? "Couldn't start it. Try again.", 4000);
-    setStarting(null);
-    router.refresh();
-  };
+  const { starting, make } = useMakeQueued();
   const removeBtn = (d: StudioDoc) => (
     <button type="button" onClick={() => remove(d.id)} aria-label={`Remove ${d.name} from the queue`} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line text-[18px] text-muted hover:border-coral hover:text-coral">
       <X size={18} strokeWidth={2} aria-hidden />
@@ -357,14 +412,17 @@ const failReason = (d: StudioDoc) => `Failed: ${(d.error ?? "something went wron
 
 /** Finished spools as a list: thumbnail, name, how many reels are unlocked. Edit shows a delete button per row. */
 function DoneList({ docs, flush = false }: { docs: StudioDoc[]; flush?: boolean }) {
-  const [items, setItems] = useState(docs);
+  const router = useRouter();
+  const [items, drop] = useListed(docs);
   const [editing, setEditing] = useState(false);
   const remove = async (id: string) => {
     if (!window.confirm("Delete this document, its reels and audio? This can't be undone.")) return;
     const res = await fetch(`/api/documents/${id}`, { method: "DELETE" }).catch(() => null);
     if (res?.ok) {
-      setItems((list) => list.filter((d) => d.id !== id));
+      drop(id);
       toast("Deleted");
+      // "Your spools (N)" counts the server's list: read it again.
+      router.refresh();
     } else toast("Couldn't delete. Try again.");
   };
   return (
@@ -455,11 +513,27 @@ function DocThumb({ doc, size = "md" }: { doc: StudioDoc; size?: "sm" | "md" }) 
 }
 
 /**
+ * What the timer's lime "Ready now" does. With a queued upload whose turn has come, it makes that one (as its Ready
+ * button does): it used to open the file picker, so the tap queued yet another upload behind it. With one waiting for
+ * the one being set up, the timer says so instead of offering a free reel that can't be used yet.
+ */
+function useTimerReady(docs: StudioDoc[], queue: StudioProps["queue"], picker: { open: () => void; pending: boolean }) {
+  const { starting, make } = useMakeQueued();
+  const next = oldestQueued(docs);
+  const settingUp = docs.some((d) => SETTING_UP.includes(d.status));
+  if (next && queue?.ready) return { onReady: () => void make(next), pending: starting !== null, mode: "make" as const };
+  if (next && settingUp) return { onReady: picker.open, pending: picker.pending, mode: "waiting" as const };
+  return { onReady: picker.open, pending: picker.pending };
+}
+
+/**
  * The phone Studio, laid out for a wide screen: the same greeting, timer, big +, topic box, Reel style button, queue,
  * daily question and spools list, in two columns (upload on the left, everything you've made on the right).
  */
 function DesktopStudio({ docs, style, canEdit, queue, name, refresh }: StudioProps) {
   const picker = usePicker();
+  useLiveStudio(docs);
+  const timer = useTimerReady(docs, queue, picker);
   const [styleOpen, setStyleOpen] = useState(false);
   const [upsellOpen, setUpsellOpen] = useState(false);
   const openStyle = () => (canEdit ? setStyleOpen(true) : setUpsellOpen(true));
@@ -479,7 +553,7 @@ function DesktopStudio({ docs, style, canEdit, queue, name, refresh }: StudioPro
         </div>
         {queue && (
           <div className="mt-4">
-            <QueueTimer nextAt={queue.nextAt} queued={queue.queued} onReady={picker.open} pending={picker.pending} />
+            <QueueTimer nextAt={queue.nextAt} queued={queue.queued} {...timer} />
           </div>
         )}
         <div className="mt-5 rounded-[28px] border border-line bg-surface px-8 pb-8 pt-10" data-testid="studio-frame">
@@ -520,6 +594,9 @@ function DesktopStudio({ docs, style, canEdit, queue, name, refresh }: StudioPro
           <div className="pb-5 empty:hidden">
             <NotifyCard />
           </div>
+          <div className="pb-5 empty:hidden">
+            <InviteCard />
+          </div>
         </section>
         <section className="min-w-0">
           {done.length > 0 ? (
@@ -556,6 +633,8 @@ function DesktopStudio({ docs, style, canEdit, queue, name, refresh }: StudioPro
 
 function MobileStudio({ docs, style, canEdit, email, queue, name, refresh }: StudioProps) {
   const picker = usePicker();
+  useLiveStudio(docs);
+  const timer = useTimerReady(docs, queue, picker);
   const [styleOpen, setStyleOpen] = useState(false);
   const [upsellOpen, setUpsellOpen] = useState(false);
   // Without Plus, Reel style opens the pop-up with the changing sample reels instead of the locked panel.
@@ -589,7 +668,7 @@ function MobileStudio({ docs, style, canEdit, email, queue, name, refresh }: Stu
         {/* The next free reel, above the + */}
         {queue && (
           <div className="mt-4">
-            <QueueTimer nextAt={queue.nextAt} queued={queue.queued} onReady={picker.open} pending={picker.pending} />
+            <QueueTimer nextAt={queue.nextAt} queued={queue.queued} {...timer} />
           </div>
         )}
         {/* The big + in the middle: upload a file or photo */}
@@ -629,6 +708,10 @@ function MobileStudio({ docs, style, canEdit, email, queue, name, refresh }: Stu
       {/* Turn on notifications (hidden once on, blocked or dismissed) */}
       <div className="mx-auto w-full max-w-[560px] shrink-0 px-4 pb-5 empty:hidden ipad:max-w-[680px]">
         <NotifyCard />
+      </div>
+      {/* Invite a friend (only while referrals are on) */}
+      <div className="mx-auto w-full max-w-[560px] shrink-0 px-4 pb-5 empty:hidden ipad:max-w-[680px]">
+        <InviteCard />
       </div>
 
       {/* Done and watched: behind a pull-down bar, the grid of spools (with Edit to delete) */}

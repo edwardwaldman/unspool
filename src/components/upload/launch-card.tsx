@@ -4,12 +4,15 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { useLaunching, type LaunchKind } from "./upload-store";
 
-// What it's doing, in order. A typed topic really is researched on the web first (claude.ts researchTopic runs web
-// searches), so its card shows a search; files and photos are read page by page.
+// What it's doing, in order: only work the pipeline really does (the Read and Plan stages of loading-reel.tsx). A typed
+// topic really is researched on the web first (claude.ts researchTopic runs web searches and writes study notes), so its
+// card shows a search; files and photos are read, then planned. No step claims a check that doesn't run: nothing
+// vets sources, cross-checks facts or double-checks numbers (owner's rule, no false claims; changed 18 Dec 2026, for
+// both loading_5s arms alike). Files over the plan's page limit are cut to it, so not "every page".
 const STEPS: Record<LaunchKind, string[]> = {
-  topic: ["Searching the web", "Reading the best sources", "Checking each source's credibility", "Cross-checking facts between sources", "Pulling out the key ideas", "Planning your reels"],
-  file: ["Reading every page", "Marking key terms and definitions", "Checking numbers and dates", "Cutting it into short lessons", "Planning your reels"],
-  photo: ["Reading the text in your photo", "Marking key terms and definitions", "Checking numbers and dates", "Cutting it into short lessons", "Planning your reels"],
+  topic: ["Searching the web", "Reading what it finds", "Writing your study notes", "Picking the key ideas", "Cutting it into short lessons", "Planning your reels"],
+  file: ["Reading your document", "Marking key terms and definitions", "Picking the key ideas", "Cutting it into short lessons", "Planning your reels"],
+  photo: ["Reading the text in your photo", "Marking key terms and definitions", "Picking the key ideas", "Cutting it into short lessons", "Planning your reels"],
 };
 /** Files and photos: long enough per step to watch the page being read and marked up. */
 const STEP_MS = 2400;
@@ -75,7 +78,7 @@ export function LaunchCard() {
               </div>
               <div className="min-w-0">
                 <div className="font-display text-[21px] leading-tight text-ink">Unspooling</div>
-                <div className="truncate text-[13.5px] text-muted">{launch.title}</div>
+                <div className="truncate text-[14px] text-muted">{launch.title}</div>
               </div>
             </div>
 
@@ -113,13 +116,14 @@ export function LaunchCard() {
             </div>
             {/* Footer: what it's on right now, a moving line, and the privacy promise */}
             <div className="shrink-0 border-t border-white/[0.06] px-6 pb-5 pt-3">
-              <div className="flex items-center justify-between gap-3 text-[12px]">
+              <div className="flex items-center justify-between gap-3 text-[13px]">
                 <span className="min-w-0 truncate font-semibold text-ink">{steps[step]}…</span>
               </div>
               <div className="relative mt-2 h-1 overflow-hidden rounded-full bg-white/[0.08]">
                 <motion.span className="absolute inset-y-0 w-1/3 rounded-full bg-thread" animate={{ left: ["-35%", "105%"] }} transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }} />
               </div>
-              <div className="mt-2 text-[11px] text-muted">Private to you. Never used to train AI.</div>
+              {/* The privacy promise at 13px (it was 11px): it's read while waiting on someone's own notes. */}
+              <div className="mt-2 text-[13px] text-muted">Private to you. Never used to train AI.</div>
             </div>
           </motion.div>
         </motion.div>
@@ -128,11 +132,13 @@ export function LaunchCard() {
   );
 }
 
-/** A topic's live search: the query in a search bar, then result rows found and read one by one. */
+/**
+ * A topic's live search: the query in a search bar, then result rows found and read one by one. The rows are
+ * placeholders, so they name no kind of site and carry no verdict ("trusted", "official"): nothing rates sources.
+ */
 function SearchPanel({ query, step }: { query: string; step: number }) {
   const rows = [0, 1, 2, 3];
   const typed = useTypedSearches(query);
-  const checks = ["Definitions match the textbooks", "Dates confirmed across sources", "Outdated information filtered out", "Common mix-ups flagged for your quiz"];
   return (
     <div className="mt-5 rounded-[18px] bg-paper p-3" aria-hidden>
       <div className="flex items-center gap-2 rounded-full bg-white/[0.06] px-3 py-2 text-[13px] text-ink">
@@ -148,45 +154,36 @@ function SearchPanel({ query, step }: { query: string; step: number }) {
       <div className="mt-2.5 space-y-2">
         {rows.map((r) => {
           const found = step >= 1 || r < 1;
-          const read = step >= 1 + r * 0.34;
-          const vetted = step >= (r < 2 ? 2 : 3);
+          const reading = step >= 1 + r * 0.34;
+          const read = step >= (r < 2 ? 2 : 3);
           return (
             <motion.div key={r} initial={{ opacity: 0, y: 4 }} animate={{ opacity: found ? 1 : 0.25, y: 0 }} transition={{ delay: r * 0.18 + 0.2, duration: 0.3 }} className="flex items-center gap-2.5">
               {/* a site's favicon: a little page in a coloured tile */}
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[7px]" style={{ background: read ? ["#3b5bdb33", "#e8590c33", "#2b8a3e33", "#9c36b533"][r] : "rgba(255,255,255,.06)", color: read ? ["#91a7ff", "#ffa94d", "#8ce99a", "#e599f7"][r] : "rgba(255,255,255,.4)" }}>
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[7px]" style={{ background: reading ? ["#3b5bdb33", "#e8590c33", "#2b8a3e33", "#9c36b533"][r] : "rgba(255,255,255,.06)", color: reading ? ["#91a7ff", "#ffa94d", "#8ce99a", "#e599f7"][r] : "rgba(255,255,255,.4)" }}>
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z" />
                   <path d="M14 3v5h5M9 13h6M9 17h4" />
                 </svg>
               </span>
               <span className="flex min-w-0 flex-1 flex-col gap-1">
-                {/* the blurred title line ends in the site's kind (.org, .edu...) */}
-                <span className="flex items-center gap-1.5">
-                  <motion.span className="h-2 rounded-full bg-white/15" style={{ width: `${[62, 50, 68, 44][r]}%` }} animate={found && !read ? { opacity: [0.5, 1, 0.5] } : { opacity: 1 }} transition={{ duration: 1.2, repeat: found && !read ? Infinity : 0 }} />
-                  <span className={`shrink-0 font-mono text-[10.5px] leading-none ${found ? "text-white/45" : "text-white/15"}`}>{[".org", ".edu", ".com", ".gov"][r]}</span>
-                </span>
+                {/* the blurred title line */}
+                <motion.span className="h-2 rounded-full bg-white/15" style={{ width: `${[62, 50, 68, 44][r]}%` }} animate={found && !reading ? { opacity: [0.5, 1, 0.5] } : { opacity: 1 }} transition={{ duration: 1.2, repeat: found && !reading ? Infinity : 0 }} />
                 <span className="h-1.5 rounded-full bg-white/[0.07]" style={{ width: `${[52, 70, 46, 60][r]}%` }} />
               </span>
-              {/* each source is read, then vetted: who published it, how recent, does it agree with the others */}
-              {vetted ? (
-                <motion.span initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ delay: (r % 2) * 0.5 }} className="flex shrink-0 items-center gap-1 text-[11px] font-semibold text-thread">
-                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                    <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z" />
-                    <path d="M9 12l2 2 4-4" />
-                  </svg>
-                  {["trusted", "trusted", "cross-checked", "official"][r]}
+              {/* each result is read: no verdict on the source, since nothing rates one */}
+              {read ? (
+                <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: (r % 2) * 0.5 }} className="shrink-0 text-[11px] text-muted">
+                  read
                 </motion.span>
-              ) : read ? (
+              ) : reading ? (
                 <motion.span animate={{ opacity: [0.4, 1, 0.4] }} transition={{ duration: 1.1, repeat: Infinity }} className="shrink-0 text-[11px] text-muted">
-                  checking
+                  reading
                 </motion.span>
               ) : null}
             </motion.div>
           );
         })}
       </div>
-      {/* what it has verified so far */}
-      {step >= 2 && <Verified items={checks.slice(0, Math.min(checks.length, step - 1))} />}
     </div>
   );
 }
@@ -263,7 +260,6 @@ function findingsFor(fileName: string) {
  */
 function ReadPanel({ name, step, photo }: { name: string; step: number; photo: boolean }) {
   const finding = useTypedList(findingsFor(name).join("\n"));
-  const checks = ["Definitions checked against textbooks", "Every number and date double-checked", "Likely test questions spotted", "Filler and repeats cut out"];
   const lines = [88, 72, 94, 60, 82, 90, 54, 76];
   const marked = [1, 4, 6]; // the "key" lines that get a lime highlight
   return (
@@ -330,7 +326,6 @@ function ReadPanel({ name, step, photo }: { name: string; step: number; photo: b
           <span className="typing-caret ml-px inline-block h-[1.1em] w-[1.5px] shrink-0 bg-thread" />
         </span>
       </div>
-      {step >= 1 && <Verified items={checks.slice(0, Math.min(checks.length, step))} />}
     </div>
   );
 }
@@ -341,17 +336,17 @@ function StepDetail({ kind, step, name }: { kind: LaunchKind; step: number; name
   const lines =
     kind === "topic"
       ? [
-          "Looking across trusted sources",
-          "Textbooks, universities and encyclopedias first",
-          "Who published it, how recent, how reputable",
-          "Keeping only what the sources agree on",
+          "Looking your topic up on the web",
+          "Reading the pages the search finds",
+          "Definitions, how it works, key facts",
           "Picking the ideas worth a reel",
+          "Splitting it into bite-size lessons",
           "Outlining your reels",
         ]
       : [
           subj ? `Going page by page through ${subj}` : "Going page by page",
           "The terms you're likely to be tested on",
-          "Double-checking every number and date",
+          "Picking the ideas worth a reel",
           "Splitting it into bite-size lessons",
           "Outlining your reels",
         ];
@@ -372,24 +367,5 @@ function LogoMark({ size }: { size: number }) {
       <rect x="38" y="24" width="18" height="30" rx="2" fill="#e9f0e4" />
       <path d="M44 32 L52 39 L44 46 Z" fill="var(--surface)" />
     </svg>
-  );
-}
-
-/** "Verified so far": checks that tick in one by one under the panel. */
-function Verified({ items }: { items: string[] }) {
-  return (
-    <div className="mt-3 border-t border-white/[0.06] px-1 pt-2.5">
-      <div className="font-mono text-[10.5px] text-muted">Verified so far</div>
-      <ul className="mt-1.5 space-y-1">
-        {items.map((n) => (
-          <motion.li key={n} initial={{ opacity: 0, x: -4 }} animate={{ opacity: 1, x: 0 }} className="flex items-center gap-2 text-[12.5px] text-ink/85">
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--thread)" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0" aria-hidden>
-              <path d="M5 12l5 5 9-10" />
-            </svg>
-            <span className="truncate">{n}</span>
-          </motion.li>
-        ))}
-      </ul>
-    </div>
   );
 }

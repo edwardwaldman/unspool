@@ -19,20 +19,21 @@ export function SiteFooter() {
     <footer className="border-t border-line px-6 py-8 text-center">
       <nav className="flex flex-wrap justify-center gap-x-2 text-[13px] text-muted">
         {LINKS.map(([href, label]) => (
-          <Link key={href} href={href} className="inline-flex min-h-[32px] items-center px-1.5 hover:text-ink">
+          <Link key={href} href={href} className="inline-flex min-h-[44px] items-center px-1.5 hover:text-ink">
             {label}
           </Link>
         ))}
       </nav>
-      <Link href="/privacy#do-not-sell" className="mt-1 inline-flex min-h-[32px] items-center text-[13px] text-muted hover:text-ink">
+      <Link href="/privacy#do-not-sell" className="inline-flex min-h-[44px] items-center text-[13px] text-muted hover:text-ink">
         Do Not Sell My Personal Information
       </Link>
-      <SocialLinks className="mt-4 justify-center" />
-      <p className="mt-4 text-[11.5px] text-muted/80">
+      <SocialLinks className="mt-2 justify-center" />
+      {/* 13px, the same as the links (they were 11.5px): the privacy promise is one of the page's trust lines. */}
+      <p className="mt-4 text-[13px] leading-snug text-muted">
         Reels are written by AI from your document. Check anything important against the original.
       </p>
-      <p className="mt-2 text-[11.5px] text-muted/80">Your files are private and never used to train AI.</p>
-      <p className="mt-2 text-[11.5px] text-muted/80">Copyright ©{new Date().getFullYear()} Unspool. All Rights Reserved.</p>
+      <p className="mt-2 text-[13px] leading-snug text-muted">Your files are private and never used to train AI.</p>
+      <p className="mt-2 text-[13px] leading-snug text-muted">Copyright ©{new Date().getFullYear()} Unspool. All Rights Reserved.</p>
     </footer>
   );
 }

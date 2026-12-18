@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { ICON_NAMES } from "./icons";
+import { cutAtGrapheme, cutAtWord } from "./segment";
 
 // ---------------------------------------------------------------------------
 // Reel script schema (what the script writer returns, stored in reels.script_json)
@@ -786,19 +787,23 @@ function graphemes(x: string): string[] {
 
 /**
  * Shortens on-screen text to at most n characters at a word boundary ("INSTRUMENT SANS: BODY AN" was a label cut
- * mid-word at 24), dropping a dangling connector or punctuation at the cut. A single over-long word is hard-cut.
+ * mid-word at 24), dropping a dangling connector or punctuation at the cut. Thai, Chinese and Japanese put no spaces
+ * between words, so there it cuts where a word ends (cutAtWord: "การหายใจระดับเซลล์แบ" lost half of แบบ, and a Thai
+ * label could end on a vowel sign that belongs to the next letter). A single over-long word is hard-cut, never
+ * inside a character (a Thai letter keeps its vowel and tone marks, an emoji stays whole).
  */
 export function clip(text: string, n: number): string {
   const t = text.trim();
   if (t.length <= n) return t;
   const cut = t.slice(0, n + 1);
   const at = cut.lastIndexOf(" ");
-  let out = at > 0 ? cut.slice(0, at) : t.slice(0, n);
+  const hard = cutAtGrapheme(t, n);
+  let out = at > 0 ? cut.slice(0, at) : cutAtWord(t, n) || hard;
   for (let prev = ""; prev !== out; ) {
     prev = out;
     out = out.replace(/[\s,;:·—–-]+$/, "").replace(/\s+(and|or|of|the|a|an|to|in|on|for|with|&)$/i, "");
   }
-  return out.trim() || t.slice(0, n);
+  return out.trim() || hard;
 }
 
 const words = (x: string) => plain(x).toLowerCase().replace(/[^\p{L}\p{N}%$ ]+/gu, " ").split(/\s+/).filter(Boolean);
@@ -1024,6 +1029,37 @@ export const PlanSchema = z.object({
 });
 
 export type Plan = z.infer<typeof PlanSchema>;
+
+/**
+ * A document's title as plain words, for saving: no tags, no control or direction-flipping characters, and no web or
+ * email address. Titles are the writer's (from the document's own text) or a typed topic's, and they reach places that
+ * turn addresses into links: the "reels are ready" email links every https:// address in its text, and mail apps link
+ * addresses by themselves. So a document written to steer the writer can't put a live link in an email from Unspool.
+ * A name written without "https://" or "www." (a topic like "Wikipedia.org") stays as it is.
+ */
+export function plainTitle(raw: string | null | undefined, max = 200): string {
+  return (raw ?? "")
+    .replace(/<\/?[a-z][\w-]*(?:\s[^<>]*)?\/?>/gi, " ")
+    .replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, " ")
+    .replace(/\b(?:https?|ftp|file):\/\/\S*|\b(?:javascript|vbscript):\S+|\bdata:[\w.+-]+\/[\w.+-]+\S*|\bwww\.\S+/gi, " ")
+    .replace(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, max)
+    .trim();
+}
+
+/**
+ * Someone else's text for an email, with its web addresses still readable but no longer links ("hxxps://site[.]com/x",
+ * the usual way to quote an address safely): the email layout links every https:// address in its text, and mail apps
+ * link addresses by themselves. For text typed into a public form (the demo request), so the form can't put a live
+ * link in an email from Unspool. Email addresses are left alone.
+ */
+export function inertLinks(text: string): string {
+  return text.replace(/\b(?:(?:https?|ftp):\/\/|www\.)[^\s<>"']+/gi, (url) =>
+    url.replace(/^(h)tt(ps?:)/i, "$1xx$2").replace(/^([^/]*\/\/)?([^/?#]+)/, (_m, scheme: string | undefined, host: string) => `${scheme ?? ""}${host.replace(/\./g, "[.]")}`),
+  );
+}
 
 // ---------------------------------------------------------------------------
 // Audio / timing (stored in reels.audio_paths, keyed by segment key)

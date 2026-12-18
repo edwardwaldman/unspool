@@ -1,6 +1,6 @@
 import "server-only";
 import webpush from "web-push";
-import { siteUrl } from "./config";
+import { safeNextPath } from "./config";
 import { adminClient } from "./supabase/admin";
 
 // Web push notifications. The VAPID key pair is made here on first use and kept in public.push_keys (server only),
@@ -74,6 +74,13 @@ export async function removeSubscription(userId: string, endpoint: string) {
 
 export type PushMessage = { title: string; body: string; /** Path on the site to open, e.g. /s/<id> */ url: string; tag?: string };
 
+/**
+ * The page a tap opens, as a path on this site. The service worker opens it on its own origin, the one the Home Screen
+ * app was installed from (www). It used to be an absolute link on NEXT_PUBLIC_SITE_URL, the bare domain: that is
+ * outside the installed app, so on iPhone a tap left the app for a browser where the person isn't signed in.
+ */
+export const pushPath = (url: string) => safeNextPath(url, "/studio");
+
 /** Send to every device the account turned notifications on for (or only `endpoint`). Returns how many got it. */
 export async function sendPush(userId: string, msg: PushMessage, only?: { endpoint: string }): Promise<number> {
   try {
@@ -83,7 +90,7 @@ export async function sendPush(userId: string, msg: PushMessage, only?: { endpoi
     const { data: subs } = await q.limit(MAX_DEVICES);
     if (!subs?.length) return 0;
     const k = await keys();
-    const payload = JSON.stringify({ ...msg, url: new URL(msg.url, siteUrl()).toString() });
+    const payload = JSON.stringify({ ...msg, url: pushPath(msg.url) });
     let sent = 0;
     for (const s of subs) {
       try {

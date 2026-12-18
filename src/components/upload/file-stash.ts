@@ -103,6 +103,19 @@ export const RESUME_PARAM = "resume";
 /** Old return links (?resume=1) carry no code: their file is offered, not uploaded straight away. */
 export const RESUME_VALUE = "1";
 
+/**
+ * The return URL's resume flag: whether it has one, its one-time code, and the same URL without it (for the address bar).
+ * The code is read before the flag comes off: read after, it was always null, so every Google or Apple sign-in that
+ * parked a file asked "Upload ... to this account?" instead of uploading it straight away.
+ */
+export function readResumeParam(href: string): { flagged: boolean; code: string | null; rest: string } {
+  const url = new URL(href);
+  const flagged = url.searchParams.has(RESUME_PARAM);
+  const code = url.searchParams.get(RESUME_PARAM) || null;
+  url.searchParams.delete(RESUME_PARAM);
+  return { flagged, code, rest: url.toString() };
+}
+
 // ---- Uploads in flight, one per document: kept until the upload has started, so it can carry on after the phone
 // closes the tab mid-upload (iOS does that to a backgrounded tab). Same store, keyed "upload:<documentId>".
 

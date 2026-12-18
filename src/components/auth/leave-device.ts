@@ -25,9 +25,10 @@ export async function leaveDevice() {
 }
 
 /** Sign this browser out: the device cleanup above, the browser session, then the server's copy (which also starts a
- * fresh anonymous identity for whoever uses this browser next). */
+ * fresh anonymous identity for whoever uses this browser next). Only this browser: Supabase's default scope ("global")
+ * ended every session of the account, so signing out of a shared computer also signed the phone out. */
 export async function signOutHere() {
   await leaveDevice();
-  await (await supabaseBrowser()).auth.signOut().catch(() => undefined);
+  await (await supabaseBrowser()).auth.signOut({ scope: "local" }).catch(() => undefined);
   await fetch("/auth/signout", { method: "POST", redirect: "manual" }).catch(() => undefined);
 }

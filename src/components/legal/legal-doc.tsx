@@ -3,13 +3,14 @@
 
 export type TocItem = { id: string; title: string };
 
-export function LegalHeader({ title, effective, intro }: { title: string; effective: string; intro: React.ReactNode }) {
+/** `updated` is the date of the latest wording fix when it differs from the date the document took effect. */
+export function LegalHeader({ title, effective, updated, intro }: { title: string; effective: string; updated?: string; intro: React.ReactNode }) {
   return (
     <header>
       <div className="label">Legal</div>
       <h1 className="mt-3 font-display text-[42px] leading-none">{title}</h1>
       <p className="font-mono !text-[12px] !text-muted">
-        Effective {effective}, last updated {effective}
+        Effective {effective}, last updated {updated ?? effective}
       </p>
       {intro}
     </header>
@@ -62,10 +63,11 @@ export function LegalH3({ children }: { children: React.ReactNode }) {
   return <h3 className="mt-6 mb-2 text-[16px] font-semibold text-ink">{children}</h3>;
 }
 
-/** Flat, bordered table that scrolls sideways on narrow screens instead of widening the page. */
+/** Flat, bordered table that scrolls sideways on narrow screens instead of widening the page. The scrolling box takes
+ * keyboard focus, so it can be scrolled with the arrow keys, and is named after its columns (WCAG 2.1.1). */
 export function LegalTable({ head, rows }: { head: string[]; rows: React.ReactNode[][] }) {
   return (
-    <div className="rounded-[16px] my-5 overflow-x-auto border border-line">
+    <div className="rounded-[16px] my-5 overflow-x-auto border border-line" tabIndex={0} role="region" aria-label={`Table: ${head.join(", ")}`}>
       <table className="w-full min-w-[560px] border-collapse text-left text-[13.5px] leading-[1.55]">
         <thead>
           <tr className="border-b border-line bg-surface">

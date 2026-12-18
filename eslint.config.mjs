@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Vendored three.js bundles and generated ad pages, not app code.
+    "brand/**",
   ]),
 ]);
 

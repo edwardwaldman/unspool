@@ -45,7 +45,9 @@ export function JoinTeam({ code }: { code: string }) {
         <>
           <div className="text-[13px] text-muted">You&apos;re invited to join</div>
           <div className="mt-1 max-w-[340px] break-words font-display text-[26px] leading-tight text-ink" data-testid="join-team-name">{phase.name}</div>
-          <p className="mt-3 max-w-[330px] text-[13.5px] text-muted">The team&apos;s managers will see your name, a shortened email and which training you&apos;ve watched. You can leave any time.</p>
+          {/* What a manager's view of the team (api/teams/[id]) gets about each member: the name, a masked email and, per
+              training set, the reels watched and the quizzes answered and got right. */}
+          <p className="mt-3 max-w-[330px] text-[13.5px] text-muted">The team&apos;s managers will see your name, a shortened email and, for each training set, how many reels you&apos;ve watched and how many quizzes you answered and got right. You can leave any time.</p>
           <div className="mt-5 flex gap-2">
             <Link href="/teams/app" className="rounded-full border border-line px-5 py-2.5 text-[15px] font-semibold text-ink">Not now</Link>
             <button type="button" onClick={() => void join(phase.name)} disabled={phase.k === "joining"} className="rounded-full bg-thread px-5 py-2.5 text-[15px] font-semibold text-paper disabled:opacity-60" data-testid="join-team">

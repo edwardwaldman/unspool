@@ -48,17 +48,69 @@ export async function ensureCustomer(profile: Profile, email: string | null) {
     // charged: make a fresh one instead of failing every checkout.
     try {
       const c = await getStripe().customers.retrieve(profile.stripe_customer_id);
-      if (!("deleted" in c && c.deleted)) return profile.stripe_customer_id;
+      if (!("deleted" in c && c.deleted)) {
+        await syncCustomerEmail(profile.id, profile.stripe_customer_id, c);
+        return profile.stripe_customer_id;
+      }
     } catch (err) {
       if ((err as { code?: string }).code !== "resource_missing") throw err;
     }
   }
+  const address = email ?? profile.email ?? undefined;
   const customer = await getStripe().customers.create({
-    email: email ?? profile.email ?? undefined,
-    metadata: { user_id: profile.id },
+    email: address,
+    metadata: { user_id: profile.id, ...(address ? { account_email: address } : {}) },
   });
   await adminClient().from("profiles").update({ stripe_customer_id: customer.id }).eq("id", profile.id);
   return customer.id;
+}
+
+/**
+ * What to change on a Stripe customer so it follows the account's email (null: nothing). Checkout shows the customer's
+ * email locked and Stripe sends its receipts there, and an email change in Manage account never reached it. The
+ * customer's email follows the account's unless it was changed in the billing portal since we last set it: the account
+ * email last seen is kept in the customer's metadata (account_email). Customers from before this have none: theirs follows.
+ */
+export function customerEmailUpdate(
+  c: { email?: string | null; metadata?: Record<string, string> | null },
+  accountEmail: string | null | undefined,
+): { email?: string; metadata: { account_email: string } } | null {
+  const email = accountEmail?.trim();
+  if (!email) return null;
+  const same = (a?: string | null, b?: string | null) => (a ?? "").trim().toLowerCase() === (b ?? "").trim().toLowerCase();
+  const seen = c.metadata?.account_email;
+  if (seen && same(seen, email)) return null;
+  const follows = !seen || !c.email || same(c.email, seen);
+  return follows && !same(c.email, email) ? { email, metadata: { account_email: email } } : { metadata: { account_email: email } };
+}
+
+/**
+ * Keep the account's Stripe customer on the account's current email: Supabase Auth's own, not a sign-in token's,
+ * which can be an hour old. Called at checkout and after every email-link sign-in (an email change ends with one).
+ * Never throws.
+ */
+export async function syncCustomerEmail(userId: string, customerId?: string | null, known?: Stripe.Customer | Stripe.DeletedCustomer): Promise<void> {
+  try {
+    if (!stripeConfigured() || !userId) return;
+    const db = adminClient();
+    let id = customerId ?? null;
+    if (!id) {
+      const { data } = await db.from("profiles").select("stripe_customer_id").eq("id", userId).maybeSingle<{ stripe_customer_id: string | null }>();
+      id = data?.stripe_customer_id ?? null;
+    }
+    if (!id) return;
+    const { data: auth } = await db.auth.admin.getUserById(userId);
+    const c = known ?? (await getStripe().customers.retrieve(id));
+    if ("deleted" in c && c.deleted) return;
+    // Only a customer this app made for this account (ensureCustomer has always tagged it with metadata.user_id). One
+    // that reached the profile another way, such as the customer Stripe made for someone else who paid the plan, keeps
+    // its own email.
+    if (c.metadata?.user_id !== userId) return;
+    const update = customerEmailUpdate(c, auth?.user?.email);
+    if (update) await getStripe().customers.update(id, update);
+  } catch (err) {
+    console.error("[stripe] couldn't update the customer's email", err);
+  }
 }
 
 function periodEnd(sub: Stripe.Subscription): string | null {
@@ -208,7 +260,31 @@ export function subscriptionProfile(sub: Stripe.Subscription) {
   return { active, update };
 }
 
-type SyncedProfile = { stripe_subscription_id: string | null; tier: string | null; plan: string | null; subscription_status: string | null; current_period_start: string | null; billing_interval: string | null; allowance_override: number | null; allowance_period: string | null };
+type SyncedProfile = { stripe_subscription_id: string | null; tier: string | null; plan: string | null; subscription_status: string | null; current_period_start: string | null; current_period_end?: string | null; billing_interval: string | null; allowance_override: number | null; allowance_period: string | null };
+
+/**
+ * A period Stripe has started but not charged for yet. At a renewal, and when a trial turns paid, the subscription
+ * reads active with the new period about an hour before its invoice (a draft until then) is charged. That period used
+ * to open at once: a new week's full allowance (1,200 credits on Ultra) to reserve reels with, kept after the charge
+ * failed. Now the account stays on the period it had (its allowance, or the trial's limits) until the invoice is paid:
+ * invoicePaid syncs again then, and the stale-subscription healer catches a missed event. True only for the same
+ * subscription moving on from an active or trial period to a later one whose latest invoice is a draft or open with
+ * money due; when the invoice can't be read, the new period opens as before.
+ */
+async function unpaidNewPeriod(sub: Stripe.Subscription, cur: SyncedProfile | null, start: string | null): Promise<boolean> {
+  if (sub.status !== "active" || !start || !cur?.current_period_start) return false;
+  if (cur.stripe_subscription_id !== sub.id || !["active", "trialing"].includes(cur.subscription_status ?? "")) return false;
+  if (!(Date.parse(start) > Date.parse(cur.current_period_start))) return false;
+  const ref = sub.latest_invoice;
+  if (!ref) return false;
+  try {
+    const inv = typeof ref === "string" ? await getStripe().invoices.retrieve(ref) : ref;
+    return (inv.status === "draft" || inv.status === "open") && inv.amount_due > 0;
+  } catch (err) {
+    console.error("[stripe] couldn't read the latest invoice; opening the new period", sub.id, err);
+    return false;
+  }
+}
 
 /**
  * A weekly plan upgraded part way through its week: Stripe charges only the difference for the days left, so the new
@@ -264,7 +340,7 @@ export async function syncSubscription(sub: Stripe.Subscription) {
   const { active, update } = subscriptionProfile(sub);
   const db = adminClient();
   const userId = sub.metadata?.user_id;
-  const q = db.from("profiles").select("stripe_subscription_id,tier,plan,subscription_status,current_period_start,billing_interval,allowance_override,allowance_period");
+  const q = db.from("profiles").select("stripe_subscription_id,tier,plan,subscription_status,current_period_start,current_period_end,billing_interval,allowance_override,allowance_period");
   const { data: cur } = await (userId ? q.eq("id", userId) : q.eq("stripe_customer_id", customerId)).maybeSingle<SyncedProfile>();
   // A late or retried event for an old, ended subscription must not downgrade the account's newer one.
   if (!active && cur?.stripe_subscription_id && cur.stripe_subscription_id !== sub.id) {
@@ -276,6 +352,20 @@ export async function syncSubscription(sub: Stripe.Subscription) {
   const sameSub = !cur?.stripe_subscription_id || cur.stripe_subscription_id === sub.id;
   const { override, period } = sameSub ? upgradeAllowance(cur, update, sub) : { override: null, period: null };
   Object.assign(update, { allowance_override: override, allowance_period: period });
+  // The new period isn't paid for yet: the account keeps the one it had (and a trial its trial limits) until it is.
+  // The interval too: the period's length comes from it, so a yearly plan switching to weekly at its renewal stays on
+  // its last yearly week, not on a "week" that began a year ago.
+  if (cur && (await unpaidNewPeriod(sub, cur, update.current_period_start as string | null))) {
+    console.warn("[stripe] new period not paid yet; keeping the current one", sub.id);
+    Object.assign(update, {
+      current_period_start: cur.current_period_start,
+      current_period_end: cur.current_period_end ?? null,
+      subscription_status: cur.subscription_status,
+      billing_interval: cur.billing_interval,
+      allowance_override: cur.allowance_override,
+      allowance_period: cur.allowance_period,
+    });
+  }
   if (userId) await db.from("profiles").update({ ...update, stripe_customer_id: customerId }).eq("id", userId);
   else await db.from("profiles").update(update).eq("stripe_customer_id", customerId);
   // The trial emails: a confirmation and a reminder before the first charge, or calling the reminder off.
@@ -442,6 +532,8 @@ export async function invoicePaid(inv: Stripe.Invoice) {
   if (!subId || !["subscription_create", "subscription_cycle", "subscription_update"].includes(inv.billing_reason ?? "")) return;
   const stripe = getStripe();
   const sub = await stripe.subscriptions.retrieve(subId);
+  // Paid: a new period held back until now (syncSubscription, unpaidNewPeriod) opens with the money in.
+  await syncSubscription(sub);
   let userId = sub.metadata?.user_id || null;
   if (!userId) {
     const customerId = typeof sub.customer === "string" ? sub.customer : sub.customer.id;
@@ -537,8 +629,11 @@ export function planSwitchConfiguration(origin: string): Promise<string> {
  * A payment was refunded or disputed: what it paid for stops. A subscription payment cancels the subscription at once
  * (the account goes back to free through the usual sync); a top-up takes its credits back off the balance. Refunds and
  * chargebacks used to leave access and credits in place, so pay, use, then dispute was free.
+ *
+ * `previouslyRefunded`: how much of the charge had been refunded before this refund (the charge.refunded event's
+ * previous_attributes.amount_refunded), so a second partial refund takes back its own share of a top-up.
  */
-export async function revokePayment(charge: Stripe.Charge, why: "refund" | "dispute") {
+export async function revokePayment(charge: Stripe.Charge, why: "refund" | "dispute", opts: { previouslyRefunded?: number | null } = {}) {
   const stripe = getStripe();
   const db = adminClient();
   const pi = typeof charge.payment_intent === "string" ? charge.payment_intent : charge.payment_intent?.id;
@@ -551,16 +646,35 @@ export async function revokePayment(charge: Stripe.Charge, why: "refund" | "disp
       const credits = Number(session.metadata.credits) || 0;
       // A partial refund takes back that share of the pack (rounded up), a dispute the whole pack.
       const share = why === "dispute" || !charge.amount ? 1 : Math.min(1, (charge.amount_refunded ?? 0) / charge.amount);
-      const back = Math.ceil(credits * share);
+      // What earlier refunds of this charge already took back. A second partial refund used to take back nothing (its
+      // ledger key was the first one's), and a dispute after a partial refund took the whole pack again.
+      let taken = 0;
+      if (why === "refund") {
+        const before = charge.amount ? Math.min(1, Math.max(0, opts.previouslyRefunded ?? 0) / charge.amount) : 0;
+        taken = Math.ceil(credits * before);
+        // A dispute already took back the whole pack, less the refunds handled before it. A disputed charge can't be
+        // refunded, so a refund handled after the dispute (its delivery retried late) has nothing left to take.
+        const { data: disputed } = await db.from("credit_events").select("id").eq("kind", "topup").eq("stripe_session_id", `${session.id}:dispute`).maybeSingle();
+        if (disputed) return;
+      } else {
+        const { data: prior } = await db.from("credit_events").select("topup_delta").eq("kind", "topup").like("stripe_session_id", `${session.id.replace(/[\\%_]/g, "\\$&")}:refund%`);
+        taken = -(prior ?? []).reduce((n, r) => n + Math.min(0, Number((r as { topup_delta?: unknown }).topup_delta) || 0), 0);
+      }
+      const back = Math.max(0, Math.ceil(credits * share) - taken);
+      // The first refund keeps its key (a retried event stays a no-op); a later partial refund is keyed by the running
+      // refunded amount, so each one is taken back once, in whatever order the events come.
+      const key = why === "refund" && taken > 0 ? `${session.id}:refund:${charge.amount_refunded ?? 0}` : `${session.id}:${why}`;
       if (userId && back > 0) {
         const { error } = await db
           .from("credit_events")
-          .insert({ subject: await topupSubject(userId), kind: "topup", topup_delta: -back, stripe_session_id: `${session.id}:${why}` });
+          .insert({ subject: await topupSubject(userId), kind: "topup", topup_delta: -back, stripe_session_id: key });
         if (error && error.code !== "23505") console.error("[stripe] couldn't take back top-up credits", error);
       }
       return;
     }
   }
+  // The first-payment bonus goes back with the payment that earned it (also when the subscription has ended since).
+  await takeBackBonus(charge, why);
   // A subscription payment: end the subscription now.
   const invoiceId = (charge as unknown as { invoice?: string | { id: string } | null }).invoice;
   const invId = typeof invoiceId === "string" ? invoiceId : invoiceId?.id;
@@ -583,6 +697,32 @@ export async function revokePayment(charge: Stripe.Charge, why: "refund" | "disp
   console.warn(`[stripe] ${why}: cancelling subscription`, subId);
   const ended = await stripe.subscriptions.cancel(subId, { prorate: false, invoice_now: false });
   await syncSubscription(ended);
+}
+
+/**
+ * The first-payment bonus (top-up credits given with an account's first plan payment, invoicePaid) is taken back when
+ * that payment is refunded or disputed: pay, get the bonus, then take the money back used to keep the bonus. Only the
+ * payment that earned it: the bonus is written once that charge is paid, so a charge made after the bonus was given (a
+ * renewal) leaves it. Once per account (the ledger's one-row-per-key index).
+ */
+async function takeBackBonus(charge: Stripe.Charge, why: "refund" | "dispute") {
+  const customerId = typeof charge.customer === "string" ? charge.customer : charge.customer?.id;
+  if (!customerId) return;
+  const db = adminClient();
+  const { data: p } = await db.from("profiles").select("id").eq("stripe_customer_id", customerId).maybeSingle<{ id: string }>();
+  if (!p) return;
+  const { data: bonus } = await db
+    .from("credit_events")
+    .select("subject,topup_delta,created_at")
+    .eq("kind", "topup")
+    .eq("stripe_session_id", `bonus:${p.id}`)
+    .maybeSingle<{ subject: string; topup_delta: number; created_at: string }>();
+  if (!bonus || !(bonus.topup_delta > 0)) return;
+  // Ten minutes' slack for the two clocks; renewals come a week or more after the bonus.
+  if (Date.parse(bonus.created_at) < charge.created * 1000 - 10 * 60e3) return;
+  console.warn(`[stripe] ${why}: taking back the first-payment bonus`, charge.id);
+  const { error } = await db.from("credit_events").insert({ subject: bonus.subject, kind: "topup", topup_delta: -bonus.topup_delta, stripe_session_id: `bonus:${p.id}:revoked` });
+  if (error && error.code !== "23505") console.error("[stripe] couldn't take back the first-payment bonus", error);
 }
 
 /**

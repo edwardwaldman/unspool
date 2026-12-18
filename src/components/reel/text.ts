@@ -5,6 +5,9 @@ const ACRONYMS = new Set([
   "I", "AP", "SAT", "ACT", "GPA", "SRS", "US", "USA", "UK", "EU", "UN", "AI", "GDP", "CPI", "PDF", "DNA", "RNA", "CEO", "CFO",
   "HR", "IQ", "TV", "FAQ", "API", "ID", "URL", "NASA", "FBI", "IRS", "VAT", "GST", "LLC", "IP", "ROI", "KPI", "MRI", "ER",
   "EPS", "ATP", "ADP", "NADPH", "HTML", "CSS", "USD", "UV", "WWI", "WWII", "CO", "NATO", "OK", "ETF", "IPO", "APR", "SEC",
+  // Russian, Ukrainian and Bulgarian ones ("ИСТОРИЯ СССР" read "История ссср", "РОЛЬ ДНК" read "Роль днк").
+  "ДНК", "РНК", "АТФ", "СССР", "США", "ООН", "ВВП", "ЕС", "ЄС", "РФ", "СНГ", "НАТО", "ВИЧ", "СПИД", "КГБ", "ЦРУ", "ЕГЭ", "ОГЭ",
+  "ЗНО", "НМТ", "СМИ", "ВОЗ", "МВФ", "ЮНЕСКО", "ИИ", "ПК", "МКС",
 ]);
 /** Acronyms with a fixed mixed case. */
 // Brand names keep their own casing ("TIKTOK LINK" read "Tiktok link").
@@ -36,9 +39,13 @@ const PROPER = new Set([
 ]);
 /** Place names of two words, title case together. */
 const PROPER_PAIRS = /\b(united states|united kingdom|united nations|new zealand|south africa|saudi arabia|south korea|north korea|great britain|soviet union|middle east|world war|cold war|new york|european union)\b/gi;
-/** One-letter words in Slovak, Czech, Polish, Spanish, Portuguese, Italian and French ("VODA V LISTOCH", "LUZ Y AGUA"):
- * in those languages they are prepositions and conjunctions, not letters, so they go lower case like any word. */
-const SMALL_WORDS = new Set(["A", "I", "K", "O", "S", "U", "V", "Z", "E", "Y", "W", "À", "É"]);
+/** One-letter words in Slovak, Czech, Polish, Spanish, Portuguese, Italian and French ("VODA V LISTOCH", "LUZ Y AGUA"),
+ * in Russian, Ukrainian, Belarusian and Bulgarian ("ВОЙНА И МИР") and in Greek (the articles Ο and Η): in those
+ * languages they are prepositions, conjunctions and articles, not letters, so they go lower case like any word. */
+const SMALL_WORDS = new Set([
+  "A", "I", "K", "O", "S", "U", "V", "Z", "E", "Y", "W", "À", "É",
+  "А", "В", "И", "К", "О", "С", "У", "Я", "І", "Й", "З", "Ў", "Ο", "Η", "Ή",
+]);
 /** Function words that only occur in those languages (none of them is also an English word). */
 const FOREIGN_WORDS = new Set([
   "JE", "SA", "SÚ", "PRE", "PRI", "AKO", "ALEBO", "ALE", "KTO", "ČO", "NIE", "JAK", "NEBO", "JSOU", "SIĘ", "JEST",
@@ -46,14 +53,20 @@ const FOREIGN_WORDS = new Set([
   "CHE", "PER", "LES", "DES", "DANS", "POUR", "EST", "UNE",
 ]);
 
+/** A word of two or more letters, none of them Latin (Cyrillic, Greek, Arabic...): such a title is not English. A lone
+ * symbol letter ("π", "Δ", "Ω") in an English title doesn't count. */
+const nonLatinWord = (w: string) => [...w.replace(/[\p{M}'’]/gu, "")].length > 1 && !/\p{Script=Latin}/u.test(w);
+
 /**
  * "GUARANTEED QUESTION" → "Guaranteed question"; "POPULATION vs SAMPLE" → "Population vs sample". Mixed-case text is
  * left alone. Codes keep their capitals ("Q3 FY26", "$57.0B", "CO2"), single letters stay letters ("Vitamin C",
  * "Plan B"), and maths reads as maths ("LIM F(X) = 7" → "lim f(x) = 7", not "Lim f(x) = 7" or "F(7) = 2").
  * Accented capitals are letters like any other: a Slovak or Spanish word in capitals used to split at the accent and
  * come out half in capitals ("ÚNICO" read "ÚNico", "ŽIVOT" read "Život" only by luck).
+ * `lang` (the reel's language: a code or a name, e.g. from reelLang) tells a title in another language that has no
+ * accent to give it away ("LUZ Y AGUA" read "Luz Y agua"); without it, or for English, the text decides.
  */
-export function sentenceCase(input: string): string {
+export function sentenceCase(input: string, lang?: string): string {
   const s = input.trim();
   const letters = s.replace(/[^\p{L}]/gu, "");
   if (!letters) return s;
@@ -62,8 +75,10 @@ export function sentenceCase(input: string): string {
   const math = /\b[A-Za-z]\(|[=≠≤≥<>^√∞]|\b[A-Z] OF [A-Z]\b/.test(s);
   // A word runs through straight and curly apostrophes ("DON’T" split at the curly one and read "Don’T").
   const words = s.toUpperCase().match(/\p{L}[\p{L}\p{M}'’]*/gu) ?? [];
-  // Not English: accented letters, or a function word only other languages use.
-  const foreign = /[À-ÖØ-öø-ɏ]/u.test(s) || words.some((w) => FOREIGN_WORDS.has(w));
+  // Not English: the reel's language says so, or letters of another script ("ВОЙНА И МИР" read "Война И мир"), accented
+  // letters, or a function word only other languages use.
+  const named = (lang ?? "").trim().toLowerCase();
+  const foreign = (named !== "" && !/^(en|eng|english)\b/.test(named)) || words.some(nonLatinWord) || /[À-ÖØ-öø-ɏ]/u.test(s) || words.some((w) => FOREIGN_WORDS.has(w));
   // Only a word that opens the text gets a capital ("7.2 HRS" → "7.2 hrs", not "7.2 Hrs").
   const start = s.search(/[\p{L}\p{N}]/u);
   const cased = s.replace(/\p{L}[\p{L}\p{M}'’]*/gu, (w, at: number) => {

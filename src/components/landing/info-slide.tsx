@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useMotionValueEvent, useSpring, useTransform } from "motion/react";
+import { motion, useInView, useMotionValueEvent, useSpring, useTransform } from "motion/react";
 import { track as trackEvent } from "../analytics/track";
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { ProcessDemo } from "./process-demo";
 import { useMainScroll } from "./use-main-scroll";
 import { useRouter } from "next/navigation";
@@ -13,6 +13,9 @@ import { PlayIcon, UploadIcon } from "../ui/icons";
 import { PromptBox } from "../go/go-hero";
 
 const ease = [0.22, 1, 0.36, 1] as const;
+// The "start here" arrow off screen: undrawn, set at once (no animation left running).
+const ARROW_HIDDEN = { pathLength: 0, opacity: 0 };
+const ARROW_STOP = { duration: 0 };
 
 /**
  * Scroll-scrubbed section: a tall track with a pinned stage. Scrolling through the track plays the
@@ -64,7 +67,12 @@ export function InfoSlide({ toStudio = true }: { toStudio?: boolean } = {}) {
       <section ref={track} className="relative" style={{ height: "650dvh" }}>
         <div className="sticky top-0 flex h-[100dvh] items-center justify-center px-4 pt-16 lg:px-6 lg:pt-0">
           <motion.div style={{ opacity: exitOpacity, scale: exitScale, y: exitY }}>
-            <ProcessDemo progress={progress} />
+            {/* Below the fold: its own Suspense boundary, so the page hydrates (and commits) it in a later, separate
+                pass once the first screen is done, instead of inside the first screen's one long task. The server's
+                HTML is on screen meanwhile. */}
+            <Suspense>
+              <ProcessDemo progress={progress} />
+            </Suspense>
           </motion.div>
         </div>
       </section>
@@ -79,7 +87,10 @@ export function InfoSlide({ toStudio = true }: { toStudio?: boolean } = {}) {
           transition={{ duration: 0.3, ease }}
           className="mx-auto w-full max-w-[1280px]"
         >
-          <BigUpload big studioIfSignedIn={toStudio} />
+          {/* Several screens down: hydrated in its own later pass, like the demo above. */}
+          <Suspense>
+            <BigUpload big studioIfSignedIn={toStudio} />
+          </Suspense>
         </motion.div>
         </div>
       </section>
@@ -97,6 +108,10 @@ export function BigUpload({ onClick, demoLink = true, wideTags = true, big = fal
   const upload = useUploader();
   const user = useSessionUser();
   const router = useRouter();
+  // The arrow draws itself in a loop only while it's on screen. It looped from the moment the page loaded, a JavaScript
+  // animation every frame for something several screens down (on the landing) that most visitors never reach.
+  const arrow = useRef<SVGSVGElement>(null);
+  const drawing = useInView(arrow, { amount: 0 });
   return (
     <>
       <input
@@ -125,19 +140,23 @@ export function BigUpload({ onClick, demoLink = true, wideTags = true, big = fal
         {/* hand-drawn "start here" arrow */}
         <div aria-hidden className="pointer-events-none absolute -top-[22px] left-1/2 flex origin-bottom-left -translate-x-[66px] scale-[0.8] items-start gap-1 md:-top-12 md:translate-x-[70px] md:scale-100">
           <span className="-rotate-6 font-hook text-[20px] text-thread">start here</span>
-          <svg width="88" height="99" viewBox="0 0 80 90" className="-ml-1 mt-2 overflow-visible">
+          <svg ref={arrow} width="88" height="99" viewBox="0 0 80 90" className="-ml-1 mt-2 overflow-visible">
             <motion.path
               d="M4 10 C 40 0, 70 20, 60 79"
               fill="none"
               stroke="var(--thread)"
               strokeWidth="2.5"
               strokeLinecap="round"
-              initial={{ pathLength: 0, opacity: 0 }}
-              animate={{ pathLength: [0, 1, 1, 1], opacity: [0, 1, 1, 1, 0] }}
-              transition={{
-                pathLength: { duration: 3.4, times: [0, 0.35, 0.85, 1], ease: "easeInOut", repeat: Infinity, repeatDelay: 0.4 },
-                opacity: { duration: 3.4, times: [0, 0.03, 0.35, 0.85, 1], repeat: Infinity, repeatDelay: 0.4 },
-              }}
+              initial={ARROW_HIDDEN}
+              animate={drawing ? { pathLength: [0, 1, 1, 1], opacity: [0, 1, 1, 1, 0] } : ARROW_HIDDEN}
+              transition={
+                drawing
+                  ? {
+                      pathLength: { duration: 3.4, times: [0, 0.35, 0.85, 1], ease: "easeInOut", repeat: Infinity, repeatDelay: 0.4 },
+                      opacity: { duration: 3.4, times: [0, 0.03, 0.35, 0.85, 1], repeat: Infinity, repeatDelay: 0.4 },
+                    }
+                  : ARROW_STOP
+              }
             />
             <motion.path
               d="M55 68 L 60 80 L 69 71"
@@ -146,12 +165,16 @@ export function BigUpload({ onClick, demoLink = true, wideTags = true, big = fal
               strokeWidth="2.5"
               strokeLinecap="round"
               strokeLinejoin="round"
-              initial={{ pathLength: 0, opacity: 0 }}
-              animate={{ pathLength: [0, 0, 1, 1, 1], opacity: [0, 0, 1, 1, 0] }}
-              transition={{
-                pathLength: { duration: 3.4, times: [0, 0.35, 0.45, 0.85, 1], ease: "easeOut", repeat: Infinity, repeatDelay: 0.4 },
-                opacity: { duration: 3.4, times: [0, 0.36, 0.38, 0.85, 1], repeat: Infinity, repeatDelay: 0.4 },
-              }}
+              initial={ARROW_HIDDEN}
+              animate={drawing ? { pathLength: [0, 0, 1, 1, 1], opacity: [0, 0, 1, 1, 0] } : ARROW_HIDDEN}
+              transition={
+                drawing
+                  ? {
+                      pathLength: { duration: 3.4, times: [0, 0.35, 0.45, 0.85, 1], ease: "easeOut", repeat: Infinity, repeatDelay: 0.4 },
+                      opacity: { duration: 3.4, times: [0, 0.36, 0.38, 0.85, 1], repeat: Infinity, repeatDelay: 0.4 },
+                    }
+                  : ARROW_STOP
+              }
             />
           </svg>
         </div>

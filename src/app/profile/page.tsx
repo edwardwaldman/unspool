@@ -9,7 +9,7 @@ import { CheckoutReturn, SignInButtons } from "@/components/shell/account-action
 import { BillingButton } from "@/components/shell/billing-button";
 import { UsageMeter } from "@/components/billing/usage-meter";
 import { supabaseConfigured } from "@/lib/config";
-import { entitlementFor, tierOf, usageFor } from "@/lib/credits";
+import { entitlementFor, usageFor } from "@/lib/credits";
 import { approxMonthly, formatCents, nextTier, PLANS, TOPUP, TRIAL, FREE_REEL_INTERVAL_MIN } from "@/lib/plans";
 import { getViewer } from "@/lib/viewer";
 
@@ -29,8 +29,12 @@ export default async function ProfilePage({ searchParams }: PageProps<"/profile"
   // Older password-reset links land here; the new-password form lives on /reset.
   if ((await searchParams).reset === "1") redirect("/reset");
   const viewer = supabaseConfigured ? await getViewer() : null;
-  const tier = tierOf(viewer?.profile ?? null);
-  const usage = viewer?.userId ? await usageFor(entitlementFor(viewer.profile), viewer.profile, viewer).catch(() => null) : null;
+  // The plan whose features the account has (entitlementFor): on the free trial that's Ultra, as the meter below and
+  // every other screen say, so a trial shows "Ultra trial" and no upgrade. It used to read the billing tier (Plus on a
+  // trial): "Plus trial", and an "Upgrade to Pro" that ended the free day at once and charged Pro, with fewer features.
+  const ent = entitlementFor(viewer?.profile ?? null);
+  const tier = ent.tier;
+  const usage = viewer?.userId ? await usageFor(ent, viewer.profile, viewer).catch(() => null) : null;
   const up = nextTier(tier);
   // Plus's weekly price follows this account's price_week A/B arm (usageFor applies it; the checkout charges the same).
   const weekOf = (t: Exclude<typeof tier, "free">) => (t === "plus" ? (usage?.prices.plus.cents ?? PLANS.plus.priceCents) : PLANS[t].priceCents);
@@ -53,10 +57,11 @@ export default async function ProfilePage({ searchParams }: PageProps<"/profile"
             <Row label="Email">{viewer.email}</Row>
             <Row label="Plan">
               {PLANS[tier].name}
-              {usage?.trialing && " trial"}
+              {/* From the entitlement itself (usage.trialing is a copy of it), so a credits read that fails still says "trial". */}
+              {ent.trialing && " trial"}
               {viewer.subscribed && viewer.profile?.current_period_end && (
                 <span className="ml-2 font-mono text-[12px] text-muted">
-                  {viewer.profile.subscription_status === "past_due" ? "payment due" : usage?.trialing ? "trial ends" : "renews"}{" "}
+                  {viewer.profile.subscription_status === "past_due" ? "payment due" : ent.trialing ? "trial ends" : "renews"}{" "}
                   {new Date(viewer.profile.current_period_end).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" })}
                 </span>
               )}

@@ -162,7 +162,7 @@ export function WelcomeTour({ isNew, fresh, email }: { isNew: boolean; fresh: bo
               <button type="button" onClick={() => { setStop(0); setPhase(findTarget(STOPS[0].target) ? "tour" : "go"); }} className="btn-primary relative mt-6 w-full py-3 text-[15px]" data-testid="tour-start">
                 Show me around
               </button>
-              <button type="button" onClick={() => setPhase("go")} className="relative mt-2 w-full py-2 text-[13.5px] text-muted hover:text-ink">
+              <button type="button" onClick={() => setPhase("go")} className="relative mt-2 min-h-[44px] w-full text-[14px] text-muted hover:text-ink">
                 Skip the tour
               </button>
             </motion.div>
@@ -195,11 +195,12 @@ export function WelcomeTour({ isNew, fresh, email }: { isNew: boolean; fresh: bo
               </div>
               <h3 className="mt-1 font-display text-[20px] leading-[1.15] text-ink">{STOPS[stop].title}</h3>
               <p className="mt-1.5 text-[14px] leading-snug text-muted">{STOPS[stop].body}</p>
+              {/* Both buttons 44px tall (Skip was its 13px word alone); Skip's side padding is pulled back so it lines up. */}
               <div className="mt-4 flex items-center justify-between">
-                <button type="button" onClick={() => setPhase("go")} className="text-[13px] text-muted hover:text-ink">
+                <button type="button" onClick={() => setPhase("go")} className="-ml-2 min-h-[44px] px-2 text-[14px] text-muted hover:text-ink">
                   Skip
                 </button>
-                <button type="button" onClick={next} className="btn-primary px-5 py-2 text-[14px]" data-testid="tour-next">
+                <button type="button" onClick={next} className="btn-primary min-h-[44px] px-5 text-[14px]" data-testid="tour-next">
                   {stop === STOPS.length - 1 ? "Got it" : "Next"}
                 </button>
               </div>
@@ -215,7 +216,7 @@ export function WelcomeTour({ isNew, fresh, email }: { isNew: boolean; fresh: bo
               <button type="button" onClick={upload} className="btn-primary mx-auto mt-6 flex w-full items-center justify-center gap-2 py-3.5 text-[15.5px]" data-testid="tour-upload">
                 <PlusIcon size={18} strokeWidth={2.4} /> Upload a document
               </button>
-              <button type="button" onClick={finish} className="mt-2 w-full py-2 text-[13.5px] text-muted hover:text-ink">
+              <button type="button" onClick={finish} className="mt-2 min-h-[44px] w-full text-[14px] text-muted hover:text-ink">
                 Maybe later
               </button>
             </motion.div>

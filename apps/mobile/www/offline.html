@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>Unspool</title>
+  <!--
+    Bundled in the app and shown by Capacitor (server.errorPath) when a page from https://www.unspool.cc can't load:
+    no connection, the site is down, or (Android) the system web view is older than the site supports.
+    Self-contained on purpose: no fonts, images or scripts from the network. Colours are the site's theme.css tokens.
+  -->
+  <style>
+    :root { --paper: #0f1d18; --surface: #152820; --border: #24402f; --ink: #e9f0e4; --muted: #8ea595; --thread: #d3f05a; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--paper); color: var(--ink); }
+    body {
+      font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+    }
+    main { width: 100%; max-width: 420px; margin: 0 auto; }
+    .mark { color: var(--ink); font-weight: 800; letter-spacing: -0.02em; font-size: 22px; margin: 0 0 40px; }
+    h1 { font-size: 30px; line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 12px; }
+    p { color: var(--muted); margin: 0 0 28px; font-size: 15px; }
+    button, a.button {
+      display: inline-block; border: 0; border-radius: 0; background: var(--thread); color: var(--paper);
+      font: inherit; font-weight: 600; font-size: 15px; padding: 12px 24px; text-decoration: none; cursor: pointer;
+    }
+    button:focus-visible, a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+    .status { min-height: 1.5em; margin-top: 16px; font-size: 14px; color: var(--muted); }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="mark" aria-hidden="true">unspool</p>
+
+    <section id="offline">
+      <h1>Can't reach Unspool</h1>
+      <p>Making and playing reels needs the internet. Check your Wi-Fi or mobile data, then try again.</p>
+      <button type="button" id="retry">Try again</button>
+    </section>
+
+    <section id="old-webview" hidden>
+      <h1>Update your web view</h1>
+      <p>Unspool needs a newer Android System WebView than this phone has. Update it from Google Play, then open Unspool again.</p>
+      <a class="button" href="https://play.google.com/store/apps/details?id=com.google.android.webview">Open Google Play</a>
+    </section>
+
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </main>
+
+  <script>
+    (function () {
+      // Keep in step with SITE_URL in capacitor.config.ts (test/config.test.mjs checks it).
+      var SITE = "https://www.unspool.cc/";
+      // The oldest Chrome the site supports (Next.js 16), as android.minWebViewVersion in capacitor.config.ts.
+      var MIN_CHROME = 111;
+      var status = document.getElementById("status");
+
+      function go(message) {
+        status.textContent = message;
+        location.replace(SITE);
+      }
+
+      // Android shows this page, rather than a half-working site, when the system web view is too old.
+      var chrome = /Android/.test(navigator.userAgent) && /Chrome\/(\d+)/.exec(navigator.userAgent);
+      if (chrome && Number(chrome[1]) < MIN_CHROME) {
+        document.getElementById("offline").hidden = true;
+        document.getElementById("old-webview").hidden = false;
+        return;
+      }
+
+      document.getElementById("retry").addEventListener("click", function () { go("Trying again..."); });
+      // Back online: try again without waiting for a tap.
+      window.addEventListener("online", function () { go("Back online. Opening Unspool..."); });
+
+      // A page load can fail while the phone is online (a cancelled navigation, a brief drop). Try once by itself,
+      // but never in a loop: not again within 20 seconds of the last automatic try.
+      var KEY = "unspool-offline-retry";
+      var last = 0;
+      try { last = Number(sessionStorage.getItem(KEY)) || 0; } catch (e) { last = Date.now(); }
+      if (navigator.onLine && Date.now() - last > 20000) {
+        try { sessionStorage.setItem(KEY, String(Date.now())); } catch (e) { /* storage off: skip the auto retry */ return; }
+        go("Opening Unspool...");
+      }
+    })();
+  </script>
+</body>
+</html>

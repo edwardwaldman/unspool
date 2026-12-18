@@ -273,13 +273,27 @@ export async function viewerDTO(viewer: import("./viewer").Viewer): Promise<impo
   return { signedIn: Boolean(viewer.userId), email: viewer.email, subscribed: viewer.subscribed, usage, madeReel };
 }
 
+/**
+ * Accounts known to have made a reel. Once made, the answer stays yes (the tab it shows is harmless even if every
+ * spool is later deleted), so it isn't looked up again on this instance: the spool route asks on every refresh.
+ */
+const madeReel = new Set<string>();
+
 /** Has any of this account's reels been made yet? (On a lookup error, say yes: never hide the tab by mistake.) */
 async function hasMadeReel(userId: string) {
-  const { count, error } = await adminClient()
+  if (madeReel.has(userId)) return true;
+  // One row is enough to know: an exact count read every ready reel of the account (`limit` doesn't cap a count).
+  const { data, error } = await adminClient()
     .from("reels")
-    .select("id, documents!inner(user_id)", { count: "exact", head: true })
+    .select("id, documents!inner(user_id)")
     .eq("status", "ready")
     .eq("documents.user_id", userId)
     .limit(1);
-  return error ? true : (count ?? 0) > 0;
+  if (error) return true;
+  const made = (data?.length ?? 0) > 0;
+  if (made) {
+    if (madeReel.size >= 50_000) madeReel.clear();
+    madeReel.add(userId);
+  }
+  return made;
 }

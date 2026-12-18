@@ -3,8 +3,10 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { SAMPLE_SPOOL } from "@/lib/sample";
+import { stripMarkup } from "@/lib/markup";
 import { track } from "../analytics/track";
 import { useSessionUser } from "../auth/use-session";
+import { AiChip, AiContentLd, AiNote } from "../legal/ai-label";
 import { LockIcon } from "../ui/icons";
 import type { ReelDTO, SpoolDTO } from "@/lib/spool-types";
 import { ReelView } from "../reel/reel-view";
@@ -28,6 +30,8 @@ function Promo({ slug, compact = false }: { slug: string; compact?: boolean }) {
         {CTA}
       </Link>
       <p className="mt-2.5 text-center text-[12.5px] text-muted">No card needed. Your files stay private.</p>
+      {/* Whoever opens a shared reel didn't make it: say plainly that it's AI-made (EU AI Act Art. 50 transparency). */}
+      <AiNote className="mt-3 text-center text-[12.5px] leading-snug text-muted" />
       {/* Anyone can publish a reel here: a way to flag one (the owner can turn any link off from the owner panel). */}
       <a href={`mailto:hello@unspool.cc?subject=${encodeURIComponent(`Report reel ${slug}`)}`} className="mt-2 block text-center text-[12px] text-muted underline underline-offset-4 hover:text-ink">
         Report this reel
@@ -54,7 +58,8 @@ function OutroCard({ slug, onReplay }: { slug: string; onReplay: () => void }) {
 }
 
 const SIGN_UP = "/login?mode=signup&next=%2Fstudio";
-const plainText = (t: string) => t.replace(/[*#^~]/g, "");
+// Only the highlight marks go ("the #1 cause" read "the 1 cause" when every * # ^ ~ was deleted).
+const plainText = (t: string) => stripMarkup(t);
 
 /** Locked, blurred reels: the ones a free account opens up (Unspool's sample reels). Tapping one asks to sign up. */
 function MoreReels({ onOpen, className = "" }: { onOpen: () => void; className?: string }) {
@@ -67,23 +72,27 @@ function MoreReels({ onOpen, className = "" }: { onOpen: () => void; className?:
         </button>
       </div>
       <div className="grid grid-cols-3 gap-2">
-        {SAMPLE_SPOOL.reels.slice(0, 3).map((r, i) => (
+        {SAMPLE_SPOOL.reels.slice(0, 3).map((r, i) => {
+          const headline = plainText(r.script?.headline ?? r.title);
+          return (
           <button
             key={r.id}
             type="button"
             onClick={onOpen}
             className="relative aspect-[9/16] overflow-hidden rounded-[12px] border border-line text-left"
             style={{ background: ["linear-gradient(160deg,#3b5a2a,#0d140f)", "linear-gradient(160deg,#2a3d5a,#0d0f14)", "linear-gradient(160deg,#4a2a5a,#120d14)"][i % 3] }}
-            aria-label="Locked reel: sign up to watch"
+            // The name starts with the (blurred) headline the tile shows, so it contains its visible text.
+            aria-label={`${headline}. Locked reel: sign up to watch`}
           >
-            <span className="absolute inset-x-2 top-3 text-[11px] font-bold leading-snug text-white blur-[3px]">{plainText(r.script?.headline ?? r.title)}</span>
+            <span className="absolute inset-x-2 top-3 text-[11px] font-bold leading-snug text-white blur-[3px]">{headline}</span>
             <span className="absolute inset-0 flex items-center justify-center">
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-black/55 text-white">
                 <LockIcon size={16} />
               </span>
             </span>
           </button>
-        ))}
+          );
+        })}
       </div>
     </div>
   );
@@ -173,9 +182,10 @@ export function PublicReel({ spool, reel, slug }: { spool: SpoolDTO; reel: ReelD
             spool={spool}
             reel={reel}
             // The share sheet holds the reel where it is: going inactive reset it behind the sheet, and closing the sheet
-            // started it again from the top (the feed had the same bug).
+            // started it again from the top (the feed had the same bug). So does the Keep scrolling sheet: the voice
+            // talked on under it, and the reel could finish there unseen.
             active={!ended}
-            held={shareOpen}
+            held={shareOpen || gate}
             total={1}
             chrome={{ bottomInset: 0, topInset: 34 }}
             onEnded={() => setEnded(true)}
@@ -184,6 +194,9 @@ export function PublicReel({ spool, reel, slug }: { spool: SpoolDTO; reel: ReelD
             overlay={
               <>
                 {watermark}
+                {/* In the frame, opposite the watermark: on a phone the footer note is below the fold, and the label has
+                    to be there from the first second the reel is seen. */}
+                <AiChip className="absolute left-3 top-3 z-30 bg-paper/80 px-2 py-1 text-[11.5px] font-semibold text-white/90" />
                 {ended && (
                   <OutroCard
                     slug={slug}
@@ -212,6 +225,7 @@ export function PublicReel({ spool, reel, slug }: { spool: SpoolDTO; reel: ReelD
       />
       <ShareSheet open={shareOpen} onClose={() => setShareOpen(false)} spool={spool} reel={reel} viewer={null} publicUrl />
       <Toaster />
+      <AiContentLd />
     </div>
   );
 }

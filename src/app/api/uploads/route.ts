@@ -1,11 +1,13 @@
 import { uploadsPaused } from "@/lib/moderation";
 import { ACCEPTED_EXTENSIONS, LIMITS, MAX_FILE_BYTES, extensionOf, isAccepted, supabaseConfigured } from "@/lib/config";
+import { fitFileName } from "@/lib/upload-rules";
 import { error, json, notConfigured } from "@/lib/http";
 import { isOwnerDevice } from "@/lib/owner-passkey";
 import { appSettings, pipelineFlags } from "@/lib/settings";
 import { adminClient } from "@/lib/supabase/admin";
 import { entitlementFor, tierOf, topupBalance } from "@/lib/credits";
 import { claimRate } from "@/lib/rate";
+import { MAX_SETTING_UP, maySetUpAnother } from "@/lib/rate-guard";
 import { claimUsage, freeDocumentUsed } from "@/lib/usage";
 import { canStartNow } from "@/lib/queue";
 import { refineTopicTitle } from "@/lib/claude";
@@ -15,6 +17,7 @@ import { PROMPT_FILE, flushTimings, recordTiming } from "@/lib/pipeline";
 import { after } from "next/server";
 import { topicKey } from "@/lib/topic-reuse";
 import { PROMPT_MAX_CHARS, isPastedDocument, promptTitle, tidyPrompt } from "@/lib/prompt-text";
+import { plainTitle } from "@/lib/schema";
 
 const ANON_PREVIEWS_PER_BROWSER = 3;
 const ANON_PREVIEWS_PER_NETWORK = 6;
@@ -43,7 +46,8 @@ export async function POST(req: Request) {
   }
   // A long paste is a document (used as it is); a short one is a topic to research.
   const pasted = prompt !== null && isPastedDocument(prompt);
-  const fileName = prompt !== null ? promptTitle(prompt) : body?.fileName?.trim().slice(0, 200);
+  // Long names keep their extension when cut (fitFileName): cut blindly, a 209-character "...v2.pdf" lost its ".pdf".
+  const fileName = prompt !== null ? promptTitle(prompt) : typeof body?.fileName === "string" ? fitFileName(body.fileName) : undefined;
   const size = prompt !== null ? Buffer.byteLength(prompt) : Number(body?.size ?? 0);
   if (prompt === null) {
     if (!fileName || !isAccepted(fileName)) {
@@ -68,8 +72,14 @@ export async function POST(req: Request) {
   const ownerDevice = (await isOwnerDevice()) || (ipHash !== "" && (await appSettings()).ownerNetworks.includes(ipHash));
   const trusted = viewer.isOwner || viewer.ownerUnlimited || ownerDevice;
   if (!trusted) {
+    // A few documents being read, researched and planned at once per account (each of those runs is paid whatever the
+    // credits): a slow batch can't pile up more on top. Counted while the burst limits are checked (no added wait).
+    const settingUp = viewer.userId ? maySetUpAnother(viewer.userId).catch(() => true) : Promise.resolve(true);
     const wait = await burstWait(viewer.userId, ipHash);
     if (wait) return error(429, `You're starting reels too fast. Try again in ${wait}.`, { code: "slow_down" });
+    if (!(await settingUp)) {
+      return error(429, `You already have ${MAX_SETTING_UP} uploads being set up. Try again when one of them is ready.`, { code: "slow_down" });
+    }
   }
   // Repeated uploads that broke the content rules: uploads stop for this account (signed out: this network).
   if (await uploadsPaused(viewer.userId, viewer.userId ? null : ipHash)) {
@@ -239,7 +249,7 @@ async function createDocument(
     const titleAndKeys = async () => {
       if (pasted) return;
       const topicTitle = await titled;
-      await db.from("documents").update({ title: topicTitle }).eq("id", doc.id);
+      await db.from("documents").update({ title: topicTitle === null ? null : plainTitle(topicTitle) || null }).eq("id", doc.id);
       const { error: keyErr } = await db.from("documents").update({ prompt_key: topicKey(prompt), topic_key: topicKey(topicTitle) }).eq("id", doc.id);
       if (keyErr) console.error("[uploads] saving the topic keys failed", keyErr.message);
     };

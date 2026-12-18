@@ -32,6 +32,8 @@ const CSP = [
 ].join("; ");
 
 const nextConfig: NextConfig = {
+  // No "x-powered-by: Next.js" on every response: it only tells a visitor which framework (and so which bugs) to try.
+  poweredByHeader: false,
   // When this build was made (each update to the site is a new build): the owner panel's paywall count starts from it.
   env: { UNSPOOL_BUILT_AT: new Date().toISOString() },
   turbopack: {

@@ -5,6 +5,9 @@ import { error, json, notConfigured } from "@/lib/http";
 import { clientIpHash, getViewer } from "@/lib/viewer";
 
 export const dynamic = "force-dynamic";
+// Can start a reel or a document (src/lib/jobs.ts dispatch); when the job route can't be reached, the job runs after
+// this response, in this function: given the job route's time, so it isn't cut off part way and left stuck.
+export const maxDuration = 300;
 
 /**
  * Unlock more reels of a document. mode "free": the next free reel once its timer (FREE_REEL_INTERVAL_MIN) is up

@@ -1,18 +1,24 @@
 "use client";
 
-import { GUIDE_SIZE, Guide, guideShoulder } from "./people-2d";
-import { BackShapes, type ShapeBands } from "./back-shapes";
+import { GUIDE_SIZE, Guide as GuideView, guideShoulder } from "./people-2d";
+import { BackShapes as BackShapesView, type ShapeBands } from "./back-shapes";
 import { AnimatePresence, MotionConfig, animate, motion, useAnimationControls, useMotionValue, useReducedMotion, type AnimationPlaybackControls } from "motion/react";
 import dynamic from "next/dynamic";
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { DIAGRAM_TYPES, cleanObjects, type HighlightColor } from "@/lib/schema";
 import { MOOD_BG } from "./diagrams";
-import { ParticleField } from "./particle-field";
+import { ParticleField as ParticleFieldView } from "./particle-field";
 import { ReelLive } from "./reel-live";
 import { isNumber } from "./text";
 import { VisualStage, type StageProps } from "./visuals";
 
 const Scene3D = dynamic(() => import("./scene-3d"), { ssr: false });
+// The layers that don't follow the clock, kept as they are while the reel plays: ReelMedia renders again with every
+// step of the clock (the picture's progress), and these were drawn again each time with nothing changed (the shapes
+// and the beat's burst alone were a third of a playing reel's work).
+const BackShapes = memo(BackShapesView);
+const ParticleField = memo(ParticleFieldView);
+const Guide = memo(GuideView);
 const SCENE_TYPES = new Set(["hook", "bigword", "split", "flow", "list", "icons", "crowd", "stat"]);
 
 /** WebGL is there (checked once per page). */
@@ -196,12 +202,15 @@ export function ReelMedia({
             key={`wipe-${stageKey}`}
             aria-hidden
             // Hidden for reduced motion in CSS, not left out: the JS flag is unknown on the server (see DotGrid).
-            className="pointer-events-none absolute -inset-y-10 z-[3] w-[34%] -skew-x-12 motion-reduce:hidden"
-            style={{ background: "color-mix(in srgb, var(--thread) 16%, transparent)" }}
+            className="pointer-events-none absolute -inset-y-10 left-0 z-[3] w-[34%] motion-reduce:hidden"
+            // The slant is part of the animated transform (a skew class would be overwritten by it).
+            style={{ background: "color-mix(in srgb, var(--thread) 16%, transparent)", skewX: -12 }}
             // Slanted, its ends reach ~100px past its middle: it starts and stops well off screen, or a corner of it
-            // stayed parked in the frame.
-            initial={{ left: "-90%" }}
-            animate={{ left: "150%" }}
+            // stayed parked in the frame. It moves by transform, not `left`: animating `left` re-laid it out every
+            // frame, which counted as a layout shift on every beat (CLS 0.395 on a shared reel). A translate is a
+            // share of the band's own width (34% of the frame), so -264.7% / 441.2% are the old -90% / 150% of the frame.
+            initial={{ x: "-264.7%" }}
+            animate={{ x: "441.2%" }}
             transition={{ duration: 0.5, ease: [0.4, 0, 0.2, 1] }}
           />
         )}
@@ -318,7 +327,7 @@ function ReelVideo({ src, videoRef, muted }: { src: string; videoRef: React.RefO
 const BURST_AT = 0.18;
 
 /** A ring blasting out from the centre, speed lines and a spray of sparks in the reel's colour, once, as a beat lands (flat: no flash of glow). */
-function BeatBurst() {
+const BeatBurst = memo(function BeatBurst() {
   const sparks = Array.from({ length: 12 }, (_, i) => i);
   const lines = Array.from({ length: 16 }, (_, i) => i);
   return (
@@ -366,10 +375,10 @@ function BeatBurst() {
       })}
     </div>
   );
-}
+});
 
 /** A small ring and a few sparks from behind the graphic as a key word is said. */
-function KeyHit() {
+const KeyHit = memo(function KeyHit() {
   return (
     <div className="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden>
       <motion.span
@@ -394,12 +403,12 @@ function KeyHit() {
       })}
     </div>
   );
-}
+});
 
 /** A faint dot grid drifting diagonally, fading out towards the edges. Moved with a transform (the compositor's
  * job), not by animating the background, which repainted the whole frame every frame on phones. A pause freezes the
  * drift where it is (removing the animation snapped the grid back up to 24 px and started it over). */
-function DotGrid({ drifting, still }: { drifting: boolean; /** Never moves (held first frame, reduced motion). */ still: boolean }) {
+const DotGrid = memo(function DotGrid({ drifting, still }: { drifting: boolean; /** Never moves (held first frame, reduced motion). */ still: boolean }) {
   return (
     <div
       className="pointer-events-none absolute inset-0 z-[1] overflow-hidden"
@@ -417,7 +426,7 @@ function DotGrid({ drifting, still }: { drifting: boolean; /** Never moves (held
       />
     </div>
   );
-}
+});
 
 /**
  * A full-width layer whose middle is the graphic's middle: the stage's band of the frame (less the guide's strip

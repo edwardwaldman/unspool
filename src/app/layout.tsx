@@ -6,6 +6,7 @@ import { VisitTracker } from "@/components/analytics/visit-tracker";
 import { CheckoutReturn } from "@/components/billing/checkout-return";
 import { NavLoader } from "@/components/shell/nav-loader";
 import { OwnerViewBox } from "@/components/owner/owner-view-box";
+import { SITE_URL } from "@/components/analytics/site";
 import "./globals.css";
 
 // Font families are referenced by theme.css (--font-display, --font-hook, --font-ui, --font-numeric).
@@ -20,7 +21,8 @@ const numeric = Martian_Mono({ variable: "--font-martian", subsets: ["latin"], w
 const SAME_AS = SOCIALS.map((s) => s.href);
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://unspool.cc"),
+  // The address the site is served from (www: the bare domain redirects), so inherited relative URLs don't point at a redirect.
+  metadataBase: new URL(SITE_URL),
   title: { default: "Unspool - Documents into Short Videos", template: "%s - Unspool" },
   description:
     "Drop in class notes, a textbook chapter, a work PDF or a contract. Unspool turns it into short reels with voiceover, captions, visuals and a quiz, so studying takes minutes instead of hours.",
@@ -72,17 +74,17 @@ export const viewport: Viewport = {
 const SITE_LD = JSON.stringify({
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "Organization", "@id": "https://unspool.cc/#org", name: "Unspool", url: "https://unspool.cc", logo: "https://unspool.cc/android-chrome-512.png", email: "hello@unspool.cc", sameAs: SAME_AS },
-    { "@type": "WebSite", "@id": "https://unspool.cc/#site", name: "Unspool", url: "https://unspool.cc", publisher: { "@id": "https://unspool.cc/#org" }, inLanguage: "en-US" },
+    { "@type": "Organization", "@id": `${SITE_URL}/#org`, name: "Unspool", url: SITE_URL, logo: `${SITE_URL}/android-chrome-512.png`, email: "hello@unspool.cc", sameAs: SAME_AS },
+    { "@type": "WebSite", "@id": `${SITE_URL}/#site`, name: "Unspool", url: SITE_URL, publisher: { "@id": `${SITE_URL}/#org` }, inLanguage: "en-US" },
     {
       "@type": "SoftwareApplication",
       name: "Unspool",
-      url: "https://unspool.cc",
+      url: SITE_URL,
       applicationCategory: "EducationalApplication",
       operatingSystem: "Web",
       description: "Turns documents (PDF, Word, PowerPoint, notes) into short study reels with voiceover, captions, visuals and a quiz.",
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD", description: "Free plan: one document" },
-      publisher: { "@id": "https://unspool.cc/#org" },
+      publisher: { "@id": `${SITE_URL}/#org` },
     },
   ],
 }).replace(/</g, "\\u003c");

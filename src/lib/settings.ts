@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { quizWaitSeconds } from "./quiz-wait";
 import { adminClient } from "./supabase/admin";
 
 /** Site-wide switches from the owner panel (public.app_settings, one row). */
@@ -151,6 +152,16 @@ export type PipelineFlags = {
    */
   quiz_repair?: boolean;
   /**
+   * Not the pipeline: the player. The end-of-reel quiz waits this many seconds (3-30, suggested 7) for a tap once the
+   * question has been read, instead of showing the answer after 1.5 s: the ring stays calm (coral only for its last 2 s)
+   * and a "Show answer" button reveals it at once. Recordings keep their own timing; the reel still moves on by itself
+   * once the answer is shown. A reel whose quiz nobody answers runs up to that many seconds longer. The player reads it
+   * once per page load (GET /api/quiz-wait, cached for a minute), via quizWaitSetting below. 0, unset or not a number =
+   * the 1.5 s countdown, as before. Default off, e.g.
+   *   update app_settings set pipeline_flags = pipeline_flags || '{"quiz_wait_seconds": 7}' where id;
+   */
+  quiz_wait_seconds?: number;
+  /**
    * A free typed topic's quick research (reel 1's notes) asks for shorter notes (200-300 words on the first idea or
    * two), one direct web search (no second search, no filtering the results with code) and no thinking before it
    * searches (it still thinks once the results are in); "no_thinking" turns thinking off altogether. Measured live
@@ -237,6 +248,8 @@ export type PipelineFlags = {
    * Timing rows: call_write notes carry "lf=1". Default off (the caption text changes).
    */
   reel_one_lean_fields?: boolean;
+  /** Reel 1 written with 3 beats (the hook and 2) like the reels after it, instead of 4. Timing notes say b3=1. Default off. */
+  reel_one_three_beats?: boolean;
   /**
    * Reel 2's writer is shown everything reel 1 (already made) says, line by line, and told not to teach it again. With
    * one_shot_reel_one, reel 1's writer picks its own part of the text and the plan only knows that part by a one-line
@@ -338,6 +351,11 @@ export async function pipelineFlags(): Promise<PipelineFlags> {
   return flags;
 }
 
+/** The quiz wait switch (pipeline flag quiz_wait_seconds) in whole seconds: 0 is off. Never throws. */
+export async function quizWaitSetting(): Promise<number> {
+  return quizWaitSeconds((await pipelineFlags()).quiz_wait_seconds);
+}
+
 export async function setOpenAccess(on: boolean) {
   const { error } = await adminClient().from("app_settings").upsert({ id: true, open_access: on, updated_at: new Date().toISOString() }, { onConflict: "id" });
   return !error;
@@ -359,4 +377,20 @@ export async function rememberOwnerNetwork(ipHash: string) {
   const next = [`${ipHash}@${Date.now()}`, ...ownerSeen.filter((n) => n.hash !== ipHash && Date.now() - n.at < OWNER_NETWORK_TTL).map((n) => `${n.hash}@${n.at}`)].slice(0, OWNER_NETWORKS);
   const { error } = await adminClient().from("app_settings").update({ owner_ip_hashes: next, updated_at: new Date().toISOString() }).eq("id", true);
   if (error) console.error("[settings] remember owner network failed", error);
+}
+
+/**
+ * The lifecycle emails switch ("Your reels are waiting", "Pick up where you left off": src/lib/lifecycle.ts), read by
+ * the daily cleanup cron. Off unless public.app_settings.lifecycle_emails is true: a missing column (before its
+ * migration), a missing row or a failed read all mean off, so nothing is ever sent by accident.
+ *   update app_settings set lifecycle_emails = true where id;
+ */
+export async function lifecycleEmailsOn(): Promise<boolean> {
+  try {
+    const { data, error } = await adminClient().from("app_settings").select("lifecycle_emails").eq("id", true).maybeSingle();
+    if (error) return false;
+    return (data as { lifecycle_emails?: unknown } | null)?.lifecycle_emails === true;
+  } catch {
+    return false;
+  }
 }

@@ -1,11 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { PLANS, TRIAL, formatCents } from "@/lib/plans";
 import { track } from "../analytics/track";
+import { AskParent, parentPayOn } from "./ask-parent";
 import { startCheckout, type CheckoutRequest } from "./checkout";
 import { usePlusWeekCents } from "./plus-price";
+import { checkoutAgain } from "./checkout";
 
 /** Set when a checkout opens (startCheckout), cleared on a successful return: tells a back-button return apart. */
 export const CHECKOUT_OUT_KEY = "unspool_checkout_out";
@@ -41,9 +43,13 @@ function readOut(): Out | null {
  */
 export function CheckoutReturn() {
   const [kind, setKind] = useState<string | null>(null);
+  // The cancel link's query (the plan or pack that was picked), so Try again opens that same checkout.
+  const cancelled = useRef(new URLSearchParams());
   const [answered, setAnswered] = useState(false);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
+  // "Ask a parent to pay" (lib/parent-pay.ts): only after a "No card" answer, and only while the owner's switch is on.
+  const [askParent, setAskParent] = useState(false);
   // Plus's price for this visitor (price_week A/B test): left out of the sentence until it's known.
   const plusCents = usePlusWeekCents();
 
@@ -56,8 +62,8 @@ export function CheckoutReturn() {
     let how = "";
     if (q.get("checkout") === "cancelled") {
       k = (q.get("kind") ?? "").replace(/[^a-z]/g, "").slice(0, 20) || "subscription";
-      q.delete("checkout");
-      q.delete("kind");
+      cancelled.current = new URLSearchParams(q);
+      for (const p of ["checkout", "kind", "tier", "billing", "pack"]) q.delete(p);
       window.history.replaceState(window.history.state, "", url);
     } else if (out?.kind === "trial") {
       // Only the trial: a plan switch goes to Stripe's billing portal, whose way back carries no marker of its own.
@@ -89,7 +95,7 @@ export function CheckoutReturn() {
     const m = window.location.pathname.match(/^\/s\/([0-9a-f-]{36})/);
     const reel = Number(new URLSearchParams(window.location.search).get("reel")) || undefined;
     const returnTo = window.location.pathname.startsWith("/studio") ? ("/studio" as const) : undefined;
-    const req: CheckoutRequest = trial ? { kind: "trial", returnTo } : kind === "topup" ? { kind: "topup", returnTo } : { kind: "subscription", tier: "plus", returnTo };
+    const req: CheckoutRequest = checkoutAgain(kind, cancelled.current, returnTo);
     const e = await startCheckout(req, m?.[1], reel);
     if (e) {
       setErr(e);
@@ -99,7 +105,7 @@ export function CheckoutReturn() {
 
   return createPortal(
     <div className="fixed inset-0 z-[85] flex items-end justify-center bg-black/55 sm:items-center sm:px-4" role="dialog" aria-modal aria-label="No charge was made" data-testid="checkout-return">
-      <div className="relative w-full max-w-[400px] rounded-t-[22px] border border-line bg-surface p-6 pb-[max(24px,env(safe-area-inset-bottom))] sm:rounded-[20px]">
+      <div className={`relative w-full max-w-[400px] rounded-t-[22px] border border-line bg-surface p-6 pb-[max(24px,env(safe-area-inset-bottom))] sm:rounded-[20px]${askParent ? " max-h-[100dvh] overflow-y-auto" : ""}`}>
         <h2 className="font-display text-[24px] leading-[1.1]">No charge was made</h2>
         <p className="mt-2 text-[14.5px] leading-snug text-muted">
           {trial
@@ -118,6 +124,13 @@ export function CheckoutReturn() {
                   onClick={() => {
                     track("checkout_reason", id);
                     setAnswered(true);
+                    if (id === "nocard" && kind !== "topup") {
+                      void parentPayOn().then((on) => {
+                        if (!on) return;
+                        track("parent_pay_offered", kind);
+                        setAskParent(true);
+                      });
+                    }
                   }}
                   className="min-h-[44px] rounded-full border border-line px-2 text-[13.5px] font-medium text-ink hover:border-thread"
                   data-testid={`reason-${id}`}
@@ -130,6 +143,7 @@ export function CheckoutReturn() {
         ) : (
           <p className="mt-5 text-[13px] text-thread" data-testid="reason-thanks">Thanks, that helps.</p>
         )}
+        {answered && askParent && <AskParent kind={trial ? "trial" : "subscription"} />}
 
         <button type="button" onClick={retry} disabled={busy} className="mt-5 min-h-[50px] w-full rounded-full bg-thread px-4 text-[15.5px] font-semibold text-paper hover:opacity-90 disabled:opacity-60" data-testid="checkout-retry">
           {busy ? "Loading..." : trial ? "Try Ultra free" : "Try again"}

@@ -5,25 +5,16 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { MAX_REELS } from "@/lib/config";
 import { SAMPLE_SPOOL } from "@/lib/sample";
-import type { SpoolDTO, ViewerDTO } from "@/lib/spool-types";
+import type { ViewerDTO } from "@/lib/spool-types";
 import { Feed, PREVIEW_SECONDS, type FeedItem, type PlayGateState } from "../reel/feed";
 import { track } from "../analytics/track";
 import { openAuth } from "../auth/auth-store";
 import { toast } from "../ui/toast";
 import { useLayout } from "../ui/use-media";
 import { endLaunch, resumeUpload, retryUpload, useUpload, type UploadState } from "../upload/upload-store";
+import { itemsFor, retryRefusal } from "./feed-items";
 import { useSpool } from "./use-spool";
 import { Workbench } from "./workbench";
-
-/**
- * One feed slot per reel, keyed by its place (reel 1, reel 2...). The loading slot before the plan exists is reel 1's
- * slot too: keyed differently, the loading screen (and the game someone was playing on it) was thrown away and rebuilt
- * the moment the plan arrived, and the reels after it appeared in the same instant, so a swipe landed on locked reel 2.
- */
-function itemsFor(spool: SpoolDTO | null): FeedItem[] {
-  if (!spool || spool.reels.length === 0) return [{ key: "reel-1", spool, reel: null }];
-  return spool.reels.map((r) => ({ key: `reel-${r.index}`, spool, reel: r }));
-}
 
 type ViewProps = {
   items: FeedItem[];
@@ -50,7 +41,7 @@ const DEMO_FREE = 3;
 export function DemoFeed() {
   const params = useSearchParams();
   // Three free sample reels, then the rest are locked: scrolling on hits the sign-up / upload gate.
-  const items = useMemo(() => itemsFor({ ...SAMPLE_SPOOL, reels: SAMPLE_SPOOL.reels.map((r) => (r.index > DEMO_FREE ? { ...r, locked: true } : r)) }), []);
+  const items = useMemo(() => itemsFor({ ...SAMPLE_SPOOL, reels: SAMPLE_SPOOL.reels.map((r) => (r.index > DEMO_FREE ? { ...r, locked: true } : r)) }, "demo"), []);
   const initial = Math.max(1, Math.min(SAMPLE_SPOOL.reels.length, Number(params.get("reel") ?? 1))) - 1;
   return <SpoolView items={items} viewer={null} docHref="/s/demo" initialIndex={initial} />;
 }
@@ -106,7 +97,7 @@ export function SpoolFeed({ id }: { id: string }) {
       .catch(() => reload());
   }, [sessionId, id, initialReel, reload, router]);
 
-  const items = useMemo(() => itemsFor(spool), [spool]);
+  const items = useMemo(() => itemsFor(spool, id), [spool, id]);
   const gate = usePlayPreview(id, viewer, reload);
 
   if (error?.status === 404) {
@@ -130,6 +121,20 @@ export function SpoolFeed({ id }: { id: string }) {
       </div>
     );
   }
+  // Failed a few times in a row with nothing on screen yet (a 500, a timeout, no connection): say so, with Retry,
+  // instead of the loading screen spinning for good. It keeps trying behind this, backing off to once a minute.
+  if (!spool && error?.stalled) {
+    return (
+      <div className="flex h-full flex-col justify-center bg-paper px-8" data-testid="spool-error">
+        <div className="label">Not loading</div>
+        <h1 className="mt-3 font-display text-[34px] leading-[1.05]">Couldn&apos;t load this spool.</h1>
+        <p className="mt-2 text-[15px] text-muted">{error.status === 0 ? error.message : "Something went wrong on our side. We'll keep trying."}</p>
+        <button type="button" onClick={reload} className="btn-primary mt-6 self-start px-5 py-2.5 text-[14px]" data-testid="spool-retry">
+          Retry
+        </button>
+      </div>
+    );
+  }
 
   return (
     <SpoolView
@@ -148,7 +153,11 @@ export function SpoolFeed({ id }: { id: string }) {
         // The file never got there: send it again (we still have it), rather than asking the server to retry a
         // document it has no file for.
         if (upload?.phase === "error" && (retryUpload(id) || (await resumeUpload(id)))) return;
-        await fetch(`/api/documents/${id}/retry`, { method: "POST" });
+        // The route can say no (409: this file can't be made into reels; 429: a stopped reel still finishing its step,
+        // a reel out of tries, too many retries today): say why. It used to reload onto the same card with no word,
+        // however often it was tapped. The reload then brings the card up to date (no Try again where it can't help).
+        const res = await fetch(`/api/documents/${id}/retry`, { method: "POST" }).catch(() => null);
+        if (!res?.ok) toast(await retryRefusal(res), 5000);
         reload();
       }}
       onDeleted={() => router.push("/studio")}

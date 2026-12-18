@@ -1,9 +1,11 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { SAMPLE_SPOOL } from "@/lib/sample";
 import { sentenceCase } from "../reel/text";
+import { stripMarkup } from "@/lib/markup";
 import { PaywallSheet } from "../reel/paywall-sheet";
 import { openAuth } from "../auth/auth-store";
 import { Sheet } from "../ui/sheet";
@@ -21,14 +23,16 @@ const REELS = [
     transcript: [[0.3, "A chef never eats the whole pot."], [2.4, "So how does she know the soup is salty?"], [4.3, "One spoonful."], [5.5, "That spoonful is your sample. The pot is the population."], [8.9, "In stats, the population is everyone you care about."], [12.0, "The sample is the few you actually measure."], [14.4, "Stir the pot first, and one spoon tells you everything."]] as [number, string][],
     quiz: { q: "A school surveys 50 of its 2,000 students. What are the 50?", options: ["The population", "The sample", "A parameter"], answer: 1 },
     summary: ["The population is everyone you want to know about: the whole pot.", "A sample is the part you actually measure: one spoonful.", "If the pot is stirred (a random sample), one spoonful tells you about the whole pot."] },
-  { src: "/demo/reel-2.mp4", poster: "/demo/reel-2.jpg", title: "Parameter vs statistic", caption: "P with P. S with S. Never lose these points again #apstats",
+  { src: "/demo/reel-2.mp4", poster: "/demo/reel-2.jpg", title: "Parameter vs statistic", caption: "P with P. S with S. The trick that keeps them apart #apstats",
     transcript: [[0.3, "Mix these two words up, and you lose points."], [3.0, "A parameter describes the whole population."], [5.7, "Like the true average sleep of every teen in the country."], [8.7, "You almost never get to know it."], [10.5, "A statistic comes from your sample."], [12.6, "So here's the trick. Parameter, population. Statistic, sample."], [16.7, "P with P. S with S."]] as [number, string][],
     quiz: { q: "Your survey of 200 teens finds they average 6.9 hours of sleep. Is 6.9 a parameter or a statistic?", options: ["Parameter", "Statistic"], answer: 1 },
     summary: ["A parameter describes a whole population, like the true average sleep of every teen. You almost never know it.", "A statistic is calculated from your sample, like the 6.9 hours your survey found.", "Memory trick: Parameter goes with Population, Statistic goes with Sample."] },
-  { src: "/demo/reel-3.mp4", poster: "/demo/reel-3.jpg", title: "4 sampling methods", caption: "The one the test always asks 🎯 #apstats #finals",
+  { src: "/demo/reel-3.mp4", poster: "/demo/reel-3.jpg", title: "4 sampling methods", caption: "Stratified or cluster? Don't mix them up 🎯 #apstats #finals",
     transcript: [[0.3, "Four ways to pick a sample, and the test will make you name one."], [3.9, "Simple random. Everyone has the same chance, like names in a hat."], [8.2, "Stratified. Split into groups, then sample from every group."], [11.8, "Cluster. Split into groups, then take a few whole groups."], [15.2, "Systematic. Pick a random start, then every tenth person."], [18.8, "Mix up stratified and cluster, and that's the trap."]] as [number, string][],
     quiz: { q: "A school picks 3 whole homerooms and surveys everyone in them. Which method is that?", options: ["Stratified", "Cluster", "Systematic", "Simple random"], answer: 1 },
-    summary: ["Simple random: everyone has the same chance, like names in a hat.", "Stratified: split into groups, then sample some from every group.", "Cluster: split into groups, then take a few whole groups.", "Systematic: random start, then every k-th person.", "The trap: stratified takes some from every group; cluster takes all of a few groups."] },
+    // Simple random means every group of that size has the same chance; everyone having the same chance is not enough
+    // (sources in lib/sample.ts, checked 18 Dec 2026). The transcript keeps the video's own words until it is re-rendered.
+    summary: ["Simple random: every group of that size has the same chance, like names in a hat.", "Stratified: split into groups, then sample some from every group.", "Cluster: split into groups, then take a few whole groups.", "Systematic: random start, then every k-th person.", "The trap: stratified takes some from every group; cluster takes all of a few groups."] },
 ];
 const GATE = REELS.length;
 
@@ -40,7 +44,6 @@ export function DemoVideos() {
   const [paused, setPaused] = useState(false);
   const [liked, setLiked] = useState<Set<number>>(new Set());
   const [saved, setSaved] = useState<Set<number>>(new Set());
-  const [following, setFollowing] = useState(false);
   const [progress, setProgress] = useState(0);
   // The reel that just finished: its quiz covers the video until they answer and move on (or watch again).
   const [ended, setEnded] = useState<number | null>(null);
@@ -126,6 +129,11 @@ export function DemoVideos() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      // Not while typing (each "m" typed in "Want it different?" turned the sound on or off), with a sheet open over
+      // the reel, or with a modifier key held (the browser's own shortcuts).
+      const t = e.target;
+      if (sheet !== null || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (t instanceof HTMLInputElement || t instanceof HTMLTextAreaElement || (t instanceof HTMLElement && t.isContentEditable)) return;
       if (e.key === "ArrowDown" || e.key === "j") go(index + 1);
       else if (e.key === "ArrowUp" || e.key === "k") go(index - 1);
       else if (e.key === "m" || e.key === "M") setMuted((m) => !m);
@@ -179,7 +187,7 @@ export function DemoVideos() {
                 <button
                   type="button"
                   onClick={() => setMuted(false)}
-                  className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 bg-thread px-4 py-2.5 text-[14px] ipad:gap-3 ipad:px-6 ipad:py-4 ipad:text-[22px] font-semibold text-[#08110e]"
+                  className="absolute left-1/2 top-1/2 flex min-h-[44px] -translate-x-1/2 -translate-y-1/2 items-center gap-2 bg-thread px-4 py-2.5 text-[14px] ipad:gap-3 ipad:px-6 ipad:py-4 ipad:text-[22px] font-semibold text-[#08110e]"
                 >
                   <VolumeIcon size={17} muted strokeWidth={2} /> Tap for sound
                 </button>
@@ -203,8 +211,9 @@ export function DemoVideos() {
                   </motion.div>
                 )}
               </AnimatePresence>
-              {/* Instagram Reels chrome */}
-              <div className="absolute bottom-24 right-2 z-10 flex origin-bottom-right flex-col items-center gap-5 text-white ipad:bottom-36 ipad:right-5 ipad:scale-[1.6] [text-shadow:0_1px_2px_rgba(0,0,0,.6)]">
+              {/* Instagram Reels chrome. Each button is a 44px square around its icon, so each is easier to hit. The icons keep
+                  their column, 22px in from the edge, and sit evenly 48px apart (up to 9px higher than before). */}
+              <div className="absolute bottom-24 right-0 z-10 flex origin-bottom-right flex-col items-center gap-1 text-white ipad:bottom-36 ipad:right-[7px] ipad:scale-[1.6] [text-shadow:0_1px_2px_rgba(0,0,0,.6)]">
                 <RailButton label={liked.has(i) ? "Saved for later" : "Save for later"} onClick={() => { if (!liked.has(i)) toast("Saved for later"); setLiked((l) => toggle(l, i)); }}>
                   <Heart size={28} strokeWidth={1.8} fill={liked.has(i) ? "#ff3040" : "none"} color={liked.has(i) ? "#ff3040" : "currentColor"} />
                 </RailButton>
@@ -220,27 +229,29 @@ export function DemoVideos() {
                 <RailButton label="More" onClick={() => setSheet("more")}>
                   <MoreHorizontal size={24} strokeWidth={1.8} />
                 </RailButton>
-                <span className="h-7 w-7 rounded-full border-2 border-white bg-thread" aria-hidden />
+                <span className="mt-2 h-7 w-7 rounded-full border-2 border-white bg-thread" aria-hidden />
               </div>
               <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent px-3.5 pb-4 pt-20 pr-16 text-white ipad:[zoom:1.6] [text-shadow:0_1px_2px_rgba(0,0,0,.5)]">
                 <div className="flex items-center gap-2.5">
                   {/* eslint-disable-next-line @next/next/no-img-element -- the small static app icon, as on every reel */}
                   <img src="/apple-touch-icon-180.png" alt="" width={32} height={32} className="h-8 w-8 shrink-0 rounded-full ring-2 ring-white/90" />
                   <span className="text-[14px] font-semibold">unspool.cc</span>
-                  <button
-                    type="button"
-                    onClick={() => setFollowing((f) => !f)}
-                    className="pointer-events-auto rounded-[8px] border border-white/80 px-3 py-[3px] text-[13px] font-semibold"
-                  >
-                    {following ? "Following" : "Follow"}
-                  </button>
+                  {/* Where "Follow" was (it only changed its own label): the way to make reels like these from your own
+                      notes. The home page opens the file picker straight away (/?upload=1), as from a shared reel. The
+                      link is 44px tall around the smaller chip, so it's easy to hit without pushing the caption down. */}
+                  <Link href="/?upload=1" className="pointer-events-auto -my-2 inline-flex min-h-[44px] items-center" data-testid="demo-make-own">
+                    <span className="rounded-[8px] bg-thread px-3 py-[4px] text-[13px] font-semibold text-[#08110e]">Make your own</span>
+                  </Link>
                 </div>
                 <p className="mt-2 line-clamp-2 text-[14px] leading-snug">{r.caption}</p>
                 <div className="mt-2 flex items-center gap-1.5 text-[12.5px] text-white/90">
                   <Music2 size={13} strokeWidth={2} /> <span className="truncate">unspool, original audio</span>
                 </div>
-                <button type="button" onClick={() => setMuted((m) => !m)} aria-label={muted ? "Unmute" : "Mute"} className="pointer-events-auto absolute bottom-4 right-3 rounded-full bg-black/40 p-2">
-                  <VolumeIcon size={18} muted={muted} />
+                {/* A 44px button around the same 34px circle, centred where the circle was. */}
+                <button type="button" onClick={() => setMuted((m) => !m)} aria-label={muted ? "Unmute" : "Mute"} className="pointer-events-auto absolute bottom-[11px] right-[7px] flex h-11 w-11 items-center justify-center">
+                  <span className="flex rounded-full bg-black/40 p-2">
+                    <VolumeIcon size={18} muted={muted} />
+                  </span>
                 </button>
               </div>
               <div className="absolute inset-x-0 bottom-0 h-[2px] bg-white/25">
@@ -294,7 +305,7 @@ export function DemoVideos() {
 
 function RailButton({ label, count, onClick, children }: { label: string; count?: string; onClick?: () => void; children: React.ReactNode }) {
   return (
-    <button type="button" aria-label={label} onClick={onClick} className="flex flex-col items-center gap-1 transition-transform active:scale-90">
+    <button type="button" aria-label={label} onClick={onClick} className="flex min-h-11 min-w-11 flex-col items-center justify-center gap-1 transition-transform active:scale-90">
       {children}
       {count && <span className="text-[12.5px] font-semibold">{count}</span>}
     </button>
@@ -344,10 +355,25 @@ function SummarySheet({ reel }: { reel: DemoReel }) {
 function ShareDemo({ reel, index, onDone }: { reel: DemoReel; index: number; onDone: () => void }) {
   const url = typeof window === "undefined" ? "https://unspool.cc/s/demo" : `${window.location.origin}/s/demo?reel=${index + 1}`;
   const text = `${reel.title}: made with Unspool. Turn any document into reels like this at unspool.cc`;
+  // Phones share the video file itself, fetched as the sheet opens: fetched after the tap, the 3.5 MB download outlasted
+  // the few seconds a tap allows on a slow connection, and the share was refused. Until it's here, Share sends the link.
+  const [file, setFile] = useState<File | null>(null);
+  useEffect(() => {
+    if (typeof navigator.canShare !== "function" || !window.matchMedia?.("(pointer: coarse)").matches) return;
+    let live = true;
+    fetch(reel.src)
+      .then((r) => (r.ok ? r.blob() : Promise.reject(new Error("no video"))))
+      .then((b) => live && setFile(new File([b], `unspool-${index + 1}.mp4`, { type: "video/mp4" })))
+      .catch(() => undefined);
+    return () => {
+      live = false;
+    };
+  }, [reel.src, index]);
+  // Shown when copying is refused (some in-app browsers, permissions): the link to copy by hand.
+  const [manual, setManual] = useState(false);
   const native = async () => {
     try {
-      const file = await fetch(reel.src).then((r) => r.blob()).then((b) => new File([b], `unspool-${index + 1}.mp4`, { type: "video/mp4" }));
-      if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], text, url });
+      if (file && navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], text, url });
       else if (navigator.share) await navigator.share({ title: reel.title, text, url });
       else throw new Error("no share");
       onDone();
@@ -356,7 +382,14 @@ function ShareDemo({ reel, index, onDone }: { reel: DemoReel; index: number; onD
     }
   };
   const copy = async () => {
-    await navigator.clipboard.writeText(`${text} ${url}`).catch(() => {});
+    // "Link copied" only when it was: a refused write used to say so all the same, and there was nothing to paste.
+    try {
+      await navigator.clipboard.writeText(`${text} ${url}`);
+    } catch {
+      setManual(true);
+      toast("Couldn't copy. Select the link and copy it.");
+      return;
+    }
     toast("Link copied");
     onDone();
   };
@@ -376,6 +409,7 @@ function ShareDemo({ reel, index, onDone }: { reel: DemoReel; index: number; onD
           <Download size={22} strokeWidth={1.6} /> Save video
         </a>
       </div>
+      {manual && <input readOnly value={url} aria-label="Share link" onFocus={(e) => e.currentTarget.select()} className="field mt-3 w-full px-3 py-2.5 font-mono text-[12.5px]" data-testid="demo-share-url" />}
       <p className="mt-4 text-center font-mono text-[11.5px] text-muted">made with unspool at unspool.cc</p>
     </div>
   );
@@ -398,7 +432,7 @@ function MoreDemo({ speed, onSpeed, onQuiz, onRead, onNext }: { speed: number; o
             key={s}
             type="button"
             onClick={() => onSpeed(s)}
-            className={`-ml-px border px-2.5 py-1 font-mono text-[12px] ${speed === s ? "border-ink bg-ink text-paper" : "border-line text-muted"}`}
+            className={`-ml-px min-h-[44px] min-w-[44px] border px-2.5 font-mono text-[13px] ${speed === s ? "border-ink bg-ink text-paper" : "border-line text-muted"}`}
           >
             {s}x
           </button>
@@ -464,10 +498,11 @@ function QuizDemo({ reel }: { reel: DemoReel }) {
       </div>
       {pick !== null && (
         <motion.p initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className={`mt-4 text-[15px] font-semibold ${right ? "text-sage" : "text-coral"}`}>
-          {right ? "Correct. That's one you won't lose on the test." : `Not quite: it's ${reel.quiz.options[reel.quiz.answer].toLowerCase()}.`}
+          {/* Says what the answer is, either way: no promise about a test nothing here has seen. */}
+          {right ? `Correct: it's ${reel.quiz.options[reel.quiz.answer].toLowerCase()}.` : `Not quite: it's ${reel.quiz.options[reel.quiz.answer].toLowerCase()}.`}
         </motion.p>
       )}
-      <p className="mt-4 text-[12.5px] text-muted">Every reel Unspool makes from your notes comes with a question like this.</p>
+      <p className="mt-4 text-[14px] leading-snug text-muted">Every reel Unspool makes from your notes comes with a question like this.</p>
     </div>
   );
 }
@@ -525,7 +560,7 @@ function DemoLeft({ index, onPick }: { index: number; onPick: (i: number) => voi
                   <span className="text-[11.5px] text-muted">Locked</span>
                 </span>
                 <span className="mt-0.5 block truncate text-[13.5px] font-semibold text-ink/70">{sentenceCase(r.title)}</span>
-                <span className="mt-0.5 line-clamp-2 text-[12px] leading-snug text-muted">{r.hook.replace(/[*~#]/g, "")}</span>
+                <span className="mt-0.5 line-clamp-2 text-[12px] leading-snug text-muted">{stripMarkup(r.hook)}</span>
               </span>
             </button>
           </li>

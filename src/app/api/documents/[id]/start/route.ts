@@ -3,9 +3,10 @@ import { loadDocument } from "@/lib/access";
 import { MAX_FILE_BYTES, supabaseConfigured } from "@/lib/config";
 import { error, json, notConfigured } from "@/lib/http";
 import { dispatch } from "@/lib/jobs";
+import { limitPaidWork } from "@/lib/rate-guard";
 import { pipelineFlags } from "@/lib/settings";
 import { adminClient } from "@/lib/supabase/admin";
-import { getViewer } from "@/lib/viewer";
+import { clientIpHash, getViewer } from "@/lib/viewer";
 
 export const dynamic = "force-dynamic";
 // Pipeline flag inline_process_start: the document is processed after this response, with the job route's time.
@@ -35,8 +36,11 @@ export async function POST(_req: Request, ctx: RouteContext<"/api/documents/[id]
   const listing = /^[0-9a-f-]{36}$/i.test(id) ? db.storage.from("documents").list(id).catch(() => ({ data: null })) : null;
   const flagsRead = pipelineFlags();
   const viewer = await getViewer();
-  const doc = await loadDocument(id, viewer);
+  // Checked alongside the document's read (no extra wait on reel 1's path). Only the first start of an upload does any
+  // work; a check that can't be made lets it through (the upload itself was limited when it was made).
+  const [doc, limit] = await Promise.all([loadDocument(id, viewer), limitPaidWork("start", viewer, await clientIpHash(), { failOpen: true })]);
   if (!doc) return error(404, "Not found");
+  if (!limit.ok) return error(limit.status, limit.message, { code: "slow_down" });
   if (doc.status !== "uploading") return json({ ok: true });
 
   const folder = (await listing) ?? { data: null };

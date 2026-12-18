@@ -60,6 +60,8 @@ export type ReelRow = {
   video_meta: VideoTimeline | null;
   status: ReelStatus;
   error: string | null;
+  /** The raw error, server-only. A transient failure's count leads it ("transient 3: ...", see pipeline.ts TRANSIENT_FREE). */
+  error_detail?: string | null;
   attempts: number;
   /** The owner's pending change request while an edited reel regenerates (null otherwise). */
   edit_request?: string | null;

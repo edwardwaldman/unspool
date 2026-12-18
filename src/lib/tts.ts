@@ -477,14 +477,33 @@ export let lastTtsError = "";
 const retryable = (err: Error) => /\((429|5\d\d)\)|timeout|timed out|aborted|fetch failed|ECONNRESET|ETIMEDOUT|EAI_AGAIN|socket hang up/i.test(`${err.name ?? ""} ${err.message ?? ""}`);
 /** A key that's refused or an account out of credits: every further call to that provider fails the same way. */
 const accountProblem = (err: Error) => /\((401|402|403)\)|quota|credit|insufficient|billing/i.test(err.message ?? "");
+/**
+ * Busy (429): ElevenLabs' limit on requests running at once is the account's, shared by every reel being voiced. The
+ * top production error (Dec 10-13: "concurrent_limit_exceeded", 58 times on /api/jobs/reel) came from one retry after
+ * a fixed 1.5 s: reels that hit the limit together came back together and hit it again, then fell to line by line
+ * (more requests at once). A busy answer now gets up to three more tries, each after a longer, random pause.
+ */
+const busy = (err: Error) => /\(429\)/.test(err.message ?? "");
+const BUSY_TRIES = 3;
+/** The pause before retry `n` (0-based): about 1.5 s, 3 s, 6 s, each between 0.6x and 1.4x so callers spread out. */
+export const retryPause = (n: number, random: () => number = Math.random) => Math.round(1500 * 2 ** n * (0.6 + random() * 0.8));
+
+/** `speak`, tried again after a pause when it fails in a way worth retrying (busy: up to BUSY_TRIES more times). */
+export async function withRetries<T>(speak: () => Promise<T>, wait: (ms: number) => Promise<unknown> = (ms) => new Promise((r) => setTimeout(r, ms))): Promise<T> {
+  for (let n = 0; ; n++) {
+    try {
+      return await speak();
+    } catch (err) {
+      const e = err as Error;
+      if (n >= (busy(e) ? BUSY_TRIES : retryable(e) ? 1 : 0)) throw e;
+      await wait(retryPause(n));
+    }
+  }
+}
 
 async function once<T>(p: Provider, speak: () => Promise<T>): Promise<T | null> {
   try {
-    return await speak().catch(async (err: Error) => {
-      if (!retryable(err)) throw err;
-      await new Promise((r) => setTimeout(r, 1500));
-      return speak();
-    });
+    return await withRetries(speak);
   } catch (err) {
     lastTtsError = `${p}: ${(err as Error).message?.slice(0, 300) ?? ""}`;
     console.error(`[tts] ${p} failed`, (err as Error).message?.slice(0, 300));
@@ -557,13 +576,20 @@ export async function synthesizeReel(
      * read each other's. Ignored by the other voices.
      */
     around?: { before?: string[]; after?: string[] };
+    /**
+     * When the job has to be saving (ms since the epoch): no line request starts after it, and the lines voiced so far
+     * are returned. The reel is then saved short of the rest, which voice repair adds later, instead of the fallbacks
+     * running on into the job's time limit and losing the whole reel.
+     */
+    deadline?: number;
   } = {},
 ): Promise<(TtsResult | null)[]> {
   const out: (TtsResult | null)[] = lines.map(() => null);
   const provider = ttsProvider();
   if (provider === "none" || !lines.length) return out;
   const missing = () => out.map((r, i) => (r ? -1 : i)).filter((i) => i >= 0);
-  const { split, stream, onLine, around, ...voice } = opts;
+  const { split, stream, onLine, around, deadline, ...voice } = opts;
+  const late = () => deadline !== undefined && Date.now() >= deadline;
   // As the halves of a split take read each other: the same joined text.
   const before = around?.before?.length ? joinLines(around.before).text : undefined;
   const after = around?.after?.length ? joinLines(around.after).text : undefined;
@@ -583,19 +609,25 @@ export async function synthesizeReel(
     }
   };
 
-  const elevenLines = async () => {
-    await mapLimit(missing(), 3, async (i) => {
+  /** The ElevenLabs take was refused as busy (429): its lines are then voiced one at a time (see below). */
+  let tooBusy = false;
+  /** `width` lines at a time. */
+  const elevenLines = async (width = 3) => {
+    await mapLimit(missing(), width, async (i) => {
+      if (late()) return;
       put(i, await once("elevenlabs", () => elevenlabsSpeech(lines[i], { ...voice, previous: lines[i - 1] ?? around?.before?.at(-1), next: lines[i + 1] ?? around?.after?.[0] })));
     });
   };
   const openaiLines = async () => {
     // A reel is about 9 to 12 lines: all of them at once, not in two rounds.
     await mapLimit(missing(), 12, async (i) => {
+      if (late()) return;
       put(i, await once("openai", () => openaiSpeech(lines[i])));
     });
   };
   const inworldLines = async () => {
     await mapLimit(missing(), 4, async (i) => {
+      if (late()) return;
       put(i, await once("inworld", () => inworldSpeech(lines[i], { language: voice.language, previous: lines[i - 1], log: voice.log })));
     });
   };
@@ -609,12 +641,7 @@ export async function synthesizeReel(
 
   if (provider === "elevenlabs") {
     let skipEleven = false;
-    const plainTake = (part: string[], o: ElevenOpts) =>
-      elevenlabsTake(part, o).catch(async (err: Error) => {
-        if (!retryable(err)) throw err;
-        await new Promise((r) => setTimeout(r, 1500));
-        return elevenlabsTake(part, o);
-      });
+    const plainTake = (part: string[], o: ElevenOpts) => withRetries(() => elevenlabsTake(part, o));
     /** `part` (the lines from `base` on) in one take: streamed when asked, each line kept as it lands. */
     const takeOf = async (part: string[], o: ElevenOpts, base: number): Promise<TtsResult[]> => {
       if (!stream) return plainTake(part, o);
@@ -649,8 +676,12 @@ export async function synthesizeReel(
       lastTtsError = `elevenlabs: ${(err as Error).message?.slice(0, 300) ?? ""}`;
       console.error(`[tts] elevenlabs ${at ? "split take" : "one-take"} failed, voicing line by line`, (err as Error).message?.slice(0, 300));
       skipEleven = accountProblem(err as Error);
+      // Busy (429: too many requests at once on the account, shared by every reel being voiced): the missing lines one
+      // at a time. Three at a time per reel added to the load that was just refused (concurrent_limit_exceeded was
+      // the top production error, Dec 10-13), and every other reel's fallback did the same.
+      tooBusy = /\(429\)/.test((err as Error).message ?? "");
     }
-    if (missing().length && !skipEleven) await elevenLines();
+    if (missing().length && !skipEleven) await elevenLines(tooBusy ? 1 : 3);
     await fallBack("elevenlabs");
     return out;
   }

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLooksLikeOwner } from "@/lib/owner-client";
 import { Wordmark } from "../ui/icons";
 import { FreeBanner } from "./free-banner";
@@ -67,6 +67,32 @@ export function AppShell({
   const user = useSessionUser();
   const isOwner = useLooksLikeOwner(user ? user.email : null);
   const [dragging, setDragging] = useState(false);
+  // The "Drop to unspool it." cover goes when the drag ends anywhere (dropped elsewhere, Esc, out of the window): it only
+  // went on a drop here or a dragleave on the shell itself, which its children almost cover, so a drag taken back out of
+  // the window or cancelled left the page covered until a reload. A drag over the page repeats dragover every few
+  // hundred milliseconds, so a quiet second means it's over (the browser doesn't always say so when Esc cancels it).
+  const dragQuiet = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => {
+    if (!dragging) return;
+    const stop = () => setDragging(false);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && stop();
+    const onOver = () => {
+      clearTimeout(dragQuiet.current);
+      dragQuiet.current = setTimeout(stop, 1500);
+    };
+    onOver();
+    window.addEventListener("dragend", stop);
+    window.addEventListener("drop", stop);
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("dragover", onOver);
+    return () => {
+      clearTimeout(dragQuiet.current);
+      window.removeEventListener("dragend", stop);
+      window.removeEventListener("drop", stop);
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("dragover", onOver);
+    };
+  }, [dragging]);
   // The top bar stays out of the way until the visitor scrolls (or tries to).
   const [barShown, setBarShownState] = useState(false);
   // Scroll and wheel events fire many times a frame: only touch React state when the answer changes.
@@ -76,6 +102,10 @@ export function AppShell({
     barShownRef.current = v;
     setBarShownState(v);
   };
+  // True while the bar is in only because keyboard focus landed on it (not because of a scroll).
+  const shownByFocus = useRef(false);
+  // The content's scroller, to tell whether the page is still at the top.
+  const mainRef = useRef<HTMLElement>(null);
 
   return (
     <div
@@ -87,7 +117,10 @@ export function AppShell({
         }
       }}
       onDragLeave={(e) => {
-        if (e.currentTarget === e.target) setDragging(false);
+        // Off the page (nothing under the pointer: out of the window) or onto something outside the shell. Moving from
+        // one of its children to another fires dragleave too, with that child as relatedTarget: that's still over it.
+        const to = e.relatedTarget;
+        if (!(to instanceof Node) || !e.currentTarget.contains(to)) setDragging(false);
       }}
       onDrop={(e) => {
         e.preventDefault();
@@ -117,6 +150,18 @@ export function AppShell({
         className={`fixed inset-x-0 top-0 z-40 h-16 ipad:h-20 items-center gap-8 border-b border-line bg-paper px-5 transition-transform duration-300 lg:px-10 ${
           feed || workbench ? `hidden lg:flex ${workbench ? "ipad:lg:hidden" : ""}` : "flex"
         } ${barShown || workbench ? "translate-y-0" : "-translate-y-full"}`}
+        // Tabbing onto its links brings the bar in: they were focusable while it sat off screen, so keyboard focus
+        // went somewhere nobody could see (WCAG 2.4.7 / 2.4.11). Tabbing on past it, still at the top of the page, sends
+        // it away again: left in, it covered the next stop, the landing's own logo link under it.
+        onFocusCapture={() => {
+          if (!barShownRef.current) shownByFocus.current = true;
+          setBarShown(true);
+        }}
+        onBlurCapture={(e) => {
+          if (!shownByFocus.current || e.currentTarget.contains(e.relatedTarget)) return;
+          shownByFocus.current = false;
+          if ((mainRef.current?.scrollTop ?? 0) <= 12) setBarShown(false);
+        }}
       >
         <Link href="/" className="inline-block origin-left ipad:scale-[1.35]">
           <Wordmark size={24} />
@@ -145,10 +190,11 @@ export function AppShell({
             </>
           ) : user === false ? (
             <>
-              <button type="button" onClick={() => openAuth("login")} className="px-3 py-2 text-[14px] ipad:text-[17px] text-muted hover:text-ink">
+              {/* 44px tall: the bar's main actions (they were 37 and 39px) */}
+              <button type="button" onClick={() => openAuth("login")} className="min-h-[44px] px-3 py-2 text-[14px] ipad:text-[17px] text-muted hover:text-ink">
                 Log in
               </button>
-              <button type="button" onClick={() => openAuth("signup")} className="btn-primary px-4 py-2 text-[14px] ipad:text-[17px]">
+              <button type="button" onClick={() => openAuth("signup")} className="btn-primary min-h-[44px] px-4 py-2 text-[14px] ipad:text-[17px]">
                 Sign up
               </button>
             </>
@@ -159,6 +205,7 @@ export function AppShell({
 
       {/* Content */}
       <main
+        ref={mainRef}
         className={`relative flex min-h-0 min-w-0 flex-1 ${workbench ? "" : feed ? "items-center justify-center lg:py-5" : "overflow-y-auto"}`}
         onScroll={(e) => setBarShown(e.currentTarget.scrollTop > 12)}
         onWheel={(e) => {

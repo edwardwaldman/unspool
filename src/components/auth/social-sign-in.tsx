@@ -19,20 +19,23 @@ export async function startSocialSignIn(provider: SocialProvider, redirectTo: st
 }
 
 let appleCheck: Promise<boolean> | null = null;
+/** The answer once it's in, so a sheet opened later in the same page load starts with it (no gap, no jump). */
+let appleKnown: boolean | null = null;
 
 /**
  * Whether Sign in with Apple is switched on in Supabase (Authentication > Sign In / Providers > Apple), asked once per
- * page load. The Apple button stays hidden until it is, so nobody taps a button that can't work, and it appears on
- * its own the moment the provider is turned on, with no deploy.
+ * page load: null while still asking. The Apple button stays hidden until it is on, so nobody taps a button that
+ * can't work, and it appears on its own the moment the provider is turned on, with no deploy.
  */
-export function useAppleSignIn() {
-  const [on, setOn] = useState(false);
+function useAppleState(): boolean | null {
+  const [on, setOn] = useState<boolean | null>(appleKnown);
   useEffect(() => {
     let live = true;
     appleCheck ??= fetch(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/auth/v1/settings`, { headers: { apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "" } })
       .then((r) => (r.ok ? r.json() : null))
       .then((s: { external?: { apple?: boolean } } | null) => Boolean(s?.external?.apple))
-      .catch(() => false);
+      .catch(() => false)
+      .then((v) => (appleKnown = v));
     void appleCheck.then((v) => live && setOn(v));
     return () => {
       live = false;
@@ -41,11 +44,20 @@ export function useAppleSignIn() {
   return on;
 }
 
+/** Whether Sign in with Apple is switched on (false while still asking). */
+export function useAppleSignIn() {
+  return useAppleState() === true;
+}
+
 /** Continue with Apple (once it's switched on) and Continue with Google, with the Terms notice that covers both. */
 export function SocialButtons({ onPick, disabled = false, className = "" }: { onPick: (p: SocialProvider) => void; disabled?: boolean; className?: string }) {
-  const apple = useAppleSignIn();
+  const state = useAppleState();
+  const apple = state === true;
   return (
     <div className={className}>
+      {/* While Supabase is still being asked, the Apple button's space is kept empty, so the button appears in place
+          about a second later instead of pushing the whole sheet down (a 0.30 layout shift on /login on a phone). */}
+      {state === null && <div aria-hidden className="mb-2.5 min-h-[56px]" data-testid="apple-sign-in-slot" />}
       {/* Apple's own look for its button: white with a black logo on a dark page, the same size as the others. */}
       {apple && (
         <button
@@ -62,7 +74,7 @@ export function SocialButtons({ onPick, disabled = false, className = "" }: { on
         <GoogleG size={22} /> Continue with Google
       </button>
       <p className="mt-2 text-center text-[12px] leading-snug text-muted">
-        By continuing with {apple ? "Apple or Google" : "Google"}, you agree to our{" "}
+        By continuing with {state !== false ? "Apple or Google" : "Google"}, you agree to our{" "}
         <Link href="/terms" target="_blank" className="text-ink underline underline-offset-2">Terms of Service</Link>, including the arbitration agreement and class action waiver, and our{" "}
         <Link href="/privacy" target="_blank" className="text-ink underline underline-offset-2">Privacy Policy</Link>.
       </p>

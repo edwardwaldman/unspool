@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { ReelDTO, SpoolDTO, ViewerDTO } from "@/lib/spool-types";
 import { MAX_REELS } from "@/lib/config";
 import { track } from "../analytics/track";
@@ -39,6 +39,37 @@ function paywallWhy(spool: SpoolDTO, viewer: ViewerDTO | null) {
 }
 
 export type FeedItem = { key: string; spool: SpoolDTO | null; reel: ReelDTO | null };
+
+// The free plan's gates, shared by the phone feed and the desktop workbench (the workbench had neither: a free reel
+// played again and again there, and the paywall_once test never applied on desktop).
+
+/**
+ * paywall_once (A/B test, lib/experiments-shared.ts): in the "test" arm, landing on a locked reel opens the paywall for
+ * a given reason at most once a minute (control: every locked reel, as before). Opening the feed logs the tests seen.
+ */
+export function usePaywallOnce(viewer: ViewerDTO | null) {
+  const exp = useExperiments(!viewer?.signedIn || viewer.usage?.tier === "free" ? FEED_TESTS : NO_TESTS);
+  return (viewer?.usage?.exp?.paywall_once ?? exp?.variants.paywall_once) === "test";
+}
+/** paywall_once: the paywall opened for this reason less than a minute ago (tapping a locked reel still opens it). */
+export function paywallTooSoon(paywallOnce: boolean, spool: SpoolDTO, viewer: ViewerDTO | null) {
+  const why = paywallWhy(spool, viewer);
+  const last = paywallLastShown.get(why);
+  return paywallOnce && why !== "free" && last !== undefined && Date.now() - last < PAYWALL_ONCE_MS;
+}
+/** paywall_once: the paywall just opened over this document. */
+export function notePaywallShown(spool: SpoolDTO, viewer: ViewerDTO | null) {
+  paywallLastShown.set(paywallWhy(spool, viewer), Date.now());
+}
+/**
+ * Free plan (owner's call, Dec 9 2026): a free reel plays once; playing it again opens the offer on its document's
+ * first locked reel. That reel's place in `items`, or -1 for no gate (a paid or unlocked document, the demo, a locked
+ * reel, the signed-out preview, or nothing left to unlock).
+ */
+export function replayGateAt(items: FeedItem[], it: FeedItem, viewer: ViewerDTO | null, gate: PlayGateState | undefined) {
+  if (viewer?.usage?.tier !== "free" || gate || !it.spool || it.spool.unlocked || it.spool.demo || it.reel?.locked) return -1;
+  return items.findIndex((x) => x.spool?.id === it.spool?.id && x.reel?.locked);
+}
 
 /** How long a signed-out visitor's reel plays before it pauses for the sign-up sheet. */
 export const PREVIEW_SECONDS = 5;
@@ -101,7 +132,8 @@ export function ReelSlot({
   bottomInset: number;
   /** Room for overlays drawn over the top of the frame (the feed's tabs). */
   topInset?: number;
-  onRetry: () => void;
+  /** A failed reel's "Try again" (none: no retry offered, e.g. a team's training seen by a member). */
+  onRetry?: () => void;
   onUnlock: () => void;
   onMore: () => void;
   onEnded: () => void;
@@ -137,16 +169,18 @@ export function ReelSlot({
   return <ReelView spool={item.spool!} reel={r} active={active} held={held} onScreen={onScreen || visible} total={total} chrome={{ bottomInset, topInset }} onMore={onMore} onEnded={onEnded} onAdvance={onAdvance} onShare={onShare} overlay={gate?.phase === "poster" ? <PlayGate onPlay={gate.play} /> : gate && gate.phase !== "preview" ? <KeepWatching onTap={gate.signUp} /> : undefined} poster={gate?.phase === "poster" || gate?.phase === "locked"} previewLimit={gate?.phase === "preview" ? { seconds: PREVIEW_SECONDS, onReached: gate.reached } : undefined} unlockAll={unlockAll} replayGate={replayGate} />;
 }
 
-/** The "more" sheet for a spool's reel (mute, speed, delete the document). */
+/** The "more" sheet for a spool's reel (mute, speed, delete the document). A team's training seen by a member
+ * (`readOnly`) has no delete or edit: those are the owner's, and only failed with "Couldn't delete" or "Not found". */
 export function SpoolMoreSheet({ spool, reel, viewer, open, onClose, onDeleted }: { spool: SpoolDTO; reel?: ReelDTO | null; viewer?: ViewerDTO | null; open: boolean; onClose: () => void; onDeleted?: (spool: SpoolDTO) => void }) {
   const tier = viewer?.usage?.tier;
+  const owned = !spool.demo && !spool.readOnly;
   return (
     <MoreSheet
       open={open}
       onClose={onClose}
-      canDelete={!spool.demo}
+      canDelete={owned}
       sensitive={spool.sensitive}
-      editReelId={!spool.demo && reel && !reel.locked && reel.status === "ready" && !reel.streaming ? reel.id : undefined}
+      editReelId={owned && reel && !reel.locked && reel.status === "ready" && !reel.streaming ? reel.id : undefined}
       canEdit={tier === "pro" || tier === "ultra"}
       canStyle={tier === "plus" || tier === "pro" || tier === "ultra"}
       onDelete={async () => {
@@ -225,6 +259,39 @@ export function Feed({
   // Which reels are at least partly on screen, first to last.
   const [span, setSpan] = useState<[number, number]>([initialIndex, initialIndex]);
   const spanRef = useRef(span);
+  // Reels are followed by their key, not their place. All spools lists the newest document first, so a reel that
+  // finishes there lands above the one being watched: going by place made the watched reel inactive for a moment (it
+  // started over from its first beat) or put another reel in its place. Everything that points at a place moves with
+  // its reel, in the same render, so the reel being watched never stops.
+  const [placed, setPlaced] = useState(items);
+  const [followed, setFollowed] = useState<{ to: number } | null>(null);
+  if (placed !== items) {
+    setPlaced(items);
+    const at = (i: number) => {
+      const key = placed[i]?.key;
+      return key === undefined ? -1 : items.findIndex((it) => it.key === key);
+    };
+    const to = at(index);
+    if (to >= 0 && to !== index) {
+      const lo = at(span[0]), hi = at(span[1]);
+      setIndex(to);
+      setLive(live === index || at(live) < 0 ? to : at(live));
+      setPrevLive(prevLive >= 0 ? at(prevLive) : -1);
+      setSpan(lo >= 0 && hi >= lo ? [lo, hi] : [to, to]);
+      setPaywallFor((p) => (p === null || at(p) < 0 ? null : at(p)));
+      setFollowed({ to });
+    }
+  }
+  useLayoutEffect(() => {
+    spanRef.current = span;
+  }, [span]);
+  useLayoutEffect(() => {
+    if (!followed) return;
+    // Where the browser doesn't keep the scroll on the reel that was on screen (no scroll anchoring), it is put back there.
+    const el = scroller.current;
+    if (el?.clientHeight && Math.round(el.scrollTop / el.clientHeight) !== followed.to) el.scrollTo({ top: followed.to * el.clientHeight, behavior: "instant" });
+    onIndexChange?.(followed.to);
+  }, [followed]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (live === index) return;
     const id = requestAnimationFrame(() => {
@@ -314,12 +381,12 @@ export function Feed({
   const active = items[index];
   // A/B tests (lib/experiments-shared.ts). paywall_once "test": swiping onto a locked reel opens the paywall for a given
   // reason at most once a minute (control: every locked reel, as before). Tapping a locked reel always opens it.
-  const exp = useExperiments(!viewer?.signedIn || viewer.usage?.tier === "free" ? FEED_TESTS : NO_TESTS);
-  const paywallOnce = (viewer?.usage?.exp?.paywall_once ?? exp?.variants.paywall_once) === "test";
+  const paywallOnce = usePaywallOnce(viewer);
   // A paid document's later reels are made as the viewer gets near them.
-  useMakeAhead(active?.spool ?? null, active?.reel?.index ?? null, active?.reel ?? null);
+  // Not for a team's training seen by a member: the request is the owner's (it only failed every 10 s).
+  useMakeAhead(active?.spool?.readOnly ? null : active?.spool ?? null, active?.reel?.index ?? null, active?.reel ?? null);
   // Visit log: loading_done and reel_viewed (shared with the desktop workbench).
-  useReelViewTracking(active, viewer);
+  useReelViewTracking(active);
   useEffect(() => {
     const r = active?.reel;
     // Never for reel 1 while its document is still being made: a locked reel 1 there is the moment before it's paid
@@ -330,9 +397,7 @@ export function Feed({
       dismissedPaywall.current.clear();
       lastLockedId.current = r?.id ?? null;
     }
-    const why = active?.spool ? paywallWhy(active.spool, viewer) : null;
-    const last = why ? paywallLastShown.get(why) : undefined;
-    const tooSoon = paywallOnce && why !== "free" && last !== undefined && Date.now() - last < PAYWALL_ONCE_MS;
+    const tooSoon = Boolean(active?.spool && paywallTooSoon(paywallOnce, active.spool, viewer));
     if (r?.locked && !stillMaking && !dismissedPaywall.current.has(r.id) && !tooSoon) {
       const t = setTimeout(() => setPaywallFor(index), 350);
       return () => clearTimeout(t);
@@ -354,7 +419,7 @@ export function Feed({
   }, [unlockAt, lockedCount]);
   const paywallItem = paywallFor !== null ? items[paywallFor] : null;
   useEffect(() => {
-    if (paywallItem?.spool) paywallLastShown.set(paywallWhy(paywallItem.spool, viewer), Date.now());
+    if (paywallItem?.spool) notePaywallShown(paywallItem.spool, viewer);
   }, [paywallItem?.spool, paywallFor]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
@@ -375,9 +440,8 @@ export function Feed({
           const sheet = paywallFor !== null || moreOpen || shareOpen || Boolean(leaving);
           // Playing, or paused on its last frame while it slides out (see `live`). Locked reels have nothing to play.
           const locked = Boolean(it.reel?.locked);
-          // Free plan (owner's call, Dec 9 2026): a free reel plays once; playing it again opens the offer on this
-          // document's first locked reel. Nothing to unlock (every reel free already): no gate.
-          const firstLocked = viewer?.usage?.tier === "free" && !gate && it.spool && !it.spool.unlocked && !it.spool.demo && !locked ? items.findIndex((x) => x.spool?.id === it.spool?.id && x.reel?.locked) : -1;
+          // Free plan: a free reel plays once; playing it again opens the offer on this document's first locked reel.
+          const firstLocked = replayGateAt(items, it, viewer, gate);
           const playing = locked ? isActive : i === live || (i === prevLive && visible);
           const content = !near ? (
             <div className="h-full w-full bg-paper" />
@@ -396,7 +460,8 @@ export function Feed({
               total={total(it.spool)}
               bottomInset={bottomInset}
               topInset={30}
-              onRetry={() => onRetry?.(it.spool)}
+              // No "Try again" that does nothing: only when there is a retry, and never on a member's team training.
+              onRetry={onRetry && !it.spool?.readOnly ? () => onRetry(it.spool) : undefined}
               onUnlock={() => {
                 dismissedPaywall.current.delete(it.reel!.id);
                 setPaywallFor(i);
@@ -419,7 +484,8 @@ export function Feed({
                   : undefined
               }
               onMore={() => setMoreOpen(true)}
-              onShare={() => setShareOpen(true)}
+              // A member can't make share links for the manager's reels: the rail shares the site link instead.
+              onShare={it.spool?.readOnly ? undefined : () => setShareOpen(true)}
               onEnded={() => {
                 if (i + 1 >= items.length) return;
                 // Finishing a free reel is the best moment for the offer: show it again on the next locked reel,
@@ -551,7 +617,7 @@ export function Feed({
           reel={paywallItem.reel.index}
         />
       )}
-      {active?.spool && active.reel && <ShareSheet open={shareOpen} onClose={() => setShareOpen(false)} spool={active.spool} reel={active.reel} viewer={viewer} />}
+      {active?.spool && active.reel && !active.spool.readOnly && <ShareSheet open={shareOpen} onClose={() => setShareOpen(false)} spool={active.spool} reel={active.reel} viewer={viewer} />}
       {active?.spool && <SpoolMoreSheet spool={active.spool} reel={active.reel} viewer={viewer} open={moreOpen} onClose={() => setMoreOpen(false)} onDeleted={onDeleted} />}
     </div>
     </div>

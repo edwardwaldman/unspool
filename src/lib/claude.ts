@@ -4,6 +4,7 @@ import { MAX_REELS, MIN_REELS } from "./config";
 import { readPartialObject } from "./json-stream";
 import { stripMarkup } from "./markup";
 import { buildSegments } from "./segments";
+import { noRetryOnSpendLimit } from "./spend-limit";
 import {
   LeanReelScriptSchema,
   ORGANS,
@@ -86,7 +87,9 @@ function anthropic() {
     // Org-level keys (not created inside a workspace) must name the workspace on every request.
     const workspace = process.env.ANTHROPIC_WORKSPACE_ID?.trim();
     // Trimmed: a space or line break pasted into Vercel with the key makes Anthropic reject it as "invalid x-api-key".
-    client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY?.trim(), maxRetries: 3, ...(workspace ? { defaultHeaders: { "anthropic-workspace-id": workspace } } : {}) });
+    // Retried up to 3 times (a rate limit, an overloaded moment, a 5xx), except a spend limit, which keeps failing until
+    // the owner acts: its answer is marked not to be retried (noRetryOnSpendLimit, src/lib/spend-limit.ts).
+    client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY?.trim(), maxRetries: 3, middleware: [noRetryOnSpendLimit], ...(workspace ? { defaultHeaders: { "anthropic-workspace-id": workspace } } : {}) });
   }
   return client;
 }
@@ -680,7 +683,7 @@ Writing for the screen:
 - The visual SHOWS the thing; the voice EXPLAINS it. Don't make the visual just repeat the spoken words (if the line says "Unbounded is for headlines", show the font, not the word "Unbounded" again).
 - On-screen labels and tags: 3 words at most.
 - quiz: one multiple-choice question (3 options, at most 4) that checks the key idea. The question is one short line (about 14 words at most: the case and the ask in one sentence); each option is plain text of at most 8 words (no *, ~ or other marks), so it can be read in a second. Every wrong option is a plausible mistake someone could really make, never a joke or a throwaway ("Nothing at all", "The boring thing"). All options have the same form and about the same length, in the same language, so none stands out: no reasoning tacked onto some options only ("Dauerstress, because the test is stressful" next to bare names is a giveaway), and a wrong option is never obviously absurd once you've heard the reel. Each option is the answer ONLY (a term, a number, a short phrase): never a term followed by its definition, reason or gloss, on any option ("Noncompetitive, it binds elsewhere" answers itself when the question says the drug binds away from the active site). The question describes the case in its own words; it never uses the same words as the right option. Prefer the mistake a real student makes: the term that sounds right, the step in the wrong order, the number from the wrong case; "answer" is the 0-based index of the correct option; "explain" starts with the right option's own words in *highlight* then one short sentence why, e.g. "*Parameter.* It describes the whole population." The question must need the reel: it applies what the reel taught to a new case or asks for a detail the reel gave (its example, its number, its rule), so someone who skipped the reel cannot get it from common sense or from the question's own wording. Never quiz the hook's fact or an answer the title gives away (it stays above the quiz), nor offer an option the hook ruled out. It asks about the idea, never about the source ("What does the document call…", "According to the notes…" are memory tests of a page the viewer never saw). The right option must not be the longest, or the only one that repeats words of the question. For work docs, frame as a practical "what would you do" check.
-- outro.say: one line that makes them want the next reel, not just its title read out ("Up next, the Extreme Value Theorem." gives no reason to swipe). Tease what the next reel's planned hook promises (the question it answers, the stake, the surprise) in your own words, without answering it, and end with "Keep scrolling.", e.g. "Up next: the poll that got a president wrong by two million votes. Keep scrolling." At most 20 words, only what the document and the plan say, and not the hook word for word (the hook itself is shown on screen under the next title). Never a stock tease that fits any reel ("You won't believe what's next."). For the final reel, wrap up instead ("That's the whole doc. Scroll back to review any reel.") and set next_title to "THAT'S A WRAP". A non-English reel says all of it in its language, "Up next", "Keep scrolling" and that next_title too.
+- outro.say: one line that makes them want the next reel, not just its title read out ("Up next, the Extreme Value Theorem." gives no reason to swipe). Tease what the next reel's planned hook promises (the question it answers, the stake, the surprise) in your own words, without answering it, and end with "Keep scrolling.", e.g. "Up next: the poll with over 2 million ballots that still picked the wrong president. Keep scrolling." At most 20 words, only what the document and the plan say, and not the hook word for word (the hook itself is shown on screen under the next title). Never a stock tease that fits any reel ("You won't believe what's next."). For the final reel, wrap up instead ("That's the whole doc. Scroll back to review any reel.") and set next_title to "THAT'S A WRAP". A non-English reel says all of it in its language, "Up next", "Keep scrolling" and that next_title too.
 
 Highlight markup inside "say", "headline", "explain" and quiz text (words get colored and pop on screen as they're spoken):
 - *word* → key term (the main accent) · #word# → warning (traps, mistakes, risks, penalties) · ^word^ → highlight (a number or phrase to remember) · ~word~ → the correct / safe choice
@@ -837,7 +840,7 @@ function shortReelGuide(guide: string) {
     .replace("At most 20 words, only what the document and the plan say", "At most 6 words including \"Next:\", only what the document and the plan say")
     // Owner (Dec 13): the ending names the NEXT big part, so the viewer has to watch it to finish the picture.
     .replace(
-      'and end with "Keep scrolling.", e.g. "Up next: the poll that got a president wrong by two million votes. Keep scrolling."',
+      'and end with "Keep scrolling.", e.g. "Up next: the poll with over 2 million ballots that still picked the wrong president. Keep scrolling."',
       'in the form "Next: <the next reel\'s big part, as a promise>", e.g. "Next: the poll that fooled America." Never say "keep scrolling".',
     )
     .replace(
@@ -1291,6 +1294,11 @@ export async function writeReelScript(input: {
   reelOneLines?: string[];
   /** Pipeline flag short_header: the one-shot header's section notes at most 12 words each (ONE_SHOT_BRIEF_SHORT). */
   shortHeader?: boolean;
+  /**
+   * Pipeline flag reel_one_three_beats (reel 1 only, not an edit or a long reel): reel 1 written like the reels after it,
+   * the hook and 2 body beats (3 in all, ~40 words) instead of the hook and 3 (4 in all, ~42 words). Fewer tokens to write.
+   */
+  threeBeats?: boolean;
   /** Pipeline flag reel_length_reminder: a short reel's exact beat and word count said again, last (lengthReminder). */
   lengthReminder?: boolean;
   /** Pipeline flag clean_trim: a short reel's lines and outro are only cut where a sentence or clause ends. */
@@ -1341,10 +1349,12 @@ ${next ? `The next reel is "${next.title}". Its planned hook: ${next.hook}` : "T
     : "";
   // The parts of the request that are the same for every document (writer_rules_first moves them before it).
   const firstReelRules = index === 1 ? (lean ? LEAN_FIRST_REEL : FIRST_REEL) : "";
-  const rules = `${input.long ? guide.replace("~30–45 seconds", "~45–75 seconds").replace("5–8 BODY beats", "7–11 BODY beats") : index === 1 ? firstReelGuide(guide) : shortReelGuide(guide)}
+  // reel_one_three_beats: reel 1 shaped like the later short reels (3 beats).
+  const threeBeats = Boolean(input.threeBeats && index === 1 && !input.long && !input.edit);
+  const rules = `${input.long ? guide.replace("~30–45 seconds", "~45–75 seconds").replace("5–8 BODY beats", "7–11 BODY beats") : index === 1 && !threeBeats ? firstReelGuide(guide) : shortReelGuide(guide)}
 
 ${FLAT_ONLY ? `\n${lean ? LEAN_FLAT_RULES : FLAT_RULES}\n` : ""}
-${input.plausibleDistractors ? `${DISTRACTOR_REMINDER}\n` : ""}${input.lengthReminder && !input.long && !input.edit ? `${lengthReminder(index)}\n` : ""}`;
+${input.plausibleDistractors ? `${DISTRACTOR_REMINDER}\n` : ""}${input.lengthReminder && !input.long && !input.edit ? `${lengthReminder(threeBeats ? 2 : index)}\n` : ""}`;
   const closing = `${leanFields ? LEAN_FIELDS_NOTE : `Set "index" to ${index} and "title" to ${oneShot ? 'the same words as "reel_title"' : `"${reel.title}"`}.`} ${inLanguage}${input.edit ? editBrief(input.edit) : ""}`;
   const rulesFirst = input.rulesFirst ? rulesFirstBlocks(input.fileName, input.text, `${firstReelRules}\n\n${rules}`, input.rulesFirst === "1h" ? "1h" : undefined) : null;
   const prompt = rulesFirst
@@ -1364,7 +1374,7 @@ ${rules}${closing}`;
 
   const validate = input.plausibleDistractors ? sendBackThrowawaysOnce() : reelScriptProblems;
   const system = rulesFirst ?? systemBlocks(input.fileName, input.text);
-  const maxBeats = input.long ? 12 : index === 1 ? 4 : 3;
+  const maxBeats = input.long ? 12 : index === 1 && !threeBeats ? 4 : 3;
   // voice_while_writing: the beats' lines, once, from the first request's reply as it streams in.
   const onBeats = input.onBeats;
   let told = false;
@@ -1388,7 +1398,7 @@ ${rules}${closing}`;
           }
           if (!onBeats || told || !closed.includes("beats") || !items.beats?.length) return;
           told = true;
-          const lines = beatLines({ fields, beats: items.beats, index, title: announced?.reel.title ?? reel.title, maxBeats, lean, short: !input.long, clean: input.cleanTrim });
+          const lines = beatLines({ fields, beats: items.beats, index, title: announced?.reel.title ?? reel.title, maxBeats, lean, short: !input.long, clean: input.cleanTrim, ...(threeBeats ? { capIndex: 2 } : {}) });
           if (lines?.length) onBeats(lines);
         }
       : undefined;
@@ -1468,7 +1478,7 @@ ${rules}${closing}`;
     if (out.outro?.say) out.outro = { ...out.outro, say: input.cleanTrim ? cleanOutroSay(outroSay!, out.outro.next_title ?? "") : trimSay(outroSay!, 9) };
     // The writer also runs ~40-50% over the lesson's word cap (35 words where 24 were asked, Dec 12): trim the
     // longest beats until the reel fits ~15 s with its quiz. Reel 1 keeps a little more room (it's the free one).
-    out.beats = (input.cleanTrim ? cleanCapBeatWords : capBeatWords)(out.beats, beatWordCap(index));
+    out.beats = (input.cleanTrim ? cleanCapBeatWords : capBeatWords)(out.beats, beatWordCap(threeBeats ? 2 : index));
   }
   // 2D only: whatever the writer did, no beat goes 3D (a beat with no objects is drawn as its flat visual).
   if (FLAT_ONLY) out.beats = out.beats.map((b) => (b.scene ? { ...b, scene: { camera: b.scene.camera, objects: [] } } : b));
@@ -1480,7 +1490,7 @@ ${rules}${closing}`;
  * the same normalizing as writeReelScript (with a stand-in quiz and outro, which don't touch the beats), then
  * buildSegments' speech. Null when they don't parse as beats yet (the finished script is voiced as usual).
  */
-function beatLines(p: { fields: Record<string, unknown>; beats: unknown[]; index: number; title: string; maxBeats: number; lean: boolean; short: boolean; clean?: boolean }): string[] | null {
+function beatLines(p: { fields: Record<string, unknown>; beats: unknown[]; index: number; title: string; maxBeats: number; lean: boolean; short: boolean; clean?: boolean; capIndex?: number }): string[] | null {
   try {
     const beatSchema = p.lean ? LeanReelScriptSchema.shape.beats : ReelScriptSchema.shape.beats;
     const parsed = beatSchema.safeParse(p.beats);
@@ -1500,7 +1510,7 @@ function beatLines(p: { fields: Record<string, unknown>; beats: unknown[]; index
     // A short reel's lesson is trimmed to its word cap after it's written (writeReelScript): the same trim here, or a
     // writer that ran over the cap (most do) left lines that didn't match, and the take started early went unused
     // (Dec 13: 12 of 37 reel 1s, each a wasted beats take and ~0.24 s more before the first line was voiced).
-    const shaped = p.short ? { ...normalized, beats: (p.clean ? cleanCapBeatWords : capBeatWords)(normalized.beats, beatWordCap(p.index)) } : normalized;
+    const shaped = p.short ? { ...normalized, beats: (p.clean ? cleanCapBeatWords : capBeatWords)(normalized.beats, beatWordCap(p.capIndex ?? p.index)) } : normalized;
     return buildSegments(shaped)
       .filter((s) => s.kind === "beat")
       .map((s) => s.speech);

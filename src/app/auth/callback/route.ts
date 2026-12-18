@@ -8,6 +8,7 @@ import { ANON_COOKIE, NEXT_COOKIE, safeNextPath } from "@/lib/config";
 import { LINK_PENDING_COOKIE } from "@/lib/link-pending";
 import { TERMS_COOKIE, TERMS_VERSION } from "@/lib/legal";
 import { recordSignupTerms, recordTermsAcceptance } from "@/lib/terms-record";
+import { attributeReferral } from "@/lib/referral";
 import { adminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import { sendWelcome } from "@/lib/welcome-email";
@@ -70,7 +71,10 @@ async function signIn(url: URL, p: { code: string | null; tokenHash: string | nu
   const { data, error } = p.code
     ? await supabase.auth.exchangeCodeForSession(p.code)
     : await supabase.auth.verifyOtp({ token_hash: p.tokenHash!, type: p.type! });
-  if (error || !data.user) return fail(url, "auth", next);
+  // The first of an email change's two links (old address and new) is accepted without a session, and Supabase's
+  // client then hands back its "accepted" message as the user: say the other link is still due, and touch nothing.
+  if (!error && !data.session && p.type === "email_change") return NextResponse.redirect(new URL("/auth/confirm?confirmed=one", url.origin), 303);
+  if (error || !data.user?.id) return fail(url, "auth", next);
 
   const anon = await readAnonToken(jar.get(ANON_COOKIE)?.value);
   const userId = data.user.id;
@@ -85,6 +89,8 @@ async function signIn(url: URL, p: { code: string | null; tokenHash: string | nu
   }
   // Google and email-link sign-ups don't pass through the sign-up window's claim step: welcome a new account here.
   after(() => sendWelcome(userId).catch((err) => console.error("[auth] welcome email failed", err)));
+  // A new account from someone's invite link (this browser opened it first): recorded; the reward waits for a reel.
+  if (claimAnon) await attributeReferral(userId);
   if (anon && claimAnon) {
     await adminClient()
       .from("documents")
@@ -96,6 +102,9 @@ async function signIn(url: URL, p: { code: string | null; tokenHash: string | nu
         if (claimed?.length) await attachAnonymousUpload(userId, await clientIpHash());
       });
   }
+  // An email change ends here (its last link), and Stripe kept the old address: checkout showed it, locked, and receipts
+  // went there. Brought up to date once the redirect is sent, for an account that has a Stripe customer.
+  after(() => import("@/lib/stripe").then((m) => m.syncCustomerEmail(userId)).catch((err) => console.error("[auth] stripe email sync failed", err)));
   const res = NextResponse.redirect(new URL(next, url.origin), 303);
   res.cookies.delete(NEXT_COOKIE);
   res.cookies.delete(LINK_PENDING_COOKIE);

@@ -1,0 +1,51 @@
+# Unspool
+
+> Unspool is a web app that turns your own study material into short study videos ("reels"). Upload a PDF, lecture slides, a Word document, notes or a photo of a page, or type a topic, and Unspool makes one short reel per key idea, in order. Each reel has a voiceover, word-by-word captions, a visual for each point and a quiz question at the end.
+
+Unspool is made for high school and college students: textbook chapters, lecture slides, study guides, class notes and AP review. Teams use it for training documents too.
+
+Facts, kept current with the product:
+
+- Files it takes: PDF, Word (.docx), PowerPoint (.pptx, including Google Slides downloaded as PowerPoint or PDF), plain text, Markdown, and photos of pages (PNG, JPG or WebP). You can also type a topic and Unspool researches it.
+- It runs in the browser on a phone or a computer. Sign in with email, Google or Apple.
+- The free plan needs no card: the first reel of every document is free, then 1 more free reel every 5 minutes, up to 3 a day, for documents up to 20 pages. Paid plans add more reels and longer documents. Prices change, so use the pricing page rather than quoting a number.
+- Uploaded files are private to the person who uploaded them, never public and never used to train AI. Deleting a document deletes its files.
+- Reels are written from the uploaded document. They are AI summaries, so anything high-stakes should be checked against the original.
+- Unspool does not make flashcard sets, record lectures or sell ready-made courses.
+
+## Start here
+
+- [Unspool](https://www.unspool.cc/): upload a document or type a topic and get study reels
+- [How Unspool works](https://www.unspool.cc/about): from a document to reels with a quiz in every one
+- [A sample reel](https://www.unspool.cc/s/demo): what a finished reel looks like
+- [Pricing](https://www.unspool.cc/pricing): the free plan and the current paid plans
+
+## Guides
+
+- [Turn a PDF into short study videos](https://www.unspool.cc/pdf-to-video)
+- [Turn your notes into study videos](https://www.unspool.cc/notes-to-video)
+- [Turn a textbook chapter into short videos](https://www.unspool.cc/textbook-to-video)
+- [Turn a photo of any page into a study video](https://www.unspool.cc/photo-to-study-video)
+- [Turn lecture slides into study videos](https://www.unspool.cc/lecture-slides-to-video)
+- [Biology study videos from your own notes](https://www.unspool.cc/biology-study-videos)
+- [History study videos from your notes](https://www.unspool.cc/history-study-videos)
+- [AP exam review videos from your own notes](https://www.unspool.cc/ap-exam-review-videos)
+- [How to study a textbook fast](https://www.unspool.cc/how-to-study-a-textbook-fast)
+- [An AI study app that turns your reading into reels](https://www.unspool.cc/ai-study-app)
+
+## Comparisons
+
+Each page says what the other product does well, where Unspool differs, and which to pick for what. Facts about the other products come from their own pages and carry the date they were checked.
+
+- [Unspool vs Quizlet](https://www.unspool.cc/unspool-vs-quizlet): short videos from your material, or flashcards and study modes
+- [Unspool vs Knowt](https://www.unspool.cc/unspool-vs-knowt): study videos, or flashcards, notes and AP, SAT and ACT prep
+- [Unspool vs Gemini Notebook (formerly NotebookLM)](https://www.unspool.cc/unspool-vs-gemini-notebook): a feed of short reels, or Video Overviews from a notebook
+- [Unspool vs StudyFetch](https://www.unspool.cc/unspool-vs-studyfetch): short reels, or longer explainer videos plus a tutor
+- [Unspool vs Turbolearn (formerly Turbo AI)](https://www.unspool.cc/unspool-vs-turbo-ai): videos of your material, or bite-sized lessons, lecture notes, flashcards and podcasts
+
+## Optional
+
+- [Free study topic explainers](https://www.unspool.cc/learn): biology, chemistry, physics, math, history, economics and psychology topics, each with key points, key terms and a quiz
+- [Unspool for teams](https://www.unspool.cc/teams): training documents into short videos
+- [Privacy policy](https://www.unspool.cc/privacy)
+- [Terms](https://www.unspool.cc/terms)

@@ -7,12 +7,15 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "test:billing": "node --experimental-strip-types --no-warnings --import ./scripts/lib/ts-register.mjs scripts/billing-trial-notice-test.mts",
     "test:contrast": "node --experimental-strip-types --no-warnings scripts/contrast-test.mts",
     "test:voice": "node --experimental-strip-types --no-warnings scripts/tts-inworld-test.mts && node --experimental-strip-types --no-warnings --import ./scripts/lib/ts-register.mjs scripts/tts-voice-test.mts && node --experimental-strip-types --no-warnings --import ./scripts/lib/ts-register.mjs scripts/tts-stream-test.mts && node --experimental-strip-types --no-warnings --import ./scripts/lib/ts-register.mjs scripts/take-stream-test.mts && node --experimental-strip-types --no-warnings --import ./scripts/lib/ts-register.mjs scripts/stream-player-test.mts && node --experimental-strip-types --no-warnings --import ./scripts/lib/ts-register.mjs scripts/beat-lines-cap-test.mts",
     "test:shrink": "node --experimental-strip-types --no-warnings scripts/shrink-image-test.mts",
+    "test:email": "node --experimental-strip-types --no-warnings --import ./scripts/lib/ts-register.mjs scripts/email-alerts-test.mts",
     "test:slim-office": "node --experimental-strip-types --no-warnings --import ./scripts/lib/ts-register.mjs scripts/slim-office-test.mts",
     "test:experiments": "node --experimental-transform-types --experimental-test-module-mocks --no-warnings --import ./scripts/lib/ts-register.mjs scripts/experiments-test.mts",
-    "test:scan-first": "node --experimental-transform-types --experimental-test-module-mocks --no-warnings --import ./scripts/lib/ts-register.mjs scripts/scan-first-pages-test.mts"
+    "test:scan-first": "node --experimental-transform-types --experimental-test-module-mocks --no-warnings --import ./scripts/lib/ts-register.mjs scripts/scan-first-pages-test.mts",
+    "test:visits": "node --experimental-strip-types --no-warnings --test scripts/visit-credit-test.mts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.135.0",

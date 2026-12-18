@@ -115,8 +115,9 @@ function Stage({ p, narrow, h }: { p: number; narrow: boolean; h: number }) {
           <div className="relative w-[250px] rounded-[26px] border border-ink/30 bg-black p-[6px]">
             <div className="relative overflow-hidden rounded-[20px]" style={{ height: TILE }}>
               <div style={{ transform: `translateY(${-reelPos * TILE}px)` }}>
+                {/* Only reels at least partly in the phone animate (see ReelMock). */}
                 {REELS.map((r, n) => (
-                  <ReelMock key={r.id} r={r} width={238} height={TILE} liked={n === reelIdx && Math.abs(reelPos - reelIdx) < 0.12} />
+                  <ReelMock key={r.id} r={r} width={238} height={TILE} liked={n === reelIdx && Math.abs(reelPos - reelIdx) < 0.12} live={Math.abs(reelPos - n) < 1} />
                 ))}
               </div>
             </div>

@@ -4,17 +4,21 @@ import { ArrowRight, Check, ChevronUp, X } from "lucide-react";
 import { MotionConfigContext, animate, motion, useReducedMotion } from "motion/react";
 import { useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { COLOR_VAR } from "@/lib/markup";
+import { quizRing } from "@/lib/quiz-wait";
 import type { HighlightColor, Mood, ReelScript, SceneSpec, Visual } from "@/lib/schema";
 import { DIAGRAM_TYPES } from "@/lib/schema";
 import { DiagramStage } from "./diagrams";
+import { QuizWaitBar } from "./quiz-wait-bar";
 import { useFitText } from "./fit-text";
 import { useLoop, useReelLive } from "./reel-live";
 import { MarkedText } from "../ui/marked-text";
 import { CrowdCanvas } from "./crowd-canvas";
+import { stripMarkup } from "@/lib/markup";
 import { HookScene } from "./hook-scene";
 import { ReelIcon } from "./icon";
 import { countable, cueOf, cuePassed, cueTimes, currentCue, fitWord, flagOf, glue, isNumber, namesAny, playerWords, reelLang, sentenceCase, splitDots, wordEm, type PlayerLang, type PlayerWords, type WordTiming } from "./text";
 import { QUIZ_WAIT_MS, type QuizState } from "./use-playback";
+import { whyLabel, type Why } from "../engagement/quiz-why";
 
 // The motion graphics drawn inside a reel's frame. Everything reads the reel's own --thread accent
 // (set on the frame), sits on the flat tinted backdrop, and uses solid, rounded, bordered panels.
@@ -695,6 +699,7 @@ export function QuizCard({
   onAnswer,
   progress,
   timing,
+  teach,
 }: {
   quiz: ReelScript["quiz"];
   state: QuizState;
@@ -703,6 +708,12 @@ export function QuizCard({
   /** How far through the question's clip the voice is (0..1), and its word times: each answer comes in as it's read. */
   progress?: number;
   timing?: WordTiming;
+  /**
+   * Switch quiz_why (src/components/engagement): the verdict reads as a tick or a cross with its word, and the panel
+   * under the card gives the one-line "Why" from the reel itself. null: the reel has nothing to say why (the panel
+   * keeps its explanation). Left out (the switch is off): the card as before.
+   */
+  teach?: Why | null;
 }) {
   const reduce = useReducedMotion();
   // The card speaks the reel's language (a Slovak reel's quiz said "Quick check" and "Not quite"): the language the
@@ -711,10 +722,12 @@ export function QuizCard({
   const t = playerWords(lang);
   const right = state.revealed && state.selected === quiz.answer;
   const wrong = state.revealed && state.selected !== null && state.selected !== quiz.answer;
-  const verdict = state.selected === null ? `⏰ ${t.timeUp}` : right ? `🎉 ${t.correct}` : `😬 ${t.notQuite}`;
+  // Right and wrong never by colour alone (sage and coral are 1.28:1 apart): with quiz_why a tick or a cross says it.
+  const verdicts = teach !== undefined ? [`⏰ ${t.timeUp}`, `✓ ${t.correct}`, `✗ ${t.notQuite}`] : [`⏰ ${t.timeUp}`, `🎉 ${t.correct}`, `😬 ${t.notQuite}`];
+  const verdict = state.selected === null ? verdicts[0] : right ? verdicts[1] : verdicts[2];
   const verdictColor = state.selected === null ? "rgba(255,255,255,.8)" : right ? "var(--sage)" : "var(--coral)";
-  const secs = Math.ceil((waitLeft * QUIZ_WAIT_MS) / 1000);
-  const urgent = state.waiting && secs <= 3;
+  // With the switch quiz_wait_seconds on (state.wait), its longer wait under a calm ring, coral only at the very end.
+  const { secs, urgent } = quizRing({ left: waitLeft, waitMs: state.wait?.ms ?? QUIZ_WAIT_MS, calm: Boolean(state.wait), waiting: state.waiting });
   const R = 15, C = 2 * Math.PI * R;
   // The answers come in one by one as the voice reads them out (they all popped in at the start, seconds before the
   // reading got to them), the one being read marked. Once the reading is over, or the quiz answered, all are there.
@@ -768,7 +781,7 @@ export function QuizCard({
               the card 14 px and the verdict 42 px more, and the card, centred, jumped each time. */}
           {/* ml-auto: on a narrow card, where it drops under the sticker, it stays at the right edge (it sat mid-card). */}
           <span className="ml-auto grid items-center justify-items-end [&>*]:[grid-area:1/1]">
-            {[`⏰ ${t.timeUp}`, `🎉 ${t.correct}`, `😬 ${t.notQuite}`].map((v) => (
+            {verdicts.map((v) => (
               <span key={v} aria-hidden className="invisible whitespace-nowrap text-[18px] font-black leading-none">
                 {v}
               </span>
@@ -787,14 +800,15 @@ export function QuizCard({
                 </svg>
                 <span className="relative text-[14px] font-black tabular-nums" style={{ color: urgent ? "var(--coral)" : "#fff" }}>{secs}</span>
               </motion.span>
-            ) : state.revealed ? (
+            ) : state.revealed && state.shown !== "tap" ? (
               <motion.span initial={{ opacity: 0, scale: 0.4, rotate: 8 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ type: "spring", stiffness: 380, damping: 12 }} className="whitespace-nowrap text-[18px] font-black leading-none" style={{ color: verdictColor }}>
                 {verdict}
               </motion.span>
             ) : null}
           </span>
         </div>
-        <div className="mt-3.5 text-[21px] font-bold leading-snug tracking-[-0.01em] text-white [text-wrap:pretty]">
+        {/* A word wider than the card (a German compound, a chemical name, a link) breaks rather than running off screen. */}
+        <div className="mt-3.5 text-[21px] font-bold leading-snug tracking-[-0.01em] text-white [overflow-wrap:anywhere] [text-wrap:pretty]">
           <MarkedText text={quiz.question} />
         </div>
         <div className="mt-3 flex flex-col gap-2">
@@ -834,7 +848,7 @@ export function QuizCard({
                 >
                   {revealed && correct ? <Check size={15} strokeWidth={3.2} /> : revealed && chosen ? <X size={15} strokeWidth={3.2} /> : LETTERS[i]}
                 </span>
-                <motion.span className="min-w-0" initial={false} animate={{ opacity: shown ? 1 : 0 }} transition={{ duration: 0.2 }}>
+                <motion.span className="min-w-0 [overflow-wrap:anywhere]" initial={false} animate={{ opacity: shown ? 1 : 0 }} transition={{ duration: 0.2 }}>
                   <MarkedText text={o} />
                 </motion.span>
               </motion.button>
@@ -846,9 +860,13 @@ export function QuizCard({
           and without the "+1"), so the reveal changes nothing's size or place; it fades in there. Inside the card that
           room stood as an empty band at the bottom; out here it is clear, with what to do in it until the answer. */}
       <div className="mt-2.5 grid [&>*]:[grid-area:1/1]">
+        {state.wait ? (
+          <QuizWaitBar hint={t.tap} lang={lang} shown={allShown && !state.revealed} onShow={state.wait.show} />
+        ) : (
         <motion.p aria-hidden className="self-start text-center text-[14px] font-semibold text-white/60" initial={false} animate={{ opacity: allShown && !state.revealed ? 1 : 0 }} transition={{ duration: 0.2 }}>
           👆 {t.tap}
         </motion.p>
+        )}
         <motion.div
           aria-hidden={state.revealed ? undefined : true}
           className="rounded-[20px] border bg-[#0a100e]/[0.96] px-4 py-3.5 text-[15.5px] leading-snug text-white/85 [text-wrap:pretty]"
@@ -861,7 +879,14 @@ export function QuizCard({
             {[true, false].map((plus) => (
               <p key={String(plus)} className={state.revealed && plus === right ? "" : "invisible"}>
                 {plus && <span className="mr-1.5 font-black text-sage">+1 🧠</span>}
-                <MarkedText text={quiz.explain} />
+                {teach ? (
+                  <span data-testid="quiz-why">
+                    <span className="mr-1.5 font-black text-thread">{whyLabel(lang)}:</span>
+                    {teach.quoted ? `“${teach.text}”` : teach.text}
+                  </span>
+                ) : (
+                  <MarkedText text={quiz.explain} />
+                )}
               </p>
             ))}
           </div>
@@ -880,7 +905,8 @@ const contentWords = (x: string) => x.toLowerCase().replace(/[^\p{L}\p{N}' ]+/gu
  * the document. Hidden when the outro's voice already says it, or it is only the title again.
  */
 export function outroTeaser(hook: string | undefined, outro: ReelScript["outro"]): string | null {
-  const t = (hook ?? "").replace(/[*#^~]+/g, "").replace(/\s+/g, " ").trim();
+  // Only the highlight marks go: "the #1 cause" read "the 1 cause" when every * # ^ ~ was deleted.
+  const t = stripMarkup(hook ?? "").replace(/\s+/g, " ").trim();
   const w = contentWords(t);
   if (w.length < 3) return null;
   const said = new Set([...contentWords(outro.say), ...contentWords(outro.next_title)]);
@@ -1029,7 +1055,7 @@ const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayout
 /** The reel's language, found once per script: from its language field, else from the lines it says. */
 const QUIZ_LANG = new Map<string, PlayerLang>();
 const SCRIPT_LANG = new WeakMap<ReelScript, PlayerLang>();
-function scriptLang(script: ReelScript): PlayerLang {
+export function scriptLang(script: ReelScript): PlayerLang {
   const known = SCRIPT_LANG.get(script);
   if (known) return known;
   const field = (script as { language?: unknown }).language;

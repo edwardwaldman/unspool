@@ -39,3 +39,35 @@ export function parseDevice(ua: string | null | undefined): Device {
 
   return { kind, os, browser, label: `${os} · ${browser}` };
 }
+
+export type InAppBrowser = {
+  /** The app whose built-in browser this is ("Instagram"), or null for an Android app that isn't one of these. */
+  app: "Facebook" | "Messenger" | "Instagram" | "TikTok" | "Snapchat" | "LinkedIn" | null;
+  os: "iOS" | "Android" | "Other";
+};
+
+/**
+ * Whether this page is open inside an app's own browser (Instagram, Facebook, TikTok...) rather than Safari or Chrome.
+ * Google refuses to sign anyone in from these (Apple's sign-in often fails there too), and an email link opens in a
+ * different browser, so the sign-in pop-up leads with the email code instead. Unlike parseDevice this does steer what
+ * the site does, so it only says yes to user agents that are certainly an embedded browser.
+ */
+export function inAppBrowser(ua: string | null | undefined): InAppBrowser | null {
+  const s = ua ?? "";
+  if (!s) return null;
+  const os: InAppBrowser["os"] = /iPhone|iPad|iPod/.test(s) ? "iOS" : /Android/.test(s) ? "Android" : "Other";
+  // Instagram before Facebook, and Messenger before Facebook: both carry Facebook's FBAV token too.
+  const app: InAppBrowser["app"] | undefined =
+    /Instagram/.test(s) ? "Instagram"
+    : /musical_ly|TikTok|BytedanceWebview|\btrill(?:_|\b)/i.test(s) ? "TikTok"
+    : /FBAN\/(?:Messenger|Orca)|FB_IAB\/(?:MESSENGER|Orca)/i.test(s) ? "Messenger"
+    : /FBAN|FBAV|FB_IAB|FBIOS/.test(s) ? "Facebook"
+    : /Snapchat/.test(s) ? "Snapchat"
+    : /LinkedInApp/.test(s) ? "LinkedIn"
+    : undefined;
+  if (app) return { app, os };
+  // Any other Android app showing the page in a WebView ("; wv)" is how Android marks one). Chrome Custom Tabs and
+  // installed web apps run in Chrome itself and don't carry it.
+  if (os === "Android" && /; wv\)/.test(s)) return { app: null, os };
+  return null;
+}

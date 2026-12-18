@@ -123,10 +123,15 @@ export type PostRow = {
   expected: number;
 };
 
-export async function socialAttribution(visits: Visit[]) {
+/**
+ * opts.from: the oldest moment the visits passed in cover, when that is less than the 30 days (the owner panel reads at
+ * most so many visits). The usual rate then counts quiet hours from there too, not over 30 days of which only the newest
+ * part has visits, which made each post's lift look bigger than it was.
+ */
+export async function socialAttribution(visits: Visit[], opts: { from?: number } = {}) {
   const { posts: raw, history, error, updatedAt, checkedAt } = await readPosts();
   const now = Date.now();
-  const since = now - 30 * 24 * HOUR;
+  const since = Math.max(now - 30 * 24 * HOUR, Number.isFinite(opts.from) ? (opts.from as number) : 0);
   const posts = raw
     .map((p) => ({ ...p, t: Date.parse(p.posted_at ?? p.scheduled_for ?? "") }))
     .filter((p) => Number.isFinite(p.t) && p.t <= now && p.t >= since - WINDOW && !/fail|cancel|delet|error/i.test(p.status));

@@ -1,3 +1,4 @@
+import { rejectedInput } from "@/lib/ai-status";
 import { supabaseConfigured } from "@/lib/config";
 import { error, json, notConfigured } from "@/lib/http";
 import { isOwnerEmail } from "@/lib/owner";
@@ -30,7 +31,7 @@ const STEPS: [string, string][] = [
 ];
 
 type Row = { document_id: string; stage: string; ms: number; note: string | null };
-type Doc = { id: string; user_id: string | null; file_type: string | null; status: string | null; created_at: string; page_count: number | null };
+type Doc = { id: string; user_id: string | null; file_type: string | null; status: string | null; created_at: string; page_count: number | null; error: string | null; error_detail: string | null };
 
 const pctile = (xs: number[], p: number) => {
   if (!xs.length) return null;
@@ -80,7 +81,7 @@ export async function GET(req: Request) {
   for (let page = 0; page < 10; page++) {
     const { data, error: docErr } = await db
       .from("documents")
-      .select("id,user_id,file_type,status,created_at,page_count")
+      .select("id,user_id,file_type,status,created_at,page_count,error,error_detail")
       .gte("created_at", new Date(prevFrom).toISOString())
       .order("created_at", { ascending: false })
       .range(page * 1000, page * 1000 + 999);
@@ -127,7 +128,9 @@ export async function GET(req: Request) {
       pages: d.page_count,
       ms,
       outlier: ms !== null && ms > OUTLIER_MS,
-      state: ms !== null ? "playable" : d.status === "failed" ? "failed" : now - Date.parse(d.created_at) < 3 * 60_000 ? "making" : "no reel",
+      // Turned down (a typed topic too vague to research, a file that can't be read: the person was told what to do and
+      // got the credit back) is the person's input, not the pipeline failing: counted apart, as on the AI card.
+      state: ms !== null ? "playable" : d.status === "failed" ? (rejectedInput(d.error, d.error_detail) ? "turned down" : "failed") : now - Date.parse(d.created_at) < 3 * 60_000 ? "making" : "no reel",
       quick: rows.some((r) => r.stage === "one_shot_header"),
       steps,
     };
@@ -150,8 +153,8 @@ export async function GET(req: Request) {
   }
 
   const kinds = [...new Set(cur.map((u) => u.kind))]
-    .map((kind) => ({ kind, ...summary(good(cur.filter((u) => u.kind === kind))), failed: cur.filter((u) => u.kind === kind && u.state === "failed").length }))
-    .filter((k) => k.count > 0 || k.failed > 0)
+    .map((kind) => ({ kind, ...summary(good(cur.filter((u) => u.kind === kind))), failed: cur.filter((u) => u.kind === kind && u.state === "failed").length, turnedDown: cur.filter((u) => u.kind === kind && u.state === "turned down").length }))
+    .filter((k) => k.count > 0 || k.failed > 0 || k.turnedDown > 0)
     .sort((a, b) => b.count - a.count);
   // Where the time goes: each step's average over the window (uploads that ran it, outliers left out).
   const stepAvg = STEPS.map(([, name]) => name)
@@ -174,6 +177,7 @@ export async function GET(req: Request) {
     before: summary(good(prev)),
     uploads: cur.length,
     failed: cur.filter((u) => u.state === "failed").length,
+    turnedDown: cur.filter((u) => u.state === "turned down").length,
     noReel: cur.filter((u) => u.state === "no reel").length,
     outliers: cur.filter((u) => u.outlier).map((u) => ({ at: u.at, kind: u.kind, ms: u.ms })),
     last: uploads[0] ?? null,

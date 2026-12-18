@@ -2,11 +2,13 @@ import { refreshBlockedEmailDomains } from "@/lib/blocked-email";
 import { LIMITS } from "@/lib/config";
 import { error, json } from "@/lib/http";
 import { secretMatches } from "@/lib/jobs";
+import { sendLifecycleEmails } from "@/lib/lifecycle";
 import { STRIKE_DAYS } from "@/lib/moderation";
 import { deleteDocument } from "@/lib/spool";
 import { adminClient } from "@/lib/supabase/admin";
 import { repairVoiceless } from "@/lib/voice-repair";
 import { reconcileStaleSubscriptions } from "@/lib/stripe";
+import { sendMissedWelcomes } from "@/lib/welcome-email";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 300;
@@ -56,12 +58,20 @@ export async function GET(req: Request) {
   await sweepOrphanFiles(Math.min(Date.now() + 60_000, began + 150_000)).catch((err) => console.error("[cleanup] orphan sweep failed", err));
   // Subscriptions Stripe never told us about (a missed webhook): re-read them so plans and the owner panel are right.
   await reconcileStaleSubscriptions().catch((err) => console.error("[cleanup] subscription reconcile failed", err));
+  // Welcome emails that failed to send, or sign-ups confirmed after their sign-in step: another go once a day.
+  const welcomes = await sendMissedWelcomes().catch((err) => {
+    console.error("[cleanup] welcome retry failed", err);
+    return 0;
+  });
+  // Lifecycle emails ("Your reels are waiting", "Pick up where you left off": src/lib/lifecycle.ts). Off unless the
+  // owner turns on app_settings.lifecycle_emails (one read, then nothing); on, at most 45 s of this run.
+  const lifecycle = await sendLifecycleEmails(Math.max(0, Math.min(45_000, began + 200_000 - Date.now())));
   // Reels saved without all of their voiceover (voice service was down): add it now if the service works again. Its
   // budget is what's left of this run's 300 s after the steps above (they can take over 120 s), so a reel is never
   // cut off half-saved when the platform stops the function.
   const left = began + 285_000 - Date.now();
   await repairVoiceless(40, left).catch((err) => console.error("[cleanup] voice repair failed", err));
-  return json({ deleted, blockedEmails });
+  return json({ deleted, blockedEmails, welcomes, lifecycle });
 }
 
 /**

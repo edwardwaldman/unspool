@@ -3,11 +3,15 @@ import { LIMITS, supabaseConfigured } from "@/lib/config";
 import { error, json, notConfigured } from "@/lib/http";
 import { dispatch } from "@/lib/jobs";
 import { makeReelsAhead } from "@/lib/pipeline";
+import { limitPaidWork } from "@/lib/rate-guard";
 import { adminClient } from "@/lib/supabase/admin";
 import { claimUsage } from "@/lib/usage";
 import { clientIpHash, getViewer } from "@/lib/viewer";
 
 export const dynamic = "force-dynamic";
+// Can start a reel or a document (src/lib/jobs.ts dispatch); when the job route can't be reached, the job runs after
+// this response, in this function: given the job route's time, so it isn't cut off part way and left stuck.
+export const maxDuration = 300;
 
 export async function POST(_req: Request, ctx: RouteContext<"/api/documents/[id]/retry">) {
   if (!supabaseConfigured) return notConfigured();
@@ -40,13 +44,17 @@ export async function POST(_req: Request, ctx: RouteContext<"/api/documents/[id]
     return json({ ok: true });
   }
 
-  // Every retry that does work costs model/TTS calls: cap them per document per day.
+  // Every retry that does work costs model/TTS calls: capped per viewer and per network (across documents), and per
+  // document per day.
+  const ipHash = await clientIpHash();
+  const limit = await limitPaidWork("retry", viewer, ipHash);
+  if (!limit.ok) return error(limit.status, limit.message, { code: "slow_down" });
   const allowed = await claimUsage({
     kind: "retry",
     scope: "document",
     limit: viewer.ownerUnlimited ? 1_000_000 : LIMITS.retriesPerDocumentPerDay,
     userId: viewer.userId,
-    ipHash: await clientIpHash(),
+    ipHash,
     documentId: id,
   });
   if (allowed === null) return error(503, "Retrying is briefly unavailable. Try again in a minute.");

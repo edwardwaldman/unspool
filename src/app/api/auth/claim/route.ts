@@ -5,6 +5,7 @@ import { ANON_COOKIE, REF_COOKIE, supabaseConfigured } from "@/lib/config";
 import { error, json, notConfigured } from "@/lib/http";
 import { SHARE_SLUG } from "@/lib/shares";
 import { adminClient } from "@/lib/supabase/admin";
+import { attributeReferral } from "@/lib/referral";
 import { createClient } from "@/lib/supabase/server";
 import { recordSignupTerms } from "@/lib/terms-record";
 import { attachAnonymousUpload } from "@/lib/usage";
@@ -31,6 +32,8 @@ export async function POST() {
   if (ref && SHARE_SLUG.test(ref)) {
     await adminClient().from("profiles").update({ referred_by_share: ref }).eq("id", viewer.userId).is("referred_by_share", null);
   }
+  // Opened someone's invite link (/i/<code>) before this account was made: record it. The reward waits for a reel.
+  await attributeReferral(viewer.userId);
   // A new email sign-up ticked "I agree" on the form: keep the record of it (when, how, from where).
   const { data: auth } = await (await createClient()).auth.getUser();
   if (auth.user?.id === viewer.userId) await recordSignupTerms(auth.user).catch((err) => console.error("[claim] recording terms failed", err));

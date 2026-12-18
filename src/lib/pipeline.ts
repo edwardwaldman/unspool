@@ -2,6 +2,7 @@ import { ContentBlockedError, enforceContentRules } from "./moderation";
 import { knownTopicNotes, modelFor, oneShotPlan, researchTopic, writeReelScript, planSpool, type CallReport, type KeptReels } from "./claude";
 import { LIMITS } from "./config";
 import { fundPlannedDocument, ownerEntitlement, refundReel, topupBalance } from "./credits";
+import { SPEND_LIMIT_DOCUMENT_ERROR, SPEND_LIMIT_REEL_ERROR, spendLimitError } from "./spend-limit";
 import { PLANS, TRIAL, TRIAL_PAGES_MESSAGE, maxWordsFor } from "./plans";
 import type { DocumentRow, ReelRow } from "./db-types";
 import { ExtractionError, extractDocument, warmReader, type FirstPages } from "./extract";
@@ -9,6 +10,7 @@ import { isPastedDocument, tidyPrompt } from "./prompt-text";
 import { openingWords, openingWordsNotes, textFirstWordsFrom } from "./opening-words";
 import { dispatch } from "./jobs";
 import type { AudioMap, Plan, ReelScript } from "./schema";
+import { plainTitle } from "./schema";
 import { buildSegments } from "./segments";
 import { warmVoiceSoon, warmWriter } from "./warm";
 import { adminClient } from "./supabase/admin";
@@ -17,6 +19,7 @@ import { seedFor, synthesizeReel, ttsProvider, voiceModelFrom, type TtsResult } 
 import { renderReelVideo, videoRenderEnabled, type ReelVideo } from "./video/reel-video";
 import { refundUnreadableUpload } from "./usage";
 import { notifyFirstReelReady } from "./ready-email";
+import { rewardReferralForDocument } from "./referral";
 import { alertOnFailureStreak } from "./failure-alert";
 import { alertIfVoiceDown, fullyVoiced, kickVoiceRepair } from "./voice-repair";
 import { copyReelFiles, familyReel, findReusableTopic, reusable, topicKey } from "./topic-reuse";
@@ -24,6 +27,7 @@ import { draftMismatch, startReelOne, VoiceFeed, type ReelOneDraft, type ReelOne
 import { ReelStream, streamingMap, streamLines } from "./reel-stream";
 import { pipelineFlags, type PipelineFlags } from "./settings";
 import { afterCheck, passed } from "./check-gate";
+import { clearQuizAnswersAfterEdit } from "./teams";
 
 /** Text the database accepts: no NUL or other control characters (tabs and newlines stay), no lone surrogate halves. */
 function cleanText(t: string) {
@@ -219,6 +223,7 @@ function writerFlags(flags: PipelineFlags) {
     ...(flags.writer_structured_json === true ? { structuredJson: true } : {}),
     ...(flags.compact_json === true ? { compactJson: true } : {}),
     ...(flags.reel_one_lean_fields === true ? { leanFields: true } : {}),
+    ...(flags.reel_one_three_beats === true ? { threeBeats: true } : {}),
     ...(flags.clean_trim === true ? { cleanTrim: true } : {}),
     ...(flags.reel_length_reminder === true ? { lengthReminder: true } : {}),
     ...(flags.short_header === true ? { shortHeader: true } : {}),
@@ -228,7 +233,7 @@ function writerFlags(flags: PipelineFlags) {
 
 /** The writer flags in a timing note (" lean=1 nothink=1"), so timings can be compared with a flag on and off. */
 function writerNote(w: ReturnType<typeof writerFlags>) {
-  return `${w.lean ? " lean=1" : ""}${w.noThinking ? " nothink=1" : ""}${w.plausibleDistractors ? " quiz=1" : ""}${w.quizRepair ? " qfix=1" : ""}${w.compactJson ? " compact=1" : ""}${w.leanFields ? " lf=1" : ""}${w.cleanTrim ? " ct=1" : ""}${w.lengthReminder ? " len=1" : ""}${w.shortHeader ? " sh=1" : ""}${w.rulesFirst ? ` rules_first=${w.rulesFirst === true ? 1 : w.rulesFirst}` : ""}`;
+  return `${w.lean ? " lean=1" : ""}${w.noThinking ? " nothink=1" : ""}${w.plausibleDistractors ? " quiz=1" : ""}${w.quizRepair ? " qfix=1" : ""}${w.compactJson ? " compact=1" : ""}${w.leanFields ? " lf=1" : ""}${w.threeBeats ? " b3=1" : ""}${w.cleanTrim ? " ct=1" : ""}${w.lengthReminder ? " len=1" : ""}${w.shortHeader ? " sh=1" : ""}${w.rulesFirst ? ` rules_first=${w.rulesFirst === true ? 1 : w.rulesFirst}` : ""}`;
 }
 
 /** The planner settings the pipeline flags ask for (planner_no_thinking, compact_json). */
@@ -313,15 +318,30 @@ function errorDetail(err: unknown): string {
 
 function friendlyError(err: unknown): string {
   if (err instanceof ExtractionError) return err.message;
+  // A spend limit on the AI account: not "too busy", and not fixed in a minute (src/lib/spend-limit.ts).
+  if (spendLimitError(err)) return SPEND_LIMIT_DOCUMENT_ERROR;
   const msg = err instanceof Error ? err.message : String(err);
   const status = (err as { status?: number })?.status ?? 0;
   if (/declined/i.test(msg)) return "We couldn't turn this document into reels.";
   // Say what actually happened, in plain words (the raw error stays in error_detail for the owner).
   if (status === 429 || status === 529 || /overloaded|rate.?limit/i.test(msg)) return "Unspool was too busy right then. Tap retry in a minute.";
-  if (status === 401 || status === 403 || /api.?key|authentication|not scoped/i.test(msg)) return "Our reel writer had a problem on our end, not yours. Tap retry.";
+  // An account problem on our side (a refused key, or the AI provider's credit balance running out: a 400, Dec 15) is ours, not the file's.
+  if (status === 401 || status === 403 || /api.?key|authentication|not scoped|credit balance|billing|quota/i.test(msg)) return "Our reel writer had a problem on our end, not yours. Tap retry in a few minutes.";
   if (/timed? ?out|timeout|deadline|aborted/i.test(msg)) return "This one took too long to make. Tap retry, or try a shorter document.";
   if (status >= 500) return "Our reel writer hit a hiccup. Tap retry.";
   return "Something went wrong while unspooling. Tap retry.";
+}
+
+/**
+ * A reel stopped at a spend limit on the AI account (src/lib/spend-limit.ts) would fail the same way on every try until
+ * the owner acts, so it fails for good at once: its own message, and its attempts used up, so neither Retry nor the
+ * queue sends it again. True when it was one (the caller gives its credit back); false for any other error.
+ */
+async function failedAtSpendLimit(reelId: string, err: unknown) {
+  if (!spendLimitError(err)) return false;
+  const { error } = await adminClient().from("reels").update({ error: SPEND_LIMIT_REEL_ERROR, attempts: LIMITS.maxReelAttempts }).eq("id", reelId).eq("status", "failed");
+  if (error) console.error("[pipeline] marking a spend-limited reel failed for good failed", reelId, error);
+  return true;
 }
 
 /**
@@ -330,10 +350,13 @@ function friendlyError(err: unknown): string {
  */
 function transient(err: unknown): boolean {
   if (err instanceof ExtractionError) return false;
+  // A spend limit is a 429 (the tier's monthly cap) or a 400 that keeps failing until the owner acts: never retried.
+  if (spendLimitError(err)) return false;
   const e = err as { status?: number; statusCode?: number | string; message?: string; name?: string };
   const status = Number(e?.status ?? e?.statusCode);
   if (status === 408 || status === 429 || status >= 500) return true;
-  return /timeout|timed out|gateway|ECONNRESET|ETIMEDOUT|EAI_AGAIN|fetch failed|socket hang up|network|overloaded|rate limit|temporarily/i.test(`${e?.name ?? ""} ${e?.message ?? String(err)}`);
+  // "Connection error.": the model API's SDK once its own retries are spent (APIConnectionError, no status).
+  return /timeout|timed out|gateway|ECONNRESET|ETIMEDOUT|EAI_AGAIN|fetch failed|socket hang up|network|overloaded|rate limit|temporarily|connection error/i.test(`${e?.name ?? ""} ${e?.message ?? String(err)}`);
 }
 
 /** Run `fn`, retrying transient failures with a short backoff (1 s, then 3 s). */
@@ -347,6 +370,30 @@ async function withRetry<T>(fn: () => Promise<T>, tries = 3): Promise<T> {
     }
   }
 }
+
+/**
+ * A reel's transient failures are retried after a pause that grows (the model answering 529 "overloaded" fails a whole
+ * attempt in ~4-8 s, SDK retries included, so five attempts sent straight back to back were spent in well under a
+ * minute and the reel failed for good). Up to TRANSIENT_FREE of them don't count against LIMITS.maxReelAttempts: busy,
+ * overloaded or down (429, 5xx, the network) before the script was written, so nothing paid for is made twice.
+ * The count is kept at the front of error_detail ("transient 3: ..."), read back from the reel row.
+ */
+const TRANSIENT_FREE = 8;
+const TRANSIENT_PAUSE_S = [5, 15, 45, 60];
+export const transientPause = (failuresBefore: number) => TRANSIENT_PAUSE_S[Math.min(failuresBefore, TRANSIENT_PAUSE_S.length - 1)] * 1000;
+export const transientCount = (detail: string | null | undefined) => Number(/^transient (\d+): /.exec(detail ?? "")?.[1] ?? 0);
+/** Transient and over in a moment (busy, overloaded, a 5xx, the network), not a request that ran out of time. */
+function busyOrDown(err: unknown): boolean {
+  const e = err as { status?: number; statusCode?: number | string; message?: string; name?: string };
+  const status = Number(e?.status ?? e?.statusCode);
+  if (status === 408) return false;
+  if (status === 429 || status >= 500) return true;
+  return !/timeout|timed out|ETIMEDOUT/i.test(`${e?.name ?? ""} ${e?.message ?? String(err)}`);
+}
+/** The job's room for writing: the writer is stopped this long before the job's end, so the voice and save still fit. */
+const WRITE_RESERVE_MS = 30_000;
+/** No voice request starts this close to the job's end: the clips' uploads and the final save still fit. */
+const VOICE_RESERVE_MS = 20_000;
 
 async function mapLimit<T, R>(items: T[], limit: number, fn: (item: T, i: number) => Promise<R>): Promise<R[]> {
   const out: R[] = new Array(items.length);
@@ -365,6 +412,18 @@ async function mapLimit<T, R>(items: T[], limit: number, fn: (item: T, i: number
 // ---------------------------------------------------------------------------
 // Stage 1: extract + plan
 // ---------------------------------------------------------------------------
+
+/**
+ * The uploaded file didn't download. Not there (404): it can't be read, as before (final, the upload given back).
+ * Anything else (a storage timeout or 5xx that outlasted the retries) is ours: a plain error with its cause, so the
+ * document can be retried, the cause lands in error_detail and the failure alert counts it. It used to be reported as
+ * an unreadable file in every case: no retry, cause lost, owner never told.
+ */
+export function downloadFailure(err: unknown): Error {
+  const e = err as { status?: number; statusCode?: number | string; message?: string } | null;
+  if (!e || Number(e.statusCode) === 404 || Number(e.status) === 404 || /not.?found/i.test(e.message ?? "")) return new ExtractionError("We couldn't read the uploaded file. Try uploading it again.");
+  return Object.assign(new Error(`downloading the uploaded file failed: ${e.message ?? String(err)}`), { status: Number(e.status ?? e.statusCode) || undefined });
+}
 
 /** A typed prompt is stored as `<id>/prompt.txt`: its reels come from web research, not from the file. */
 export const PROMPT_FILE = "prompt.txt";
@@ -716,7 +775,7 @@ function earlyReelOne(ctx: {
     const details = () =>
       db
         .from("documents")
-        .update({ title: p.title, doc_type: p.doc_type, sensitive: p.sensitive, language: p.language?.trim().slice(0, 40) || null, priority: ctx.plan_.priority, long_reels: ctx.plan_.longReels, watermark: ctx.plan_.watermark && !doc.unlocked, ...(fromQuick ? { status: "planning", extracted_text: fromQuick.text } : {}) })
+        .update({ title: plainTitle(p.title) || null, doc_type: p.doc_type, sensitive: p.sensitive, language: p.language?.trim().slice(0, 40) || null, priority: ctx.plan_.priority, long_reels: ctx.plan_.longReels, watermark: ctx.plan_.watermark && !doc.unlocked, ...(fromQuick ? { status: "planning", extracted_text: fromQuick.text } : {}) })
         .eq("id", documentId);
     // A file's plan (not the quick notes): the two saves at once, one round trip less. Its details are what the whole
     // plan's save writes anyway, so one landing without the other changes nothing. From the quick plan they stay in turn
@@ -827,7 +886,7 @@ function earlyReelOne(ctx: {
           const { error } = await db
             .from("documents")
             .update({
-              title: plan.title,
+              title: plainTitle(plan.title) || null,
               doc_type: plan.doc_type,
               sensitive: plan.sensitive,
               reel_count: count,
@@ -932,7 +991,7 @@ export async function processDocument(documentId: string, opts: { inline?: boole
     const { data, error } = await db.storage.from("documents").download(doc.file_path!);
     if (error) throw error;
     return data;
-  }).catch(() => null);
+  }).catch((err: unknown) => downloadFailure(err));
   const entitled = ownerEntitlement(doc);
   entitled.catch(() => undefined);
   const [, flags] = await Promise.all([db.from("documents").update({ process_attempts: runs }).eq("id", documentId), pipelineFlags()]);
@@ -952,6 +1011,7 @@ export async function processDocument(documentId: string, opts: { inline?: boole
     // A file's read is timed from its download, as before.
     let t0 = downloadStart;
     const file = await downloading;
+    if (file instanceof Error) throw file;
     if (!file) throw new ExtractionError("We couldn't read the uploaded file. Try uploading it again.");
     const fromPrompt = isPromptDocument(doc.file_path);
     // Content rules first: a typed topic or paste is checked before it's researched; a file once its text is read.
@@ -1180,6 +1240,8 @@ export async function processDocument(documentId: string, opts: { inline?: boole
           if (blocked.signal.aborted) throw err;
           // Reel 1 is already saved and paid for (early_reel_one): the reels planned so far are kept, never re-planned.
           if (early && (await early.committed())) return early.planSoFar(err);
+          // Stopped at a spend limit: planning afresh would be refused the same way.
+          if (spendLimitError(err)) throw err;
           // The plan wouldn't keep that reel 1: plan afresh, and reel 1 is written from the full notes.
           console.warn("[pipeline] the plan couldn't keep the quick reel 1, planning afresh", documentId, errorDetail(err));
           logTiming(documentId, "plan_keep_failed", Date.now() - t0);
@@ -1256,7 +1318,8 @@ export async function processDocument(documentId: string, opts: { inline?: boole
     else {
       draft?.drop();
       if (first && elapsed > 60_000) await dispatch({ name: "reel", reelId: first.id });
-      else if (first) await generateReel(first.id);
+      // With this job's deadline: on its own budget (285 s from its start) the video could run past this job's end.
+      else if (first) await generateReel(first.id, { deadline: processStart + REEL_BUDGET_MS });
     }
   } catch (err) {
     // A content check still running alongside (content_check_alongside) finishes first: its text save must never land
@@ -1278,7 +1341,8 @@ export async function processDocument(documentId: string, opts: { inline?: boole
     // An unreadable file or one that broke the content rules fails the same way every time: retrying it would only
     // pay for the same OCR and moderation again, so it's marked as done for good.
     const final = err instanceof ExtractionError;
-    await db.from("documents").update({ status: "failed", error: friendlyError(err), error_detail: errorDetail(err), ...(final ? { no_retry: true } : {}) }).eq("id", documentId);
+    const { error: failErr } = await db.from("documents").update({ status: "failed", error: friendlyError(err), error_detail: errorDetail(err), ...(final ? { no_retry: true } : {}) }).eq("id", documentId);
+    if (failErr) console.error("[pipeline] marking the document failed failed: it stays where it was until the healer looks", documentId, failErr);
     // The file couldn't be read, so nothing was made: don't let it count as the free document.
     if (final && !(err instanceof ContentBlockedError) && doc.user_id) await refundUnreadableUpload(documentId, doc.user_id).catch(() => {});
     // A server-side failure (not an unreadable file): tell the owner if uploads are now failing in a row.
@@ -1303,7 +1367,7 @@ async function savePlanAndFund(documentId: string, doc: FundableDoc, ent: Awaite
     .from("documents")
     .update({
       status: "scripting",
-      title: plan.title,
+      title: plainTitle(plan.title) || null,
       doc_type: plan.doc_type,
       sensitive: plan.sensitive,
       language: plan.language?.trim().slice(0, 40) || null,
@@ -1375,6 +1439,7 @@ async function reuseEarlierTopic(documentId: string, doc: FundableDoc, ent: Awai
     throw Object.assign(err instanceof Error ? err : new Error(String(err)), { committed: true });
   }
   await notifyFirstReelReady(documentId).catch((e) => console.error("[pipeline] ready email failed", documentId, e));
+  await rewardReferralForDocument(documentId);
   return true;
 }
 
@@ -1605,6 +1670,10 @@ async function runReel(reelId: string, opts: ReelRun) {
     const { data } = await db.from("reels").select("status,started_at").eq("id", reelId).maybeSingle<{ status: string; started_at: string | null }>();
     return data?.status === "generating" && Boolean(data.started_at) && Date.parse(data.started_at!) === Date.parse(runStart);
   };
+  /** This job's deadline (its own budget, or the planning job's when reel 1 is made inside it). */
+  const jobEnd = Math.min(startedAt + REEL_BUDGET_MS, opts.deadline ?? Infinity);
+  /** The script is written: from here a retry would pay for the writer (and the voice) again. */
+  let wrote = false;
 
   try {
     const { data: doc } = await docRead;
@@ -1626,6 +1695,7 @@ async function runReel(reelId: string, opts: ReelRun) {
     if (!edit && (await copyFamilyReel(reel, doc, familyRead))) {
       if (reel.index === 1) await notifyFirstReelReady(reel.document_id).catch((e) => console.error("[pipeline] ready email failed", reelId, e));
       if (!(await settleDocument(reel.document_id))) await queueRemainingReels(reel.document_id, { pendingOnly: true });
+      await rewardReferralForDocument(reel.document_id);
       return;
     }
 
@@ -1658,6 +1728,10 @@ async function runReel(reelId: string, opts: ReelRun) {
     const reelOneLines = !used && !edit && reel.index === 2 && flags.reel_two_sees_reel_one === true ? await spokenLinesOfReelOne(reel.document_id) : null;
     // Reel 1 is the one being waited on: always the standard length (long reels start from reel 2), so it's quick.
     const wf = writerFlags(flags);
+    // Stopped while the job can still save: a writer stream that stalled ran into the job's kill at 300 s (no timeout
+    // reaches a streamed call), leaving the reel "generating" until the healer paid for it again. Stopped, it's a
+    // timed-out attempt, put back in the queue below.
+    const writeStop = AbortSignal.timeout(Math.max(1000, jobEnd - Date.now() - WRITE_RESERVE_MS));
     const script: ReelScript = used
       ? used.script
       : await writeReelScript({
@@ -1668,10 +1742,15 @@ async function runReel(reelId: string, opts: ReelRun) {
           long: doc.long_reels && reel.index !== 1,
           edit,
           quick,
+          signal: writeStop,
           ...wf,
           ...(reelOneLines?.length ? { reelOneLines } : {}),
           report: callTiming(doc.id, "call_write", { reelId, note: `reel=${reel.index}${edit ? " edit" : ""}${writerNote(wf)}${reelOneLines?.length ? " saw_r1=1" : ""}` }),
+        }).catch((err: unknown) => {
+          if (writeStop.aborted) throw Object.assign(new Error("the writer timed out at the reel job's deadline"), { status: 408 });
+          throw err;
         });
+    wrote = true;
     if (firstReel) {
       // Unused: which fields no longer fit the saved plan (names only), or the draft's write failed.
       const note = used ? " written-ahead" : draft ? ` written-ahead-unused ${fits ? "failed" : `unfit=${unfit.join("+")}`}` : "";
@@ -1732,7 +1811,9 @@ async function runReel(reelId: string, opts: ReelRun) {
     // Pipeline flag voice_model: every reel's voice on that ElevenLabs model (reel 1 voiced ahead used it too).
     const model = voiceModel(flags);
     const streamed = live ? { stream: true, onLine: live.push } : {};
-    const voiced = preVoiced ?? (await synthesizeReel(lines, { language: doc.language, seed: seedFor(reelId), ...split, ...model, ...streamed, log: { source: "reel", documentId: doc.id, reelId } }));
+    // No line request starts in the job's last 20 s (the uploads and the save need them): a reel short of a line is
+    // saved and repaired later, where a voice fallback running into the time limit lost the whole reel.
+    const voiced = preVoiced ?? (await synthesizeReel(lines, { language: doc.language, seed: seedFor(reelId), ...split, ...model, ...streamed, deadline: jobEnd - VOICE_RESERVE_MS, log: { source: "reel", documentId: doc.id, reelId } }));
     // Clips already uploaded while streaming are kept as they are (they may already be playing).
     await live?.settle();
     const entries = await mapLimit(segments, 8, async (seg, i) => {
@@ -1799,10 +1880,16 @@ async function runReel(reelId: string, opts: ReelRun) {
       else saved = true;
     }
     if (!saved) {
-      const { error } = await db.from("reels").update({ ...ready, video_path: null, video_meta: null }).eq("id", reelId).eq("status", "generating");
-      // Before the video columns exist (migration not applied yet), save without them.
-      if (error) await db.from("reels").update(ready).eq("id", reelId).eq("status", "generating");
+      // Tried again through a database blip, and an error that stays is thrown. Ignored (supabase-js returns errors, it
+      // doesn't throw), the reel sat "generating" until the healer made it again from scratch, a second paid writer
+      // call and voice, while the timings below said it was saved.
+      await withRetry(async () => {
+        const { error, status } = await db.from("reels").update({ ...ready, video_path: null, video_meta: null }).eq("id", reelId).eq("status", "generating");
+        if (error) throw Object.assign(new Error(`saving the reel failed: ${error.message}`), { status });
+      });
     }
+    // An edit can write a new quiz: answers to the old question are cleared (Teams progress keeps the first answer).
+    if (edit) await clearQuizAnswersAfterEdit(reelId, edit.previous?.quiz, script.quiz).catch((e) => console.error("[pipeline] clearing old quiz answers failed", reelId, e));
     if (firstReel) {
       logTiming(doc.id, "save", Date.now() - saveStart, "reel=1", { reelId });
       const since = Date.parse(doc.created_at);
@@ -1820,6 +1907,8 @@ async function runReel(reelId: string, opts: ReelRun) {
     }
     await queued;
     if (!(await settleDocument(reel.document_id)) && !edit) await queueRemainingReels(reel.document_id, { pendingOnly: true });
+    // An invited account's reel is made: the referral reward, if one is waiting (src/lib/referral.ts; off by default).
+    if (!edit) await rewardReferralForDocument(reel.document_id);
   } catch (err) {
     console.error("[pipeline] generateReel failed", reelId, err);
     // A failed edit leaves the reel as it was: its old script, audio and video are untouched until success.
@@ -1830,16 +1919,32 @@ async function runReel(reelId: string, opts: ReelRun) {
       if (refundErr) console.error("[pipeline] refund_edit_credit failed", reelId, refundErr);
       return;
     }
-    // A temporary hiccup (storage timeout, network, overloaded model): put the reel back in the queue and try again
-    // straight away, so the user keeps seeing it being made instead of "That didn't work".
-    if (transient(err) && reel.attempts + 1 < LIMITS.maxReelAttempts) {
-      await db.from("reels").update({ status: "pending", error: null, error_detail: errorDetail(err) }).eq("id", reelId).eq("status", "generating");
-      await dispatch({ name: "reel", reelId }).catch((e) => console.error("[pipeline] re-queue failed", e));
+    // A temporary hiccup (an overloaded model, a 5xx, the network, a storage timeout): back in the queue to be tried
+    // again, so the user keeps seeing it being made instead of "That didn't work". After a pause that grows, held as
+    // "generating" meanwhile (the healer leaves it alone, Stop still stops it); a busy or down moment before the script
+    // was written gives its attempt back (see TRANSIENT_FREE).
+    const before = transientCount(reel.error_detail);
+    const free = transient(err) && !wrote && busyOrDown(err) && before < TRANSIENT_FREE;
+    if (transient(err) && (free || reel.attempts + 1 < LIMITS.maxReelAttempts)) {
+      const pause = Math.min(transientPause(before), jobEnd - Date.now() - 10_000);
+      if (pause > 0) await new Promise((r) => setTimeout(r, pause));
+      const { data: requeued, error: requeueErr } = await db
+        .from("reels")
+        .update({ status: "pending", error: null, error_detail: `transient ${before + 1}: ${errorDetail(err)}`.slice(0, 1000), ...(free ? { attempts: reel.attempts } : {}) })
+        .eq("id", reelId)
+        .eq("status", "generating")
+        .eq("started_at", runStart)
+        .select("id")
+        .maybeSingle();
+      if (requeueErr) console.error("[pipeline] re-queue failed: the reel stays generating until the healer sends it", reelId, requeueErr);
+      if (requeued) await dispatch({ name: "reel", reelId }).catch((e) => console.error("[pipeline] re-queue failed", e));
       return;
     }
-    await db.from("reels").update({ status: "failed", error: friendlyError(err), error_detail: errorDetail(err) }).eq("id", reelId);
+    const { error: failErr } = await db.from("reels").update({ status: "failed", error: friendlyError(err), error_detail: errorDetail(err) }).eq("id", reelId);
+    if (failErr) console.error("[pipeline] marking the reel failed failed: it stays generating until the healer sends it", reelId, failErr);
     // Out of attempts: this reel failed for good, so give its credit back.
-    if (reel.attempts + 1 >= LIMITS.maxReelAttempts) await refundReel(reelId);
+    // Stopped at a spend limit: failed for good at once (failedAtSpendLimit), and its credit given back too.
+    if ((await failedAtSpendLimit(reelId, err)) || reel.attempts + 1 >= LIMITS.maxReelAttempts) await refundReel(reelId);
     // A failed reel is settled too (it shows a retry button): if it was the last one in flight, the document
     // is done, instead of showing "making your reels" forever.
     await settleDocument(reel.document_id).catch((e) => console.error("[pipeline] settle failed", e));
@@ -1873,7 +1978,11 @@ export async function settleDocument(documentId: string) {
     const waits = await reelsWaiting({ id: documentId, ...paid });
     if (!left.every((r) => waits(r.index as number))) return false;
   }
-  await db.from("documents").update({ status: "ready" }).eq("id", documentId).eq("status", "scripting");
+  const { error: settleErr } = await db.from("documents").update({ status: "ready" }).eq("id", documentId).eq("status", "scripting");
+  if (settleErr) {
+    console.error("[pipeline] settling the document failed", documentId, settleErr);
+    return false;
+  }
   return true;
 }
 

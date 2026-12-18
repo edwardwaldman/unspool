@@ -12,6 +12,8 @@ import { useExperiments } from "../analytics/experiments";
 import { LOADING_SWITCH_MS, type ExperimentKey } from "@/lib/experiments-shared";
 import { stripMarkup } from "@/lib/markup";
 import { BackGuardSheet, useBackGuard } from "./back-guard";
+import { useSessionUser } from "../auth/use-session";
+import { failureView } from "./failure-view";
 
 /** The loading_5s A/B test: logged as seen when a real upload's loading card shows. */
 const LOADING_TESTS: ExperimentKey[] = ["loading_5s"];
@@ -78,8 +80,9 @@ function WaitClock({ since, topic }: { since?: string; topic: boolean }) {
   return (
     <div className="mt-2" aria-live="off" data-testid="wait-clock">
       {/* No bar and no percentage (the owner's calls): just the jobs racing, plus a line if it runs long. */}
-      <div className="flex items-center gap-2 text-[12.5px] text-muted">
-        {slow && <span className="shrink-0">Almost there, bigger files take a little longer</span>}
+      <div className="flex items-center gap-2 text-[14px] text-muted">
+        {/* Free to wrap: at 14px this line is about 277px wide, wider than the card's text on a 360px-wide phone. */}
+        {slow && <span>Almost there, bigger files take a little longer</span>}
       </div>
     </div>
   );
@@ -140,7 +143,8 @@ export function LoadingReel({
   upload: UploadState | null;
   reelIndex?: number;
   failed?: boolean;
-  onRetry?: () => void;
+  /** Try again (the button shows "Trying again…" until a returned promise settles). */
+  onRetry?: () => void | Promise<void>;
   bottomInset: number;
   /** The reel is ready but the card is held to LOADING_MIN_MS: the steps finish ticking off. */
   finishing?: boolean;
@@ -148,9 +152,13 @@ export function LoadingReel({
   holdKey?: string;
 }) {
   const launching = useLaunching();
+  // Stop and notifications need an account (both routes answer a signed-out visitor 401): shown to signed-in viewers.
+  const signedIn = Boolean(useSessionUser());
   const reels = spool?.reels ?? [];
   const isError = failed || spool?.status === "failed" || upload?.phase === "error";
-  const errorText = upload?.error ?? spool?.error ?? "Something went wrong.";
+  const failure = failureView(spool, upload, reelIndex, failed);
+  const errorText = failure.text;
+  const [retrying, setRetrying] = useState(false);
   // A typed topic too vague to research (older documents carry the earlier wording).
   const vague = /not specific enough|couldn't find enough to study/i.test(errorText);
   // Broke the content rules: retrying the same thing would only add a strike.
@@ -220,7 +228,7 @@ export function LoadingReel({
                 <h2 className="font-display text-[24px] leading-[1.05] text-ink">
                   {reels.length && reelIndex > 1 ? `Writing reel ${reelIndex}` : "Unspooling your doc"}
                 </h2>
-                <p className="mt-1.5 text-[13.5px] leading-snug text-muted">
+                <p className="mt-1.5 text-[14px] leading-snug text-muted">
                   {`${stage < 3 ? (topic ? "Usually under a minute: it looks the topic up first. " : "Usually under a minute. ") : ""}Reel ${reelIndex} plays here the moment it's ready.`}
                 </p>
                 <WaitClock since={spool?.createdAt} topic={topic} />
@@ -250,8 +258,8 @@ export function LoadingReel({
               </div>
             )}
             <span className="sr-only" aria-live="polite">{line}</span>
-            {spool && !spool.id.startsWith("share-") && <NotifyWhenReady />}
-            {spool && spool.status === "scripting" && !spool.id.startsWith("share-") && <StopButton id={spool.id} />}
+            {spool && !spool.id.startsWith("share-") && signedIn && <NotifyWhenReady />}
+            {spool && spool.status === "scripting" && !spool.id.startsWith("share-") && signedIn && <StopButton id={spool.id} />}
           </motion.div>
         </motion.div>
       )}
@@ -276,7 +284,7 @@ export function LoadingReel({
             <span className="inline-flex max-w-full items-center rounded-full bg-white/[0.08] px-3 py-1 text-[12.5px] font-medium text-white/70">
               <span className="truncate">{name}</span>
             </span>
-            <h2 className="mt-4 font-display text-[26px] leading-[1.05] text-white">{vague ? "Not specific enough" : <>That didn&apos;t work</>}</h2>
+            <h2 className="mt-4 font-display text-[26px] leading-[1.05] text-white">{vague ? "Not specific enough" : failure.stopped ? "Stopped" : <>That didn&apos;t work</>}</h2>
             <p className="mt-2 text-[14.5px] leading-snug text-white/65">{vague ? "That's not specific enough to study. Try naming the topic, class or chapter, like \u201cPhotosynthesis, AP Bio\u201d." : errorText}</p>
             <div className="mt-6 flex flex-col gap-2">
               {/* Too vague: retrying the same words won't help, so the way forward is typing a clearer topic */}
@@ -285,26 +293,38 @@ export function LoadingReel({
                   Type a clearer topic
                 </Link>
               )}
-              {onRetry && !vague && !blocked && (
+              {/* Retrying can't help (the file can't be made into reels, or the reel is out of tries): the way forward is
+                  uploading, where Try again used to reload the same card with no word. */}
+              {failure.final && !vague && (
+                <Link href="/studio" onClick={(e) => e.stopPropagation()} className="flex min-h-[50px] items-center justify-center rounded-full bg-thread px-5 text-[15.5px] font-semibold text-[#08110e] transition-opacity hover:opacity-90" data-testid="upload-instead">
+                  {failure.upload}
+                </Link>
+              )}
+              {onRetry && !vague && !blocked && !failure.final && (
                 <button
                   type="button"
+                  disabled={retrying}
                   onClick={(e) => {
                     e.stopPropagation();
-                    onRetry();
+                    setRetrying(true);
+                    void Promise.resolve(onRetry()).finally(() => setRetrying(false));
                   }}
-                  className="min-h-[50px] rounded-full bg-thread px-5 text-[15.5px] font-semibold text-[#08110e] transition-opacity hover:opacity-90"
+                  className="min-h-[50px] rounded-full bg-thread px-5 text-[15.5px] font-semibold text-[#08110e] transition-opacity hover:opacity-90 disabled:opacity-60"
+                  data-testid="try-again"
                 >
-                  Try again
+                  {retrying ? "Trying again…" : "Try again"}
                 </button>
               )}
               {/* A way out: on iPad and phones the reel screen has no top bar. */}
-              <Link
-                href="/studio"
-                onClick={(e) => e.stopPropagation()}
-                className={`flex min-h-[50px] items-center justify-center rounded-full px-5 text-[15.5px] font-semibold transition-colors ${onRetry || vague ? "bg-white/[0.08] text-white hover:bg-white/[0.14]" : "bg-thread text-[#08110e] hover:opacity-90"}`}
-              >
-                Back to Studio
-              </Link>
+              {!(failure.final && !vague) && (
+                <Link
+                  href="/studio"
+                  onClick={(e) => e.stopPropagation()}
+                  className={`flex min-h-[50px] items-center justify-center rounded-full px-5 text-[15.5px] font-semibold transition-colors ${onRetry || vague ? "bg-white/[0.08] text-white hover:bg-white/[0.14]" : "bg-thread text-[#08110e] hover:opacity-90"}`}
+                >
+                  Back to Studio
+                </Link>
+              )}
               <Link href="/" onClick={(e) => e.stopPropagation()} className="py-2 text-center text-[14px] text-white/55 hover:text-white">
                 Home
               </Link>
@@ -398,7 +418,7 @@ function LoadingTeaser({ reelIndex, title, hook, line }: { reelIndex: number; ti
       <div className="text-[12.5px] font-semibold uppercase tracking-wide text-thread">Reel {reelIndex}, up next</div>
       <h2 className="mt-1.5 font-display text-[25px] leading-[1.08] text-ink">{title}</h2>
       {hook && <p className="mt-3 border-l-2 border-thread pl-3 text-[15px] italic leading-snug text-ink/85">{hook}</p>}
-      <p className="mt-4 flex items-center gap-2 text-[13px] text-muted">
+      <p className="mt-4 flex items-center gap-2 text-[14px] text-muted">
         {dots}
         <span>{line}</span>
       </p>
@@ -421,7 +441,8 @@ function StopButton({ id }: { id: string }) {
         setState("idle");
         window.dispatchEvent(new Event("unspool:reload"));
       }}
-      className="mt-3 block text-[13px] text-muted underline underline-offset-4 hover:text-ink disabled:opacity-50"
+      // 44px tall (the 13px link alone was about 18px), keeping its place under the card's last line.
+      className="-mb-3 mt-0.5 flex min-h-[44px] items-center text-[14px] text-muted underline underline-offset-4 hover:text-ink disabled:opacity-50"
       data-testid="stop-reels"
     >
       {state === "busy" ? "Stopping…" : state === "err" ? "Couldn't stop. Try again" : "Stop making reels"}
