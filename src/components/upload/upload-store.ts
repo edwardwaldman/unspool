@@ -81,6 +81,9 @@ export async function startUpload(picked: File, onCreated: (documentId: string) 
   if (invalid) return { error: invalid };
   pending = { phase: "creating", fileName: picked.name };
   emit();
+  // The file goes up with the storage client, which a signed-out page no longer loads up front: fetch it now, alongside
+  // the request that creates the document, so the upload doesn't wait for it afterwards.
+  void supabaseBrowser().catch(() => undefined);
   // A big photo goes up at the size the reader needs (about 1600 x 1200 px, JPEG): seconds less on a phone connection. The original
   // when it's small already or anything fails. Checked again: the smaller copy is what's declared and sent.
   // A JPEG keeps its name whether it's made smaller or not (shrunkName), so its document is created while it shrinks
