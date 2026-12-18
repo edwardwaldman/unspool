@@ -18,10 +18,10 @@ alter table public.app_settings add column if not exists engagement_flags jsonb 
 -- 2. The days each account studied (watched a reel to its end or answered a quiz), as the calendar day in that
 --    person's own time zone. Dates only: no reel, document, time of day or network address. Deleted with the account
 --    (auth.users cascade). Read and written only by the server (service role).
+-- No created_at column on purpose: an insert time would record the time of day of the first study each day.
 create table if not exists public.study_days (
   user_id uuid not null references auth.users (id) on delete cascade,
   day date not null,
-  created_at timestamptz not null default now(),
   primary key (user_id, day)
 );
 alter table public.study_days enable row level security;

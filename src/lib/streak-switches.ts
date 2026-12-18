@@ -5,7 +5,7 @@ import { adminClient } from "./supabase/admin";
  * Switches for the learning and habit features (quiz "Why", the missed-question review, the share card and the
  * account streak), kept in public.app_settings.engagement_flags (jsonb) so they can be flipped without a deploy, e.g.
  *   update app_settings set engagement_flags = engagement_flags || '{"quiz_why": true}' where id;
- * Every switch is off by default. A missing column (supabase/migrations/20261217200000_engagement_switches_study_days.sql
+ * Every switch is off by default. A missing column (supabase/migrations/20261217204500_engagement_switches_study_days.sql
  * not applied yet), a missing key, a non-true value or a failed read all mean off.
  */
 export type EngagementSwitches = {

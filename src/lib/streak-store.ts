@@ -2,7 +2,7 @@ import "server-only";
 import { addDays, computeStreak, STREAK_LOOKBACK_DAYS, type Day, type StreakState } from "./streak";
 import { adminClient } from "./supabase/admin";
 
-// public.study_days (supabase/migrations/20261217200000_engagement_switches_study_days.sql): one row per account per
+// public.study_days (supabase/migrations/20261217204500_engagement_switches_study_days.sql): one row per account per
 // day studied. Until that migration is applied every read and write here fails quietly: null, never a thrown error.
 
 /** Mark `day` as studied for this account (idempotent). False when it couldn't be saved (e.g. no table yet). */

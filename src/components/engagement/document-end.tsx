@@ -110,6 +110,7 @@ export function DocumentEnd({ spool, switches, onClose }: { spool: SpoolDTO; swi
         <Review
           reels={missed}
           teach={switches.quizWhy}
+          streak={switches.streak}
           onAnswered={(right) => setReviewed((r) => ({ at: r.at + 1, right: r.right + (right ? 1 : 0) }))}
           onDone={() => {
             if (reviewed.at) toast(`${reviewed.right} of ${reviewed.at} right this time`);
@@ -123,7 +124,7 @@ export function DocumentEnd({ spool, switches, onClose }: { spool: SpoolDTO; swi
 }
 
 /** The missed questions, one at a time, in the reel's own quiz card (no countdown). */
-function Review({ reels, teach, onAnswered, onDone }: { reels: ReelDTO[]; teach: boolean; onAnswered: (right: boolean) => void; onDone: () => void }) {
+function Review({ reels, teach, streak, onAnswered, onDone }: { reels: ReelDTO[]; teach: boolean; streak: boolean; onAnswered: (right: boolean) => void; onDone: () => void }) {
   const [at, setAt] = useState(0);
   const [state, setState] = useState<QuizState>({ selected: null, revealed: false, waiting: false });
   const reel = reels[at];
@@ -147,8 +148,8 @@ function Review({ reels, teach, onAnswered, onDone }: { reels: ReelDTO[]; teach:
             if (state.revealed) return;
             setState({ selected: i, revealed: true, waiting: false });
             onAnswered(i === script.quiz.answer);
-            // Answering again is studying too (the streak, when it is on, ignores a second mark the same day).
-            markStudyDay();
+            // Answering again is studying too (only with the streak on; it ignores a second mark the same day).
+            if (streak) markStudyDay();
           }}
         />
       </div>

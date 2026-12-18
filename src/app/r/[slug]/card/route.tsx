@@ -27,8 +27,9 @@ export async function GET(req: Request, ctx: RouteContext<"/r/[slug]/card">) {
   const { slug } = await ctx.params;
   if (!(await engagementSwitches()).share_card) return notFound();
   if (slug !== DEMO_SHARE && !SHARE_SLUG.test(slug)) return notFound();
-  // Each render is a function run and image work: one network gets 30 cards in 10 minutes (the demo's are cached).
-  if (slug !== DEMO_SHARE && (await claimRate(`card:${await clientIpHash()}`, 30, 600)) !== true) return new Response("Too many requests", { status: 429 });
+  // Each render is a function run and image work: one network gets 30 cards in 10 minutes. The demo's card counts too,
+  // as in the link preview: the CDN cache alone doesn't bound how often a card is drawn.
+  if ((await claimRate(`card:${await clientIpHash()}`, 30, 600)) !== true) return new Response("Too many requests", { status: 429 });
   const share = await getShare(slug, false);
   if (!share) return notFound();
 

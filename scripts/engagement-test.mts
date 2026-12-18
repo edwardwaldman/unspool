@@ -9,8 +9,10 @@
 // - the quiz log behind the review: first answer kept, missed reels in order, the score, at most 20 documents;
 // - the share card: only a sane score and a drawable title (from the share link, never the request);
 // - the switches: only a literal true turns one on, and with no database (the migration not applied) all are off,
-//   and the streak API answers { on: false } without reading anything.
+//   and the streak API answers { on: false } without reading anything;
+// - the migration: a version no other migration file uses, and study_days keeps dates only.
 import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
 import { register } from "node:module";
 
 // next/server for the API route (lib/http.ts): NextResponse.json as a plain JSON Response.
@@ -225,6 +227,22 @@ await test("switches API: all false with nothing set", async () => {
   const res = await route.GET();
   assert.deepEqual(await res.json(), { quizWhy: false, quizReview: false, shareCard: false, streak: false });
   assert.match(res.headers.get("cache-control") ?? "", /s-maxage=60/);
+});
+
+// ---- The migration (a file only; never applied from here) ----------------------------------------------------------
+const MIGRATIONS = new URL("../supabase/migrations/", import.meta.url);
+await test("migration: its version is used by no other migration file", () => {
+  const files = readdirSync(MIGRATIONS).filter((f) => f.endsWith(".sql"));
+  const mine = files.filter((f) => f.endsWith("_engagement_switches_study_days.sql"));
+  assert.equal(mine.length, 1);
+  const version = mine[0].split("_")[0];
+  assert.deepEqual(files.filter((f) => f.split("_")[0] === version), mine);
+});
+await test("migration: study_days holds the account and the day only (no time of day)", () => {
+  const file = readdirSync(MIGRATIONS).find((f) => f.endsWith("_engagement_switches_study_days.sql"))!;
+  const table = /create table if not exists public\.study_days \(([\s\S]*?)\n\);/.exec(readFileSync(new URL(file, MIGRATIONS), "utf8"))?.[1] ?? "";
+  const columns = table.split("\n").map((l) => l.trim().split(/\s+/)[0]).filter((c) => c && c !== "primary");
+  assert.deepEqual(columns, ["user_id", "day"]);
 });
 
 console.log(`engagement: ${passed} checks passed`);
