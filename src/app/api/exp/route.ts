@@ -2,7 +2,8 @@ import { supabaseConfigured } from "@/lib/config";
 import { resolveExperiments } from "@/lib/experiments";
 import { CONTROL, isExperimentKey, plusWeekCents } from "@/lib/experiments-shared";
 import { json } from "@/lib/http";
-import { getViewer } from "@/lib/viewer";
+import { claimRate } from "@/lib/rate";
+import { clientIpHash, getViewer } from "@/lib/viewer";
 
 export const dynamic = "force-dynamic";
 
@@ -12,9 +13,13 @@ export const dynamic = "force-dynamic";
  * the page adds an "exp" event to the visit log. Prices here are display only: the checkout reads the arm itself.
  */
 async function handle(keys: unknown) {
-  const record = Array.isArray(keys) ? keys.filter(isExperimentKey) : [];
+  const asked = Array.isArray(keys) ? keys.filter(isExperimentKey) : [];
   if (!supabaseConfigured) return json({ variants: CONTROL, plusWeekCents: plusWeekCents("control"), fresh: [] });
   const viewer = await getViewer();
+  // Logging a first exposure is a write anyone can ask for, with a new visitor id on every call without the cookie: a
+  // network gets 240 logging calls an hour (as /api/track), so a script can't fill a test's arms with visitors who never
+  // came. Past that the arms are still answered (the page needs them), just not logged.
+  const record = asked.length && (await claimRate(`exp:${await clientIpHash()}`, 240, 3600)) === true ? asked : [];
   const { variants, fresh, preview } = await resolveExperiments(viewer, { record, createVisitor: true });
   return json({ variants, plusWeekCents: plusWeekCents(variants.price_week), fresh, preview }, { headers: { "Cache-Control": "no-store" } });
 }

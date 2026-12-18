@@ -1,4 +1,5 @@
 import { parseDevice } from "./device";
+import { excludedFromResults } from "./experiments";
 import { socialAttribution } from "./social-attribution";
 import { cameFrom } from "./signup-source";
 import { isOwnerEmail } from "./owner";
@@ -32,6 +33,17 @@ const RECENT = 80;
 const COLS = "id,visitor_id,user_id,email,ip,country,user_agent,referrer,landing,started_at,last_seen_at,duration_ms,events,signed_up,checkout";
 /** Events that are not something the visitor did. */
 const PASSIVE = new Set(["open", "page", "idle", "close"]);
+/** Rows per request: PostgREST's usual max-rows (Supabase's default), so no page comes back cut short. */
+const PAGE = 1000;
+/** Pages requested at once. */
+const PARALLEL = 4;
+/**
+ * The most visits the cards read, newest first: past it the oldest are left out, and `coverage` says from when the
+ * cards count (the 90-day window held about 3,000 rows in mid-December 2026). The chart then reads light rows of its own.
+ */
+const MAX_VISITS = 30_000;
+const MAX_CHART_ROWS = 150_000;
+const isBot = (v: { user_agent: string | null }) => parseDevice(v.user_agent).kind === "Bot";
 
 /** Saw the offer: the pricing page, a paywall, or an upgrade button. */
 const sawPricing = (v: VisitRow) =>
@@ -73,7 +85,7 @@ const leadIn = (v: VisitRow) =>
 /** Where a visit came from: the referrer, or a utm_source / ref on the landing URL. */
 const source = (v: VisitRow) => `${v.referrer ?? ""} ${v.landing ?? ""}`.toLowerCase();
 const from = (re: RegExp) => (v: VisitRow, mine: boolean) => !mine && re.test(source(v));
-/** The owner panel's visit filters; every one but "all" leaves out your own visits. */
+/** The owner panel's visit filters; every one but "all" leaves out your own visits (and bots, see visitAnalytics). */
 export const SEGMENTS = {
   external: (_v: VisitRow, mine: boolean) => !mine,
   tiktok: from(/tiktok/),
@@ -128,26 +140,27 @@ function paywallHits(visits: VisitRow[]) {
   }
   // One hit per person per day (owner's call, Dec 11): the paywall reopens on every locked reel, so one person
   // swiping logged 5 hits in a minute. Keep their first ask that day, with the furthest they got (tapped > closed > left).
+  // The day is Eastern, when the free reels reset: a UTC date split one evening's swiping in two at 7 pm Eastern.
   const rank = (t: string) => (t.startsWith("Tapped the trial, came") ? 3 : t.startsWith("Tapped") ? 2 : t === "Closed it" ? 1 : 0);
-  const byPerson = new Map<string, PaywallHit>();
+  const byPerson = new Map<string, PaywallHit & { person: string }>();
   for (const h of raw.sort((a, b) => a.at.localeCompare(b.at))) {
-    const key = `${h.person}|${h.at.slice(0, 10)}`;
-    const { person: _p, ...hit } = h;
-    void _p;
+    const key = `${h.person}|${easternDay(h.at)}`;
     const prev = byPerson.get(key);
-    if (!prev) byPerson.set(key, hit);
-    else if (rank(hit.then) > rank(prev.then)) prev.then = hit.then;
+    if (!prev) byPerson.set(key, h);
+    else if (rank(h.then) > rank(prev.then)) prev.then = h.then;
   }
   const hits = [...byPerson.values()];
   hits.sort((a, b) => b.at.localeCompare(a.at));
   const day = new Date(Date.now() - 864e5).toISOString();
+  // asks: one per person per day; people and tapped: each person (browser) once, however many days they were asked.
   const count = (since: string) => {
     const xs = hits.filter((h) => h.at >= since);
-    return { asks: xs.length, people: new Set(xs.map((h) => h.visitId)).size, tapped: xs.filter((h) => h.then.startsWith("Tapped")).length };
+    return { asks: xs.length, people: new Set(xs.map((h) => h.person)).size, tapped: new Set(xs.filter((h) => h.then.startsWith("Tapped")).map((h) => h.person)).size };
   };
   // Nobody asked in 12 hours: shown in red, worth a look (traffic, or something stopping people before the paywall).
   const stale = !hits[0] || Date.now() - Date.parse(hits[0].at) > 12 * 3600_000;
-  return { stale, last24h: count(day), sinceUpdate: { since: COUNT_FROM, ...count(COUNT_FROM) }, recent: hits.slice(0, 15) };
+  const recent: PaywallHit[] = hits.slice(0, 15).map(({ person: _p, ...hit }) => (void _p, hit));
+  return { stale, last24h: count(day), sinceUpdate: { since: COUNT_FROM, ...count(COUNT_FROM) }, recent };
 }
 
 export type FunnelGroup = { people: number; tapped: number };
@@ -189,14 +202,57 @@ function paywallFunnel(visits: VisitRow[]) {
   return { since: COUNT_FROM, signups, signupsPaywall, signupsTapped, sawPaywall, tapped, byProof };
 }
 
+/**
+ * Every visit that started in [since, until], newest first (ties broken by id, so pages never overlap), PAGE rows a
+ * request and PARALLEL requests at a time, up to `max` rows: past it the oldest are the ones left out (`capped`).
+ * The cards used to read only the newest 2,000 rows (fewer under a 1,000 max-rows server cap) while saying "90 days",
+ * and the chart read oldest first up to 50,000, so past that it dropped the newest days.
+ */
+async function visitWindow<T extends { id: string; started_at: string }>(cols: string, since: string, until: string, max: number): Promise<{ rows: T[]; capped: boolean }> {
+  const db = adminClient();
+  const page = async (from: number) => {
+    const { data, error } = await db
+      .from("visits")
+      .select(cols)
+      .gte("started_at", since)
+      .lte("started_at", until)
+      .order("started_at", { ascending: false })
+      .order("id", { ascending: false })
+      .range(from, from + PAGE - 1);
+    if (error) console.error("[visits] reading the visit log", error);
+    return (data ?? []) as unknown as T[];
+  };
+  const { count, error } = await db.from("visits").select("id", { count: "exact", head: true }).gte("started_at", since).lte("started_at", until);
+  const pages: T[][] = [];
+  let capped = false;
+  if (!error && typeof count === "number") {
+    // The size is known: read the pages a few at a time.
+    const starts = Array.from({ length: Math.ceil(Math.min(count, max) / PAGE) }, (_, i) => i * PAGE);
+    for (let i = 0; i < starts.length; i += PARALLEL) pages.push(...(await Promise.all(starts.slice(i, i + PARALLEL).map(page))));
+    capped = count > max;
+  } else {
+    // It isn't: one page after another until a short one.
+    for (let from = 0; from < max; from += PAGE) {
+      const rows = await page(from);
+      pages.push(rows);
+      capped = rows.length === PAGE;
+      if (!capped) break;
+    }
+  }
+  // A visit logged while the pages were read can shift one onto the next: each row once.
+  const byId = new Map<string, T>();
+  for (const r of pages.flat()) byId.set(r.id, r);
+  const rows = [...byId.values()].sort((a, b) => b.started_at.localeCompare(a.started_at) || b.id.localeCompare(a.id)).slice(0, max);
+  return { rows, capped };
+}
+
 export async function visitAnalytics() {
-  const since = new Date(Date.now() - 90 * 864e5).toISOString();
-  const { data } = await adminClient()
-    .from("visits")
-    .select(COLS)
-    .gte("started_at", since)
-    .order("started_at", { ascending: false })
-    .limit(2000);
+  const now = Date.now();
+  const since = new Date(now - 90 * 864e5).toISOString();
+  const until = new Date(now).toISOString();
+  const { rows: data, capped } = await visitWindow<VisitRow>(COLS, since, until, MAX_VISITS);
+  // From when the cards count: the whole 90 days, or (past MAX_VISITS) from the oldest visit read.
+  const coveredFrom = capped && data.length ? data[data.length - 1].started_at : since;
   const visits = (data ?? []) as VisitRow[];
 
   // Returning: this visitor cookie had an earlier visit.
@@ -206,10 +262,11 @@ export async function visitAnalytics() {
     if (!f || v.started_at < f) first.set(v.visitor_id, v.started_at);
   }
 
-  // Your own visits: signed in as you, or the same browser / network as a visit that was.
-  const ownerVisitors = new Set(visits.filter((v) => isOwnerEmail(v.email)).map((v) => v.visitor_id));
-  const ownerIps = new Set(visits.filter((v) => isOwnerEmail(v.email) && v.ip).map((v) => v.ip as string));
-  const isMine = (v: VisitRow) => isOwnerEmail(v.email) || ownerVisitors.has(v.visitor_id) || (!!v.ip && ownerIps.has(v.ip));
+  // Your own visits: signed in as you or as one of your test accounts (owner-test-...@unspool.cc, made by "1a"), or the
+  // same browser / network as a visit that was.
+  const ownerVisitors = new Set(visits.filter((v) => excludedFromResults(v.email)).map((v) => v.visitor_id));
+  const ownerIps = new Set(visits.filter((v) => excludedFromResults(v.email) && v.ip).map((v) => v.ip as string));
+  const isMine = (v: Pick<VisitRow, "email" | "visitor_id" | "ip">) => excludedFromResults(v.email) || ownerVisitors.has(v.visitor_id) || (!!v.ip && ownerIps.has(v.ip));
 
   // IP ↔ account, from signed-in visits.
   const byIp = new Map<string, { ip: string; country: string | null; emails: Set<string>; lastSeen: string; visits: number }>();
@@ -228,14 +285,15 @@ export async function visitAnalytics() {
       ipsByUser.set(v.user_id, ips);
     }
   }
-  // Every address, including ones that never signed in ("No account").
+  // Every address, including ones that never signed in ("No account"). Shared (possible free-plan farming): two or more
+  // accounts on it, yours and your test accounts not counted.
   const addresses = [...byIp.values()]
-    .map((r) => ({ ip: r.ip, country: r.country, emails: [...r.emails], lastSeen: r.lastSeen, visits: r.visits, shared: r.emails.size > 1 }))
+    .map((r) => ({ ip: r.ip, country: r.country, emails: [...r.emails], lastSeen: r.lastSeen, visits: r.visits, shared: [...r.emails].filter((e) => !excludedFromResults(e)).length > 1 }))
     .sort((a, b) => Number(b.shared) - Number(a.shared) || b.emails.length - a.emails.length || b.lastSeen.localeCompare(a.lastSeen))
     .slice(0, 300);
 
-  // Before they signed up: visits that ended with nobody signed in.
-  const anon = visits.filter((v) => !v.user_id && !v.signed_up);
+  // Before they signed up: visits that ended with nobody signed in (yours and bots left out, as on every other card).
+  const anon = visits.filter((v) => !v.user_id && !v.signed_up && !isMine(v) && !isBot(v));
   const bounced = new Set(anon.filter((v) => v.duration_ms < BOUNCE_MS && v.events.every((e) => PASSIVE.has(e.name))));
   const stayed = anon.filter((v) => !bounced.has(v)).map((v) => v.duration_ms);
   const stops = new Map<Stop, { count: number; leads: Map<string, number> }>();
@@ -253,7 +311,7 @@ export async function visitAnalytics() {
     ipsByUser: Object.fromEntries([...ipsByUser].map(([id, ips]) => [id, [...ips].map(([ip, country]) => ({ ip, country }))])),
     visits: Object.fromEntries(
       (Object.keys(SEGMENTS) as Segment[]).map((key) => {
-        const vs = visits.filter((v) => SEGMENTS[key](v, isMine(v)));
+        const vs = visits.filter((v) => SEGMENTS[key](v, isMine(v)) && (key === "all" || !isBot(v)));
         const saw = vs.filter(sawPricing).length;
         const pressed = vs.filter((v) => v.checkout).length;
         return [key, {
@@ -278,13 +336,15 @@ export async function visitAnalytics() {
       }),
     ) as Record<Segment, { stats: { visits: number; sawPricing: number; pressedCheckout: number; pressedPct: number }; recent: unknown[] }>,
     addresses,
+    coverage: { since, from: coveredFrom, visits: visits.length, capped },
     starts: startSplit(visits.filter((v) => !isMine(v))),
     devices: deviceSplit(visits.filter((v) => !isMine(v))),
-    social: await socialAttribution(visits.filter((v) => !isMine(v))),
+    social: await socialAttribution(visits.filter((v) => !isMine(v)), { from: Date.parse(coveredFrom) }),
     arrivals: arrivalsOf(visits.filter((v) => !isMine(v))),
     paywall: paywallHits(visits.filter((v) => !isMine(v))),
     funnel: paywallFunnel(visits.filter((v) => !isMine(v))),
-    ...(await dailyVisitors(since, ownerVisitors, ownerIps)),
+    // The chart counts every visit of the 90 days: from the rows above, or (past MAX_VISITS) from light rows of its own.
+    ...dailyVisitors(capped ? (await visitWindow<ChartRow>(CHART_COLS, since, until, MAX_CHART_ROWS)).rows : visits, isMine, now),
     beforeSignup: {
       visits: anon.length,
       medianStay: median(stayed),
@@ -424,38 +484,37 @@ function deviceSplit(visits: VisitRow[]) {
   return { last90: count(visits), last7: count(visits.filter((v) => v.started_at >= weekAgo)), last1: count(visits.filter((v) => v.started_at >= dayAgo)) };
 }
 
-/** "2026-12-06", the calendar day in Eastern time (when the free reels reset). */
-const easternDay = (iso: string) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(iso));
+/** "2026-12-06", the calendar day in Eastern time (when the free reels reset). One formatter: it runs for every row. */
+const ET_DAY = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" });
+const easternDay = (iso: string) => ET_DAY.format(new Date(iso));
+
+type ChartRow = Pick<VisitRow, "id" | "visitor_id" | "email" | "ip" | "user_agent" | "started_at">;
+const CHART_COLS = "id,visitor_id,email,ip,user_agent,started_at";
 
 /**
- * Visitors per day (Eastern), for the owner panel's chart: each browser once a day, your own visits and bots left out.
- * Its own light query (no event trails), so the chart covers every visit of the last 90 days, not just the newest 2,000.
+ * Visitors per day (Eastern), for the owner panel's chart: each browser once a day, your own visits and bots left out;
+ * and the last 24 hours by hour (each browser once an hour), for its "1 day" view.
+ * `uniques`: different browsers over the windows the panel totals (the last 24 hourly bars, the last 7 / 30 / 90 Eastern
+ * days), each counted once however many hours or days it came back. Summing the bars counted one person once per bar.
  */
-async function dailyVisitors(since: string, ownerVisitors: Set<string>, ownerIps: Set<string>) {
-  const rows: { visitor_id: string; email: string | null; ip: string | null; user_agent: string | null; started_at: string }[] = [];
-  for (let from = 0; from < 50_000; from += 1000) {
-    const { data } = await adminClient()
-      .from("visits")
-      .select("visitor_id,email,ip,user_agent,started_at")
-      .gte("started_at", since)
-      .order("started_at", { ascending: true })
-      .range(from, from + 999);
-    if (!data?.length) break;
-    rows.push(...(data as typeof rows));
-    if (data.length < 1000) break;
-  }
+function dailyVisitors(rows: ChartRow[], isMine: (v: ChartRow) => boolean, now: number) {
   const days = new Map<string, Set<string>>();
-  // The last 24 hours by hour too (each browser once an hour), for the chart's "1 day" view.
   const hours = new Map<string, Set<string>>();
-  const dayAgo = Date.now() - 24 * 3600e3;
+  const dayAgo = now - 24 * 3600e3;
+  // The chart's 24 hourly bars start at the top of the hour 23 hours ago.
+  const firstHour = Math.floor((now - 23 * 3600e3) / 3600e3) * 3600e3;
+  const lastDays = (n: number) => new Set(Array.from({ length: n }, (_, k) => easternDay(new Date(now - k * 864e5).toISOString())));
+  const windows = { d7: lastDays(7), d30: lastDays(30), d90: lastDays(90) };
+  const uniq = { h24: new Set<string>(), d7: new Set<string>(), d30: new Set<string>(), d90: new Set<string>() };
   for (const v of rows) {
-    if (isOwnerEmail(v.email) || ownerVisitors.has(v.visitor_id) || (v.ip && ownerIps.has(v.ip))) continue;
-    if (parseDevice(v.user_agent).kind === "Bot") continue;
+    if (isMine(v) || isBot(v)) continue;
     const d = easternDay(v.started_at);
     const set = days.get(d) ?? new Set<string>();
     set.add(v.visitor_id);
     days.set(d, set);
+    for (const k of ["d7", "d30", "d90"] as const) if (windows[k].has(d)) uniq[k].add(v.visitor_id);
     const t = Date.parse(v.started_at);
+    if (t >= firstHour) uniq.h24.add(v.visitor_id);
     if (t >= dayAgo - 3600e3) {
       const h = new Date(Math.floor(t / 3600e3) * 3600e3).toISOString();
       const hs = hours.get(h) ?? new Set<string>();
@@ -466,6 +525,7 @@ async function dailyVisitors(since: string, ownerVisitors: Set<string>, ownerIps
   return {
     daily: [...days].map(([day, set]) => ({ day, visitors: set.size })).sort((a, b) => a.day.localeCompare(b.day)),
     hourly: [...hours].map(([hour, set]) => ({ hour, visitors: set.size })).sort((a, b) => a.hour.localeCompare(b.hour)),
+    uniques: { h24: uniq.h24.size, d7: uniq.d7.size, d30: uniq.d30.size, d90: uniq.d90.size },
   };
 }
 

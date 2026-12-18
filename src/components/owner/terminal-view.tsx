@@ -138,7 +138,7 @@ export function TerminalView({ data, onExit, onRefresh }: { data: Data; onExit: 
   }, [onExit]);
 
   const today = dayOf(new Date(now).toISOString());
-  const others: Account[] = data.accounts.filter((a) => !a.owner);
+  const others: Account[] = data.accounts.filter((a) => !a.owner && !a.test);
   const signupsToday = others.filter((a) => a.joined && dayOf(a.joined) === today).length;
   const daily = data.daily ?? [];
   const visitorsToday = daily.find((d) => d.day === today)?.visitors ?? 0;
@@ -154,7 +154,9 @@ export function TerminalView({ data, onExit, onRefresh }: { data: Data; onExit: 
   const cutoff = now - range * 864e5;
   const inRange = (iso: string) => Date.parse(iso) >= cutoff;
   const label = range === 1 ? "24h" : `${range}d`;
-  const visitorsRange = range === 1 ? hourVals.reduce((a, b) => a + b, 0) : last30.slice(-range).reduce((t, d) => t + (byDay.get(d) ?? 0), 0);
+  // Each browser once over the window (from the server): a sum of the hourly / daily counts counted a returning one per bar.
+  const uniq = data.uniques;
+  const visitorsRange = uniq ? (range === 1 ? uniq.h24 : range === 7 ? uniq.d7 : uniq.d30) : range === 1 ? hourVals.reduce((a, b) => a + b, 0) : last30.slice(-range).reduce((t, d) => t + (byDay.get(d) ?? 0), 0);
   const signupsRange = others.filter((a) => a.joined && inRange(a.joined)).length;
   const trafficV = range === 1 ? hourVals : last30.slice(-range).map((d) => byDay.get(d) ?? 0);
   const trafficS = range === 1 ? signupHourVals : last30.slice(-range).map((d) => signupByDay.get(d) ?? 0);
@@ -237,7 +239,7 @@ export function TerminalView({ data, onExit, onRefresh }: { data: Data; onExit: 
           <div className="mt-0.5 flex justify-between text-[10px] text-[#3d8a52]">
             <span>{trafficFrom}</span>
             <span>
-              {trafficV.reduce((a, b) => a + b, 0)} visitors · {trafficS.reduce((a, b) => a + b, 0)} sign-ups · peak {Math.max(0, ...trafficV)}/{range === 1 ? "h" : "day"}
+              {visitorsRange} visitors · {trafficS.reduce((a, b) => a + b, 0)} sign-ups · peak {Math.max(0, ...trafficV)}/{range === 1 ? "h" : "day"}
             </span>
             <span>now</span>
           </div>
