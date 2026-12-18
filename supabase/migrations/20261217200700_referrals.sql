@@ -20,7 +20,8 @@ create table if not exists public.referral_codes (
 
 -- Who invited whom. One row per new account, ever (friend_id is unique). When the friend deletes their account the row
 -- stays without the id, so deleting and signing up again with the same address (friend_email_hash, a salted hash of
--- the normalised address) can't earn a second reward.
+-- the normalised address) can't earn a second reward. The browser and network hashes go with the account (the
+-- referrals_forget_friend trigger below), as the visit log's do.
 create table if not exists public.referrals (
   id uuid primary key default gen_random_uuid(),
   referrer_id uuid not null references auth.users (id) on delete cascade,
@@ -36,7 +37,8 @@ create table if not exists public.referrals (
   friend_device text,
   device_shared boolean not null default false,
   -- pending: waiting for the friend's first reel; claimed: being checked and paid (a claim older than 15 minutes can
-  -- be taken again); rewarded; rejected (reject_reason says why).
+  -- be taken again); rewarded; rejected (reject_reason says why: 'account_deleted' when the friend deleted their account
+  -- before a reward, so it no longer counts as waiting).
   status text not null default 'pending' check (status in ('pending', 'claimed', 'rewarded', 'rejected')),
   claimed_at timestamptz,
   rewarded_at timestamptz,
@@ -53,6 +55,33 @@ revoke all on table public.referral_codes from public, anon, authenticated;
 revoke all on table public.referrals from public, anon, authenticated;
 grant select, insert, update, delete on table public.referral_codes to service_role;
 grant select, insert, update, delete on table public.referrals to service_role;
+
+/**
+ * The friend's account is deleted (friend_id set null by the foreign key): forget the friend's browser and network
+ * hashes, keeping only the address hash that stops a second reward. A referral still waiting can never be paid now,
+ * so it's closed as rejected ('account_deleted') instead of showing as waiting on the inviter's card forever.
+ */
+create or replace function public.referrals_forget_friend()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  new.friend_network := null;
+  new.friend_device := null;
+  if new.status in ('pending', 'claimed') then
+    new.status := 'rejected';
+    new.reject_reason := 'account_deleted';
+  end if;
+  return new;
+end;
+$$;
+drop trigger if exists referrals_forget_friend on public.referrals;
+create trigger referrals_forget_friend
+  before update of friend_id on public.referrals
+  for each row when (old.friend_id is not null and new.friend_id is null)
+  execute function public.referrals_forget_friend();
+revoke execute on function public.referrals_forget_friend() from public, anon, authenticated;
 
 /**
  * Claim the friend's waiting referral for checking and paying: one caller wins, a retry or a second job running at the

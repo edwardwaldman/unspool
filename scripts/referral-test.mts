@@ -7,14 +7,14 @@
 // for accounts made after the link was opened; nothing paid at sign-up; the reward paid once a reel is made, to both
 // sides, through the ledger, once (a retry and two jobs at the same moment pay once); the abuse rules (same browser or
 // network as the inviter, a browser already used by another account, a temporary inbox, the inviter's own address);
-// the monthly cap; and that the hooks are where accounts are made and reels finish.
+// the monthly cap; deleting an account; and that the hooks are where accounts are made and reels finish.
 import { readFileSync } from "node:fs";
 import { register } from "node:module";
 import { mock, test } from "node:test";
 import assert from "node:assert/strict";
 
 // ---- next/headers: a cookie jar and request headers per test ----
-type G = { __jar: Map<string, string>; __hdr: Map<string, string>; __noColumn?: boolean };
+type G = { __jar: Map<string, string>; __hdr: Map<string, string>; __noColumn?: boolean; __settingsDown?: boolean };
 const g = globalThis as unknown as G;
 g.__jar = new Map();
 g.__hdr = new Map();
@@ -133,6 +133,8 @@ globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
   const table = url.pathname.replace("/rest/v1/", "") as (typeof TABLES)[number];
   // Production before the migration: the column isn't there.
   if (table === "app_settings" && g.__noColumn) return reply({ code: "42703", message: "column app_settings.referrals does not exist" }, 400);
+  // A passing failure (a statement timeout; 503s are retried by the client itself before it gives up).
+  if (table === "app_settings" && g.__settingsDown) return reply({ code: "57014", message: "canceling statement due to statement timeout" }, 500);
   const rows = db[table];
   if (!rows) return reply({ message: `no table ${table}` }, 404);
   const prefer = new Headers(init?.headers).get("Prefer") ?? "";
@@ -214,6 +216,18 @@ const docWithReadyReel = (userId: string | null, opts: { ipHash?: string; testMo
 };
 const uuid = () => crypto.randomUUID();
 const later = (ms: number) => new Date(Date.now() + ms);
+/** An account deleted: the migration's foreign keys (inviter rows go, the friend's id is set null) and its
+ * referrals_forget_friend trigger (only the address hash stays; a referral still waiting is closed). */
+const deleteAccount = (id: string) => {
+  users.delete(id);
+  db.referral_codes = db.referral_codes.filter((c) => c.user_id !== id);
+  db.referrals = db.referrals.filter((r) => r.referrer_id !== id);
+  for (const r of db.referrals) {
+    if (r.friend_id !== id) continue;
+    Object.assign(r, { friend_id: null, friend_network: null, friend_device: null });
+    if (r.status === "pending" || r.status === "claimed") Object.assign(r, { status: "rejected", reject_reason: "account_deleted" });
+  }
+};
 
 /** The usual happy path up to the friend's account being attributed. Returns the two ids. */
 async function invitedFriend(opts: { friendEmail?: string; friendIp?: string; friendVisitor?: string } = {}) {
@@ -350,6 +364,38 @@ test("before the migration (no settings column): off, and the failed read isn't 
   }
   ref.clearReferralSettingsCache();
   assert.equal((await ref.referralSettings()).enabled, true, "read again once the cache is cleared");
+});
+
+test("a failed read: a passing failure is asked again after 30 s, the missing column after 5 minutes", async () => {
+  const realNow = Date.now;
+  const at = (ms: number) => {
+    Date.now = () => realNow() + ms;
+  };
+  try {
+    reset();
+    turnOn();
+    g.__settingsDown = true;
+    assert.equal((await ref.referralSettings()).enabled, false, "off while the read fails");
+    g.__settingsDown = false;
+    at(10_000);
+    assert.equal((await ref.referralSettings()).enabled, false, "kept for a moment");
+    at(31_000);
+    assert.equal((await ref.referralSettings()).enabled, true, "a timeout doesn't switch referrals off for minutes");
+    Date.now = realNow;
+    turnOn();
+    g.__noColumn = true;
+    assert.equal((await ref.referralSettings()).enabled, false);
+    g.__noColumn = false;
+    at(31_000);
+    assert.equal((await ref.referralSettings()).enabled, false, "the missing column is still kept after 30 s");
+    at(5 * 60_000 + 1000);
+    assert.equal((await ref.referralSettings()).enabled, true, "and asked again after 5 minutes");
+  } finally {
+    Date.now = realNow;
+    g.__settingsDown = false;
+    g.__noColumn = false;
+    ref.clearReferralSettingsCache();
+  }
 });
 
 test("a new account through the link: recorded at sign-up, paid only once a reel is made, to both, once", async () => {
@@ -526,8 +572,9 @@ test("an address rewarded before (account deleted and made again) earns nothing 
   const f = await invitedFriend();
   assert.equal(await ref.rewardReferralForDocument(docWithReadyReel(f.friend)), "rewarded");
   // The friend deletes the account (friend_id set null by the foreign key) and signs up again through a new link.
-  db.referrals[0].friend_id = null;
-  users.delete(f.friend);
+  deleteAccount(f.friend);
+  assert.equal(db.referrals[0].status, "rewarded", "a paid referral stays paid");
+  assert.ok(db.referrals[0].friend_email_hash, "and keeps the address hash");
   browser(uuid(), "198.51.100.21");
   await openLink(f.code);
   const again = person("friend@example.test", later(5000));
@@ -536,6 +583,24 @@ test("an address rewarded before (account deleted and made again) earns nothing 
   assert.equal(await ref.rewardReferralForDocument(docWithReadyReel(again)), "rejected");
   assert.equal(db.referrals[1].reject_reason, "already_rewarded");
   assert.equal(db.credit_events.length, 2);
+});
+
+test("a friend who deletes their account before a reel: no longer waiting on the inviter's card, only the address hash kept", async () => {
+  reset();
+  turnOn();
+  const f = await invitedFriend();
+  const r = db.referrals[0];
+  assert.ok(r.friend_network && r.friend_device && r.friend_email_hash, "noted at sign-up");
+  viewerId = f.inviter;
+  assert.equal((await (await summaryGET()).json()).waiting, 1);
+  deleteAccount(f.friend);
+  assert.equal((await (await summaryGET()).json()).waiting, 0, "a referral that can't be paid isn't waiting");
+  viewerId = null;
+  assert.deepEqual([r.friend_id, r.friend_network, r.friend_device, r.status, r.reject_reason], [null, null, null, "rejected", "account_deleted"]);
+  assert.ok(r.friend_email_hash);
+  // The inviter deletes theirs: their code and referrals go with it.
+  deleteAccount(f.inviter);
+  assert.equal(db.referrals.length + db.referral_codes.length, 0);
 });
 
 test("at most monthly_cap rewards per inviter a month; test-mode and signed-out documents never count", async () => {

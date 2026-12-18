@@ -32,8 +32,14 @@ import { clientIpHash, withStoredView, type Profile } from "./viewer";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const SETTINGS_TTL = 30_000;
-/** A failed read (say, before the migration adds the column) is kept for 5 minutes, not asked again twice a minute. */
+/**
+ * A read that can't work until something changes (no column before the migration, or Supabase not configured) is kept
+ * for 5 minutes, not asked again twice a minute. Any other failure (a timeout, the API reloading its schema after a
+ * migration) is asked again after 30 s like a good read, so a moment's hiccup doesn't switch referrals off for minutes.
+ */
 const FAILED_TTL = 5 * 60_000;
+/** Postgres "no such column" (and PostgREST's own name for it): the settings column isn't there yet. */
+const NO_COLUMN = new Set(["42703", "PGRST204"]);
 let settingsCache: { at: number; ttl: number; value: ReferralSettings } | null = null;
 let settingsWarned = false;
 
@@ -41,21 +47,22 @@ let settingsWarned = false;
 export async function referralSettings(): Promise<ReferralSettings> {
   if (settingsCache && Date.now() - settingsCache.at < settingsCache.ttl) return settingsCache.value;
   let value = REFERRAL_DEFAULTS;
-  let failed = false;
+  let ttl = SETTINGS_TTL;
   try {
     const { data, error } = await adminClient().from("app_settings").select("referrals").eq("id", true).maybeSingle();
     // Before the migration adds the column the read fails: off, said once per instance.
     if (error) {
-      failed = true;
+      if (NO_COLUMN.has(error.code)) ttl = FAILED_TTL;
       if (!settingsWarned) console.warn("[referral] settings unavailable, referrals stay off:", error.message);
       settingsWarned = true;
     } else value = parseReferralSettings((data as { referrals?: unknown } | null)?.referrals);
   } catch (err) {
-    failed = true;
+    // adminClient() throws when Supabase isn't configured (previews): that won't change by itself either.
+    ttl = FAILED_TTL;
     if (!settingsWarned) console.warn("[referral] settings unavailable, referrals stay off:", (err as Error)?.message);
     settingsWarned = true;
   }
-  settingsCache = { at: Date.now(), ttl: failed ? FAILED_TTL : SETTINGS_TTL, value };
+  settingsCache = { at: Date.now(), ttl, value };
   return value;
 }
 
