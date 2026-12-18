@@ -102,6 +102,28 @@ export function captionChunks(list: Word[]): number[][] {
   return out;
 }
 
+/** Letters of the scripts written right to left (Arabic, Persian and Urdu are Arabic script; Hebrew; Syriac...). */
+const RTL_LETTER = /[\p{Script=Arabic}\p{Script=Hebrew}\p{Script=Syriac}\p{Script=Thaana}\p{Script=Nko}\p{Script=Adlam}\p{Script=Samaritan}\p{Script=Mandaic}]/u;
+
+/**
+ * Which way the beat's captions run: right to left when most of its letters are of a right-to-left script. Each word
+ * is its own box, so the paragraph's direction alone sets the order of the words on screen. It is decided once for
+ * the beat by its letters, not by each phrase's first letter (dir="auto"): an Arabic phrase that opened on "DNA" ran
+ * left to right, and an English phrase that opened on a quoted Hebrew or Arabic word ("שלום means peace") ran right
+ * to left, both reading backwards.
+ */
+export function captionDir(list: Word[]): "rtl" | "ltr" {
+  let letters = 0, rtl = 0;
+  for (const w of list) {
+    for (const ch of w.text) {
+      if (!/\p{L}/u.test(ch)) continue;
+      letters++;
+      if (RTL_LETTER.test(ch)) rtl++;
+    }
+  }
+  return rtl * 2 > letters ? "rtl" : "ltr";
+}
+
 /**
  * When each caption word starts (0..1 of the clip; Infinity when the timings stop short of it). `words` times the
  * line's space-separated words; a word of Chinese, Japanese or Thai inside one of them starts that far through it, by

@@ -5,7 +5,7 @@
 //   node --experimental-strip-types --no-warnings --import ./scripts/lib/ts-register.mjs scripts/i18n-text-test.mts
 import { readFileSync } from "node:fs";
 import { captionWords, markupWords, stripMarkup } from "../src/lib/markup.ts";
-import { captionChunks, captionStarts, lineGroups, room } from "../src/components/reel/caption-chunks.ts";
+import { captionChunks, captionDir, captionStarts, lineGroups, room } from "../src/components/reel/caption-chunks.ts";
 import { hashtags } from "../src/components/reel/hashtags.ts";
 import { sentenceCase } from "../src/components/reel/text.ts";
 import { clip } from "../src/lib/schema.ts";
@@ -182,9 +182,23 @@ for (const t of ["*右侧*。它把缺氧的血送到肺部。", "*右侧。*它
   eq(lineGroups(captionWords("When you order a pizza"), [0, 1, 2, 3, 4]), [[0, 1, 2], [3, 4]], "English line groups unchanged ('a' stays with 'pizza')");
 }
 {
-  // Right to left: both caption paragraphs take their direction from their own text.
+  // Right to left: both caption paragraphs take the beat's direction (captionDir), decided by most of its letters, not
+  // by a phrase's first letter as dir="auto" did.
+  const dirOf = (t: string) => captionDir(captionWords(t));
+  eq(dirOf("قلبك يضخ الدم في *دورتين* منفصلتين مع كل نبضة واحدة."), "rtl", "Arabic beat: right to left");
+  eq(dirOf("הלב שלך שואב דם בשני *מעגלים* נפרדים בכל פעימה אחת."), "rtl", "Hebrew beat: right to left");
+  eq(dirOf("قلب شما در هر ضربان خون را به *دو* مدار جداگانه می‌فرستد."), "rtl", "Persian beat: right to left");
+  eq(dirOf("آپ کا دل ہر دھڑکن میں *دو* الگ راستوں میں خون بھیجتا ہے۔"), "rtl", "Urdu beat: right to left");
+  eq(dirOf("DNA يحمل *المعلومات الوراثية* في كل خلية من خلايا جسمك."), "rtl", "Arabic beat that opens on a Latin acronym: still right to left (dir=auto made it ltr)");
+  eq(dirOf("*שלום* means peace and *תודה* means thank you in Hebrew."), "ltr", "English beat that opens on a Hebrew word: still left to right (dir=auto made it rtl)");
+  eq(dirOf("*مرحبا* is how you say hello in Arabic."), "ltr", "English beat that opens on an Arabic word: left to right");
+  eq(dirOf("Your heart pumps blood in *two* separate loops."), "ltr", "English beat: left to right");
+  eq(dirOf(zh), "ltr", "Chinese beat: left to right");
+  eq(dirOf("หัวใจของคุณส่งเลือด"), "ltr", "Thai beat: left to right");
+  eq(dirOf("1, 2, 3!"), "ltr", "no letters at all: left to right");
   const src = readFileSync(new URL("../src/components/reel/captions.tsx", import.meta.url), "utf8");
-  check((src.match(/<p\b[^>]*?\bdir="auto"/g) ?? []).length === 2, "captions.tsx: the visible and the measuring caption paragraph are dir=\"auto\"");
+  check((src.match(/<p\b[^>]*?\bdir=\{dir\}/g) ?? []).length === 2 && !/<p\b[^>]*?\bdir="auto"/.test(src), "captions.tsx: the visible and the measuring caption paragraph both use the beat's direction");
+  check(!/\bm[lr]-(?:\[|0\b)/.test(src), "captions.tsx: word gaps use logical sides (ms/me), so a right-to-left key term keeps the narrow gap inside it");
 }
 
 // ---------------------------------------------------------------------------------------------------------------

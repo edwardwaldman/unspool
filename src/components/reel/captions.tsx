@@ -1,7 +1,7 @@
 "use client";
 
 import { captionWords, COLOR_VAR } from "@/lib/markup";
-import { captionChunks, captionStarts, lineGroups, room } from "./caption-chunks";
+import { captionChunks, captionDir, captionStarts, lineGroups, room } from "./caption-chunks";
 import { useLayoutEffect, useMemo, useRef } from "react";
 import type { ReelStyle } from "@/lib/reel-style";
 
@@ -32,6 +32,8 @@ export function Captions({ text, words, fraction, variant = "spotlight", lit = f
 }) {
   const list = useMemo(() => captionWords(text), [text]);
   const chunks = useMemo(() => captionChunks(list), [list]);
+  // Right to left for an Arabic, Hebrew, Persian or Urdu beat (captionDir), on both caption paragraphs.
+  const dir = useMemo(() => captionDir(list), [list]);
 
   // No word is "now" until the voice reaches the first one: word 0 used to light from the moment the line came up,
   // through the clip's lead-in silence and any wait for it to load (0.3-0.7 s early, seconds on a slow network).
@@ -58,13 +60,16 @@ export function Captions({ text, words, fraction, variant = "spotlight", lit = f
   // words with a double space between them; the extra room for the pop stays on its outer sides.
   // Words of a language written without spaces (Chinese, Japanese, Thai) sit together: no gap between them, only a
   // little room for a key word's pop where its colour changes.
+  // The sides are logical (ms = the side the line comes from, me = the side it goes to), so in a right-to-left line
+  // the narrow gap still falls inside a key term and the wide one outside it (left/right margins put them the wrong
+  // way round there). In a left-to-right line ms/me are exactly left/right.
   const gap = (i: number) => {
     const glueL = list[i].glued, glueR = Boolean(list[i + 1]?.glued);
-    if (variant === "pop") return glueL || glueR ? `${glueL ? "ml-[0.06em]" : "ml-[0.2em]"} ${glueR ? "mr-[0.06em]" : "mr-[0.2em]"}` : "mx-[0.2em]";
+    if (variant === "pop") return glueL || glueR ? `${glueL ? "ms-[0.06em]" : "ms-[0.2em]"} ${glueR ? "me-[0.06em]" : "me-[0.2em]"}` : "mx-[0.2em]";
     const c = list[i].color;
-    if (variant !== "spotlight" || !c) return glueL || glueR ? `${glueL ? "ml-0" : "ml-[0.13em]"} ${glueR ? "mr-0" : "mr-[0.13em]"}` : "mx-[0.13em]";
+    if (variant !== "spotlight" || !c) return glueL || glueR ? `${glueL ? "ms-0" : "ms-[0.13em]"} ${glueR ? "me-0" : "me-[0.13em]"}` : "mx-[0.13em]";
     const sameL = list[i - 1]?.color === c, sameR = list[i + 1]?.color === c;
-    return `${glueL ? (sameL ? "ml-0" : "ml-[0.1em]") : sameL ? "ml-[0.13em]" : "ml-[0.24em]"} ${glueR ? (sameR ? "mr-0" : "mr-[0.1em]") : sameR ? "mr-[0.13em]" : "mr-[0.24em]"}`;
+    return `${glueL ? (sameL ? "ms-0" : "ms-[0.1em]") : sameL ? "ms-[0.13em]" : "ms-[0.24em]"} ${glueR ? (sameR ? "me-0" : "me-[0.1em]") : sameR ? "me-[0.13em]" : "me-[0.24em]"}`;
   };
 
   // Every phrase of the beat laid out unseen at the same width and size, to find the tallest (one line or four).
@@ -88,7 +93,7 @@ export function Captions({ text, words, fraction, variant = "spotlight", lit = f
     {onHeight && (
       <div ref={ghost} aria-hidden className="pointer-events-none invisible absolute inset-x-0 bottom-0">
         {chunks.map((c, k) => (
-          <p key={k} dir="auto" className={pClass} style={{ fontSize: SIZES[tier] }}>
+          <p key={k} dir={dir} className={pClass} style={{ fontSize: SIZES[tier] }}>
             {lineGroups(list, c).map((g) => (
               <span key={g[0]} className={g.length > 1 ? "whitespace-nowrap" : undefined}>
                 {g.map((i) => (
@@ -102,11 +107,12 @@ export function Captions({ text, words, fraction, variant = "spotlight", lit = f
         ))}
       </div>
     )}
-    {/* dir="auto": an Arabic, Hebrew, Persian or Urdu line runs right to left. Each word is its own box, and in the
-        page's left-to-right flow the boxes stood in reading order from the left, so every line read backwards and the
-        lit word moved left to right. */}
+    {/* dir: an Arabic, Hebrew, Persian or Urdu line runs right to left. Each word is its own box, and in the page's
+        left-to-right flow the boxes stood in reading order from the left, so every line read backwards and the lit
+        word moved left to right. Set for the whole beat (captionDir), not per phrase: dir="auto" went by a phrase's
+        first letter, so an English phrase opening on a quoted Hebrew word ran right to left. */}
     <p
-      dir="auto"
+      dir={dir}
       className={pClass}
       style={{ textShadow: variant === "clean" ? "0 1px 3px rgba(0,0,0,.7)" : variant === "spotlight" ? "0 0 2px rgba(0,0,0,.9), 0 2px 0 rgba(0,0,0,.7), 0 3px 14px rgba(0,0,0,.75)" : "0 2px 0 rgba(0,0,0,.6)", fontSize: SIZES[tier] }}
       aria-live="off"
