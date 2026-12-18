@@ -3,7 +3,6 @@ import type { CSSProperties } from "react";
 // Outside the player the app has one accent (thread). Inside the player each reel is a "video" with its
 // own tint, so neighbouring reels read as different clips. The reel root overrides --thread (and the
 // surface tokens) for its subtree, so every visual inside picks up the reel's accent untouched.
-export const THREAD = "var(--thread)";
 
 /** Per-reel accents. Kept clear of coral / sage / butter, which carry meaning inside captions and quiz states. */
 export const REEL_ACCENTS = ["#d3f05a", "#9db8ff", "#e59cff", "#ffc58a", "#72e3e0"];
