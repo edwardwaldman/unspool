@@ -323,7 +323,8 @@ function PasswordSection({ email }: { email: string }) {
         if (signInErr.code === "invalid_credentials" || /invalid login credentials/i.test(signInErr.message)) return setCurrentErr("That isn't your current password.");
         return setErr(signInErr.message);
       }
-      const { error } = await withTimeout<UserResponse>(supabase.auth.updateUser({ password: next }));
+      // current_password too: Supabase checks it itself once "require current password" is on in its Auth settings.
+      const { error } = await withTimeout<UserResponse>(supabase.auth.updateUser({ password: next, current_password: current }));
       setBusy(false);
       if (error) {
         if (error.code === "same_password") return setNextErr("Pick a password you haven't used here.");
