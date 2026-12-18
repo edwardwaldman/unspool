@@ -1,6 +1,6 @@
 import { freeReelLimit, isUnlocked } from "./access";
 import { DOCUMENT_COLUMNS, type DocumentRow, type ReelRow } from "./db-types";
-import { extensionOf } from "./config";
+import { extensionOf, LIMITS } from "./config";
 import { dispatch } from "./jobs";
 import { healIfStuck } from "./pipeline";
 import { styleForViewer } from "./studio";
@@ -20,7 +20,7 @@ const SIGNED_URL_TTL = 60 * 60;
 
 type ReelLite = Pick<
   ReelRow,
-  "id" | "index" | "title" | "hook" | "status" | "error" | "script_json" | "audio_paths" | "started_at" | "video_path" | "video_meta"
+  "id" | "index" | "title" | "hook" | "status" | "error" | "attempts" | "script_json" | "audio_paths" | "started_at" | "video_path" | "video_meta"
 >;
 
 /** Build the client view of a document: titles/hooks for all reels, full script + audio only where unlocked. */
@@ -70,7 +70,7 @@ export async function buildSpool(doc: DocumentRow, viewer: Viewer, opts: { heal?
   const style = styleForViewer(viewer);
   const { data } = await db
     .from("reels")
-    .select("id,index,title,hook,status,error,script_json,audio_paths,started_at,video_path,video_meta")
+    .select("id,index,title,hook,status,error,attempts,script_json,audio_paths,started_at,video_path,video_meta")
     .eq("document_id", doc.id)
     .order("index");
   const rows = (data ?? []) as ReelLite[];
@@ -117,7 +117,9 @@ export async function buildSpool(doc: DocumentRow, viewer: Viewer, opts: { heal?
     const locked = r.index > playable;
     // A playable reel still pending in a settled document waits for the viewer to get closer (just-in-time reels).
     const later = !locked && r.status === "pending" && doc.status === "ready";
-    const base: ReelDTO = { id: r.id, index: r.index, title: r.title, hook: r.hook, status: r.status, locked, ...(later ? { later: true } : {}), error: r.error };
+    // Failed with every attempt used: /retry refuses it (retry_limit), so the card mustn't offer Try again.
+    const outOfTries = r.status === "failed" && r.attempts >= LIMITS.maxReelAttempts;
+    const base: ReelDTO = { id: r.id, index: r.index, title: r.title, hook: r.hook, status: r.status, locked, ...(later ? { later: true } : {}), ...(outOfTries ? { outOfTries: true } : {}), error: r.error };
     const streaming = !locked && live(r);
     if (locked || (r.status !== "ready" && !streaming) || !r.script_json) return base;
     const audio = Object.fromEntries(
@@ -149,6 +151,8 @@ export async function buildSpool(doc: DocumentRow, viewer: Viewer, opts: { heal?
     truncated: doc.truncated,
     createdAt: doc.created_at,
     reels,
+    // Failed for good with nothing planned: /retry refuses it (409), as it would every time.
+    ...(doc.status === "failed" && doc.no_retry && rows.length === 0 ? { noRetry: true } : {}),
     ...(doc.user_id && doc.user_id === viewer.userId && style ? { style } : {}),
   };
 }

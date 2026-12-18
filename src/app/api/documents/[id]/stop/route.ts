@@ -12,6 +12,9 @@ const STOPPED = "Stopped. Tap retry to make it.";
 /**
  * Stop making a document's reels: every paid reel still waiting or being written is marked stopped (failed,
  * with a retry). Credits stay spent, so Retry resumes them at no extra charge; reels already made are kept.
+ * A reel being edited is one already made: it's left to finish (or, if the edit fails, to go back to how it was with
+ * its edit credit returned, as runReel does). Stopped with the rest, its paid edit was lost (edit_request cleared, no
+ * refund) and the finished reel turned into a "Stopped" placeholder.
  */
 export async function POST(_req: Request, ctx: RouteContext<"/api/documents/[id]/stop">) {
   if (!supabaseConfigured) return notConfigured();
@@ -26,7 +29,8 @@ export async function POST(_req: Request, ctx: RouteContext<"/api/documents/[id]
     .from("reels")
     .update({ status: "failed", error: STOPPED, edit_request: null })
     .eq("document_id", id)
-    .in("status", ["pending", "generating"]);
+    .in("status", ["pending", "generating"])
+    .is("edit_request", null);
   // Locked reels (not paid for) stay locked rather than showing as stopped.
   if (!doc.unlocked) q = q.lte("index", doc.credit_reels ?? 0);
   const { data, error: e } = await q.select("id");
