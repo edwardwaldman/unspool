@@ -4,6 +4,7 @@
 //   npx tsx scripts/auth-email-templates.mts
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { letter, type Letter } from "../src/lib/email-layout";
 
 const FOOTER = "You're getting this because someone used this address on unspool.cc. Account emails only, never marketing.";
@@ -56,12 +57,15 @@ export const TEMPLATES: Record<string, Letter> = {
   },
 };
 
-const out = path.resolve(import.meta.dirname, "../brand/email");
-for (const [name, t] of Object.entries(TEMPLATES)) {
-  const { html, subject } = letter(t);
-  // Supabase reads {{ ... }} as template actions: only its own variables may appear that way.
-  const stray = html.match(/\{\{(?! \.(Token|Email|NewEmail|ConfirmationURL) \}\})/);
-  if (stray) throw new Error(`${name}: stray "{{" in the template`);
-  fs.writeFileSync(path.join(out, `${name}.html`), html + "\n");
-  console.log(`${name}.html  subject: ${subject}`);
+// Writes the files only when run itself: scripts/email-previews.mts imports TEMPLATES.
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const out = path.resolve(import.meta.dirname, "../brand/email");
+  for (const [name, t] of Object.entries(TEMPLATES)) {
+    const { html, subject } = letter(t);
+    // Supabase reads {{ ... }} as template actions: only its own variables may appear that way.
+    const stray = html.match(/\{\{(?! \.(Token|Email|NewEmail|ConfirmationURL) \}\})/);
+    if (stray) throw new Error(`${name}: stray "{{" in the template`);
+    fs.writeFileSync(path.join(out, `${name}.html`), html + "\n");
+    console.log(`${name}.html  subject: ${subject}`);
+  }
 }
