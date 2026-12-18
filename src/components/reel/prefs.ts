@@ -65,15 +65,18 @@ export function setPrefs(patch: Partial<Prefs>) {
   listeners.forEach((l) => l());
 }
 
+// One subscribe function for every caller: an inline one is a new function each render, so React unsubscribed and
+// subscribed again on every render (every frame of a playing reel).
+function subscribe(cb: () => void) {
+  listeners.add(cb);
+  return () => {
+    listeners.delete(cb);
+  };
+}
+const serverPrefs = () => DEFAULTS;
+
 export function usePrefs(): Prefs {
-  return useSyncExternalStore(
-    (cb) => {
-      listeners.add(cb);
-      return () => listeners.delete(cb);
-    },
-    getPrefs,
-    () => DEFAULTS,
-  );
+  return useSyncExternalStore(subscribe, getPrefs, serverPrefs);
 }
 
 // Saved ("hearted") reels, per device.

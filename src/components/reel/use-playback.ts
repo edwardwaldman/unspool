@@ -46,6 +46,41 @@ const BUFFER_CUE_MS = 600;
 /** After a quiz answer, the explanation waits this long so the right / wrong sound lands first, on its own (with the
  * clip's own start-up it's heard about half a second after the tap). */
 const EXPLAIN_DELAY_MS = 450;
+/**
+ * While only the clock moves (a line playing on, a hold for a late line), the reel's state is handed to React at most
+ * this often (ms), about 30 times a second: every frame re-rendered the whole reel (picture, captions, buttons), ~25 ms
+ * a frame on a phone, so the reel itself ran at 20 frames a second or less. Anything else that changes (the beat, play
+ * or pause, the quiz) is handed over at once, and a frame where nothing changed is never handed over. Not capped yet:
+ * the quiz countdown, whose frame-loop branch still calls render() without `frame` (every frame of the short wait).
+ */
+const FRAME_MS = 30;
+/** The snapshot fields that move every frame while the reel plays. */
+const CLOCK_FIELDS = new Set(["t", "duration", "progress", "total", "elapsed", "quizWaitLeft"]);
+/** Whether two snapshots differ, in the clock too (`clock`) or only in the rest. */
+function differs<S extends object>(a: S, b: S, clock: boolean) {
+  return (Object.keys(a) as (keyof S & string)[]).some((k) => (clock || !CLOCK_FIELDS.has(k)) && !Object.is(a[k], b[k]));
+}
+/**
+ * Whether a new snapshot is handed to React: never when nothing changed; at once when anything but the clock changed,
+ * or for a call from outside the frame loop; from the frame loop (`frame`), a change to the clock alone only once
+ * FRAME_MS have passed since the last one (`sinceLast`, ms).
+ */
+export function shouldPublish<S extends object>(next: S, last: S | null, sinceLast: number, frame: boolean) {
+  if (!last) return true;
+  if (!differs(next, last, true)) return false;
+  return !frame || differs(next, last, false) || sinceLast >= FRAME_MS;
+}
+
+/**
+ * The quiz after a jump to segment `seg` (the question is segment `quizAt`, -1 for none). Back to or before the
+ * question: asked again. Past a question that was never answered: passed over (the answer shown, nothing picked), as
+ * when its wait runs out; left open, the explanation read the answer out while the card still took a tap, and that tap
+ * was recorded as the first answer. An answered quiz stays as it was.
+ */
+export function quizAfterSeek(quiz: QuizState, seg: number, quizAt: number): QuizState {
+  if (quizAt < 0 || seg <= quizAt) return { selected: null, revealed: false, waiting: false };
+  return quiz.revealed ? quiz : { selected: null, revealed: true, waiting: false };
+}
 
 declare global {
   interface Window {
@@ -328,6 +363,9 @@ export function usePlayback(opts: {
   const segments = useMemo(() => buildSegments(script), [scriptSig]);
   const lang = useMemo(() => guessLang(segments.map((s) => s.speech).join(" ")), [segments]);
   const timeline = opts.video?.timeline;
+  // Keyed on the timeline's content, like the script and the clips: All spools hands over every reel as a new object on
+  // each refetch, and a new timeline object started a rendered video over from its first beat every time.
+  const timelineSig = timeline ? JSON.stringify(timeline) : "";
   // Per-segment [start, duration] in the video, or null when there's no usable video timeline.
   const vt = useMemo(() => {
     if (!timeline) return null;
@@ -339,7 +377,8 @@ export function usePlayback(opts: {
       total: timeline.duration,
       captions: timeline.captions,
     };
-  }, [segments, timeline]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- keyed on the timeline's content, not the object's identity
+  }, [segments, timelineSig]);
   const videoMode = vt !== null;
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const initialDurations = useMemo(
@@ -441,7 +480,22 @@ export function usePlayback(opts: {
       navigator.mediaSession.playbackState = engine.current.playing ? "playing" : "paused";
     } catch {}
   }, [silent, record]);
-  const render = useCallback(() => setSnap(snapshot()), [snapshot]);
+  /** The snapshot last handed to React, and when (performance.now ms). */
+  const shown = useRef<{ snap: Snapshot | null; at: number }>({ snap: null, at: 0 });
+  /**
+   * Hand the engine's state to React. `frame`: from the frame loop, where a change to the clock alone waits FRAME_MS.
+   * Never held back while recording: the recorder steps its own clock and captures every frame it asks for.
+   */
+  const render = useCallback(
+    (frame = false) => {
+      const next = snapshot();
+      const now = performance.now();
+      if (!shouldPublish(next, shown.current.snap, now - shown.current.at, frame && !record)) return;
+      shown.current = { snap: next, at: now };
+      setSnap(next);
+    },
+    [snapshot, record],
+  );
 
   // The engine starts over only when the reel itself changes (a new script). A change to its audio (a poll with
   // re-signed links, a voice repair landing) used to reset it mid-play without restarting it: a frozen, silent reel.
@@ -814,9 +868,9 @@ export function usePlayback(opts: {
       unlockAll();
       stopAll();
       const quizAt = segments.findIndex((x) => x.kind === "quiz");
-      const fresh = freshEngine(e.durations);
       Object.assign(e, { seg, t: startOf(seg), playing: true, ended: false, last: 0, pausedAt: 0, explain: -1, lineWaiting: Boolean(clips.current[seg]) });
-      if (quizAt < 0 || seg <= quizAt) e.quiz = fresh.quiz;
+      // Back before the question: it's asked again. Past an unanswered one: passed over (see quizAfterSeek).
+      e.quiz = quizAfterSeek(e.quiz, seg, quizAt);
       playClip(seg);
       render();
       syncSession();
@@ -876,7 +930,7 @@ export function usePlayback(opts: {
           const i = e.explain;
           e.explain = -1;
           startSeg(i);
-        } else render();
+        } else render(true);
         return;
       }
       if (e.quiz.waiting) {
@@ -917,7 +971,7 @@ export function usePlayback(opts: {
           // The file is done (it may be a hair shorter than the timeline): finish from the last segment.
           e.seg = segments.length - 1;
           finishSeg();
-        } else render();
+        } else render(true);
         return;
       }
       const dur = e.durations[e.seg];
@@ -973,7 +1027,7 @@ export function usePlayback(opts: {
             lineAskedAt.current = asked;
           }
           e.buffering = waited > BUFFER_CUE_MS;
-          render();
+          render(true);
           return;
         }
         if (!e.timed) {
@@ -1028,7 +1082,7 @@ export function usePlayback(opts: {
           if (next === "hold") {
             e.lineWaiting = true;
             e.buffering = now - e.holdSince > BUFFER_CUE_MS;
-            render();
+            render(true);
             return;
           }
           e.awaiting = -1;
@@ -1056,14 +1110,14 @@ export function usePlayback(opts: {
         if (wait.hold) {
           e.holdSince = wait.holdSince;
           e.buffering = wait.buffering;
-          render();
+          render(true);
           return;
         }
         // Waited the whole time and it still hasn't landed: the next line runs without its voice (not waited for again).
         if (nextPending && e.holdSince) e.waited = next;
         e.holdSince = 0;
         finishSeg();
-      } else render();
+      } else render(true);
     };
     const loop = (now: number) => {
       raf = requestAnimationFrame(loop);
@@ -1169,6 +1223,7 @@ export function usePlayback(opts: {
       stopSpeech();
       e.speechDone = true;
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only the prefs the sound depends on (rateOf reads speed and boost), not every pref change
   }, [prefs.muted, prefs.speed, prefs.boost, silent, vt, me, stopSpeech]);
 
   /** A tap on the reel (or the play gate, or the mute button while a phone waits for its first tap). */
@@ -1337,6 +1392,8 @@ export function usePlayback(opts: {
     }
   }, [hold, active, pauseNow, playNow]);
 
+  // The same array for as long as the beat lasts (a new one each frame re-parsed the headline's marks every frame).
+  const words = useMemo(() => wordsFor(snap.seg), [wordsFor, snap.seg]);
   const segment = segments[snap.seg] ?? segments[0];
   return {
     segments,
@@ -1344,7 +1401,7 @@ export function usePlayback(opts: {
     segment,
     t: snap.t,
     duration: snap.duration,
-    words: wordsFor(snap.seg),
+    words,
     progress: snap.progress,
     total: snap.total,
     elapsed: snap.elapsed,
