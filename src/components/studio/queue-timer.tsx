@@ -159,7 +159,9 @@ export function QueueTimer({
 }) {
   const router = useRouter();
   const left = useCountdown(nextAt);
-  const fired = useRef(false);
+  // The countdown that last re-read the page: once per countdown, not once per page (a Studio left open waits on the
+  // next free reel again after the first refresh, and the second countdown running out re-read nothing).
+  const fired = useRef<string | null>(null);
   const usage = useCredits();
   const [busy, setBusy] = useState(false);
   const skip = async () => {
@@ -171,9 +173,9 @@ export function QueueTimer({
     }
   };
   useEffect(() => {
-    if (!nextAt || left > 0 || fired.current) return;
+    if (!nextAt || left > 0 || fired.current === nextAt) return;
     if (Date.parse(nextAt) > Date.now()) return; // the shared clock hasn't ticked yet
-    fired.current = true;
+    fired.current = nextAt;
     router.refresh();
   }, [left, nextAt, router]);
 
