@@ -71,7 +71,10 @@ async function signIn(url: URL, p: { code: string | null; tokenHash: string | nu
   const { data, error } = p.code
     ? await supabase.auth.exchangeCodeForSession(p.code)
     : await supabase.auth.verifyOtp({ token_hash: p.tokenHash!, type: p.type! });
-  if (error || !data.user) return fail(url, "auth", next);
+  // The first of an email change's two links (old address and new) is accepted without a session, and Supabase's
+  // client then hands back its "accepted" message as the user: say the other link is still due, and touch nothing.
+  if (!error && !data.session && p.type === "email_change") return NextResponse.redirect(new URL("/auth/confirm?confirmed=one", url.origin), 303);
+  if (error || !data.user?.id) return fail(url, "auth", next);
 
   const anon = await readAnonToken(jar.get(ANON_COOKIE)?.value);
   const userId = data.user.id;
