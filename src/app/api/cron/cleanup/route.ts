@@ -2,6 +2,7 @@ import { refreshBlockedEmailDomains } from "@/lib/blocked-email";
 import { LIMITS } from "@/lib/config";
 import { error, json } from "@/lib/http";
 import { secretMatches } from "@/lib/jobs";
+import { sendLifecycleEmails } from "@/lib/lifecycle";
 import { STRIKE_DAYS } from "@/lib/moderation";
 import { deleteDocument } from "@/lib/spool";
 import { adminClient } from "@/lib/supabase/admin";
@@ -61,12 +62,15 @@ export async function GET(req: Request) {
     console.error("[cleanup] welcome retry failed", err);
     return 0;
   });
+  // Lifecycle emails ("Your reels are waiting", "Pick up where you left off": src/lib/lifecycle.ts). Off unless the
+  // owner turns on app_settings.lifecycle_emails (one read, then nothing); on, at most 45 s of this run.
+  const lifecycle = await sendLifecycleEmails(Math.max(0, Math.min(45_000, began + 200_000 - Date.now())));
   // Reels saved without all of their voiceover (voice service was down): add it now if the service works again. Its
   // budget is what's left of this run's 300 s after the steps above (they can take over 120 s), so a reel is never
   // cut off half-saved when the platform stops the function.
   const left = began + 285_000 - Date.now();
   await repairVoiceless(40, left).catch((err) => console.error("[cleanup] voice repair failed", err));
-  return json({ deleted, blockedEmails, welcomes });
+  return json({ deleted, blockedEmails, welcomes, lifecycle });
 }
 
 /** Remove storage folders ({docId}/...) in the audio and video buckets whose document no longer exists. */

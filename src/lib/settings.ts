@@ -362,3 +362,19 @@ export async function rememberOwnerNetwork(ipHash: string) {
   const { error } = await adminClient().from("app_settings").update({ owner_ip_hashes: next, updated_at: new Date().toISOString() }).eq("id", true);
   if (error) console.error("[settings] remember owner network failed", error);
 }
+
+/**
+ * The lifecycle emails switch ("Your reels are waiting", "Pick up where you left off": src/lib/lifecycle.ts), read by
+ * the daily cleanup cron. Off unless public.app_settings.lifecycle_emails is true: a missing column (before its
+ * migration), a missing row or a failed read all mean off, so nothing is ever sent by accident.
+ *   update app_settings set lifecycle_emails = true where id;
+ */
+export async function lifecycleEmailsOn(): Promise<boolean> {
+  try {
+    const { data, error } = await adminClient().from("app_settings").select("lifecycle_emails").eq("id", true).maybeSingle();
+    if (error) return false;
+    return (data as { lifecycle_emails?: unknown } | null)?.lifecycle_emails === true;
+  } catch {
+    return false;
+  }
+}
