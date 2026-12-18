@@ -1,3 +1,4 @@
+import { paidVisitKinds, signupVisitIds, withSignupStep, type CompletedCheckout, type CreditVisit } from "@/components/analytics/visit-credit";
 import { parseDevice } from "./device";
 import { socialAttribution } from "./social-attribution";
 import { cameFrom } from "./signup-source";
@@ -24,6 +25,8 @@ type VisitRow = {
   events: VisitEvent[];
   signed_up: boolean;
   checkout: boolean;
+  /** Worked out on read (creditVisits): the kind of checkout completed in this visit ("trial", "subscription", "topup"). */
+  paid?: string | null;
 };
 
 /** A visit shorter than this, on one page with nothing done, "left at once". */
@@ -165,6 +168,8 @@ function paywallFunnel(visits: VisitRow[]) {
     people.set(v.visitor_id, list);
   }
   let signups = 0, signupsPaywall = 0, signupsTapped = 0, sawPaywall = 0, tapped = 0;
+  // Checkouts that completed (from Stripe's webhook, see creditVisits): a free trial started, or money taken.
+  let trials = 0, paid = 0, signupsTrials = 0, signupsPaid = 0;
   const byProof: Record<"one" | "two" | "three", FunnelGroup> = { one: { people: 0, tapped: 0 }, two: { people: 0, tapped: 0 }, three: { people: 0, tapped: 0 } };
   for (const vs of people.values()) {
     const evs = vs
@@ -173,10 +178,16 @@ function paywallFunnel(visits: VisitRow[]) {
     const firstWall = evs.find((e) => e.name === "paywall_shown" && !(e.detail ?? "").startsWith("free"));
     const didTap = evs.some((e) => e.name === "checkout_clicked");
     const signed = vs.some((v) => v.signed_up);
+    const trial = vs.some((v) => v.paid === "trial");
+    const paying = vs.some((v) => v.paid && v.paid !== "trial");
+    if (trial) trials++;
+    if (paying) paid++;
     if (signed) {
       signups++;
       if (firstWall) signupsPaywall++;
       if (firstWall && didTap) signupsTapped++;
+      if (trial) signupsTrials++;
+      if (paying) signupsPaid++;
     }
     if (!firstWall) continue;
     sawPaywall++;
@@ -186,7 +197,47 @@ function paywallFunnel(visits: VisitRow[]) {
     g.people++;
     if (didTap) g.tapped++;
   }
-  return { since: COUNT_FROM, signups, signupsPaywall, signupsTapped, sawPaywall, tapped, byProof };
+  return { since: COUNT_FROM, signups, signupsPaywall, signupsTapped, sawPaywall, tapped, trials, paid, signupsTrials, signupsPaid, byProof };
+}
+
+/**
+ * Marks on the rows themselves the visit each account was made in (Google and Apple sign-ups never send "signup_done",
+ * so the stored flag missed them) and the visits whose checkouts completed (`paid`, the checkout's kind), from when each
+ * account was made (profiles.created_at, written as the account is) and when each checkout completed
+ * (public.checkout_events, from Stripe's webhook). See components/analytics/visit-credit.ts for the rules. If either
+ * read fails the rows keep what was stored: the panel never fails over it.
+ */
+async function creditVisits(rows: (CreditVisit & { paid?: string | null; events?: VisitEvent[] })[]) {
+  const users = [...new Set(rows.map((v) => v.user_id).filter((x): x is string => Boolean(x)))];
+  if (!users.length) return;
+  try {
+    const db = adminClient();
+    const createdAt = new Map<string, string>();
+    const checkouts: CompletedCheckout[] = [];
+    for (let i = 0; i < users.length; i += 150) {
+      const ids = users.slice(i, i + 150);
+      const [p, c] = await Promise.all([
+        db.from("profiles").select("id,created_at").in("id", ids),
+        db.from("checkout_events").select("user_id,at,kind").eq("event", "completed").in("user_id", ids),
+      ]);
+      if (p.error || c.error) console.error("[visits] crediting sign-ups and checkouts", p.error ?? c.error);
+      for (const r of (p.data ?? []) as { id: string; created_at: string }[]) createdAt.set(r.id, r.created_at);
+      checkouts.push(...((c.data ?? []) as CompletedCheckout[]));
+    }
+    const signups = signupVisitIds(rows, createdAt);
+    const paid = paidVisitKinds(rows, checkouts);
+    for (const v of rows) {
+      if (signups.has(v.id)) {
+        v.signed_up = true;
+        // The trail shows "Account created" where it happened, as it does for email sign-ups.
+        const made = v.user_id ? createdAt.get(v.user_id) : undefined;
+        if (v.events && made) v.events = withSignupStep(v.events, v.started_at, made);
+      }
+      v.paid = paid.get(v.id) ?? null;
+    }
+  } catch (err) {
+    console.error("[visits] crediting sign-ups and checkouts failed", err);
+  }
 }
 
 export async function visitAnalytics() {
@@ -198,6 +249,7 @@ export async function visitAnalytics() {
     .order("started_at", { ascending: false })
     .limit(2000);
   const visits = (data ?? []) as VisitRow[];
+  await creditVisits(visits);
 
   // Returning: this visitor cookie had an earlier visit.
   const first = new Map<string, string>();
@@ -257,7 +309,7 @@ export async function visitAnalytics() {
         const saw = vs.filter(sawPricing).length;
         const pressed = vs.filter((v) => v.checkout).length;
         return [key, {
-      stats: { visits: vs.length, sawPricing: saw, pressedCheckout: pressed, pressedPct: saw ? Math.round((pressed / saw) * 100) : 0 },
+      stats: { visits: vs.length, sawPricing: saw, pressedCheckout: pressed, pressedPct: saw ? Math.round((pressed / saw) * 100) : 0, signedUp: vs.filter((v) => v.signed_up).length, completedCheckout: vs.filter((v) => v.paid).length },
       recent: vs.slice(0, RECENT).map((v) => ({
         id: v.id,
         email: v.email,
@@ -267,6 +319,7 @@ export async function visitAnalytics() {
         returning: (first.get(v.visitor_id) ?? v.started_at) < v.started_at,
         checkout: v.checkout,
         signedUp: v.signed_up,
+        paid: v.paid ?? null,
         duration: v.duration_ms,
         at: v.started_at,
         referrer: v.referrer,
@@ -276,7 +329,7 @@ export async function visitAnalytics() {
       })),
         }];
       }),
-    ) as Record<Segment, { stats: { visits: number; sawPricing: number; pressedCheckout: number; pressedPct: number }; recent: unknown[] }>,
+    ) as Record<Segment, { stats: { visits: number; sawPricing: number; pressedCheckout: number; pressedPct: number; signedUp: number; completedCheckout: number }; recent: unknown[] }>,
     addresses,
     starts: startSplit(visits.filter((v) => !isMine(v))),
     devices: deviceSplit(visits.filter((v) => !isMine(v))),
@@ -350,9 +403,15 @@ export async function lookupVisits(raw: string) {
 export async function visitById(id: string) {
   if (!/^[0-9a-f-]{36}$/i.test(id)) return null;
   const db = adminClient();
-  const { data: v } = await db.from("visits").select("id,visitor_id,email,ip,country,user_agent,referrer,started_at,duration_ms,events,signed_up,checkout").eq("id", id).maybeSingle();
+  const { data: v } = await db.from("visits").select("id,visitor_id,user_id,email,ip,country,user_agent,referrer,started_at,last_seen_at,duration_ms,events,signed_up,checkout").eq("id", id).maybeSingle();
   if (!v) return null;
   const { data: earlier } = await db.from("visits").select("id").eq("visitor_id", v.visitor_id).lt("started_at", v.started_at).limit(1);
+  // Whether this was the visit its account was made in, or a checkout completed in it: decided among the account's visits.
+  const mine = { id: v.id as string, user_id: (v.user_id as string | null) ?? null, started_at: v.started_at as string, last_seen_at: v.last_seen_at as string, signed_up: Boolean(v.signed_up), paid: null as string | null, events: (v.events as VisitEvent[]) ?? [] };
+  if (mine.user_id) {
+    const { data: theirs } = await db.from("visits").select("id,user_id,started_at,last_seen_at,signed_up").eq("user_id", mine.user_id).neq("id", mine.id).order("started_at", { ascending: false }).limit(500);
+    await creditVisits([mine, ...((theirs ?? []) as CreditVisit[])]);
+  }
   return {
     id: v.id as string,
     email: (v.email as string | null) ?? null,
@@ -361,12 +420,13 @@ export async function visitById(id: string) {
     country: (v.country as string | null) ?? null,
     returning: Boolean(earlier?.length),
     checkout: Boolean(v.checkout),
-    signedUp: Boolean(v.signed_up),
+    signedUp: mine.signed_up,
+    paid: mine.paid,
     duration: Number(v.duration_ms) || 0,
     at: v.started_at as string,
     referrer: (v.referrer as string | null) ?? null,
     device: (v.user_agent as string | null) ?? null,
-    events: (v.events as VisitEvent[]) ?? [],
+    events: mine.events,
   };
 }
 

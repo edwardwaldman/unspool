@@ -3,15 +3,14 @@ import Link from "next/link";
 import { JsonLd } from "@/components/learn/json-ld";
 import { MarketingPage } from "@/components/shell/marketing-page";
 import { SUBJECTS, TOPICS } from "@/lib/topics";
+import { onSite, SITE_URL as SITE } from "@/components/analytics/site";
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://unspool.cc";
-
-export const metadata: Metadata = {
+export const metadata: Metadata = onSite({
   title: "Learn: study topics explained simply",
   description: `${TOPICS.length} high school and college topics in biology, chemistry, physics, math, history, economics and psychology, each explained simply with key terms and a quick quiz.`,
   alternates: { canonical: "/learn" },
   openGraph: { url: "/learn", title: "Study topics explained simply, with quizzes", description: "Free explainers with key points, key terms and a quiz for every topic.", siteName: "Unspool", type: "website", images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Unspool Learn" }] },
-};
+});
 
 export default function LearnPage() {
   const ld = {

@@ -4,13 +4,15 @@ import { LegalH3, LegalHeader, LegalSection, LegalSummary, LegalTable, LegalToc,
 import { MarketingPage } from "@/components/shell/marketing-page";
 import { ACCEPTED_EXTENSIONS, LIMITS } from "@/lib/config";
 import { JOIN_CODE_LENGTH } from "@/lib/teams";
+import { onSite } from "@/components/analytics/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = onSite({
   title: "Terms of Service",
   alternates: { canonical: "/terms" },
   description:
     "The rules for using Unspool: accounts, uploads and typed topics, AI-generated reels, content rules, share links, Teams, the free plan, subscriptions, automatic renewal, trials, credits, the no-refund policy, arbitration and your rights.",
-};
+  openGraph: { url: "/terms", title: "Unspool Terms of Service", description: "The rules for using Unspool: accounts, uploads, reels, share links, subscriptions, trials and credits.", siteName: "Unspool", type: "website", images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Unspool — One document into reels" }] },
+});
 
 const EFFECTIVE = "December 10, 2026";
 const CONTACT = "hello@unspool.cc";
