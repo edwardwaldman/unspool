@@ -64,8 +64,11 @@ export async function GET(req: Request) {
   return json({ deleted, blockedEmails });
 }
 
-/** Top-level folder names that are document ids, in the one form Postgres reads as a uuid (so no odd name fails a lookup). */
-const DOC_FOLDER = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+/**
+ * Top-level folder names that are document ids, in the form the app writes them and Postgres returns them (lowercase):
+ * so no odd name fails a lookup, and a name in another case is left alone rather than missing its document's row.
+ */
+const DOC_FOLDER = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 /** Names per listing page, pages per bucket (20,000 folders), and document ids per lookup. */
 const PAGE = 1000;
 const MAX_PAGES = 20;

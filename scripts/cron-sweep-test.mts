@@ -125,7 +125,8 @@ globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
       return reply({ code: "57014", details: null, hint: null, message: "canceling statement due to statement timeout" }, 500);
     }
     lookupStatuses.push(200);
-    return reply(asked.filter((id) => liveDocs.has(id)).map((id) => ({ id })));
+    // Like Postgres: a uuid matches in any case, and comes back in lowercase.
+    return reply(asked.filter((id) => liveDocs.has(id.toLowerCase())).map((id) => ({ id: id.toLowerCase() })));
   }
   if (url.pathname.startsWith("/rest/v1/")) {
     // The run's other steps (anonymous uploads past 7 days, usage and visit logs): nothing to do here.
@@ -233,15 +234,21 @@ reset();
   // A voice clip of a deleted document written 10 minutes ago: its document may be mid-creation, so it stays.
   const fresh = `${orphans[1]}/3/hook-1700000000001.mp3`;
   objects.audio.set(fresh, new Date(Date.now() - 10 * 60e3).toISOString());
-  // Not document folders: recorded downloads, a placeholder file, an odd folder name. Never touched.
-  const others = { videos: [`downloads/${randomUUID()}.mp4`, ".emptyFolderPlaceholder"], documents: [`not-a-uuid-folder-name-of-36-chars/x.pdf`] };
+  // Not document folders: recorded downloads, a placeholder file, an odd folder name, and a live document's id in
+  // capitals (its row comes back in lowercase, so it must not be taken for a missing document). Never touched.
+  const others = {
+    audio: [`${ids[1].toUpperCase()}/1/hook-1700000000000.mp3`],
+    videos: [`downloads/${randomUUID()}.mp4`, ".emptyFolderPlaceholder"],
+    documents: [`not-a-uuid-folder-name-of-36-chars/x.pdf`, `------------------------------------/x.pdf`],
+  };
+  for (const p of others.audio) objects.audio.set(p, OLD);
   for (const p of others.videos) objects.videos.set(p, OLD);
   for (const p of others.documents) objects.documents.set(p, OLD);
   const want = BUCKETS.flatMap((b) => filesOf(b, orphans)).filter((p) => p !== `audio/${fresh}`);
   await run();
-  check(sameSet(removed, want), `exactly the 6 deleted documents' ${want.length} files removed (removed ${removed.length}; live documents' files among them: ${removed.filter((p) => liveDocs.has(p.split("/")[1])).length})`);
+  check(sameSet(removed, want), `exactly the 6 deleted documents' ${want.length} files removed (removed ${removed.length}; live documents' files among them: ${removed.filter((p) => liveDocs.has(p.split("/")[1].toLowerCase())).length})`);
   check(objects.audio.has(fresh), "the voice clip written 10 minutes ago is kept");
-  check([...others.videos.map((p) => `videos/${p}`), ...others.documents.map((p) => `documents/${p}`)].every((p) => !removed.includes(p)), "downloads/ and non-document names left alone");
+  check(([["audio", others.audio], ["videos", others.videos], ["documents", others.documents]] as const).every(([b, ps]) => ps.every((p) => !removed.includes(`${b}/${p}`))), "downloads/, names that aren't document ids, and a live id in capitals left alone");
   check(lookupStatuses.every((s) => s === 200), `no lookup refused (statuses: ${[...new Set(lookupStatuses)].join(", ")})`);
 }
 
