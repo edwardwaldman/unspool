@@ -1,0 +1,207 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Arc; src: url(Archivo-ExtraBold.ttf); }
+html, body { margin: 0; width: 720px; height: 1280px; overflow: hidden; background: #14121c; }
+canvas { position: absolute; left: 0; top: 0; }
+</style></head>
+<body><canvas id="ui" width="720" height="1280"></canvas>
+<script src="tl.js"></script><script src="variant.js"></script>
+<script>
+// "Pause It On The GREEN Flash" (pixel-flash): the green-flash timing challenge drawn as 2D pixel art (owner 2026-12-18: "see how it
+// flashes during the time of green, do that for reels too with pixel 2d"). A pointer sweeps a yellow -> thin GREEN -> red bar: a
+// build-up of slow swings that stop short of the green, then fast passes. The green window is TWO frames (on the word "Unspool"):
+// for those two frames the whole screen flashes to a bright reward scene (sunburst, our student cheering with the marker capped,
+// an A+ quiz, an Unspool phone, confetti) and then snaps back. After it: misses, "Try again", and the pointer settles back to the
+// start so the loop is seamless. Only the general mechanic is shared with other pause challenges; the student (Theo, invented),
+// the classroom, the 3x5 chalk font and every word, sound and shot are ours. Everything is drawn here: no outside art.
+(async () => {
+const VAR = window.VAR || {};
+const TITLE = VAR.title || "Pause It On The GREEN Flash!";
+const FPS = 30, LOOP = window.TL.loop, NF = Math.round(LOOP * FPS);
+const UNS = window.TL.words.find((w) => w.text === "Unspool");
+const WIN = Math.round(UNS.start * FPS);                 // the two frames in the green: WIN and WIN + 1, on "Unspool"
+const G = VAR.green ?? 0.66, W = 0.016;
+window.DUR = LOOP; window.WIN = WIN;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+await document.fonts.load("40px Arc");
+// ---------------- the plan (as green-flash) ----------------
+const ease = (u) => 0.5 - 0.5 * Math.cos(Math.PI * u);
+const SC = WIN / 226;
+const PRE = [[0, 0.04], [42, 0.38], [72, 0.1], [112, G - 0.15], [136, 0.2], [162, G - 0.035], [178, 0.3], [192.4, 0.95], [203, 0.24]].map(([f, p], i) => [i ? f * SC : 0, p]);
+const FA = WIN - 9, PA = 0.22, PB = 0.97;
+const FB = FA + (WIN - FA) / (Math.acos(1 - 2 * (G - PA) / (PB - PA)) / Math.PI);
+const POST = [[FB + 7.3, 0.14], [FB + 14.6, 0.96], [FB + 21.1, 0.1], [FB + 27.4, 0.985], [FB + 33.7, 0.16], [FB + 40.2, 0.93], [FB + 47.5, 0.2], [NF - 34, 0.62], [NF, 0.04]];
+const KEYS = [...PRE, [FA, PA], [FB, PB], ...POST];
+const LOCK = new Set([0, PRE.length, PRE.length + 1, KEYS.length - 1]);
+const posK = (K, f) => { for (let i = 0; i < K.length - 1; i++) { const [f0, p0] = K[i], [f1, p1] = K[i + 1]; if (f >= f0 && f <= f1) return p0 + (p1 - p0) * ease((f - f0) / (f1 - f0)); } return K[0][1]; };
+for (let tries = 0; tries < 400; tries++) {
+  const bad = []; for (let f = 0; f < NF; f++) if (f !== WIN && f !== WIN + 1 && Math.abs(posK(KEYS, f) - G) <= W + 0.004) bad.push(f);
+  if (!bad.length) break;
+  const h = bad[0], i = KEYS.findIndex((k, j) => j < KEYS.length - 1 && k[0] <= h && h <= KEYS[j + 1][0]), j = LOCK.has(i + 1) ? i : i + 1;
+  if (LOCK.has(j)) throw new Error("plan: cannot move the swing at frame " + h);
+  KEYS[j][0] += 0.37;
+}
+const PLAN = [];
+for (let f = 0; f < NF; f++) {
+  const p = f === WIN ? G - 0.006 : f === WIN + 1 ? G + 0.008 : posK(KEYS, f), inG = Math.abs(p - G) <= W;
+  let st = f < 100 ? "wait" : f < 170 ? "ready" : f < WIN ? "now" : f === WIN || f === WIN + 1 ? "win" : f < NF - 60 ? "missed" : "again";
+  if (f === WIN - 1 || f === WIN + 2) st = "close";
+  PLAN.push({ f, p, inG, st });
+}
+const hits = PLAN.filter((x) => x.inG).map((x) => x.f);
+if (hits.length !== 2 || hits[0] !== WIN || hits[1] !== WIN + 1) throw new Error("plan: the green must be hit on exactly two frames, got " + hits.join(","));
+window.PLAN = PLAN.map(({ f, p, st }) => ({ f, p: +p.toFixed(4), st }));
+const EV = []; for (let f = 1; f < NF; f++) { const a = PLAN[f - 1].p - G, b = PLAN[f].p - G; if (f === WIN || (a < 0) !== (b < 0)) EV.push({ t: f / FPS, win: f === WIN || f === WIN + 1 }); }
+window.EVENTS = EV.filter((e, i, A) => !(e.win && A[i - 1]?.win));
+
+// ---------------- the pixel layer: 144 x 151, drawn at 5x ----------------
+const PW = 144, PHh = 151, S = 5, VP = { y: 236, h: PHh * S };
+const lc = document.createElement("canvas"); lc.width = PW; lc.height = PHh; const L = lc.getContext("2d");
+const R = (x, y, w, h, c) => { L.fillStyle = c; L.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
+const line = (x0, y0, x1, y1, w, c) => { const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0), 1); for (let i = 0; i <= n; i++) R(x0 + (x1 - x0) * i / n - w / 2, y0 + (y1 - y0) * i / n - w / 2, w, w, c); };
+// our 3x5 chalk font
+const GL = { A: "010101111101101", B: "110101110101110", C: "011100100100011", D: "110101101101110", E: "111100110100111", F: "111100110100100", G: "011100101101011", H: "101101111101101", I: "111010010010111", J: "001001001101010", K: "101101110101101", L: "100100100100111", M: "101111111101101", N: "110101101101101", O: "010101101101010", P: "110101110100100", Q: "010101101110011", R: "110101110101101", S: "011100010001110", T: "111010010010010", U: "101101101101111", V: "101101101101010", W: "101101111111101", X: "101101010101101", Y: "101101010010010", Z: "111001010100111",
+  0: "111101101101111", 1: "010110010010111", 2: "110001010100111", 3: "110001010001110", 4: "101101111001001", 5: "111100110001110", 6: "011100111101111", 7: "111001010010010", 8: "111101111101111", 9: "111101111001110",
+  "-": "000000111000000", ">": "100010001010100", ",": "000000000010100", "!": "010010010000010", ":": "000010000010000", ".": "000000000000010", "+": "000010111010000", "?": "110001010000010", "=": "000111000111000", "(": "010100100100010", ")": "010001001001010" };
+const txt = (s, x, y, c, k = 1) => { let cx = x; for (const ch of s.toUpperCase()) { const gl = GL[ch]; if (gl) for (let i = 0; i < 15; i++) if (gl[i] === "1") R(cx + (i % 3) * k, y + Math.floor(i / 3) * k, k, k, c); cx += 4 * k; } };
+const tw = (s, k = 1) => s.length * 4 * k - k;
+const PR = { body: "#f4f4f0", band: "#2a9a5a", cap: "#2a9a5a", tip: "#1a6a3a", ...(VAR.prop || {}) };
+const KID = { skin: "#c98a5a", shade: "#a86c42", hair: "#2a1a10", hoodie: "#f2c230", hood2: "#d8a418", ...(VAR.kid || {}) };
+const BD = VAR.board || { l: ["BIOLOGY: MITOSIS", "1 CELL -> 2 SAME CELLS", "PROPHASE, METAPHASE,", "ANAPHASE, TELOPHASE"], g: "QUIZ FRIDAY!" };
+
+function face(cx, cy, kind) {   // eyes, brows and mouth on the 26 x 24 head, centred at (cx, cy)
+  const ey = cy - 2, ex = [cx - 6, cx + 4];
+  const eye = (x, open = 3, look = 0) => { R(x, ey, 3, open, "#fff"); R(x + 1 + look, ey + (open > 2 ? 1 : 0), 2, Math.min(2, open), "#120a06"); };
+  const brow = (x, dy, tilt) => { R(x, ey - 3 + dy + (tilt > 0 ? 1 : 0), 2, 1, "#2a1a10"); R(x + 2, ey - 3 + dy + (tilt < 0 ? 1 : 0), 2, 1, "#2a1a10"); };
+  const shut = (x) => { R(x, ey + 1, 3, 1, "#120a06"); R(x - (x < cx ? 0 : 0), ey, 1, 1, "#120a06"); R(x + 2, ey, 1, 1, "#120a06"); };
+  const m = (k) => { const my = cy + 6;
+    if (k === "smile") { R(cx - 3, my, 1, 1, "#5a2a1e"); R(cx - 2, my + 1, 5, 1, "#5a2a1e"); R(cx + 3, my, 1, 1, "#5a2a1e"); }
+    else if (k === "grin") { R(cx - 4, my - 1, 9, 2, "#6a2020"); R(cx - 3, my + 1, 7, 2, "#6a2020"); R(cx - 3, my - 1, 7, 1, "#fff"); }
+    else if (k === "o") { R(cx - 1, my - 1, 3, 4, "#6a2020"); }
+    else if (k === "sad") { R(cx - 3, my + 1, 1, 1, "#5a2a1e"); R(cx - 2, my, 5, 1, "#5a2a1e"); R(cx + 3, my + 1, 1, 1, "#5a2a1e"); }
+    else if (k === "cry") { R(cx - 3, my - 1, 7, 3, "#6a2020"); }
+    else if (k === "wavy") { R(cx - 3, my, 2, 1, "#5a2a1e"); R(cx - 1, my + 1, 2, 1, "#5a2a1e"); R(cx + 1, my, 2, 1, "#5a2a1e"); }
+    else if (k === "smirk") { R(cx - 2, my + 1, 4, 1, "#5a2a1e"); R(cx + 2, my, 2, 1, "#5a2a1e"); }
+    else R(cx - 2, my, 5, 1, "#5a2a1e"); };
+  const sweat = () => { R(cx + 11, cy - 9, 2, 3, "#7ccfff"); R(cx + 10, cy - 7, 4, 3, "#7ccfff"); };
+  const blush = () => { R(cx - 10, cy + 3, 3, 1, "#e07a6a"); R(cx + 8, cy + 3, 3, 1, "#e07a6a"); };
+  switch (kind) {
+    case "happy": eye(ex[0]); eye(ex[1]); brow(ex[0], -1, 0); brow(ex[1], -1, 0); m("smile"); blush(); break;
+    case "grin": shut(ex[0]); shut(ex[1]); brow(ex[0], -2, 0); brow(ex[1], -2, 0); m("grin"); blush(); break;
+    case "determined": eye(ex[0], 2); eye(ex[1], 2); brow(ex[0], 1, 1); brow(ex[1], 1, -1); m(); break;
+    case "worried": eye(ex[0]); eye(ex[1]); brow(ex[0], 0, -1); brow(ex[1], 0, 1); m("wavy"); sweat(); break;
+    case "shock": eye(ex[0], 4); eye(ex[1], 4); brow(ex[0], -3, 0); brow(ex[1], -3, 0); m("o"); sweat(); break;
+    case "cry": eye(ex[0], 2); eye(ex[1], 2); brow(ex[0], 0, -1); brow(ex[1], 0, 1); m("cry"); R(ex[0], ey + 3, 1, 5, "#7ccfff"); R(ex[1] + 2, ey + 3, 1, 5, "#7ccfff"); break;
+    case "busted": eye(ex[0], 4, -1); eye(ex[1], 4, -1); brow(ex[0], -3, 0); brow(ex[1], -3, 0); m("sad"); sweat(); break;
+    case "smug": eye(ex[0], 1, 1); eye(ex[1], 1, 1); brow(ex[0], 0, 0); brow(ex[1], -2, 0); m("smirk"); break;
+    default: eye(ex[0]); eye(ex[1]); brow(ex[0], 0, 0); brow(ex[1], 0, 0); m();
+  } }
+function head(cx, cy, kind) {
+  R(cx - 13, cy - 12, 26, 24, KID.skin); R(cx - 13, cy + 8, 26, 4, KID.shade);
+  R(cx - 15, cy - 3, 2, 6, KID.skin); R(cx + 13, cy - 3, 2, 6, KID.skin);                       // ears
+  R(cx - 14, cy - 16, 28, 7, KID.hair); R(cx - 14, cy - 9, 4, 6, KID.hair); R(cx + 10, cy - 9, 4, 5, KID.hair);   // hair + sides
+  for (let i = 0; i < 6; i++) R(cx - 10 + i * 4, cy - 9, 3, 2 + (i % 2), KID.hair);                // bangs
+  R(cx - 1, cy + 1, 2, 3, KID.shade);                                                              // nose
+  face(cx, cy, kind); }
+function body(cx, top) { R(cx - 22, top, 44, 50, KID.hoodie); R(cx - 24, top + 6, 48, 44, KID.hoodie); R(cx - 6, top, 12, 5, KID.hood2); R(cx - 3, top + 6, 1, 10, "#fff4c0"); R(cx + 2, top + 6, 1, 10, "#fff4c0"); R(cx - 10, top + 30, 20, 2, KID.hood2); }
+function marker(x, y, gap) {   // barrel from x to the tip, then the cap gap px away
+  R(x, y, 34, 5, PR.body); R(x, y + 4, 34, 1, "#c8c8c0"); R(x + 8, y, 6, 5, PR.band); R(x, y, 2, 5, PR.band); R(x + 34, y + 1, 2, 3, "#d8d8d0"); R(x + 36, y + 2, 2, 1, PR.tip);
+  const cx = x + 36 - 2 + gap; R(cx, y - 1, 13, 7, PR.cap); R(cx + 13, y, 1, 5, PR.cap); R(cx + 2, y - 2, 9, 1, PR.tip); R(cx, y + 5, 13, 1, "rgba(0,0,0,.25)"); return cx; }
+const SPK = [[18, 56], [120, 69], [27, 96], [128, 32], [10, 24], [96, 14], [51, 48], [136, 120], [6, 128], [77, 27]];
+function scene(P) {
+  const f = P.f;
+  // the wall (teal, dithered), the chalkboard, the desk
+  R(0, 0, PW, PHh, "#2f6f86"); for (let y = 0; y < 94; y += 2) for (let x = (y / 2) % 2; x < PW; x += 6) R(x, y, 1, 1, "#2a6378");
+  R(6, 4, 132, 52, "#7a4a22"); R(8, 6, 128, 48, "#23463a"); R(8, 52, 128, 2, "#5a3618");
+  txt(BD.l[0], 12, 10, "#f4f0e0"); txt(BD.l[1], 12, 18, "#f4f0e0"); txt(BD.l[2], 12, 26, "#cfe8dc"); txt(BD.l[3], 12, 34, "#cfe8dc"); txt(BD.g, 12, 44, "#ffd84a");
+  R(108, 47, 4, 2, "#fff"); R(116, 47, 6, 2, "#ffd84a");                                         // chalk on the ledge
+  // our student, sitting behind the desk
+  const bob = P.st === "now" ? (f % 4 < 2 ? 1 : 0) : Math.round(Math.sin(f / 9));
+  const cx = 72, hy = 74 + bob;
+  body(cx, 88 + bob);
+  head(cx, hy, P.kind);
+  R(0, 112, PW, 39, "#b8783e"); R(0, 112, PW, 3, "#d8985a"); for (let x = 0; x < PW; x += 30) R(x, 120 + (x % 4), 18, 1, "#a06a34");
+  R(94, 121, 44, 26, "#f6f2e4"); R(92, 121, 2, 26, "#2a6ad8"); for (let k = 0; k < 5; k++) R(98, 126 + k * 4, k === 4 ? 22 : 34, 1, k === 4 ? "#c03030" : "#7a98c8");   // the notes
+  // hands, the marker and the cap: the closer the pointer is to the green, the closer the cap
+  const gap = P.st === "win" ? 0 : Math.round(26 * clamp(Math.abs(P.p - G) / 0.45, 0.06, 1));
+  const shake = P.st === "now" ? (f % 2) : 0, my = 103 + shake;
+  const cxEnd = marker(cx - 34, my, gap);
+  line(cx - 20, 96 + bob, cx - 28, my + 2, 6, KID.hoodie); R(cx - 33, my - 1, 6, 7, KID.skin);   // left arm and hand on the barrel
+  line(cx + 20, 96 + bob, cxEnd + 15, my + 2, 6, KID.hoodie); R(cxEnd + 12, my - 1, 6, 7, KID.skin);   // right arm and hand on the cap
+  if (P.st === "close") for (let k = 0; k < 3; k++) R(cxEnd - 4 + k * 3, my - 6 - k, 1, 3, "#fff");
+}
+function reward(P) {   // the two flash frames: a different, bright scene
+  const f = P.f - WIN;
+  R(0, 0, PW, PHh, "#ffe36a");
+  for (let a = 0; a < 16; a++) { const t0 = (a / 16) * Math.PI * 2 + f * 0.08; if (a % 2) continue;
+    for (let r = 6; r < 120; r += 1) { const w = r * 0.18; R(72 + Math.cos(t0) * r - w / 2, 66 + Math.sin(t0) * r - w / 2, w, w, "#fff3a8"); } }
+  R(0, 114, PW, 37, "#f0b86a"); R(0, 114, PW, 3, "#ffd8a0");
+  // our student cheering: arms up, the capped marker held high
+  const cx = 72, hy = 68;
+  body(cx, 84); head(cx, hy, "grin");
+  line(cx - 20, 92, cx - 32, 56, 6, KID.hoodie); R(cx - 37, 49, 7, 7, KID.skin);
+  line(cx + 20, 92, cx + 32, 56, 6, KID.hoodie); R(cx + 30, 49, 7, 7, KID.skin);
+  R(cx + 31, 24, 5, 28, PR.body); R(cx + 31, 36, 5, 5, PR.band); R(cx + 30, 16, 7, 12, PR.cap); R(cx + 29, 15, 9, 2, PR.tip);
+  for (let k = 0; k < 4; k++) { R(cx + 42 + k * 3, 20 - k * 3, 2, 2, "#fff"); R(cx + 24 - k * 3, 18 - k * 3, 2, 2, "#fff"); }
+  // the quiz paper: A+
+  R(4, 96, 34, 46, "#fffdf6"); R(4, 96, 34, 2, "#d8d0bc"); txt("QUIZ", 7, 100, "#1f2a5a"); txt("A+", 9, 110, "#e0342a", 3); for (let k = 0; k < 3; k++) R(7, 130 + k * 4, 26, 1, "#a8b8d8");
+  // the Unspool phone: the notes as a reel + quiz
+  R(104, 88, 38, 60, "#16181f"); R(106, 91, 34, 54, "#08110e"); txt("UNSPOOL", 109, 94, "#b6f24a"); R(108, 101, 30, 1, "#2a3a30");
+  txt("QUIZ", 109, 104, "#f4f4ea"); R(108, 111, 30, 7, "#b6f24a"); txt("2 CELLS", 109, 112, "#08110e"); R(108, 120, 30, 7, "#2a3a30"); R(108, 129, 30, 7, "#2a3a30"); txt("YES!", 109, 138, "#b6f24a");
+  for (const [x, y] of SPK) { const c = ["#ff3b6b", "#39e04a", "#2a7bff", "#b04aff", "#ff7a1a"][(x + y) % 5]; R(x, (y + f * 9) % 150, 3, 2, c); }
+}
+
+// ---------------- the 2D layer at full size (as green-flash) ----------------
+const ui = document.getElementById("ui").getContext("2d");
+const LIME = "#b6f24a", GOLD = "#ffc93c", RED = "#ff3b3b";
+const STICK = (P) => P.st === "missed" ? (P.f < WIN + 40 ? (VAR.miss1 || "it flashed for TWO frames 💀") : (VAR.miss2 || "you blinked 😭")) : P.st === "again" ? "pause it. go again 👀" : null;
+function caption(g, P) { const s = STICK(P); if (!s) return;
+  g.save(); g.translate(360, 900); g.rotate(-0.05); g.font = "32px Arc"; const w = g.measureText(s).width + 36;
+  g.shadowColor = "rgba(0,0,0,.45)"; g.shadowBlur = 10; g.fillStyle = "rgba(255,255,255,.97)"; g.beginPath(); g.roundRect(-w / 2, -32, w, 58, 16); g.fill();
+  g.shadowBlur = 0; g.fillStyle = "#e0342a"; g.textAlign = "center"; g.fillText(s, 0, 10); g.restore(); }
+function headline(g, win) {
+  g.save(); g.textAlign = "center"; g.shadowColor = win ? "rgba(0,0,0,0)" : "rgba(0,0,0,.5)"; g.shadowOffsetY = 3; g.shadowBlur = 6;
+  g.fillStyle = win ? "#1a1208" : "#fff"; g.font = "50px Arc"; const t = g.measureText(TITLE).width; if (t > 680) g.font = `${Math.floor(50 * 680 / t)}px Arc`; g.fillText(TITLE, 360, 66);
+  g.fillStyle = win ? "#c0392b" : GOLD; g.font = "36px Arc"; g.fillText(VAR.sub || "Pause it the second it flashes 👀", 360, 114); g.restore(); }
+function band(g, win) {
+  const y = 138, h = 88;
+  g.save(); g.fillStyle = win ? "#1d2a12" : "#0e0d14"; g.strokeStyle = LIME; g.lineWidth = 3; g.beginPath(); g.roundRect(18, y, 684, h, 18); g.fill(); g.stroke();
+  g.textAlign = "center"; g.fillStyle = "#fff"; g.font = "26px Arc"; g.fillText("snap your notes or upload a PDF → reels + quizzes", 360, y + 36);
+  g.font = "28px Arc"; const t = "unspool.cc", w = g.measureText(t).width + 30; g.fillStyle = LIME; g.beginPath(); g.roundRect(360 - w / 2, y + 47, w, 34, 10); g.fill();
+  g.fillStyle = "#08110e"; g.fillText(t, 360, y + 74); g.restore(); }
+const SAY = { wait: ["Wait for it…", GOLD], ready: ["Get ready…", "#ff9a3d"], now: ["PAUSE NOW!", "#ff7a3d"], win: ["✓ PERFECT", "#18a030"], close: ["SO CLOSE 😩", "#ff9a3d"], missed: ["MISSED!!", RED], again: ["Try again…", GOLD] };
+function panel(g, P) {
+  const x0 = 24, y0 = 996, w0 = 672, h0 = 214;
+  g.save(); g.fillStyle = P.st === "win" ? "#fffbe6" : "rgba(14,13,20,.95)"; g.strokeStyle = P.st === "win" ? LIME : "rgba(255,255,255,.14)"; g.lineWidth = 3; g.beginPath(); g.roundRect(x0, y0, w0, h0, 26); g.fill(); g.stroke();
+  const [say, col] = SAY[P.st], pulse = P.st === "now" ? 1 + 0.06 * Math.sin(P.f * 1.1) : 1;
+  g.save(); g.translate(360, y0 + 70); g.scale(pulse, pulse); g.textAlign = "center"; g.fillStyle = col; g.font = "60px Arc"; g.fillText(say, 0, 0); g.restore();
+  const bx = x0 + 30, bw = w0 - 60, by = y0 + 122, bh = 44, gx = bx + bw * (G - W), gw = bw * 2 * W;
+  // a stepped (pixel) bar: 4 px blocks
+  g.beginPath(); g.roundRect(bx, by, bw, bh, 8); g.save(); g.clip();
+  for (let x = bx; x < bx + bw; x += 8) { const u = (x - bx) / bw; g.fillStyle = u < G - W ? (u < (G - W) / 2 ? "#ffe14a" : "#ffb020") : RED; g.fillRect(x, by, 8, bh); }
+  g.fillStyle = "#39e04a"; g.fillRect(gx, by, gw, bh); g.fillStyle = "rgba(255,255,255,.35)"; g.fillRect(gx, by, gw, 8); g.fillStyle = "rgba(0,0,0,.18)"; g.fillRect(bx, by + bh - 8, bw, 8); g.restore();
+  g.lineWidth = 6; g.strokeStyle = "#0b0a10"; g.beginPath(); g.roundRect(bx, by, bw, bh, 8); g.stroke();
+  if (P.st === "win") { g.strokeStyle = LIME; g.lineWidth = 6; g.beginPath(); g.roundRect(bx - 8, by - 8, bw + 16, bh + 16, 12); g.stroke(); }
+  const px = Math.round((bx + bw * P.p) / 4) * 4; g.fillStyle = "#fff"; g.strokeStyle = "#0b0a10"; g.lineWidth = 4;
+  g.beginPath(); g.moveTo(px - 16, by - 36); g.lineTo(px + 16, by - 36); g.lineTo(px + 16, by - 24); g.lineTo(px + 4, by - 10); g.lineTo(px - 4, by - 10); g.lineTo(px - 16, by - 24); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = "#0b0a10"; g.fillRect(px - 3, by - 4, 6, bh + 8);
+  g.fillStyle = P.st === "win" ? "rgba(0,0,0,.5)" : "rgba(255,255,255,.45)"; g.font = "20px Arc"; g.textAlign = "center"; g.fillText("only 1% get it", 360, y0 + h0 + 32); g.restore(); }
+const CONF = Array.from({ length: 60 }, (_, i) => [((i * 97) % 700) + 10, ((i * 173) % 1240) + 20, ["#ff3b6b", "#39e04a", "#2a7bff", "#ffb020", "#b04aff"][i % 5]]);
+
+window.renderAt = (t) => {
+  const f = ((Math.round(t * FPS) % NF) + NF) % NF, P = { ...PLAN[f] }, age = f - WIN, win = P.st === "win";
+  P.kind = win ? "grin" : P.st === "close" ? "shock" : P.st === "wait" ? "happy" : P.st === "ready" ? "determined" : P.st === "now" ? (P.p > 0.5 ? "worried" : "determined") : P.st === "again" ? "smug" : age < 12 ? "shock" : Math.floor(age / 18) % 2 ? "busted" : "cry";
+  L.clearRect(0, 0, PW, PHh); if (win) reward(P); else scene(P);
+  const g = ui; g.clearRect(0, 0, 720, 1280);
+  g.fillStyle = win ? "#fff1b8" : "#0c0b12"; g.fillRect(0, 0, 720, 1280);
+  g.imageSmoothingEnabled = false; g.drawImage(lc, 0, VP.y, 720, VP.h);
+  if (!win) { const gr = g.createLinearGradient(0, VP.y + VP.h - 80, 0, VP.y + VP.h); gr.addColorStop(0, "rgba(12,11,18,0)"); gr.addColorStop(1, "rgba(12,11,18,1)"); g.fillStyle = gr; g.fillRect(0, VP.y + VP.h - 80, 720, 80); }
+  if (win) { for (const [x, y, c] of CONF) { g.fillStyle = c; g.fillRect(Math.round((x) / 8) * 8, Math.round((y + age * 24) % 1280 / 8) * 8, 16, 8); }
+    g.save(); g.translate(270, 320); g.rotate(-0.06); g.fillStyle = "#39e04a"; g.strokeStyle = "#0b0a10"; g.lineWidth = 8; g.fillRect(-200, -56, 400, 100); g.strokeRect(-200, -56, 400, 100);
+    g.fillStyle = "#0b0a10"; g.font = "72px Arc"; g.textAlign = "center"; g.fillText(VAR.stamp || "CAPPED! ✓", 0, 22); g.restore(); }
+  caption(g, P); headline(g, win); band(g, win); panel(g, P);
+};
+window.renderAt(0); setTimeout(() => (window.ready = true), 60);
+})();
+</script></body></html>

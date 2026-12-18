@@ -9803,6 +9803,94 @@
    },
    "transcript_final": "Pause it right when the cap clicks on, or just take a picture of your notes or upload a PDF, and Unspool turns them into reels and quizzes.",
    "created": "2026-12-18"
+  },
+  {
+   "id": "green-flash",
+   "file": "brand/social/unspool-ad-green-flash.mp4",
+   "family": "green-flash",
+   "title": "Only 1% Can Catch The GREEN Flash! Pause It The Second It Flashes 👀",
+   "duration_s": 12.0,
+   "size": "720x1280",
+   "caption_short_form": "only 1% can catch the green flash 👀 did you pause it? snap your notes or upload a PDF, get reels and quizzes at unspool.cc (link in bio)",
+   "caption_instagram": "only 1% can catch the green flash 👀 did you pause it? snap your notes or upload a PDF, get reels and quizzes at unspool.cc (link in bio)",
+   "eligible": true,
+   "format": "trend-explainer",
+   "format_why": "a one-attempt \"pause it on the GREEN flash\" timing challenge with a build-up (owner 2026-12-18: \"See how it flashes during the time of green do that for reels too with pixel 2d or maybe try with 3d too\"): the 3D green-cap build-up, but the green window is TWO frames (238-239 of 360, on \"Unspool\") and for those two frames the whole screen flashes bright (cream wash, rays, confetti, a CAPPED stamp, the phone showing the notes as an Unspool reel + quiz), then snaps back; a new invented student capping an orange marker, board and notes on Earth science · the water cycle (all correct); the product band on every frame; a seamless 12 s loop (brand/ads/green-flash)",
+   "format_source_note": "the general sweep-to-green pause mechanic only, from a video the owner shared as a structure reference; none of its art, words, characters, scene, music or shots (ours: our cast, our classroom, our words, our sound)",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "one ElevenLabs narrator take (Teke, eleven_v4), the silences between sentences shortened and sped up about 1.02x with pitch kept by build-vo.py; no take regenerated",
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "ElevenLabs eleven_v4: Teke - Documentary Narrator (QlCjkPJUp6HlitA0KpSD), voice-take.mp3 + words-take.json in brand/ads/green-flash",
+   "says_snap_line": true,
+   "says_snap_line_note": "checked in the final transcript (scribe_v1 on the mp4, scribe-final.json): \"Only 1% can catch the green flash. Not yet, not yet. Or just take a picture of your notes or upload a PDF, and Unspool turns them into reels and quizzes.\"",
+   "topic_tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "topic_tags_why": "owner 2026-12-13: \"Make sure to post more timing videos with these tags\" then \"timing tags only apply to insta so don't edit your tags anywhere else\": pause tags on Instagram only; other platforms keep #studytok #learnontiktok #highschool #challenge",
+   "elevenlabs_characters": 174,
+   "elevenlabs_characters_why": "one take of the 174-character narrator line (voice-take.mp3); no other takes",
+   "music": "original, made in code (mix.py): beats, bass and pads, ticks that speed up until the green frame, a whoosh on each pass over the green, a chime after \"Unspool\"; no song",
+   "ai_generated": true,
+   "ai_generated_why": "realistic AI voiceover (ElevenLabs narrator) and AI-built 3D animation (our three.js kit): Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio. No AI video or image generation.",
+   "family_why": "its own family, so the no-reposts check does not treat it as a repost of another timing ad",
+   "topic_tags_by_platform": {
+    "instagram": [
+     "pausegame",
+     "pausechallenge",
+     "reelschallenge",
+     "relatable"
+    ]
+   },
+   "transcript_final": "Pause it right when the cap clicks on, or just take a picture of your notes or upload a PDF, and Unspool turns them into reels and quizzes.",
+   "created": "2026-12-18"
+  },
+  {
+   "id": "pixel-flash",
+   "file": "brand/social/unspool-ad-pixel-flash.mp4",
+   "family": "pixel-flash",
+   "title": "Pause It On The GREEN Flash! Only 1% Get It 👀",
+   "duration_s": 12.0,
+   "size": "720x1280",
+   "caption_short_form": "pause it on the green flash 👀 what did you get? snap your notes or upload a PDF, get reels and quizzes at unspool.cc (link in bio)",
+   "caption_instagram": "pause it on the green flash 👀 what did you get? snap your notes or upload a PDF, get reels and quizzes at unspool.cc (link in bio)",
+   "eligible": true,
+   "format": "trend-explainer",
+   "format_why": "the same two-frame green-flash timing challenge drawn as 2D pixel art (owner 2026-12-18: \"do that for reels too with pixel 2d\"): a pixel classroom, an invented student (Theo) capping a marker behind his desk, a chalkboard on Biology · mitosis in our own 3x5 chalk font (all correct), a stepped pixel bar; the build-up, then for two frames (239-240 of 360, on \"Unspool\") the whole screen flashes to a bright reward scene (sunburst, Theo cheering with the capped marker, an A+ quiz, an Unspool phone, confetti) and snaps back; the product band on every frame; a seamless 12 s loop (brand/ads/pixel-flash)",
+   "format_source_note": "the general sweep-to-green pause mechanic only, from a video the owner shared as a structure reference; none of its art, words, characters, scene, music or shots (ours: our cast, our classroom, our words, our sound)",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "one ElevenLabs narrator take (Teke, eleven_v4), the silences between sentences shortened and sped up about 1.02x with pitch kept by build-vo.py; no take regenerated",
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "ElevenLabs eleven_v4: Teke - Documentary Narrator (QlCjkPJUp6HlitA0KpSD), voice-take.mp3 + words-take.json in brand/ads/pixel-flash",
+   "says_snap_line": true,
+   "says_snap_line_note": "checked in the final transcript (scribe_v1 on the mp4, scribe-final.json): \"Pause it when it flashes green. Wait for it, wait for it. Or just take a picture of your notes or upload a PDF and Unspool turns them into reels and quizzes.\"",
+   "topic_tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "topic_tags_why": "owner 2026-12-13: \"Make sure to post more timing videos with these tags\" then \"timing tags only apply to insta so don't edit your tags anywhere else\": pause tags on Instagram only; other platforms keep #studytok #learnontiktok #highschool #challenge",
+   "elevenlabs_characters": 174,
+   "elevenlabs_characters_why": "one take of the 174-character narrator line (voice-take.mp3); no other takes",
+   "music": "original, made in code (mix.py): beats, bass and pads, ticks that speed up until the green frame, a whoosh on each pass over the green, a chime after \"Unspool\"; no song",
+   "ai_generated": true,
+   "ai_generated_why": "realistic AI voiceover (ElevenLabs narrator) and AI-built 3D animation (our three.js kit): Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio. No AI video or image generation.",
+   "family_why": "its own family, so the no-reposts check does not treat it as a repost of another timing ad",
+   "topic_tags_by_platform": {
+    "instagram": [
+     "pausegame",
+     "pausechallenge",
+     "reelschallenge",
+     "relatable"
+    ]
+   },
+   "transcript_final": "Pause it right when the cap clicks on, or just take a picture of your notes or upload a PDF, and Unspool turns them into reels and quizzes.",
+   "created": "2026-12-18"
   }
  ],
  "duration_note": "duration_s measured with ffprobe on 2026-12-06 (3 decimals), used to match hand posts to ads by length.",
