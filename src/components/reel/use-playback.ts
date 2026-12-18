@@ -51,10 +51,11 @@ const BUFFER_CUE_MS = 600;
  * clip's own start-up it's heard about half a second after the tap). */
 const EXPLAIN_DELAY_MS = 450;
 /**
- * While only the clock moves (a line playing on, the quiz countdown), the reel's state is handed to React at most this
- * often (ms), about 30 times a second: every frame re-rendered the whole reel (picture, captions, buttons), ~25 ms a
- * frame on a phone, so the reel itself ran at 20 frames a second or less. Anything else that changes (the beat, play or
- * pause, the quiz) is handed over at once, and a frame where nothing changed is never handed over.
+ * While only the clock moves (a line playing on, a hold for a late line), the reel's state is handed to React at most
+ * this often (ms), about 30 times a second: every frame re-rendered the whole reel (picture, captions, buttons), ~25 ms
+ * a frame on a phone, so the reel itself ran at 20 frames a second or less. Anything else that changes (the beat, play
+ * or pause, the quiz) is handed over at once, and a frame where nothing changed is never handed over. Not capped yet:
+ * the quiz countdown, whose frame-loop branch still calls render() without `frame` (every frame of the short wait).
  */
 const FRAME_MS = 30;
 /** The snapshot fields that move every frame while the reel plays. */
