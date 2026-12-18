@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { AuthModal } from "@/components/auth/auth-modal";
 import { GoHero, type GoCopy } from "@/components/go/go-hero";
+import { ReducedMotion } from "@/components/ui/reduced-motion";
 import { Wordmark } from "@/components/ui/icons";
 import { TeamsFlow } from "@/components/go/teams-flow";
 import { DemoRequestForm } from "@/components/go/demo-request";
@@ -175,9 +176,11 @@ export default function TeamsPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <GoHero copy={TEAMS_COPY}>
-        <TeamsSections />
-      </GoHero>
+      <ReducedMotion>
+        <GoHero copy={TEAMS_COPY}>
+          <TeamsSections />
+        </GoHero>
+      </ReducedMotion>
       <AuthModal />
       <ResumeStashedUpload />
       <Toaster />

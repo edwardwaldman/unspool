@@ -14,6 +14,26 @@ const NAV_KEYS = ["ArrowUp", "ArrowDown", "PageUp", "PageDown", " ", "j", "k"];
 
 const typing = (t: EventTarget | null) => t instanceof HTMLInputElement || t instanceof HTMLTextAreaElement || (t instanceof HTMLElement && t.isContentEditable);
 
+/** Open sheets, newest last. Only the top one answers the keyboard (a sheet can open over another). */
+const openSheets: object[] = [];
+const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+/** A pop-up that isn't a sheet is open over this one: the sign-up pop-up, opened by the demo's Edit or Share's "Create
+ * a free account" while the sheet stays open. Its fields keep their own Tab order (the sheet used to pull Tab back to
+ * itself, so the password field couldn't be reached from the email field). */
+function coveredByPopup(box: HTMLElement) {
+  const own = Number(getComputedStyle(box).zIndex) || 0;
+  return [...document.querySelectorAll<HTMLElement>('[role="dialog"][aria-modal="true"], [role="alertdialog"]')].some((d) => {
+    if (box.contains(d) || !d.getClientRects().length) return false;
+    // Its stacking order is that of the nearest box with a z-index (the pop-up's full-screen backdrop).
+    for (let el: HTMLElement | null = d; el; el = el.parentElement) {
+      const z = getComputedStyle(el).zIndex;
+      if (z !== "auto") return Number(z) > own;
+    }
+    return false;
+  });
+}
+
 type SheetProps = {
   open: boolean;
   onClose: () => void;
@@ -47,7 +67,9 @@ function SheetBody({ onClose, children, label, locked = false, above, z = 60, ma
   const settled = useRef(false);
   const downInside = useRef(false);
   const panel = useRef<HTMLDivElement>(null);
+  const root = useRef<HTMLDivElement>(null);
   const scroller = useRef<HTMLDivElement>(null);
+  const me = useRef({});
   const drag = useDragControls();
   // Taller than the screen (a phone on its side): the content scrolls, and the sheet is dragged by its handle only.
   const [overflows, setOverflows] = useState(false);
@@ -58,8 +80,21 @@ function SheetBody({ onClose, children, label, locked = false, above, z = 60, ma
 
   useEffect(() => {
     openedAt.current = performance.now();
+    const token = me.current;
+    openSheets.push(token);
+    // Whatever had focus before it opened (the More or Share button) gets it back when it closes, so a keyboard user
+    // carries on from there instead of from the top of the page.
+    const opener = document.activeElement instanceof HTMLElement && document.activeElement !== document.body ? document.activeElement : null;
+    const box = root.current;
     // Focus moves into the sheet, so keys go to it (and Space presses its buttons, not the reel behind).
     scroller.current?.focus({ preventScroll: true });
+    return () => {
+      const i = openSheets.indexOf(token);
+      if (i >= 0) openSheets.splice(i, 1);
+      const now = document.activeElement;
+      // Not when focus has already moved on (another sheet opened as this one left).
+      if (opener?.isConnected && (!now || now === document.body || box?.contains(now))) opener.focus({ preventScroll: true });
+    };
   }, []);
 
   useLayoutEffect(() => {
@@ -76,6 +111,26 @@ function SheetBody({ onClose, children, label, locked = false, above, z = 60, ma
   useEffect(() => {
     if (!present) return;
     const onKey = (e: KeyboardEvent) => {
+      if (openSheets[openSheets.length - 1] !== me.current) return;
+      if (e.key === "Tab" && !e.altKey && !e.ctrlKey && !e.metaKey) {
+        // Tab and Shift+Tab go round the sheet's own buttons and links: before, they walked off into the page behind it.
+        const box = root.current;
+        if (!box || coveredByPopup(box)) return;
+        const items = [...box.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((el) => el.getClientRects().length > 0);
+        const at = document.activeElement;
+        const inside = at instanceof Node && box.contains(at);
+        if (!items.length) {
+          e.preventDefault();
+          scroller.current?.focus({ preventScroll: true });
+        } else if (e.shiftKey && (!inside || at === items[0] || at === scroller.current)) {
+          e.preventDefault();
+          items[items.length - 1].focus();
+        } else if (!e.shiftKey && (!inside || at === items[items.length - 1])) {
+          e.preventDefault();
+          items[0].focus();
+        }
+        return;
+      }
       if (locked) {
         // Swallow the feed's keyboard navigation (arrows, space, Escape) so the gate can't be skipped.
         if ([...NAV_KEYS, "Escape"].includes(e.key) && !typing(e.target)) {
@@ -106,6 +161,7 @@ function SheetBody({ onClose, children, label, locked = false, above, z = 60, ma
   const off = present ? undefined : ("none" as const);
   return (
     <motion.div
+      ref={root}
       className="fixed inset-0 flex items-end justify-center"
       style={{ zIndex: z, pointerEvents: off }}
       initial={{ opacity: 1 }}

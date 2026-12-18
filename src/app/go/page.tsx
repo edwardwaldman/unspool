@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { AuthModal } from "@/components/auth/auth-modal";
 import { GoHero } from "@/components/go/go-hero";
+import { ReducedMotion } from "@/components/ui/reduced-motion";
 import { Toaster } from "@/components/ui/toast";
 import { ResumeStashedUpload } from "@/components/upload/use-uploader";
 import { onSite } from "@/components/analytics/site";
@@ -18,7 +19,9 @@ export const metadata: Metadata = onSite({
 export default function GoPage() {
   return (
     <>
-      <GoHero />
+      <ReducedMotion>
+        <GoHero />
+      </ReducedMotion>
       <AuthModal />
       <ResumeStashedUpload />
       <Toaster />
