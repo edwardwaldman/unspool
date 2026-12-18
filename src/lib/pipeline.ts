@@ -338,7 +338,8 @@ function transient(err: unknown): boolean {
   const e = err as { status?: number; statusCode?: number | string; message?: string; name?: string };
   const status = Number(e?.status ?? e?.statusCode);
   if (status === 408 || status === 429 || status >= 500) return true;
-  return /timeout|timed out|gateway|ECONNRESET|ETIMEDOUT|EAI_AGAIN|fetch failed|socket hang up|network|overloaded|rate limit|temporarily/i.test(`${e?.name ?? ""} ${e?.message ?? String(err)}`);
+  // "Connection error.": the model API's SDK once its own retries are spent (APIConnectionError, no status).
+  return /timeout|timed out|gateway|ECONNRESET|ETIMEDOUT|EAI_AGAIN|fetch failed|socket hang up|network|overloaded|rate limit|temporarily|connection error/i.test(`${e?.name ?? ""} ${e?.message ?? String(err)}`);
 }
 
 /** Run `fn`, retrying transient failures with a short backoff (1 s, then 3 s). */
@@ -374,6 +375,8 @@ function busyOrDown(err: unknown): boolean {
 }
 /** The job's room for writing: the writer is stopped this long before the job's end, so the voice and save still fit. */
 const WRITE_RESERVE_MS = 30_000;
+/** No voice request starts this close to the job's end: the clips' uploads and the final save still fit. */
+const VOICE_RESERVE_MS = 20_000;
 
 async function mapLimit<T, R>(items: T[], limit: number, fn: (item: T, i: number) => Promise<R>): Promise<R[]> {
   const out: R[] = new Array(items.length);
@@ -399,7 +402,7 @@ async function mapLimit<T, R>(items: T[], limit: number, fn: (item: T, i: number
  * document can be retried, the cause lands in error_detail and the failure alert counts it. It used to be reported as
  * an unreadable file in every case: no retry, cause lost, owner never told.
  */
-function downloadFailure(err: unknown): Error {
+export function downloadFailure(err: unknown): Error {
   const e = err as { status?: number; statusCode?: number | string; message?: string } | null;
   if (!e || Number(e.statusCode) === 404 || Number(e.status) === 404 || /not.?found/i.test(e.message ?? "")) return new ExtractionError("We couldn't read the uploaded file. Try uploading it again.");
   return Object.assign(new Error(`downloading the uploaded file failed: ${e.message ?? String(err)}`), { status: Number(e.status ?? e.statusCode) || undefined });
@@ -1789,7 +1792,9 @@ async function runReel(reelId: string, opts: ReelRun) {
     // Pipeline flag voice_model: every reel's voice on that ElevenLabs model (reel 1 voiced ahead used it too).
     const model = voiceModel(flags);
     const streamed = live ? { stream: true, onLine: live.push } : {};
-    const voiced = preVoiced ?? (await synthesizeReel(lines, { language: doc.language, seed: seedFor(reelId), ...split, ...model, ...streamed, log: { source: "reel", documentId: doc.id, reelId } }));
+    // No line request starts in the job's last 20 s (the uploads and the save need them): a reel short of a line is
+    // saved and repaired later, where a voice fallback running into the time limit lost the whole reel.
+    const voiced = preVoiced ?? (await synthesizeReel(lines, { language: doc.language, seed: seedFor(reelId), ...split, ...model, ...streamed, deadline: jobEnd - VOICE_RESERVE_MS, log: { source: "reel", documentId: doc.id, reelId } }));
     // Clips already uploaded while streaming are kept as they are (they may already be playing).
     await live?.settle();
     const entries = await mapLimit(segments, 8, async (seg, i) => {
