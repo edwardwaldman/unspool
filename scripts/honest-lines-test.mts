@@ -133,6 +133,8 @@ const code = (path: string) => source(path).replace(/\/\*[\s\S]*?\*\//g, "").rep
   yes("facebook", row("https://fb.me/abc", "/"), "an fb.me link");
   no("facebook", row(null, "/s/3fb2c1d4-fb12-4fb0-afb1-0123456789fb"), "a reel id with fb inside it");
   no("facebook", row(null, "/learn/fbla-study-guide"), "a page whose name starts with fb");
+  no("facebook", row(null, "/r/ab_fb-x"), "a share link whose code has fb in it");
+  no("facebook", row(null, "/r/abc-fb"), "a share link whose code ends in fb");
   no("facebook", row("https://www.instagram.com/", "/?utm_source=ig"), "Instagram");
 }
 
