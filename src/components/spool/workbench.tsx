@@ -257,7 +257,8 @@ function UnlockCta({ spool, viewer, onUnlock }: { spool: SpoolDTO; viewer: Viewe
         {locked} {locked === 1 ? "reel" : "reels"} locked
       </div>
       <p className="mt-0.5 text-[12.5px] leading-snug text-muted">
-        {spool.demo ? "That's the sample. Upload your own notes to get reels like these." : free ? `One more free reel every ${FREE_REEL_INTERVAL_MIN} minutes, or skip the wait.` : "Out of credits for this document. Upgrade or top up to keep going."}
+        {/* The interval the server sends (its env setting): the imported constant is always its default in the browser. */}
+        {spool.demo ? "That's the sample. Upload your own notes to get reels like these." : free ? `One more free reel every ${viewer?.usage?.freeIntervalMin ?? FREE_REEL_INTERVAL_MIN} minutes, or skip the wait.` : "Out of credits for this document. Upgrade or top up to keep going."}
       </p>
       {free && spool.nextFreeUnlockAt && (
         <p className="mt-3 flex items-center justify-between border-t border-line pt-3 text-[12.5px]">
