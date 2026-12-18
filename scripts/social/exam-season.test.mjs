@@ -126,8 +126,10 @@ test("a US evening post on 31 Jan is labelled 1 Feb in the UK (month comes from 
   assert.equal(last.uk_next_day, true);
 });
 
-test("POSTS.md has the calendar, every post, the AI-label table and what to measure", () => {
-  for (const h of ["## 4-week calendar, 2 to 31 January 2027", "## The 20 posts", "## AI-content labelling", "## What to measure", "## Things to decide before activating"]) {
+test("POSTS.md has the calendar, every post, the AI-label table, what to measure and the owner's posting rules", () => {
+  for (const h of ["## 4-week calendar, 2 to 31 January 2027", "## The 20 posts", "## AI-content labelling", "## What to measure", "## Things to decide before activating",
+    // the reels have no voiceover, which the owner's standing rules on the posting branch hold back: the owner decides first
+    "**First, the owner's standing posting rules.**"]) {
     assert.ok(md.includes(h), h);
   }
   for (const r of plan.reels) {

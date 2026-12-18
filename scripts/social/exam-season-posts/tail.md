@@ -87,6 +87,19 @@ video did not convert (`short-video-growth.md`). The day's total stays the same 
 
 ## Things to decide before activating
 
+**First, the owner's standing posting rules.** These reels have no voiceover (the brief for this pack ruled out paid
+voice credits), and the posting branch (`claude/modest-ptolemy-wumgm8`) records three of the owner's rules that they
+do not meet. Its autoposter plans only ads with a voiceover (owner, 6 Dec: voiceless ads don't work) and only ads that
+say "Unspool" and the take-a-picture-of-your-notes line out loud (owner, 8 Dec; `VOICELESS`, `says_snap_line` and
+`voiceRulesOk` in `scripts/social/autoposter.mjs` there). It also limits Instagram to the story series and the listed
+timing challenges (owner, 9 to 12 Dec; `config.platforms.instagram.only` in `social/log.json` there), so on Instagram
+these posts would take slots that rule keeps for stories and timing challenges. Posting by hand (decision 4) gets
+round the autoposter, not the reasons for those rules. So no post in this pack should go out until the owner picks one
+of: approve the reels as they are, in their own words (the autoposter's `owner_approved_as_is`); give them an
+ElevenLabs voiceover that says the snap line first (paid credits, the owner's call); or keep the 15 snap, tip and quiz
+reels off Instagram, where only the 5 bar reels (timing challenges) come close to the rule. My pick: ask before 2 Jan,
+and treat the Instagram column as a proposal until then.
+
 1. **Confirm the speed line.** Check reel 1's typical upload-to-playable time for a photo in the owner panel. The
    reels say "about 13 seconds", the figure in the QA brief and the 17 Dec research. If it has moved above about
    15 s, change the one string and re-render. My pick: confirm it on 2 Jan, the day before the first post.
