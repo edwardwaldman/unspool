@@ -27,6 +27,9 @@ export async function DELETE(req: Request, ctx: RouteContext<"/api/teams/[id]/me
   if (target === team.owner_id) return error(400, "The team's owner can't be removed.");
   const { error: err } = await db.from("team_members").delete().eq("team_id", id).eq("user_id", target);
   if (err) return error(500, "Couldn't do that. Try again.");
-  if (target !== viewer.userId) await rotateJoinCode(id);
-  return json({ ok: true, newCode: target !== viewer.userId });
+  if (target === viewer.userId) return json({ ok: true, newCode: false });
+  // The new code is what keeps them out: say so when it couldn't be changed (it always said it had been), so the
+  // manager makes a new link by hand instead of believing the old one is dead.
+  const newCode = await rotateJoinCode(id);
+  return json({ ok: true, newCode, ...(newCode ? {} : { warning: "Removed, but the invite link didn't change. Press “Make a new link” so they can't rejoin with the old one." }) });
 }

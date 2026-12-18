@@ -59,6 +59,9 @@ export type SpoolDTO = {
   demo?: boolean;
   /** The owner's Pro reel style, sent only to the document's own (Pro/Ultra) owner; absent = the default look. */
   style?: ReelStyle;
+  /** A team's training seen by a member (not the document's owner): to watch only, so the player offers no delete,
+   * edit, share link or retry (the routes behind them are the owner's, and failed for members). */
+  readOnly?: boolean;
 };
 
 export type UsageDTO = {

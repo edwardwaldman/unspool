@@ -8,9 +8,9 @@ import { toast } from "../ui/toast";
 import { Wordmark } from "../ui/icons";
 
 type TeamSummary = { id: string; name: string; role: "manager" | "member"; joinCode: string | null; members: number };
-type Stat = { watched: number; answered: number; correct: number };
+type Stat = { watched: number; answered: number; correct: number; /** Your first ready reel not watched yet. */ next?: number | null };
 type Detail = {
-  team: { id: string; name: string; role: "manager" | "member"; joinCode: string | null; memberCount: number };
+  team: { id: string; name: string; role: "manager" | "member"; joinCode: string | null; memberCount: number; /** You made this team (only you can delete it). */ owner?: boolean };
   spools: { id: string; name: string; reels: number; total: number }[];
   mine: Record<string, Stat>;
   members: { id: string; name: string; email?: string; role: string; you: boolean; progress: Record<string, Stat> }[];
@@ -179,12 +179,21 @@ function TeamView({ detail, reload, onLeft }: { detail: Detail; reload: () => vo
   };
   const removeMember = async (userId: string | null) => {
     if (!window.confirm(userId ? "Remove this person from the team? The invite link changes too, so they can't rejoin with the old one." : "Leave this team?")) return;
-    const { ok, data } = await api(`/api/teams/${team.id}/members`, { method: "DELETE", body: JSON.stringify(userId ? { userId } : {}) });
+    const { ok, data } = await api<{ newCode?: boolean; warning?: string }>(`/api/teams/${team.id}/members`, { method: "DELETE", body: JSON.stringify(userId ? { userId } : {}) });
     if (!ok) return toast(data.error ?? "Couldn't do that.", 4000);
     if (userId) {
-      toast("Removed. The team has a new invite link.");
+      // Only when the code really changed: otherwise the old link still lets them back in.
+      if (data.newCode) toast("Removed. The team has a new invite link.");
+      else toast(data.warning ?? "Removed, but the invite link didn't change. Press “Make a new link” so they can't rejoin with the old one.", 7000);
       reload();
     } else onLeft();
+  };
+  const deleteTeam = async () => {
+    if (!window.confirm(`Delete ${team.name}? Everyone is taken out of it, its invite link stops working and its training list goes. Your spools and their reels stay in your Studio. This can't be undone.`)) return;
+    const { ok, data } = await api(`/api/teams/${team.id}`, { method: "DELETE", body: JSON.stringify({ confirm: "delete" }) });
+    if (!ok) return toast(data.error ?? "Couldn't delete the team.", 4000);
+    toast("Team deleted");
+    onLeft();
   };
   const newCode = async () => {
     if (!window.confirm("Make a new invite link? The current link and code stop working.")) return;
@@ -255,7 +264,8 @@ function TeamView({ detail, reload, onLeft }: { detail: Detail; reload: () => vo
                       <Bar value={st.watched} max={s.reels} />
                     </div>
                   )}
-                  <Link href={`/teams/app/watch/${team.id}/${s.id}`} className="mt-3 inline-flex min-h-[40px] items-center rounded-full bg-ink px-4 text-[14px] font-semibold text-paper" data-testid="watch-spool">
+                  {/* Keep watching picks up at the first reel not watched yet (it always opened at reel 1). */}
+                  <Link href={`/teams/app/watch/${team.id}/${s.id}${!manager && st.watched && st.next && st.next > 1 ? `?reel=${st.next}` : ""}`} className="mt-3 inline-flex min-h-[40px] items-center rounded-full bg-ink px-4 text-[14px] font-semibold text-paper" data-testid="watch-spool">
                     {manager ? "Preview" : st.watched ? "Keep watching" : "Start watching"}
                   </Link>
                 </li>
@@ -343,6 +353,11 @@ function TeamView({ detail, reload, onLeft }: { detail: Detail; reload: () => vo
       {!manager && (
         <button type="button" onClick={() => removeMember(null)} className="w-full rounded-full border border-line py-3 text-[14px] font-semibold text-coral hover:border-coral">
           Leave this team
+        </button>
+      )}
+      {manager && team.owner && (
+        <button type="button" onClick={deleteTeam} className="w-full rounded-full border border-line py-3 text-[14px] font-semibold text-coral hover:border-coral" data-testid="delete-team">
+          Delete this team
         </button>
       )}
     </div>
