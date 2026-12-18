@@ -49,6 +49,12 @@ export type TrackName =
   | "reel_viewed"
   /** A reel actually playing (past its first second, not the signed-out 5-second preview): detail is the reel number. */
   | "reel_played"
+  /** A reel watched to its end (detail: the reel number), and its quiz answered (detail: "reel:1" right, "reel:0"
+   * wrong): together, the retention page's "activated" (lib/retention.ts). */
+  | "reel_completed"
+  | "quiz_answered"
+  /** Back in this tab after RETURN_GAP_MS away (detail: whole minutes since the visit began). Added by track() itself. */
+  | "return_visit"
   /** Signed-out preview: tapped "Your reel is ready. Tap to play" (detail: reel number). */
   | "play_tapped"
   /** Signed-out preview: the 5 seconds ran out and the reel paused for the sign-up sheet. */
@@ -76,7 +82,8 @@ export type TrackName =
   | "close";
 
 type Event = { t: number; name: TrackName; detail?: string };
-type Visit = { id: string; start: number; landing: string; referrer: string };
+/** `last`: when this tab last did something (ms), to see a return after a break. */
+type Visit = { id: string; start: number; landing: string; referrer: string; last?: number };
 
 /** Where the visit started: the path, plus utm_source when a tagged link was used (e.g. /go?utm_source=tiktok).
  * Only utm_source is kept: other query strings can carry private codes (password resets, sign-in links). */
@@ -88,8 +95,18 @@ function landingPath() {
 
 const KEY = "unspool_visit";
 const MAX_BATCH = 40;
+/** Away this long, the next thing done in the same tab is a return visit (the usual 30-minute session break). */
+const RETURN_GAP_MS = 30 * 60_000;
 let visit: Visit | null = null;
+let savedAt = 0;
 const queue: Event[] = [];
+
+function save(v: Visit) {
+  savedAt = Date.now();
+  try {
+    sessionStorage.setItem(KEY, JSON.stringify(v));
+  } catch {}
+}
 
 /** This tab's visit, started on first use. */
 function current(): Visit | null {
@@ -101,10 +118,9 @@ function current(): Visit | null {
   } catch {
     // Private mode or blocked storage: a visit per page load is fine.
   }
-  visit = { id: crypto.randomUUID(), start: Date.now(), landing: landingPath(), referrer: referrerOrigin() };
-  try {
-    sessionStorage.setItem(KEY, JSON.stringify(visit));
-  } catch {}
+  const start = Date.now();
+  visit = { id: crypto.randomUUID(), start, landing: landingPath(), referrer: referrerOrigin(), last: start };
+  save(visit);
   queue.push({ t: 0, name: "open" });
   return visit;
 }
@@ -113,7 +129,15 @@ function current(): Visit | null {
 export function track(name: TrackName, detail?: string | number) {
   const v = current();
   if (!v) return;
-  queue.push({ t: Date.now() - v.start, name, ...(detail !== undefined ? { detail: String(detail).slice(0, 160) } : {}) });
+  const now = Date.now();
+  // Back in a tab left open (or reloaded) after a break: the visit carries on, so the return is marked, with its real
+  // time, for the retention page. Idling, closing and a tab loading out of sight aren't someone coming back.
+  if (name !== "idle" && name !== "close" && document.visibilityState !== "hidden") {
+    if (v.last !== undefined && now - v.last >= RETURN_GAP_MS) queue.push({ t: now - v.start, name: "return_visit", detail: String(Math.floor((now - v.start) / 60_000)) });
+    v.last = now;
+    if (now - savedAt > 60_000) save(v);
+  }
+  queue.push({ t: now - v.start, name, ...(detail !== undefined ? { detail: String(detail).slice(0, 160) } : {}) });
   if (queue.length >= MAX_BATCH || name === "close") flush();
 }
 
