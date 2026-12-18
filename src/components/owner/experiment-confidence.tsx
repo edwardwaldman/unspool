@@ -21,6 +21,8 @@ const by = (iso: string | null) => (!iso ? "" : Date.parse(iso) - Date.now() > 3
 const pct = (x: number) => `${(x * 100).toFixed(x > 0 && x < 0.1 ? 1 : 0)}%`;
 const pval = (p: number | null) => (p === null ? "–" : p < 0.001 ? "< 0.001" : p.toFixed(3));
 const chance = (x: number | null) => (x === null ? "–" : x > 0.995 ? "> 99%" : x < 0.005 ? "< 1%" : `${Math.round(x * 100)}%`);
+/** A p-value bar, cut (never rounded up) to 4 decimals: 0.05 ÷ 4 reads 0.0125, not 0.013. */
+const pBar = (x: number) => String(Math.floor(x * 1e4 + 1e-9) / 1e4);
 const perDay = (x: number | null) => (x === null ? "none in the window" : `${x < 9.95 ? x.toFixed(1) : Math.round(x)}/day`);
 const count = (n: number) => n.toLocaleString("en-US");
 
@@ -142,8 +144,8 @@ export function Confidence({ r }: { r: ExperimentResult }) {
         </table>
       </div>
       <p className="mt-1.5 text-[11.5px] leading-snug text-muted">
-        Chance test wins: how likely test&apos;s true rate is the better one (higher, or lower for cancellations; flat prior); 50% means the data can&apos;t tell. It isn&apos;t 1 − p. This card makes {c.count} comparisons: even if nothing differs, one
-        of them comes out under p &lt; 0.05 about {Math.round(c.familywise * 100)}% of the time, so read a lone flag as a hint to recheck, not a result. Clear only below p &lt; {c.bonferroni.toFixed(3)} (0.05 ÷ {c.count},
+        Chance test wins: how likely test&apos;s true rate is the better one (higher, or lower for cancellations; flat prior); 50% means the data can&apos;t tell, and – means an arm has no data yet. It isn&apos;t 1 − p. This card makes {c.count} comparisons: even if nothing differs, one
+        of them comes out under p &lt; 0.05 about {Math.round(c.familywise * 100)}% of the time, so read a lone flag as a hint to recheck, not a result. Clear only below p &lt; {pBar(c.bonferroni)} (0.05 ÷ {c.count},
         Bonferroni).
       </p>
     </div>
@@ -169,8 +171,8 @@ export function ForcedPanel({ f }: { f: ForcedCompare }) {
       </div>
       <div className="mt-1 inline-block rounded-full bg-coral/15 px-2 py-0.5 text-[11.5px] font-semibold text-coral">Not randomized: days, traffic and fixes differ</div>
       <div className="mt-1.5 text-[12px] leading-snug text-muted">
-        Everyone has seen {f.label} since {day(f.since)} (the latest of the switch&apos;s last change, its start and the last split exposure){f.until ? `, ${f.ended ? "until" : "ending"} ${day(f.until)}` : ""}. Each side: {f.days.toFixed(1)} days, everyone who saw the paywall (you, your
-        test accounts and bots left out), and only what they did before their side ended.
+        Everyone has seen {f.label} since {day(f.since)} (the latest of the switch&apos;s last change, its start and the last split exposure){f.until ? `, ${f.ended ? "until" : "ending"} ${day(f.until)}` : ""}. Each side: {f.days.toFixed(1)} days, everyone who saw the paywall then but not in the {f.days.toFixed(1)} days
+        before (you, your test accounts and bots left out), and only what they did before their side ended.
       </div>
       <div className="mt-2 overflow-x-auto">
         <table className="w-full min-w-[300px] text-[12px]">
@@ -266,7 +268,7 @@ export function TerminalConfidence({ r }: { r: ExperimentResult }) {
         {r.significance.map((s) => `${s.metric}: p ${pval(s.p)}, test wins ${chance(s.chance)}`).join(" · ")}
         {p.power && ` · sure answer: ~${count(p.power.needPerArm)}/arm`}
       </div>
-      {flags.length > 0 && <div className="whitespace-normal text-[#ff7a6a]">guardrail: {flags.map((g) => `${g.metric} ${g.flag} in test (p ${pval(g.p)})`).join(" · ")} · {r.comparisons.count} comparisons, clear below p {r.comparisons.bonferroni.toFixed(3)}</div>}
+      {flags.length > 0 && <div className="whitespace-normal text-[#ff7a6a]">guardrail: {flags.map((g) => `${g.metric} ${g.flag} in test (p ${pval(g.p)})`).join(" · ")} · {r.comparisons.count} comparisons, clear below p {pBar(r.comparisons.bonferroni)}</div>}
       {r.forcedCompare && (
         <div className="whitespace-normal text-[#e9ff70]">
           forced vs before (not randomized): paywall {r.forcedCompare.before.paywall} → {r.forcedCompare.after.paywall} · trials {pct(r.forcedCompare.rates[1].before)} → {pct(r.forcedCompare.rates[1].after)}

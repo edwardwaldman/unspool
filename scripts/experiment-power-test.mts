@@ -179,6 +179,10 @@ describe("pace and dates", () => {
     assert.deepEqual([done.done, done.share, done.eta], [true, 1, null]);
     const stuck = P.progressTo(3, 10, 0, 7, now);
     assert.deepEqual([stuck.perDay, stuck.eta], [null, null]);
+    // A crawl of a pace (1 arrival in a billion days) still gives a valid date, capped at a century, instead of throwing.
+    const crawl = P.progressTo(0, 100, 1, 1e9, now);
+    assert.equal(crawl.eta, new Date(now + 36_500 * DAY).toISOString());
+    assert.equal(P.isoInDays(now, 1e12), new Date(now + 36_500 * DAY).toISOString());
   });
   test("the call date is the slowest bar's; no date while any bar has no pace", () => {
     const a = P.progressTo(46, 100, 21, 7, now); // 18 days
@@ -225,10 +229,12 @@ describe("a forced test's windows", () => {
         { paywall: [at(10)], taps: [], trials: [], payments: [] }, // after, did nothing
         { paywall: [at(60)], taps: [at(60)], trials: [at(60)], payments: [] }, // outside both windows
         { paywall: [], taps: [at(5)], trials: [at(5)], payments: [] }, // no paywall: not in the funnel
+        { paywall: [at(-70), at(-20)], taps: [at(-19)], trials: [at(-18)], payments: [] }, // saw it in the 2 days before "before": left out, as "after" leaves out anyone seen before
+        { paywall: [at(-100), at(-20)], taps: [], trials: [], payments: [] }, // last seen over 2 days before "before" began: counts there
       ],
       w,
     );
-    assert.deepEqual([before.paywall, before.tapped, before.trials, before.paid, before.revenueCents], [2, 2, 1, 1, 399]);
+    assert.deepEqual([before.paywall, before.tapped, before.trials, before.paid, before.revenueCents], [3, 2, 1, 1, 399]);
     assert.deepEqual([after.paywall, after.tapped, after.trials, after.paid, after.revenueCents], [2, 1, 1, 1, 599]);
     assert.equal(before.from, new Date(w.beforeStart).toISOString());
     assert.equal(after.to, new Date(w.end).toISOString());
@@ -351,6 +357,18 @@ describe("the results page's new numbers", () => {
     assert.ok(empty.significance.every((s: { chance: number | null }) => s.chance === null));
     assert.ok(empty.guardrails.every((g: { chance: number | null }) => g.chance === null));
   });
+  test("an arm with no data gives no chance figure, like p (not test's data against the prior alone)", async () => {
+    reset();
+    arm("card_note", "control", 5, 1); // exposed, but nobody reached the paywall
+    arm("card_note", "test", 5, 1, { paywall: 5, taps: 5, trials: 5 });
+    const [r] = await experimentResults([row("card_note") as never]);
+    const by = (xs: { metric: string; chance: number | null; p: number | null }[], m: string) => xs.find((x) => x.metric === m)!;
+    assert.equal(by(r.significance, "trial started / paywall seen").p, null);
+    assert.equal(by(r.significance, "trial started / paywall seen").chance, null, "0 control paywall visitors: no chance");
+    assert.equal(by(r.guardrails, "tapped trial / paywall seen").chance, null);
+    assert.equal(by(r.guardrails, "trial cancelled / trial started").chance, null, "no control trials to cancel");
+    near(by(r.significance, "trial started / exposed").chance, P.probTestBeats(0, 5, 5, 5)!, 1e-12, "both arms exposed: a chance");
+  });
   test("paused and forced tests get no date", async () => {
     reset();
     arm("card_note", "control", 10, 2);
@@ -372,6 +390,10 @@ describe("the results page's new numbers", () => {
       if (i < 4) db.trial_users.push({ user_id: user, created_at: iso(t0 + 60_000) });
       if (i < 2) db.billing_events.push({ user_id: user, event: "paid", amount: 399, at: iso(t0 + 0.5 * DAY) });
     }
+    // A returning visitor: a paywall in the 2 days before "before" (the lookback) and one on the "before" side. Left out,
+    // as "after" leaves out anyone seen on the "before" side; so the before counts stay 20 / 10 / 4 / 2.
+    db.visits.push({ visitor_id: "rv-0", user_id: null, email: null, user_agent: "Mozilla/5.0 (iPhone)", started_at: iso(since - 3 * DAY), events: [{ t: 0, name: "paywall_shown", detail: "cap:3" }] });
+    db.visits.push({ visitor_id: "rv-0", user_id: null, email: null, user_agent: "Mozilla/5.0 (iPhone)", started_at: iso(since - 1.5 * DAY), events: [{ t: 0, name: "paywall_shown", detail: "cap:3" }, { t: 5000, name: "checkout_clicked", detail: "trial" }] });
     // Forced ($5.99): 10 paywall visitors, 5 tapped, 1 trial, nobody paid yet.
     for (let i = 0; i < 10; i++) {
       const user = `22222222-0000-4000-8000-${String(i).padStart(12, "0")}`;

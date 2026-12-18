@@ -181,11 +181,13 @@ export function paceDays(startMs: number | null, now: number, maxDays = 7) {
   const since = startMs === null || !Number.isFinite(startMs) ? maxDays : (now - startMs) / DAY_MS;
   return Math.min(maxDays, Math.max(1, since));
 }
+/** The date `days` from `now` (ISO), capped at a century: a crawling pace can't make an invalid Date (toISOString throws). */
+export const isoInDays = (now: number, days: number) => new Date(now + Math.min(Math.max(0, days), 36_500) * DAY_MS).toISOString();
 /** Progress toward `need`, with `recent` arrivals over `days` days as the pace. */
 export function progressTo(have: number, need: number, recent: number, days: number, now: number): Progress {
   const done = have >= need;
   const perDay = recent > 0 && days > 0 ? recent / days : null;
-  const eta = !done && perDay ? new Date(now + ((need - have) / perDay) * DAY_MS).toISOString() : null;
+  const eta = !done && perDay ? isoInDays(now, (need - have) / perDay) : null;
   return { have, need, share: need > 0 ? clamp01(have / need) : 1, done, perDay, eta };
 }
 /** The latest date among several (every one must be done or have a date): when the slowest of them gets there. */
@@ -234,16 +236,20 @@ export type FunnelSide = { from: string; to: string; paywall: number; tapped: nu
  * Each person sits on the side of their first paywall inside [beforeStart, end): before `since` is "before". From that
  * paywall to their side's end: did they tap the trial, start one, pay (and how much). Nothing after a side's end counts
  * for it, so "before" can't borrow the forced period's days.
+ * Both sides hold the same kind of person: new to the paywall for one side's length. "After" can't hold anyone who saw
+ * it on the "before" side (they sit there), so "before" leaves out anyone who saw it in the same length of time just
+ * before its own start (the visits from then must be passed in too). Otherwise returning visitors would count only before.
  */
 export function forcedWindows(people: FunnelPerson[], w: { beforeStart: number; since: number; end: number }): { before: FunnelSide; after: FunnelSide } {
   const side = (from: number, to: number): FunnelSide => ({ from: new Date(from).toISOString(), to: new Date(to).toISOString(), paywall: 0, tapped: 0, trials: 0, paid: 0, revenueCents: 0 });
   const before = side(w.beforeStart, w.since);
   const after = side(w.since, w.end);
+  const lookback = w.beforeStart - (w.since - w.beforeStart);
   for (const p of people) {
     const first = p.paywall.filter((t) => t >= w.beforeStart && t < w.end).sort((a, b) => a - b)[0];
     if (first === undefined) continue;
     const isAfter = first >= w.since;
-    if (!isAfter && p.sawForcedArm) continue;
+    if (!isAfter && (p.sawForcedArm || p.paywall.some((t) => t >= lookback && t < w.beforeStart))) continue;
     const s = isAfter ? after : before;
     const end = isAfter ? w.end : w.since;
     const inside = (t: number) => t >= first && t < end;

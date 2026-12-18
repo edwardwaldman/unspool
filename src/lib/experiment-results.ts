@@ -2,7 +2,7 @@ import "server-only";
 import { parseDevice } from "./device";
 import { excludedFromResults, expired, type ExperimentRow } from "./experiments";
 import { EXPERIMENT_INFO, EXPERIMENT_KIND, isExperimentKey, isVariant, plusWeekCents, type ExperimentKey, type Variant } from "./experiments-shared";
-import { bonferroni, breakEven, daysUntil, detectableAbove, familywiseChance, forcedWindows, latestEta, paceDays, probTestBeats, probTestBeatsScaled, progressTo, realisticLift, sampleSizePerArm, type FunnelPerson, type FunnelSide, type Progress } from "./experiment-power";
+import { bonferroni, breakEven, daysUntil, detectableAbove, familywiseChance, forcedWindows, isoInDays, latestEta, paceDays, probTestBeats, probTestBeatsScaled, progressTo, realisticLift, sampleSizePerArm, type FunnelPerson, type FunnelSide, type Progress } from "./experiment-power";
 import { adminClient } from "./supabase/admin";
 
 // The owner panel's A/B results: for each test and arm, how far each exposed person got, from the visit log, the
@@ -52,7 +52,7 @@ export type ExperimentResult = {
   call: { ready: boolean; note: string };
   /** The verdict in plain words, with the reason (what the owner reads first). */
   verdict: Verdict;
-  /** Two-proportion z-tests, test vs control, each with the chance test beats control (Beta(1,1) prior). */
+  /** Two-proportion z-tests, test vs control, each with the chance test beats control (Beta(1,1) prior; null until both arms have data). */
   significance: { metric: string; control: number; test: number; z: number | null; p: number | null; chance: number | null }[];
   /** When it can be called: each arm's progress since the test started (whatever the range) and its 7-day pace. */
   pace: CallPace;
@@ -81,7 +81,7 @@ export type CallPace = {
    */
   power: { metric: string; base: number; target: number; needPerArm: number; eta: string | null; callN: number; detectableAtCall: number | null; breakEven: boolean } | null;
 };
-/** chance: that test is the better side (its rate lower, where lower is better); null with no data in either arm. */
+/** chance: that test is the better side (its rate lower, where lower is better); null until both arms have data. */
 export type Guardrail = { metric: string; control: number; test: number; controlN: number; testN: number; p: number | null; chance: number | null; better: "higher" | "lower"; flag: "worse" | "better" | null };
 export type ForcedRate = { metric: string; before: number; after: number; beforeN: number; afterN: number; p: number | null; chance: number | null };
 export type ForcedCompare = {
@@ -256,7 +256,7 @@ export async function experimentResults(rows: ExperimentRow[], range: ResultRang
     const ready = kind === "loading" ? arms.every((a) => a.loadingSeen >= MIN_EXPOSED) : arms.every((a) => a.exposed >= MIN_EXPOSED && a.trialStarted >= MIN_TRIALS);
     const sig = (metric: string, x: (a: ArmStats) => number, n: (a: ArmStats) => number) => {
       const r = twoProportion(x(c), n(c), x(t), n(t));
-      return { metric, control: n(c) ? x(c) / n(c) : 0, test: n(t) ? x(t) / n(t) : 0, ...r, chance: n(c) || n(t) ? probTestBeats(x(c), n(c), x(t), n(t)) : null };
+      return { metric, control: n(c) ? x(c) / n(c) : 0, test: n(t) ? x(t) / n(t) : 0, ...r, chance: n(c) && n(t) ? probTestBeats(x(c), n(c), x(t), n(t)) : null };
     };
     const significance =
       kind === "loading"
@@ -280,7 +280,8 @@ export async function experimentResults(rows: ExperimentRow[], range: ResultRang
     const guardrails = GUARDRAILS[key].map(([metric, x, n, better]) => {
       const r = twoProportion(x(c), n(c), x(t), n(t));
       const flag: Guardrail["flag"] = r.p !== null && r.p < 0.05 ? ((r.z ?? 0) > 0 === (better === "higher") ? "better" : "worse") : null;
-      const higher = n(c) || n(t) ? probTestBeats(x(c), n(c), x(t), n(t)) : null;
+      // Like p: no chance figure until both arms have data (one empty arm would be compared with the prior alone).
+      const higher = n(c) && n(t) ? probTestBeats(x(c), n(c), x(t), n(t)) : null;
       const chance = higher === null ? null : better === "higher" ? higher : 1 - higher;
       return { metric, control: n(c) ? x(c) / n(c) : 0, test: n(t) ? x(t) / n(t) : 0, controlN: n(c), testN: n(t), p: r.p, chance, better, flag };
     });
@@ -374,7 +375,7 @@ function paceFor(key: ExperimentKey, kind: "paywall" | "loading", row: Experimen
       return r.exposed && share ? (r.exposed / days) * share : null;
     };
     const waits = arms.map((a) => daysUntil(needPerArm - d.n(a), perDay(a)));
-    const eta = waits.every((w) => w !== null) ? new Date(now + Math.max(...(waits as number[])) * DAY_MS).toISOString() : null;
+    const eta = waits.every((w) => w !== null) ? isoInDays(now, Math.max(...(waits as number[]))) : null;
     power = { metric: d.metric, base, target, needPerArm, eta, callN: MIN_EXPOSED, detectableAtCall: priceTest ? null : detectableAbove(base, MIN_EXPOSED), breakEven: priceTest };
   }
   return { state, days, arms: paces, callable, power };
@@ -428,15 +429,17 @@ async function forcedCompare(row: ExperimentRow, assignments: Assignment[], now 
   const endMs = Math.max(sinceMs, Math.min(now, untilMs ?? now));
   const span = Math.min(endMs - sinceMs, FORCED_MAX_DAYS * DAY_MS);
   const w = { beforeStart: sinceMs - span, since: sinceMs, end: sinceMs + span };
+  // "Before" leaves out people who saw the paywall in the span before it, as "after" does (forcedWindows): read that too.
+  const lookback = w.beforeStart - span;
 
-  // Every visit that could hold a step in either window (a visit can run for hours, so a day early).
+  // Every visit that could hold a step in either window or the lookback (a visit can run for hours, so a day early).
   const db = adminClient();
   const visits: Visit[] = [];
   for (let page = 0; page < 20; page++) {
     const { data, error } = await db
       .from("visits")
       .select("visitor_id,user_id,email,user_agent,started_at,events")
-      .gte("started_at", new Date(w.beforeStart - DAY_MS).toISOString())
+      .gte("started_at", new Date(lookback - DAY_MS).toISOString())
       .lt("started_at", new Date(w.end).toISOString())
       .order("started_at")
       .range(page * 1000, page * 1000 + 999);
@@ -489,7 +492,7 @@ async function forcedCompare(row: ExperimentRow, assignments: Assignment[], now 
   const { before, after } = forcedWindows(funnel, w);
   const rate = (metric: string, x: (s: FunnelSide) => number) => {
     const r = twoProportion(x(before), before.paywall, x(after), after.paywall);
-    return { metric, before: before.paywall ? x(before) / before.paywall : 0, after: after.paywall ? x(after) / after.paywall : 0, beforeN: before.paywall, afterN: after.paywall, p: r.p, chance: probTestBeats(x(before), before.paywall, x(after), after.paywall) };
+    return { metric, before: before.paywall ? x(before) / before.paywall : 0, after: after.paywall ? x(after) / after.paywall : 0, beforeN: before.paywall, afterN: after.paywall, p: r.p, chance: before.paywall && after.paywall ? probTestBeats(x(before), before.paywall, x(after), after.paywall) : null };
   };
   const rates = [rate("tapped trial / paywall seen", (s) => s.tapped), rate("trial started / paywall seen", (s) => s.trials), rate("paid / paywall seen", (s) => s.paid)];
   let price: ForcedCompare["price"] = null;
