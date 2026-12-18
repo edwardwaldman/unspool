@@ -61010,9 +61010,12 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "tjt8MIZyEsDwtWO4FwcL",
-   "created_at": "2026-12-18T05:40:24.755Z"
+   "created_at": "2026-12-18T05:40:24.755Z",
+   "posted_at": "2026-12-18T12:00:00Z",
+   "social_id": "7720612944710520078",
+   "url": "https://www.tiktok.com/@unspoolccads/video/7720612944710520078"
   },
   {
    "plan_date": "2026-12-18",
@@ -61049,9 +61052,12 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "4L9Bc9iFM6VthZxZPu3s",
-   "created_at": "2026-12-18T05:40:25.842Z"
+   "created_at": "2026-12-18T05:40:25.842Z",
+   "posted_at": "2026-12-18T17:30:00Z",
+   "social_id": "7720697914321849613",
+   "url": "https://www.tiktok.com/@unspoolccads/video/7720697914321849613"
   },
   {
    "plan_date": "2026-12-18",
@@ -61371,9 +61377,12 @@
    "series": null,
    "utm_source": "facebook",
    "link": "https://unspool.cc/go?utm_source=facebook",
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "P63QrO8Xkmz8LsIMrQQU",
-   "created_at": "2026-12-18T05:40:36.684Z"
+   "created_at": "2026-12-18T05:40:36.684Z",
+   "posted_at": "2026-12-18T12:00:00Z",
+   "social_id": "1488461152756622",
+   "url": "https://www.facebook.com/reel/1488461152756622"
   },
   {
    "plan_date": "2026-12-18",
@@ -62561,9 +62570,12 @@
    "is_experiment": false,
    "bucket": null,
    "ayrshare_id": "n5Obw5jJo0ra7mxe8Wnx",
-   "status": "scheduled",
+   "status": "posted",
    "created_at": "2026-12-18T08:40:57Z",
-   "adopted": "found on Ayrshare, made by a run whose log wasn't saved"
+   "adopted": "found on Ayrshare, made by a run whose log wasn't saved",
+   "posted_at": "2026-12-18T17:30:00Z",
+   "social_id": "1918150872511616",
+   "url": "https://www.facebook.com/reel/1918150872511616"
   },
   {
    "plan_date": "2026-12-18",
@@ -63454,10 +63466,6 @@
  },
  "runs": [
   {
-   "at": "2026-12-15T22:30:31.275Z",
-   "command": "plan"
-  },
-  {
    "at": "2026-12-15T22:30:31.991Z",
    "command": "plan"
   },
@@ -64252,6 +64260,10 @@
   {
    "at": "2026-12-18T12:22:46.386Z",
    "command": "plan"
+  },
+  {
+   "at": "2026-12-18T17:32:13.774Z",
+   "command": "sync"
   }
  ],
  "manual_matches": {
