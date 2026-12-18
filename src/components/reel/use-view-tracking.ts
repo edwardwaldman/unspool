@@ -1,16 +1,18 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import type { ReelDTO, SpoolDTO, ViewerDTO } from "@/lib/spool-types";
+import type { ReelDTO, SpoolDTO } from "@/lib/spool-types";
 import { track } from "../analytics/track";
 import { markStudied } from "../studio/streak";
 
 /**
  * The visit log's "loading_done" (the loading card turned into the reel) and "reel_viewed" (a reel on screen and
- * playable), plus the streak and Teams progress. Shared by the phone feed and the desktop workbench: the workbench used
- * to log neither, so desktop visits never showed a reel being watched (and the loading_5s test couldn't measure it).
+ * playable), plus the streak. Shared by the phone feed and the desktop workbench: the workbench used to log neither,
+ * so desktop visits never showed a reel being watched (and the loading_5s test couldn't measure it).
+ * Teams progress is no longer saved here, the moment a reel is on screen: ReelView saves it once the reel has played
+ * most of the way (use-watched.ts).
  */
-export function useReelViewTracking(active: { reel?: ReelDTO | null; spool?: SpoolDTO | null } | null | undefined, viewer: ViewerDTO | null | undefined) {
+export function useReelViewTracking(active: { reel?: ReelDTO | null; spool?: SpoolDTO | null } | null | undefined) {
   // A reel still streaming in its voice counts once it's saved ready (only ready reels are recorded as watched).
   const viewedId = active?.reel && !active.reel.locked && active.reel.status === "ready" && !active.reel.streaming && active.reel.script ? active.reel.id : null;
   // The loading screen turning into the reel ("loading_left" fires then too): logged so the visit log can tell a reel
@@ -30,8 +32,5 @@ export function useReelViewTracking(active: { reel?: ReelDTO | null; spool?: Spo
     if (!viewedId) return;
     track("reel_viewed", active?.reel?.index);
     markStudied();
-    // Teams progress: signed-in people's watched reels (their own documents, or their team's training)
-    const sid = active?.spool?.id ?? "";
-    if (viewer?.signedIn && /^[0-9a-f-]{36}$/i.test(viewedId) && !sid.startsWith("share-")) void fetch("/api/progress", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ reelId: viewedId }), keepalive: true }).catch(() => undefined);
   }, [viewedId]); // eslint-disable-line react-hooks/exhaustive-deps
 }

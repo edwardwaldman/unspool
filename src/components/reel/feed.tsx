@@ -101,7 +101,8 @@ export function ReelSlot({
   bottomInset: number;
   /** Room for overlays drawn over the top of the frame (the feed's tabs). */
   topInset?: number;
-  onRetry: () => void;
+  /** A failed reel's "Try again" (none: no retry offered, e.g. a team's training seen by a member). */
+  onRetry?: () => void;
   onUnlock: () => void;
   onMore: () => void;
   onEnded: () => void;
@@ -137,16 +138,18 @@ export function ReelSlot({
   return <ReelView spool={item.spool!} reel={r} active={active} held={held} onScreen={onScreen || visible} total={total} chrome={{ bottomInset, topInset }} onMore={onMore} onEnded={onEnded} onAdvance={onAdvance} onShare={onShare} overlay={gate?.phase === "poster" ? <PlayGate onPlay={gate.play} /> : gate && gate.phase !== "preview" ? <KeepWatching onTap={gate.signUp} /> : undefined} poster={gate?.phase === "poster" || gate?.phase === "locked"} previewLimit={gate?.phase === "preview" ? { seconds: PREVIEW_SECONDS, onReached: gate.reached } : undefined} unlockAll={unlockAll} replayGate={replayGate} />;
 }
 
-/** The "more" sheet for a spool's reel (mute, speed, delete the document). */
+/** The "more" sheet for a spool's reel (mute, speed, delete the document). A team's training seen by a member
+ * (`readOnly`) has no delete or edit: those are the owner's, and only failed with "Couldn't delete" or "Not found". */
 export function SpoolMoreSheet({ spool, reel, viewer, open, onClose, onDeleted }: { spool: SpoolDTO; reel?: ReelDTO | null; viewer?: ViewerDTO | null; open: boolean; onClose: () => void; onDeleted?: (spool: SpoolDTO) => void }) {
   const tier = viewer?.usage?.tier;
+  const owned = !spool.demo && !spool.readOnly;
   return (
     <MoreSheet
       open={open}
       onClose={onClose}
-      canDelete={!spool.demo}
+      canDelete={owned}
       sensitive={spool.sensitive}
-      editReelId={!spool.demo && reel && !reel.locked && reel.status === "ready" && !reel.streaming ? reel.id : undefined}
+      editReelId={owned && reel && !reel.locked && reel.status === "ready" && !reel.streaming ? reel.id : undefined}
       canEdit={tier === "pro" || tier === "ultra"}
       canStyle={tier === "plus" || tier === "pro" || tier === "ultra"}
       onDelete={async () => {
@@ -317,9 +320,10 @@ export function Feed({
   const exp = useExperiments(!viewer?.signedIn || viewer.usage?.tier === "free" ? FEED_TESTS : NO_TESTS);
   const paywallOnce = (viewer?.usage?.exp?.paywall_once ?? exp?.variants.paywall_once) === "test";
   // A paid document's later reels are made as the viewer gets near them.
-  useMakeAhead(active?.spool ?? null, active?.reel?.index ?? null, active?.reel ?? null);
+  // Not for a team's training seen by a member: the request is the owner's (it only failed every 10 s).
+  useMakeAhead(active?.spool?.readOnly ? null : active?.spool ?? null, active?.reel?.index ?? null, active?.reel ?? null);
   // Visit log: loading_done and reel_viewed (shared with the desktop workbench).
-  useReelViewTracking(active, viewer);
+  useReelViewTracking(active);
   useEffect(() => {
     const r = active?.reel;
     // Never for reel 1 while its document is still being made: a locked reel 1 there is the moment before it's paid
@@ -396,7 +400,8 @@ export function Feed({
               total={total(it.spool)}
               bottomInset={bottomInset}
               topInset={30}
-              onRetry={() => onRetry?.(it.spool)}
+              // No "Try again" that does nothing: only when there is a retry, and never on a member's team training.
+              onRetry={onRetry && !it.spool?.readOnly ? () => onRetry(it.spool) : undefined}
               onUnlock={() => {
                 dismissedPaywall.current.delete(it.reel!.id);
                 setPaywallFor(i);
@@ -419,7 +424,8 @@ export function Feed({
                   : undefined
               }
               onMore={() => setMoreOpen(true)}
-              onShare={() => setShareOpen(true)}
+              // A member can't make share links for the manager's reels: the rail shares the site link instead.
+              onShare={it.spool?.readOnly ? undefined : () => setShareOpen(true)}
               onEnded={() => {
                 if (i + 1 >= items.length) return;
                 // Finishing a free reel is the best moment for the offer: show it again on the next locked reel,
@@ -551,7 +557,7 @@ export function Feed({
           reel={paywallItem.reel.index}
         />
       )}
-      {active?.spool && active.reel && <ShareSheet open={shareOpen} onClose={() => setShareOpen(false)} spool={active.spool} reel={active.reel} viewer={viewer} />}
+      {active?.spool && active.reel && !active.spool.readOnly && <ShareSheet open={shareOpen} onClose={() => setShareOpen(false)} spool={active.spool} reel={active.reel} viewer={viewer} />}
       {active?.spool && <SpoolMoreSheet spool={active.spool} reel={active.reel} viewer={viewer} open={moreOpen} onClose={() => setMoreOpen(false)} onDeleted={onDeleted} />}
     </div>
     </div>
