@@ -3,15 +3,15 @@
 import { Check, X } from "lucide-react";
 
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ReelDTO, SpoolDTO } from "@/lib/spool-types";
 import { repairVisuals } from "@/lib/schema";
 import { markupWords, stripMarkup } from "@/lib/markup";
 import { PlayIcon, VolumeIcon } from "../ui/icons";
 import { reelStyleVars } from "@/lib/reel-style";
 import { reelVars } from "./accent";
-import { ActionRail } from "./action-rail";
-import { CaptionBlock } from "./caption-block";
+import { ActionRail as ActionRailView } from "./action-rail";
+import { CaptionBlock as CaptionBlockView } from "./caption-block";
 import { Captions } from "./captions";
 import { useHitCount } from "./hook-scene";
 import { getPrefs, setPrefs, usePrefs } from "./prefs";
@@ -65,6 +65,20 @@ const RAIL_TOP = 280;
 const RAIL_SPAN = 96 + 272;
 /** Where the account row's top is, from the bottom inset (it sits at bottom + 16 and is ~57 px tall). */
 const BLOCK_TOP = 82;
+// The side buttons and the account block don't follow the clock: they stay as they are while the reel plays (they were
+// drawn again with every step of it, with nothing changed).
+const ActionRail = memo(ActionRailView);
+const CaptionBlock = memo(CaptionBlockView);
+/** No word timings: always the same (empty) list. */
+const NO_WORDS: number[] = [];
+/**
+ * Key presses a reel has acted on (two reels are briefly active while one slides out under a swipe). Not
+ * `defaultPrevented`: the feed stops Space from scrolling the page too, and from the second reel on its listener ran
+ * before the reel's, so Space never paused or played a reel after the first one.
+ */
+const reelKeys = new WeakSet<Event>();
+/** Two links to the same file (a signed link gets a new token every time it is signed). */
+const sameFile = (a: string | undefined, b: string | undefined) => Boolean(a && b && a.split("?")[0] === b.split("?")[0]);
 
 /**
  * One playable reel, laid out like an Instagram Reel: the headline (opening beat) or live stats at the
@@ -130,6 +144,10 @@ export function ReelView({
   // A rendered video that won't play (expired link, deleted file, network) falls back to the animated reel.
   const [videoBroken, setVideoBroken] = useState(false);
   const video = !videoBroken && reel.videoUrl && reel.video ? { url: reel.videoUrl, timeline: reel.video } : undefined;
+  // The video keeps the link it started with while it is on screen and the new one points at the same file: every
+  // refetch signs the link again, and a new link reloaded the video from its first frame. Off screen it takes the new one.
+  const [videoSrc, setVideoSrc] = useState(reel.videoUrl);
+  if (reel.videoUrl !== videoSrc && (!active || !sameFile(reel.videoUrl, videoSrc))) setVideoSrc(reel.videoUrl);
   // The comments button opens the reel as text; the reel pauses while it's open.
   const [summaryOpen, setSummaryOpen] = useState(false);
   // Where this reel was when the phone closed the tab (or the page reloaded): it picks up from that beat.
@@ -161,6 +179,11 @@ export function ReelView({
     if (!active || preview || record) return;
     writeResume(pb.ended || pb.seg === 0 ? null : { id: reel.id, seg: pb.seg });
   }, [active, preview, record, pb.seg, pb.ended, reel.id]);
+  // Finished: next time it starts from the top, also when finishing took it off screen in the same moment (the share
+  // page's end card). The entry stayed on the last line, and "Watch again" played only that line before the end card.
+  useEffect(() => {
+    if (pb.ended && !preview && !record) clearResume(reel.id);
+  }, [pb.ended, preview, record, reel.id]);
   // Signed-out preview: counted in the reel's own time (a slow clip or a pause doesn't eat into it).
   const limitRef = useRef(previewLimit);
   useEffect(() => {
@@ -259,7 +282,7 @@ export function ReelView({
   const bottom = chrome.bottomInset;
   const opening = pb.seg === 0;
   const muted = prefs.muted;
-  const hits = useHitCount(script.headline, pb.segments[0]?.text ?? "", opening ? pb.words : [], opening ? fraction : 0);
+  const hits = useHitCount(script.headline, pb.segments[0]?.text ?? "", opening ? pb.words : NO_WORDS, opening ? fraction : 0);
   // How many of this beat's key words (the yellow ones) have been said: each one lands a hit on the graphic, so
   // the picture punches in time with the voice.
   const keyWords = useMemo(() => markupWords(pb.segment.text).flatMap((w, i) => (w.color ? [i] : [])), [pb.segment.text]);
@@ -337,6 +360,24 @@ export function ReelView({
     // Inside the tap: unlock the clips on phones and carry on where it is (never restart the reel).
     pb.resume();
   };
+  // The side buttons' handlers keep their identity across the reel's frames (so the buttons aren't drawn again) and
+  // always run the latest version.
+  const latest = useRef({ toggleMute, replay });
+  useEffect(() => {
+    latest.current = { toggleMute, replay };
+  });
+  const onToggleMute = useCallback(() => latest.current.toggleMute(), []);
+  const onReplay = useCallback(() => latest.current.replay(), []);
+  const openSummary = useCallback(() => setSummaryOpen(true), []);
+  const onLike = useCallback((on: boolean) => setLikedId(on ? reel.id : null), [reel.id]);
+  const stageBox = useMemo(
+    () => ({ top: below, bottom: stageBottom, right: preview ? 0 : STAGE_SIDE + STAGE_NUDGE, left: preview ? 0 : STAGE_SIDE - STAGE_NUDGE }),
+    [below, stageBottom, preview],
+  );
+  const bands = useMemo(
+    () => ({ top: below, width: preview ? 0 : STAGE_SIDE - 14, leftBottom: bottom + (record ? 16 : BLOCK_TOP), rightBottom: bottom + (record ? 16 : RAIL_SPAN + 8) }),
+    [below, preview, bottom, record],
+  );
   // The owner's Pro reel style (only ever set on their own documents). A rendered video keeps its own look.
   const look = spool.style;
   const paper = look?.theme === "paper" && !pb.videoMode;
@@ -375,17 +416,19 @@ export function ReelView({
     if (!active || preview || record) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "m" && e.key !== "M" && e.key !== " ") return;
-      // Handled already (two reels are briefly active while one slides out under a swipe).
-      if (e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented) return;
+      // Handled already by another reel (see reelKeys).
+      if (e.metaKey || e.ctrlKey || e.altKey || reelKeys.has(e)) return;
       const t = e.target;
       if (t instanceof HTMLInputElement || t instanceof HTMLTextAreaElement || (t instanceof HTMLElement && t.isContentEditable)) return;
       if (e.key === " ") {
         // Not the reel sliding out or one under a sheet (an open sheet keeps its keys), and a focused button keeps Space.
         if (e.repeat || keys.current.held || (t instanceof HTMLElement && t.closest("button,a,[role=button]"))) return;
+        reelKeys.add(e);
         e.preventDefault();
         keys.current.toggle();
         return;
       }
+      reelKeys.add(e);
       e.preventDefault();
       setPrefs({ muted: !getPrefs().muted, autoMuted: false });
     };
@@ -465,15 +508,15 @@ export function ReelView({
         muted={muted || preview}
         pulse={pb.seg}
         hit={keyHit}
-        videoUrl={pb.videoMode ? reel.videoUrl : undefined}
+        videoUrl={pb.videoMode ? videoSrc : undefined}
         videoRef={pb.videoRef}
         stageKey={stageKey}
         // Equal room on both sides, so the picture sits in the middle of the screen (it was centred in the space left of the
         // side buttons, which put everything to the left).
-        stageBox={{ top: below, bottom: stageBottom, right: preview ? 0 : STAGE_SIDE + STAGE_NUDGE, left: preview ? 0 : STAGE_SIDE - STAGE_NUDGE }}
+        stageBox={stageBox}
         // The background shapes keep to the sides, outside the stage (and the picture's push-in past it): the left
         // band runs down to the account row, the right one stops above the side buttons.
-        bands={{ top: below, width: preview ? 0 : STAGE_SIDE - 14, leftBottom: bottom + (record ? 16 : BLOCK_TOP), rightBottom: bottom + (record ? 16 : RAIL_SPAN + 8) }}
+        bands={bands}
         stage={
           // A reel sliding in under a swipe shows its first frame (it slid in as an empty frame and popped in at halfway).
           (active || onScreen || pb.seg > 0 || still) && !isQuiz
@@ -602,7 +645,7 @@ export function ReelView({
       {!record && (<>
       {/* Steps aside while the quiz card takes the whole width (back for the outro). */}
       <div className={`absolute right-2 z-20 origin-bottom-right transition-opacity duration-300 @min-[560px]:right-5 @min-[560px]:scale-[1.6] ${isQuiz ? "pointer-events-none opacity-0" : ""}`} style={{ bottom: bottom + 96 }} aria-hidden={isQuiz || undefined}>
-        <ActionRail playing={pb.playing} reelId={reel.id} title={script.title} muted={muted || preview} onToggleMute={toggleMute} onReplay={replay} onMore={onMore} onShare={onShare} onComments={() => setSummaryOpen(true)} liked={liked} onLike={(on) => setLikedId(on ? reel.id : null)} />
+        <ActionRail playing={pb.playing} reelId={reel.id} title={script.title} muted={muted || preview} onToggleMute={onToggleMute} onReplay={onReplay} onMore={onMore} onShare={onShare} onComments={openSummary} liked={liked} onLike={onLike} />
       </div>
 
       {/* Account row, caption, audio line and the mute button (the demo's bottom block) */}
@@ -770,7 +813,7 @@ const SINGLE_TAP_MS = 320;
 const QUIZ_FADE = { duration: 0.22, ease: "easeOut" } as const;
 
 /** "AP STATS  PART 4": the document's name (cut short to fit) and, always visible, which part this reel is. */
-function ChipLabel({ doc, index }: { doc: string; index: number }) {
+const ChipLabel = memo(function ChipLabel({ doc, index }: { doc: string; index: number }) {
   const name = doc.replace(/\.[a-z0-9]{2,5}$/i, "").replace(/[+_]+/g, " ").replace(/\s+/g, " ").trim();
   // A long name is cut at a word ("STRESS IS YOUR BODY'S…"), not mid-word ("…BODY'S REACT…").
   const short = name.length > 30 ? `${name.slice(0, 30).replace(/\s+\S*$/, "").replace(/[\s,:;·-]+$/, "")}…` : name;
@@ -780,7 +823,7 @@ function ChipLabel({ doc, index }: { doc: string; index: number }) {
       <span className="shrink-0 text-thread">Part {index}</span>
     </>
   );
-}
+});
 
 /** The reel as text: its summary, the points it makes in order, and its quick-check question. Its title is cased like
  * the reel's name under the account (lower-casing every letter read "Dna", "Ai" and "egypt"). */
@@ -849,6 +892,10 @@ function writeResume(r: { id: string; seg: number } | null) {
     if (r) sessionStorage.setItem(RESUME_KEY, JSON.stringify({ ...r, at: Date.now() }));
     else sessionStorage.removeItem(RESUME_KEY);
   } catch {}
+}
+/** Forget where reel `id` was (only its own entry: another reel's is left as it is). */
+function clearResume(id: string) {
+  if (readResume(id) !== undefined) writeResume(null);
 }
 
 /**

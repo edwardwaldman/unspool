@@ -9,7 +9,7 @@ import { stripMarkup } from "@/lib/markup";
 import type { ReelDTO, SpoolDTO, ViewerDTO } from "@/lib/spool-types";
 import { estimateDuration } from "@/lib/timing";
 import { fileLabel, reelAccent, reelTint } from "../reel/accent";
-import { gateLetsPlay, ReelSlot, SpoolMoreSheet, type FeedItem, type PlayGateState } from "../reel/feed";
+import { gateLetsPlay, notePaywallShown, paywallTooSoon, ReelSlot, replayGateAt, SpoolMoreSheet, usePaywallOnce, type FeedItem, type PlayGateState } from "../reel/feed";
 import { stageIndex, stageLine } from "../reel/loading-reel";
 import { UnlockSheet } from "../reel/drip-gate";
 import { ShareSheet } from "../reel/share-sheet";
@@ -258,7 +258,8 @@ function UnlockCta({ spool, viewer, onUnlock }: { spool: SpoolDTO; viewer: Viewe
         {locked} {locked === 1 ? "reel" : "reels"} locked
       </div>
       <p className="mt-0.5 text-[12.5px] leading-snug text-muted">
-        {spool.demo ? "That's the sample. Upload your own notes to get reels like these." : free ? `One more free reel every ${FREE_REEL_INTERVAL_MIN} minutes, or skip the wait.` : "Out of credits for this document. Upgrade or top up to keep going."}
+        {/* The interval the server sends (its env setting): the imported constant is always its default in the browser. */}
+        {spool.demo ? "That's the sample. Upload your own notes to get reels like these." : free ? `One more free reel every ${viewer?.usage?.freeIntervalMin ?? FREE_REEL_INTERVAL_MIN} minutes, or skip the wait.` : "Out of credits for this document. Upgrade or top up to keep going."}
       </p>
       {free && spool.nextFreeUnlockAt && (
         <p className="mt-3 flex items-center justify-between border-t border-line pt-3 text-[12.5px]">
@@ -602,6 +603,10 @@ export function Workbench({
   const [moreOpen, setMoreOpen] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
   const [shareRev, setShareRev] = useState(0);
+  // The free plan's gates, as in the phone feed: a free reel plays once (playing it again opens the offer, "replay" in
+  // the visit log), and paywall_once holds back the paywall that opens on its own on a locked reel.
+  const [paywallReason, setPaywallReason] = useState<"replay" | undefined>();
+  const paywallOnce = usePaywallOnce(viewer);
 
   const spool = items[0]?.spool ?? null;
   const reels = spool?.reels ?? [];
@@ -628,15 +633,20 @@ export function Workbench({
       window.clearTimeout(paywallTimer.current);
       setIndex((from) => {
         // A locked reel's paywall waits for the track to land on it instead of covering the scroll.
-        // Landing on a locked reel on its own (wheel, keys, arrows, a reel ending) shows it too.
-        const autoPop = Boolean(items[i]?.reel?.locked);
-        if ((opts.paywall || autoPop) && items[i]?.reel?.locked) paywallTimer.current = window.setTimeout(() => setPaywall(true), Math.min(650, 300 + 70 * Math.abs(i - from)));
+        // Landing on a locked reel on its own (wheel, keys, arrows, a reel ending) shows it too, unless paywall_once holds
+        // it back; picking the reel from the list always does.
+        const it = items[i];
+        const autoPop = Boolean(it?.reel?.locked && !(it.spool && paywallTooSoon(paywallOnce, it.spool, viewer)));
+        if ((opts.paywall || autoPop) && it?.reel?.locked) paywallTimer.current = window.setTimeout(() => setPaywall(true), Math.min(650, 300 + 70 * Math.abs(i - from)));
         return i;
       });
       onIndexChange?.(i);
     },
-    [items, onIndexChange],
+    [items, onIndexChange, paywallOnce, viewer],
   );
+  useEffect(() => {
+    if (paywall && spool) notePaywallShown(spool, viewer);
+  }, [paywall]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Arrow keys / j k step through the reels.
   useEffect(() => {
@@ -656,7 +666,10 @@ export function Workbench({
   }, [cur, select, paywall, moreOpen, shareOpen]);
 
   const firstLocked = reels.find((r) => r.locked)?.index ?? 2;
-  const closePaywall = useCallback(() => setPaywall(false), []);
+  const closePaywall = useCallback(() => {
+    setPaywall(false);
+    setPaywallReason(undefined);
+  }, []);
   const listed = reels.length ? reels : null;
   const totalReels = reels.length || spool?.totalReels || 0;
 
@@ -785,6 +798,14 @@ export function Workbench({
                   onAdvance={() => {
                     if (i + 1 < items.length) select(i + 1);
                   }}
+                  replayGate={
+                    replayGateAt(items, it, viewer, gate) >= 0
+                      ? () => {
+                          setPaywallReason("replay");
+                          setPaywall(true);
+                        }
+                      : undefined
+                  }
                 />
               )}
             </ReelTrack>
@@ -826,7 +847,7 @@ export function Workbench({
       </aside>
 
       {spool && (
-        <UnlockSheet open={paywall} onClose={closePaywall} spool={spool} viewer={viewer} reel={reel?.locked ? reel.index : firstLocked} />
+        <UnlockSheet open={paywall} onClose={closePaywall} reason={paywallReason} spool={spool} viewer={viewer} reel={reel?.locked ? reel.index : firstLocked} />
       )}
       {spool && reel && (
         <ShareSheet

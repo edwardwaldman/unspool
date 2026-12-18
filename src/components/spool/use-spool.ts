@@ -158,3 +158,14 @@ export function useSpool(id: string, opts: { keepPolling?: boolean; url?: string
   }, [reload]);
   return { spool, viewer, error, reload };
 }
+
+/**
+ * All spools: every document (and reel) that hasn't changed stays the object already on screen, as on a document's own
+ * page (keepStable). Each refetch re-signs every link, and new objects with new links started the rendered video being
+ * watched over from the top on every refresh (every 20 s while a document was still being made).
+ */
+export function keepStableFeed<T extends { spools: SpoolDTO[] }>(prev: T | null, next: T): T {
+  // Every load goes through keepStable, the first one too: it notes when each reel object was handed over.
+  const old = new Map((prev?.spools ?? []).map((s) => [s.id, s]));
+  return { ...next, spools: next.spools.map((s) => keepStable(old.get(s.id) ?? null, s)) };
+}

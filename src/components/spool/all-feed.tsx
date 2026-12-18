@@ -4,10 +4,13 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import type { SpoolDTO, ViewerDTO } from "@/lib/spool-types";
 import { Feed, type FeedItem } from "../reel/feed";
+import { keepStableFeed } from "./use-spool";
+
+type FeedData = { spools: SpoolDTO[]; viewer: ViewerDTO };
 
 /** "All spools": one continuous feed of every playable reel across the user's documents. */
 export function AllFeed() {
-  const [data, setData] = useState<{ spools: SpoolDTO[]; viewer: ViewerDTO } | null>(null);
+  const [data, setData] = useState<FeedData | null>(null);
   const [failed, setFailed] = useState<string | null>(null);
   const [index, setIndex] = useState(0);
 
@@ -17,7 +20,7 @@ export function AllFeed() {
         .then(async (r) => {
           const b = await r.json();
           if (!r.ok) throw new Error(b.error ?? "Couldn't load your spools.");
-          setData(b);
+          setData((prev) => keepStableFeed(prev, b));
         })
         .catch((e: Error) => {
           if (first) setFailed(e.message);
@@ -35,7 +38,7 @@ export function AllFeed() {
     const t = setInterval(() => {
       fetch("/api/feed", { cache: "no-store" })
         .then((r) => (r.ok ? r.json() : null))
-        .then((b) => b && setData(b))
+        .then((b) => b && setData((prev) => keepStableFeed(prev, b)))
         .catch(() => undefined);
     }, 20_000);
     return () => clearInterval(t);

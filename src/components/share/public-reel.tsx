@@ -182,9 +182,10 @@ export function PublicReel({ spool, reel, slug }: { spool: SpoolDTO; reel: ReelD
             spool={spool}
             reel={reel}
             // The share sheet holds the reel where it is: going inactive reset it behind the sheet, and closing the sheet
-            // started it again from the top (the feed had the same bug).
+            // started it again from the top (the feed had the same bug). So does the Keep scrolling sheet: the voice
+            // talked on under it, and the reel could finish there unseen.
             active={!ended}
-            held={shareOpen}
+            held={shareOpen || gate}
             total={1}
             chrome={{ bottomInset: 0, topInset: 34 }}
             onEnded={() => setEnded(true)}
