@@ -29,6 +29,7 @@ import { ReelStylePanel, StyleUpsell } from "./reel-style-panel";
 import { DailyRefresh, type DailyRefreshQ } from "./daily-refresh";
 import { NotifyCard } from "../push/notify-ui";
 import { InviteCard } from "../referral/invite-card";
+import { AccountStreakChip } from "../engagement/streak-chip";
 
 export type StudioDoc = {
   id: string;
@@ -218,18 +219,23 @@ function Greeting({ name }: { name?: string | null }) {
       <StreakPopup open={streakOpen} onClose={() => setStreakOpen(false)} />
       <div className="flex items-center justify-between gap-3 text-[13px] text-muted">
         <span>{date}</span>
-        {streak >= 2 && (
-          <button
-            type="button"
-            onClick={() => setStreakOpen(true)}
-            className="inline-flex shrink-0 items-center gap-1 rounded-full border border-line py-1 pl-2 pr-2.5 text-[12px] transition-colors hover:border-[#ff8b3d]"
-            aria-label={`${streak}-day streak. See your week`}
-            data-testid="streak"
-          >
-            <Flame size={13} strokeWidth={2.2} className="fill-[#ff8b3d] text-[#ff8b3d]" aria-hidden />
-            <span className="font-semibold text-ink">{streak}-day streak</span>
-          </button>
-        )}
+        {/* Card 12: the account streak (switch engagement_flags.streak); until it's on and read, the device chip as before. */}
+        <AccountStreakChip
+          fallback={
+            streak >= 2 && (
+              <button
+                type="button"
+                onClick={() => setStreakOpen(true)}
+                className="inline-flex shrink-0 items-center gap-1 rounded-full border border-line py-1 pl-2 pr-2.5 text-[12px] transition-colors hover:border-[#ff8b3d]"
+                aria-label={`${streak}-day streak. See your week`}
+                data-testid="streak"
+              >
+                <Flame size={13} strokeWidth={2.2} className="fill-[#ff8b3d] text-[#ff8b3d]" aria-hidden />
+                <span className="font-semibold text-ink">{streak}-day streak</span>
+              </button>
+            )
+          }
+        />
       </div>
       <h1 className="mt-0.5 font-display text-[26px] leading-[1.1] text-ink">
         {line}
