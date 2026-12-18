@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { quizWaitSeconds } from "./quiz-wait";
 import { adminClient } from "./supabase/admin";
 
 /** Site-wide switches from the owner panel (public.app_settings, one row). */
@@ -150,6 +151,16 @@ export type PipelineFlags = {
    * after two full rewrites for its quiz. Default off.
    */
   quiz_repair?: boolean;
+  /**
+   * Not the pipeline: the player. The end-of-reel quiz waits this many seconds (3-30, suggested 7) for a tap once the
+   * question has been read, instead of showing the answer after 1.5 s: the ring stays calm (coral only for its last 2 s)
+   * and a "Show answer" button reveals it at once. Recordings keep their own timing; the reel still moves on by itself
+   * once the answer is shown. A reel whose quiz nobody answers runs up to that many seconds longer. The player reads it
+   * once per page load (GET /api/quiz-wait, cached for a minute), via quizWaitSetting below. 0, unset or not a number =
+   * the 1.5 s countdown, as before. Default off, e.g.
+   *   update app_settings set pipeline_flags = pipeline_flags || '{"quiz_wait_seconds": 7}' where id;
+   */
+  quiz_wait_seconds?: number;
   /**
    * A free typed topic's quick research (reel 1's notes) asks for shorter notes (200-300 words on the first idea or
    * two), one direct web search (no second search, no filtering the results with code) and no thinking before it
@@ -336,6 +347,11 @@ export async function pipelineFlags(): Promise<PipelineFlags> {
   }
   flagsCache = { at: Date.now(), flags };
   return flags;
+}
+
+/** The quiz wait switch (pipeline flag quiz_wait_seconds) in whole seconds: 0 is off. Never throws. */
+export async function quizWaitSetting(): Promise<number> {
+  return quizWaitSeconds((await pipelineFlags()).quiz_wait_seconds);
 }
 
 export async function setOpenAccess(on: boolean) {
