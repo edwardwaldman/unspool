@@ -9,12 +9,20 @@ export const emailConfigured = () => Boolean(process.env.RESEND_API_KEY?.trim())
 const from = () => process.env.EMAIL_FROM?.trim() || "Unspool <hello@unspool.cc>";
 export const validEmail = (s: string) => s.length <= 254 && /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]{2,}$/.test(s);
 
-async function resend(path: string, body: unknown) {
-  const res = await fetch(`https://api.resend.com${path}`, {
-    method: "POST",
-    headers: { authorization: `Bearer ${process.env.RESEND_API_KEY!.trim()}`, "content-type": "application/json" },
-    body: JSON.stringify(body),
-  });
+async function resend(path: string, body: unknown, timeoutMs = 10_000) {
+  // Resend unreachable (DNS, a reset connection, TLS) or hanging comes back as an error message, never a throw, as in
+  // sendTracked: the demo request and the failure alert send a phone alert after the email, and a throw here skipped it.
+  let res: Response;
+  try {
+    res = await fetch(`https://api.resend.com${path}`, {
+      method: "POST",
+      headers: { authorization: `Bearer ${process.env.RESEND_API_KEY!.trim()}`, "content-type": "application/json" },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+  } catch (err) {
+    return err instanceof Error ? err.message : String(err);
+  }
   const out = (await res.json().catch(() => ({}))) as { message?: string; name?: string };
   return res.ok ? null : out.message ?? out.name ?? `Resend said ${res.status}`;
 }
@@ -29,7 +37,7 @@ const payload = (m: Mail) => ({
   headers: m.unsubscribe ? { "List-Unsubscribe": `<${m.unsubscribe}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } : {},
 });
 
-/** One email. Returns an error message, or null when Resend accepted it. */
+/** One email. Returns an error message, or null when Resend accepted it. Never throws. */
 export const sendEmail = (m: Mail) => resend("/emails", payload(m));
 
 /**
@@ -67,7 +75,8 @@ export async function sendBatch(mails: Mail[]) {
   const errors: string[] = [];
   for (let i = 0; i < mails.length; i += 100) {
     const chunk = mails.slice(i, i + 100);
-    const err = await resend("/emails/batch", chunk.map(payload));
+    // Longer than one email's wait: a batch that is only slow may still be sent, and a retry would send it twice.
+    const err = await resend("/emails/batch", chunk.map(payload), 30_000);
     if (err) errors.push(err);
     else sent += chunk.length;
   }

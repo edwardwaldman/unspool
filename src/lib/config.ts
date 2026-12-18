@@ -62,6 +62,16 @@ export function siteUrl(fallbackOrigin?: string) {
 }
 
 /**
+ * siteUrl() on the host the site is served from. NEXT_PUBLIC_SITE_URL is the bare domain in production, and Vercel
+ * answers https://unspool.cc with a 308 to https://www.unspool.cc before the app sees the request. A browser follows
+ * that, but a link that is POSTed to (mail apps' one-click unsubscribe, RFC 8058) must not redirect. Previews and local
+ * runs keep their own host.
+ */
+export function canonicalSiteUrl(fallbackOrigin?: string) {
+  return siteUrl(fallbackOrigin).replace(/^https?:\/\/unspool\.cc(?=$|[/:?#])/i, "https://www.unspool.cc");
+}
+
+/**
  * A same-origin path to redirect to after sign-in, or `fallback`. Resolves the value the way a browser
  * would, so "/\t/evil.com", "/\\evil.com" and similar tricks that normalise to "//evil.com" are refused.
  */
