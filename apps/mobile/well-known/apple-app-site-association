@@ -1,0 +1,24 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["__APPLE_TEAM_ID__.cc.unspool.app"],
+        "components": [
+          {
+            "/": "/auth/callback",
+            "?": { "code": "?*" },
+            "exclude": true,
+            "comment": "Google and Apple web sign-in returns (?code=) stay in the browser that started them, where the sign-in cookie is"
+          },
+          { "/": "/auth/*", "comment": "Emailed sign-in, password-reset and email-change links (token_hash)" },
+          { "/": "/s/*", "comment": "A document's reels" },
+          { "/": "/r/*", "comment": "Shared reels" },
+          { "/": "/app/*", "comment": "App-only pages, including where the US web checkout returns" }
+        ]
+      }
+    ]
+  },
+  "webcredentials": {
+    "apps": ["__APPLE_TEAM_ID__.cc.unspool.app"]
+  }
+}
