@@ -3,7 +3,7 @@
 //   node --experimental-strip-types --no-warnings --import ./scripts/lib/ts-register.mjs scripts/tts-busy-fallback-test.mts
 // Checks synthesizeReel (src/lib/tts.ts): when the whole take is refused as busy (429, the account's limit on requests
 // at once), the missing lines are voiced one at a time, not three at a time (which added to the load just refused);
-// any other failed take still falls back three at a time.
+// any other failed take still falls back three at a time; past the job's deadline no line request starts.
 
 process.env.NEXT_PUBLIC_SUPABASE_URL = "https://supabase.test";
 process.env.SUPABASE_SERVICE_ROLE_KEY = "service-role-test";
@@ -75,6 +75,23 @@ const { synthesizeReel } = await import("../src/lib/tts.ts");
   mostAtOnce = 0;
   const out = await synthesizeReel(LINES, { language: "English" });
   check(out.every(Boolean) && mostAtOnce === 3, `any other failed take: the lines three at a time, as before (${mostAtOnce} at once)`);
+}
+
+{
+  // The job's deadline passed while the take was being tried: no line request starts, and what's voiced comes back.
+  takeStatus = 500;
+  lineCalls = 0;
+  const t0 = Date.now();
+  const out = await synthesizeReel(LINES, { language: "English", deadline: Date.now() - 1 });
+  // (The take itself, already under way, still gets its one retry after 1.5 s.)
+  check(lineCalls === 0 && out.every((r) => r === null) && Date.now() - t0 < 2500, `past the deadline: no line requests (${lineCalls}), back after the take alone (${Date.now() - t0} ms)`);
+}
+{
+  // A deadline that hasn't come: the fallback runs as usual.
+  takeStatus = 500;
+  lineCalls = 0;
+  const out = await synthesizeReel(LINES, { language: "English", deadline: Date.now() + 60_000 });
+  check(out.every(Boolean) && lineCalls === LINES.length, "before the deadline: every line voiced as usual");
 }
 
 console.log(failures ? `\n${failures} FAILED` : "\nall passed");
