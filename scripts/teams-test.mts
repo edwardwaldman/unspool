@@ -6,7 +6,8 @@
 // - invite links: a whole shift on one office network can preview and join; only wrong codes count as tries, and once
 //   20 wrong codes came from a network no code can be looked up from it (so the answer can't tell right from wrong);
 // - the manager's progress view: 1,200 progress rows (over the cap) and a 450-person team (a URL over 16 KB in one
-//   request) are counted in full; a failed read is an error, never a page of zeros;
+//   request) are counted in full; a reel watched between two pages of the read counts nobody twice; a failed read is
+//   an error, never a page of zeros;
 // - "Add training" lists documents older than the 50 newest when those are already on the team;
 // - "Keep watching" gets the first reel not watched yet;
 // - removing someone reports when the invite code could not be changed;
@@ -284,6 +285,29 @@ type Detail = { team: { memberCount: number }; members: { id: string; progress: 
   const counted = (res.body.members ?? []).filter((m) => m.progress[d.doc.id]?.watched === 1).length;
   check(res.status === 200 && counted === 450, `450 people who each watched 1 reel all show it (shown: ${counted}; requests refused for length: ${calls.longUrls})`);
 }
+
+// 4b. Someone finishes a reel while the manager's view is being read page by page: nobody is counted twice
+if (!BEFORE) {
+  reset();
+  const { team, owner, members } = makeTeam(40);
+  const d = addTraining(team.id, owner, 30);
+  // 40 people x 29 reels = 1,160 rows: two pages. The first person in the read's order then watches reel 30 between
+  // them, so every row after theirs moves down one place.
+  for (const m of members) for (const r of d.reels.slice(0, 29)) watch(m, d.doc.id, r);
+  const first = [...members].sort()[0];
+  const realFetch = globalThis.fetch;
+  let pages = 0;
+  globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+    const res = await realFetch(input, init);
+    if (String(input).includes("/reel_progress") && (init?.method ?? "GET") === "GET" && ++pages === 1) watch(first, d.doc.id, d.reels[29]);
+    return res;
+  }) as typeof fetch;
+  const res = await as<Detail>(owner, () => one.GET(new Request("https://www.unspool.test/api"), ctx(team.id)));
+  globalThis.fetch = realFetch;
+  const has = (id: string) => db.reel_progress.filter((p) => p.user_id === id).length;
+  const over = (res.body.members ?? []).filter((m) => (m.progress[d.doc.id]?.watched ?? 0) > has(m.id));
+  check(res.status === 200 && pages >= 2 && over.length === 0, `a reel watched between two pages of the read counts nobody twice (pages: ${pages}; counted for more reels than they watched: ${over.length})`);
+} else skip("a reel watched mid-read counts nobody twice");
 
 // 5. A failed read is an error, not everyone at 0
 if (!BEFORE) {
