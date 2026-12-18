@@ -226,6 +226,22 @@ begin
   perform pg_temp.chk('M reels 2 and 3: the one top-up credit, then one allowance credit', pg_temp.topup(s) = 1 and pg_temp.used(s, w) = 39, pg_temp.used(s, w) || '/' || pg_temp.topup(s));
 end $$;
 
+-- N. A comp account: its weeks run Monday to Monday (entitlementFor's weekStart), whatever period its own subscription
+-- is on. A subscription period that started later this week doesn't end the comp week; the week ending does.
+do $$ declare u uuid := 'a7000000-0000-4000-8000-000000000001'; d uuid := 'a7000000-0000-4000-8000-0000000000d1'; s text := 'u:' || u;
+  mon timestamptz := date_trunc('week', now() at time zone 'UTC') at time zone 'UTC';
+begin
+  perform pg_temp.mk(u, d, 4);
+  update public.profiles set plan = 'sub', tier = 'plus', comp_tier = 'pro', current_period_start = mon + (now() - mon) / 2 where id = u;
+  perform public.claim_credits(s, d, 2, 125, mon - interval '7 days');
+  perform pg_temp.age_last(d, interval '7 days');
+  perform public.claim_credits(s, d, 2, 125, mon);
+  perform public.refund_reel_credit(pg_temp.reel(d, 3));
+  perform pg_temp.chk('N comp week, later subscription period: this week''s reel back to the allowance', pg_temp.used(s, mon) = 1 and pg_temp.topup(s) = 0, pg_temp.used(s, mon) || '/' || pg_temp.topup(s));
+  perform public.refund_reel_credit(pg_temp.reel(d, 1));
+  perform pg_temp.chk('N comp account, last week''s reel: a top-up credit', pg_temp.topup(s) = 1 and pg_temp.used(s, mon - interval '7 days') = 2, pg_temp.used(s, mon - interval '7 days') || '/' || pg_temp.topup(s));
+end $$;
+
 -- J. The function keeps its signature, owner-only grants and empty search_path.
 select pg_temp.chk('J signature refund_reel_credit(p_reel_id uuid) returns boolean',
   exists (select 1 from pg_proc where proname = 'refund_reel_credit' and pg_get_function_identity_arguments(oid) = 'p_reel_id uuid' and prorettype = 'boolean'::regtype));

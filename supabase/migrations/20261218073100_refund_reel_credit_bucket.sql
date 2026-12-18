@@ -90,11 +90,14 @@ begin
   end if;
 
   -- An allowance credit. No allowance period lasts more than a week (weekly plans, a yearly plan's 7-day slices, the
-  -- trial), and a newer period on the account (a renewal, the trial turning paid) ends it sooner.
+  -- trial), and a newer period on the account (a renewal, the trial turning paid) ends it sooner. Not for a comp
+  -- account: its weeks run Monday to Monday whatever its subscription's period is (entitlementFor), so only the week
+  -- itself ending counts.
   v_user := case when v_subject ~ '^u:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' then substr(v_subject, 3)::uuid end;
   v_over := v_period is null
     or v_period <= now() - interval '7 days'
-    or (v_user is not null and exists (select 1 from public.profiles p where p.id = v_user and p.current_period_start > v_period));
+    or (v_user is not null and exists (
+      select 1 from public.profiles p where p.id = v_user and p.comp_tier is null and p.current_period_start > v_period));
   if v_over then
     insert into public.credit_events (subject, kind, topup_delta, period_start, document_id, reel_id)
     values (v_subject, 'refund', 1, v_period, v_doc, p_reel_id);
