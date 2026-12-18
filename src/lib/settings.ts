@@ -237,6 +237,8 @@ export type PipelineFlags = {
    * Timing rows: call_write notes carry "lf=1". Default off (the caption text changes).
    */
   reel_one_lean_fields?: boolean;
+  /** Reel 1 written with 3 beats (the hook and 2) like the reels after it, instead of 4. Timing notes say b3=1. Default off. */
+  reel_one_three_beats?: boolean;
   /**
    * Reel 2's writer is shown everything reel 1 (already made) says, line by line, and told not to teach it again. With
    * one_shot_reel_one, reel 1's writer picks its own part of the text and the plan only knows that part by a one-line
