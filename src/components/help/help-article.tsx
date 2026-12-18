@@ -10,11 +10,14 @@ const EMAIL = "hello@unspool.cc";
 
 export function helpMetadata(a: Article): Metadata {
   const url = `/help/${a.slug}`;
+  const title = `${a.title} · Unspool Help`;
   return {
     title: a.title,
     description: a.description,
     alternates: { canonical: url },
-    openGraph: { url, title: `${a.title} · Unspool Help`, description: a.description, siteName: "Unspool", type: "article", images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Unspool — One document into reels" }] },
+    openGraph: { url, title, description: a.description, siteName: "Unspool", type: "article", images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Unspool — One document into reels" }] },
+    // Its own X card: without one, X shows the root layout's (the home page's title and description).
+    twitter: { card: "summary_large_image", title, description: a.description, images: ["/og-image.png"] },
   };
 }
 
@@ -189,7 +192,7 @@ export function HelpArticle({ article: a }: { article: Article }) {
             <ul className="mt-2">
               {a.questions.map((q) => (
                 <li key={q.id}>
-                  <a href={`#${q.id}`} className="flex min-h-[36px] items-center text-[14.5px] text-ink/85 hover:text-thread">
+                  <a href={`#${q.id}`} className="flex min-h-[36px] items-center py-1 text-[14.5px] text-ink/85 hover:text-thread">
                     {q.q}
                   </a>
                 </li>

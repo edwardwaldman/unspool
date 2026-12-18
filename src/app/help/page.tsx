@@ -13,6 +13,8 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   alternates: { canonical: "/help" },
   openGraph: { url: "/help", title: "Unspool Help center", description: DESCRIPTION, siteName: "Unspool", type: "website", images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Unspool — One document into reels" }] },
+  // Its own X card: without one, X shows the root layout's (the home page's title and description).
+  twitter: { card: "summary_large_image", title: "Unspool Help center", description: DESCRIPTION, images: ["/og-image.png"] },
 };
 
 /** The help center's front page: every help page, with its first questions as shortcuts. */
