@@ -1,6 +1,8 @@
+import type { User } from "@supabase/supabase-js";
 import { supabaseConfigured } from "@/lib/config";
 import { compose, emailConfigured, sendBatch, sendEmail, validEmail } from "@/lib/email";
 import { sendAlertText, textAlertsConfigured } from "@/lib/alert-text";
+import { excludedFromResults, isOwnerTestEmail } from "@/lib/experiments";
 import { error, json, notConfigured } from "@/lib/http";
 import { isOwnerEmail } from "@/lib/owner";
 import { appSettings, rememberOwnerNetwork, setOpenAccess } from "@/lib/settings";
@@ -59,24 +61,55 @@ async function deployment() {
   ];
 }
 
-/** Every account with an email (auth.users, all pages). */
-async function accountEmails() {
+/** Every account (auth.users, all pages, newest first as GoTrue lists them). */
+async function allUsers() {
   const db = adminClient();
-  const out: { email: string; updates: boolean }[] = [];
+  const out: User[] = [];
   for (let page = 1; page <= 50; page++) {
     const { data } = await db.auth.admin.listUsers({ page, perPage: 1000 });
     const users = data?.users ?? [];
-    // Confirmed addresses only, and not banned accounts: anyone can sign up with someone else's address (and tick
-    // "updates" for it), and unconfirmed sign-ups used to get every broadcast.
-    for (const u of users) {
-      if (!u.email || !validEmail(u.email) || !u.email_confirmed_at) continue;
-      if (u.banned_until && Date.parse(u.banned_until) > Date.now()) continue;
-      out.push({ email: u.email, updates: u.user_metadata?.marketing_opt_in === true });
-    }
+    out.push(...users);
     if (users.length < 1000) break;
   }
   return out;
 }
+
+/** Every account with an email (auth.users, all pages). */
+async function accountEmails() {
+  const out: { email: string; updates: boolean }[] = [];
+  // Confirmed addresses only, and not banned accounts: anyone can sign up with someone else's address (and tick
+  // "updates" for it), and unconfirmed sign-ups used to get every broadcast.
+  for (const u of await allUsers()) {
+    if (!u.email || !validEmail(u.email) || !u.email_confirmed_at) continue;
+    if (u.banned_until && Date.parse(u.banned_until) > Date.now()) continue;
+    out.push({ email: u.email, updates: u.user_metadata?.marketing_opt_in === true });
+  }
+  return out;
+}
+
+/**
+ * Every row a table read returns, 1,000 a request (the server's usual row cap) until a short page; `read` gives the
+ * order. A single read of profiles stopped at that cap in no fixed order: past 1,000 accounts whoever came back last
+ * (often the newest change, a new subscriber) lost their plan in the Accounts list and dropped off the Premium card.
+ */
+async function paged<T>(read: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: unknown }>): Promise<T[]> {
+  const out: T[] = [];
+  for (let page = 0; page < 50; page++) {
+    const { data, error } = await read(page * 1000, page * 1000 + 999);
+    if (error) console.error("[owner] paged read failed", error);
+    out.push(...(data ?? []));
+    if (!data || data.length < 1000) break;
+  }
+  return out;
+}
+
+type SubFields = { plan?: string | null; subscription_status?: string | null };
+/**
+ * On a subscription right now: paid (active), on the free trial (trialing), or a renewal that failed and Stripe is still
+ * retrying (past_due). The sync sets plan "free" on a past-due one (no paid features until the payment goes through), so
+ * that one is picked by its status: picked by plan, the Premium card's "payment failed" rows could never show.
+ */
+const onSubscription = (p: SubFields | undefined) => (p?.subscription_status === "past_due" ? true : p?.plan === "sub" && ["active", "trialing"].includes(p?.subscription_status ?? ""));
 
 const ACCOUNT_FOOTER = "You're getting this because you have an Unspool account.";
 
@@ -98,10 +131,12 @@ export async function GET(req: Request) {
     return json(await lookupVisits(lookup));
   }
 
-  const { data: list } = await db.auth.admin.listUsers({ page: 1, perPage: 500 });
-  const users = list?.users ?? [];
-  const { data: profiles } = await db.from("profiles").select("id,plan,tier,comp_tier,subscription_status,billing_interval,current_period_end,stripe_subscription_id,updated_at,referred_by_share,signup_referrer,signup_landing,signup_app,signup_first_seen");
-  const byId = new Map((profiles ?? []).map((p) => [p.id, p]));
+  // Every account: one page of 500 left the oldest out (no email on their payments and uploads, not findable to comp).
+  const users = await allUsers();
+  const profiles = await paged((from, to) =>
+    db.from("profiles").select("id,email,plan,tier,comp_tier,subscription_status,billing_interval,current_period_end,stripe_subscription_id,updated_at,referred_by_share,signup_referrer,signup_landing,signup_app,signup_first_seen").order("id").range(from, to),
+  );
+  const byId = new Map(profiles.map((p) => [p.id, p]));
   const { data: docs } = await db
     .from("documents")
     .select("id,user_id,file_name,status,error_detail,reel_count,created_at")
@@ -122,7 +157,7 @@ export async function GET(req: Request) {
   const accounts = users
     .map((u) => {
       const p = byId.get(u.id);
-      const paying = p?.plan === "sub" && ["active", "trialing", "past_due"].includes(p?.subscription_status ?? "");
+      const paying = onSubscription(p);
       return {
         id: u.id,
         email: u.email ?? "(no email)",
@@ -130,6 +165,8 @@ export async function GET(req: Request) {
         joined: u.created_at,
         lastIn: u.last_sign_in_at ?? null,
         owner: isOwnerEmail(u.email),
+        // Your throwaway accounts ("1a" on Create account): listed, so you can delete them, but never counted as sign-ups.
+        test: isOwnerTestEmail(u.email),
         comp: (p?.comp_tier as string | null) ?? null,
         subscription: paying ? `${p?.tier ?? "plus"}, ${p?.billing_interval === "year" ? "yearly" : "weekly"}, ${p?.subscription_status}` : null,
         documents: perUser.get(u.id) ?? 0,
@@ -145,30 +182,30 @@ export async function GET(req: Request) {
     })
     .sort((a, b) => Number(b.owner) - Number(a.owner) || b.joined.localeCompare(a.joined));
 
-  // Premium users: everyone on a subscription right now (comped accounts are listed separately), newest change first,
-  // so a new payment shows up at the top.
-  // With each one's next payment, read live from Stripe (owner's call, Dec 9 2026: when the next charge is due, trials
-  // included). Only a handful of subscribers, so one request each; the stored period end if Stripe can't be read.
-  const premium = (
-    await Promise.all(
-      (profiles ?? [])
-        .filter((p) => p.plan === "sub" && ["active", "trialing", "past_due"].includes(p.subscription_status ?? ""))
-        .filter((p) => !isOwnerEmail(emailOf.get(p.id) ?? null))
-        .slice(0, 25)
-        .map(async (p) => {
-          const next = p.stripe_subscription_id ? await nextCharge(p.stripe_subscription_id as string) : null;
-          return {
-            email: emailOf.get(p.id) ?? "(no email)",
-            tier: p.tier ?? "plus",
-            interval: p.billing_interval ?? "week",
-            status: p.subscription_status as string,
-            since: (p.updated_at as string | null) ?? null,
-            renews: (p.current_period_end as string | null) ?? null,
-            next: next ?? { at: (p.current_period_end as string | null) ?? null, cents: null, currency: "usd", cancels: false, trial: p.subscription_status === "trialing", started: null, canceledAt: null, why: null },
-          };
-        }),
-    )
-  ).sort((a, b) => (b.since ?? "").localeCompare(a.since ?? ""));
+  // Premium users: everyone on a subscription right now (comped accounts are listed separately; yours and your test
+  // accounts left out), newest change first, so a new payment shows up at the top. Counted over all of them, listed 25:
+  // the list used to keep 25 rows in no order before sorting and count only those, so a new payment could be dropped.
+  // With each listed one's next payment, read live from Stripe (owner's call, Dec 9 2026: when the next charge is due,
+  // trials included), one request each; the stored period end if Stripe can't be read.
+  const subscribers = profiles
+    .filter((p) => onSubscription(p))
+    .filter((p) => !excludedFromResults(emailOf.get(p.id) ?? (p.email as string | null) ?? null))
+    .sort((a, b) => ((b.updated_at as string | null) ?? "").localeCompare((a.updated_at as string | null) ?? ""));
+  const premium = await Promise.all(
+    subscribers.slice(0, 25).map(async (p) => {
+      const next = p.stripe_subscription_id ? await nextCharge(p.stripe_subscription_id as string) : null;
+      return {
+        email: emailOf.get(p.id) ?? (p.email as string | null) ?? "(no email)",
+        tier: p.tier ?? "plus",
+        interval: p.billing_interval ?? "week",
+        status: p.subscription_status as string,
+        since: (p.updated_at as string | null) ?? null,
+        renews: (p.current_period_end as string | null) ?? null,
+        next: next ?? { at: (p.current_period_end as string | null) ?? null, cents: null, currency: "usd", cancels: false, trial: p.subscription_status === "trialing", started: null, canceledAt: null, why: null },
+      };
+    }),
+  );
+  const withStatus = (status: string) => subscribers.filter((p) => p.subscription_status === status).length;
 
   return json({
     premium,
@@ -176,10 +213,12 @@ export async function GET(req: Request) {
     openAccess: (await appSettings()).openAccess,
     stats: {
       accounts: accounts.length,
-      paying: accounts.filter((a) => a.subscription).length,
-      // premium split: paid (active / past due) vs on the free trial (Stripe "trialing")
-      paid: premium.filter((x) => x.status !== "trialing").length,
-      trialing: premium.filter((x) => x.status === "trialing").length,
+      // Paying: an active subscription. Free trials (most end within the day) and failed renewals are counted apart.
+      paying: withStatus("active"),
+      // The Premium card's split: paid (active), on the free trial (Stripe "trialing"), payment failing (past_due).
+      paid: withStatus("active"),
+      trialing: withStatus("trialing"),
+      pastDue: withStatus("past_due"),
       comped: accounts.filter((a) => a.comp).length,
       documents: docOwners?.length ?? 0,
       readyReels: readyReels ?? 0,
@@ -187,6 +226,8 @@ export async function GET(req: Request) {
     deployment: await deployment(),
     accounts,
     visits: analytics.visits,
+    coverage: analytics.coverage,
+    uniques: analytics.uniques,
     addresses: analytics.addresses,
     beforeSignup: analytics.beforeSignup,
     starts: analytics.starts,
@@ -263,8 +304,8 @@ export async function POST(req: Request) {
     return json({ ok: true });
   }
   if (body.action === "outcomes") {
-    const { data: profiles } = await db.from("profiles").select("id,email,plan,tier,billing_interval,subscription_status,trial_used,comp_tier,updated_at");
-    const rows = (profiles ?? []).filter((p) => !isOwnerEmail(p.email));
+    const profiles = await paged((from, to) => db.from("profiles").select("id,email,plan,tier,billing_interval,subscription_status,trial_used,comp_tier,updated_at").order("id").range(from, to));
+    const rows = profiles.filter((p) => !excludedFromResults(p.email));
     const KEYS = ["trialing", "active", "past_due", "canceled", "none"] as const;
     const bucket = (s: string | null) => ((KEYS as readonly string[]).includes(s ?? "") ? (s as (typeof KEYS)[number]) : "none");
     const since = new Date(Date.now() - 90 * 864e5).toISOString();

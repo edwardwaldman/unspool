@@ -4,8 +4,10 @@ import { useEffect, useState } from "react";
 
 // The owner panel's "Credit purchases" card and the terminal view's box: every top-up bought, newest first.
 
-export type Purchase = { at: string; cents: number; currency: string; credits: number | null; email: string | null; tier: string | null; test: boolean };
-type Totals = Record<"today" | "week" | "all", { count: number; cents: number }>;
+/** refundedCents: what a refund or dispute of it gave back. */
+export type Purchase = { at: string; cents: number; refundedCents?: number; currency: string; credits: number | null; email: string | null; tier: string | null; test: boolean };
+/** cents: what was kept (refunds and disputes taken off); today is the Eastern calendar day. */
+type Totals = Record<"today" | "week" | "all", { count: number; cents: number; refundedCents?: number }>;
 
 const money = (c: number) => `$${(c / 100).toFixed(2)}`;
 const when = (iso: string) => new Date(iso).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
@@ -45,7 +47,8 @@ export function PurchasesCard() {
         <div className="label">Credit purchases (top-ups)</div>
         {d && (
           <div className="text-[12.5px] text-muted">
-            today {d.totals.today.count} · {money(d.totals.today.cents)} · 7 days {d.totals.week.count} · {money(d.totals.week.cents)} · all {d.totals.all.count} · {money(d.totals.all.cents)}
+            today (ET) {d.totals.today.count} · {money(d.totals.today.cents)} · 7 days {d.totals.week.count} · {money(d.totals.week.cents)} · all {d.totals.all.count} · {money(d.totals.all.cents)}
+            {d.totals.all.refundedCents ? ` (after ${money(d.totals.all.refundedCents)} refunded)` : ""}
           </div>
         )}
       </div>
@@ -62,6 +65,7 @@ export function PurchasesCard() {
               {p.email ?? "unknown account"}
               {p.tier && p.tier !== "free" ? ` · ${p.tier}` : ""}
               {p.test ? " · test" : ""}
+              {p.refundedCents ? ` · refunded ${money(p.refundedCents)}` : ""}
             </span>
           </li>
         ))}
