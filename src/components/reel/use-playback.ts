@@ -481,16 +481,19 @@ export function usePlayback(opts: {
   }, [silent, record]);
   /** The snapshot last handed to React, and when (performance.now ms). */
   const shown = useRef<{ snap: Snapshot | null; at: number }>({ snap: null, at: 0 });
-  /** Hand the engine's state to React. `frame`: from the frame loop, where a change to the clock alone waits FRAME_MS. */
+  /**
+   * Hand the engine's state to React. `frame`: from the frame loop, where a change to the clock alone waits FRAME_MS.
+   * Never held back while recording: the recorder steps its own clock and captures every frame it asks for.
+   */
   const render = useCallback(
     (frame = false) => {
       const next = snapshot();
       const now = performance.now();
-      if (!shouldPublish(next, shown.current.snap, now - shown.current.at, frame)) return;
+      if (!shouldPublish(next, shown.current.snap, now - shown.current.at, frame && !record)) return;
       shown.current = { snap: next, at: now };
       setSnap(next);
     },
-    [snapshot],
+    [snapshot, record],
   );
 
   // The engine starts over only when the reel itself changes (a new script). A change to its audio (a poll with
