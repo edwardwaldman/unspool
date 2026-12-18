@@ -8,6 +8,7 @@ import { ANON_COOKIE, NEXT_COOKIE, safeNextPath } from "@/lib/config";
 import { LINK_PENDING_COOKIE } from "@/lib/link-pending";
 import { TERMS_COOKIE, TERMS_VERSION } from "@/lib/legal";
 import { recordSignupTerms, recordTermsAcceptance } from "@/lib/terms-record";
+import { attributeReferral } from "@/lib/referral";
 import { adminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import { sendWelcome } from "@/lib/welcome-email";
@@ -85,6 +86,8 @@ async function signIn(url: URL, p: { code: string | null; tokenHash: string | nu
   }
   // Google and email-link sign-ups don't pass through the sign-up window's claim step: welcome a new account here.
   after(() => sendWelcome(userId).catch((err) => console.error("[auth] welcome email failed", err)));
+  // A new account from someone's invite link (this browser opened it first): recorded; the reward waits for a reel.
+  if (claimAnon) await attributeReferral(userId);
   if (anon && claimAnon) {
     await adminClient()
       .from("documents")

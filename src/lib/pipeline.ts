@@ -18,6 +18,7 @@ import { seedFor, synthesizeReel, ttsProvider, voiceModelFrom, type TtsResult } 
 import { renderReelVideo, videoRenderEnabled, type ReelVideo } from "./video/reel-video";
 import { refundUnreadableUpload } from "./usage";
 import { notifyFirstReelReady } from "./ready-email";
+import { rewardReferralForDocument } from "./referral";
 import { alertOnFailureStreak } from "./failure-alert";
 import { alertIfVoiceDown, fullyVoiced, kickVoiceRepair } from "./voice-repair";
 import { copyReelFiles, familyReel, findReusableTopic, reusable, topicKey } from "./topic-reuse";
@@ -1378,6 +1379,7 @@ async function reuseEarlierTopic(documentId: string, doc: FundableDoc, ent: Awai
     throw Object.assign(err instanceof Error ? err : new Error(String(err)), { committed: true });
   }
   await notifyFirstReelReady(documentId).catch((e) => console.error("[pipeline] ready email failed", documentId, e));
+  await rewardReferralForDocument(documentId);
   return true;
 }
 
@@ -1629,6 +1631,7 @@ async function runReel(reelId: string, opts: ReelRun) {
     if (!edit && (await copyFamilyReel(reel, doc, familyRead))) {
       if (reel.index === 1) await notifyFirstReelReady(reel.document_id).catch((e) => console.error("[pipeline] ready email failed", reelId, e));
       if (!(await settleDocument(reel.document_id))) await queueRemainingReels(reel.document_id, { pendingOnly: true });
+      await rewardReferralForDocument(reel.document_id);
       return;
     }
 
@@ -1823,6 +1826,8 @@ async function runReel(reelId: string, opts: ReelRun) {
     }
     await queued;
     if (!(await settleDocument(reel.document_id)) && !edit) await queueRemainingReels(reel.document_id, { pendingOnly: true });
+    // An invited account's reel is made: the referral reward, if one is waiting (src/lib/referral.ts; off by default).
+    if (!edit) await rewardReferralForDocument(reel.document_id);
   } catch (err) {
     console.error("[pipeline] generateReel failed", reelId, err);
     // A failed edit leaves the reel as it was: its old script, audio and video are untouched until success.
