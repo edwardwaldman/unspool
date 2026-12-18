@@ -2,6 +2,7 @@ import type Stripe from "stripe";
 import { error } from "@/lib/http";
 import { logCheckoutEvent } from "@/lib/checkout-events";
 import { sendCheckoutNudge } from "@/lib/checkout-nudge";
+import { closeParentCheckouts, isParentPaySession, markParentLinkPaid, ownCustomerBefore } from "@/lib/parent-pay";
 import { fulfillCheckout, getStripe, invoicePaid, revokePayment, syncSubscription } from "@/lib/stripe";
 
 export const dynamic = "force-dynamic";
@@ -27,13 +28,22 @@ export async function POST(req: Request) {
 
   switch (event.type) {
     // A trial checkout left unfinished: one "No charge was made" email (lib/checkout-nudge.ts decides who gets it).
+    // Not for a parent's checkout from an "Ask a parent to pay" link (lib/parent-pay.ts): the student never opened it.
     case "checkout.session.expired":
-      await sendCheckoutNudge(event.data.object);
+      if (!isParentPaySession(event.data.object)) await sendCheckoutNudge(event.data.object);
       break;
     case "checkout.session.completed":
-    case "checkout.session.async_payment_succeeded":
+    case "checkout.session.async_payment_succeeded": {
+      // A payer's checkout: the student's own Stripe customer, read before fulfilment makes the payer's the account's.
+      const own = await ownCustomerBefore(event.data.object);
+      // A parent's checkout carries the student's id like the student's own, so this attaches the plan to the student.
       await fulfillCheckout(event.data.object);
+      // ...and its link is spent.
+      if (isParentPaySession(event.data.object)) await markParentLinkPaid(event.data.object);
+      // Whoever paid, any other checkout still open for the same student is closed: one plan, not two.
+      await closeParentCheckouts(event.data.object, own);
       break;
+    }
     case "customer.subscription.created":
     case "customer.subscription.updated":
     case "customer.subscription.deleted":
