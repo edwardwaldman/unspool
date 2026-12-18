@@ -20,7 +20,7 @@ import { usePlayback, type TapIntent } from "./use-playback";
 import { unlockVoice } from "./voice";
 import { unlockReelAudio } from "./audio-session";
 import { BeatPop, useDoubleTapHeart } from "./gimmicks";
-import { QuizCard, outroTeaser } from "./visuals";
+import { QuizCard, outroTeaser, scriptLang } from "./visuals";
 import { Sheet } from "../ui/sheet";
 import { MarkedText } from "../ui/marked-text";
 import { sentenceCase } from "./text";
@@ -605,7 +605,7 @@ export function ReelView({
       {/* Account row, caption, audio line and the mute button (the demo's bottom block) */}
       {/* Hidden during the quiz, which takes the bottom of the frame. */}
       <div ref={blockRef} data-open={blockOpen ? "1" : undefined} className={`absolute inset-x-0 z-20 origin-bottom-left px-3.5 pr-16 transition-opacity duration-300 @min-[560px]:scale-[1.6] ${isQuiz ? "pointer-events-none opacity-0" : ""}`} style={{ bottom: bottom + 16 }}>
-        <CaptionBlock title={script.title} hook={script.headline} docName={spool.title ?? spool.fileName} summary={script.summary} sensitive={spool.sensitive} onOpenChange={setBlockOpen} />
+        <CaptionBlock title={script.title} hook={script.headline} docName={spool.title ?? spool.fileName} summary={script.summary} sensitive={spool.sensitive} lang={scriptLang(script)} onOpenChange={setBlockOpen} />
       </div>
       <button
         type="button"
@@ -791,7 +791,7 @@ function ReelSummary({ script, index, sensitive }: { script: ReelDTO["script"] &
   return (
     <div data-testid="reel-summary" onClick={(e) => e.stopPropagation()}>
       <div className={SUMMARY_LABEL}>Reel {index} summary</div>
-      <h2 className="mt-2 font-display text-[26px] leading-[1.08] text-ink">{sentenceCase(script.title)}</h2>
+      <h2 className="mt-2 font-display text-[26px] leading-[1.08] text-ink">{sentenceCase(script.title, scriptLang(script))}</h2>
       <p className="mt-3 text-[16px] font-medium leading-[1.5] text-ink/90">
         <MarkedText text={script.summary} />
       </p>

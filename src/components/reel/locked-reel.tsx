@@ -6,6 +6,7 @@ import { LockIcon } from "../ui/icons";
 import { TrialTerms } from "../billing/trial-terms";
 import { reelVars } from "./accent";
 import { sentenceCase } from "./text";
+import { stripMarkup } from "@/lib/markup";
 
 /**
  * A locked reel: its title and hook on a flat frame in the reel's own tint. It never has
@@ -54,7 +55,7 @@ export function LockedReel({
         <h2 className="mt-2 font-hook text-[34px] font-extrabold leading-[1.04] tracking-[-0.025em] [text-shadow:0_3px_16px_rgba(0,0,0,.4)]">
           {sentenceCase(reel.title)}
         </h2>
-        <p className="mt-3 max-w-[320px] text-[17px] leading-snug text-white/85">{reel.hook.replace(/[*#^~]/g, "")}</p>
+        <p className="mt-3 max-w-[320px] text-[17px] leading-snug text-white/85">{stripMarkup(reel.hook)}</p>
         {left > 0 && (
           <div className="mt-6 rounded-full border border-white/20 bg-black/30 px-4 py-1.5 text-[14px] font-semibold tabular-nums text-white backdrop-blur">
             Free in {formatCountdown(left)}
