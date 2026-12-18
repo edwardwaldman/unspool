@@ -2742,7 +2742,9 @@
      "instagram"
     ],
     "why": "owner 2026-12-18: \"Make 5 more ... 15 posts for insta ... Make enough needed\" (build-up timing ad, fills a slot tonight)",
-    "done": {}
+    "done": {
+     "instagram": "vy4ezYs87QILVZkELqoK"
+    }
    },
    {
     "ad": "green-cap-glue",
@@ -2750,7 +2752,9 @@
      "instagram"
     ],
     "why": "owner 2026-12-18: \"Make 5 more ... 15 posts for insta ... Make enough needed\" (build-up timing ad, fills a slot tonight)",
-    "done": {}
+    "done": {
+     "instagram": "J7dai67oF3G9ydZk6Qbs"
+    }
    },
    {
     "ad": "green-cap-pen",
@@ -2758,7 +2762,9 @@
      "instagram"
     ],
     "why": "owner 2026-12-18: \"Make 5 more ... 15 posts for insta ... Make enough needed\" (build-up timing ad, fills a slot tonight)",
-    "done": {}
+    "done": {
+     "instagram": "sKuoTpWQsFS42F67VgKo"
+    }
    },
    {
     "ad": "green-cap-marker",
@@ -2766,7 +2772,9 @@
      "instagram"
     ],
     "why": "owner 2026-12-18: \"Make 5 more ... 15 posts for insta ... Make enough needed\" (build-up timing ad, fills a slot tonight)",
-    "done": {}
+    "done": {
+     "instagram": "duLaDcs5XJQkxpQqZJU1"
+    }
    },
    {
     "ad": "green-cap-gel-pen",
@@ -2774,7 +2782,9 @@
      "instagram"
     ],
     "why": "owner 2026-12-18: \"Make 5 more ... 15 posts for insta ... Make enough needed\" (build-up timing ad, fills a slot tonight)",
-    "done": {}
+    "done": {
+     "instagram": "hg3Oqm7Ghlw3FalPLZO6"
+    }
    }
   ],
   "no_repeats": {
@@ -62665,6 +62675,201 @@
    "status": "scheduled",
    "ayrshare_id": "nmF3x5wnggRSRe85BNx9",
    "created_at": "2026-12-18T12:22:48.294Z"
+  },
+  {
+   "plan_date": "2026-12-18",
+   "platform": "instagram",
+   "slot": "16:36",
+   "scheduled_for": "2026-12-18T21:36:00Z",
+   "video": "green-cap-highlighter",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/68736d8b06106de11d5a827627d93982fc7f0063/brand/social/unspool-ad-green-cap-highlighter.mp4",
+   "caption": "only 1% can cap the highlighter in the green 👀 what did you get? turn your notes into reels at unspool.cc (link in bio) #pausegame #pausechallenge #reelschallenge #relatable",
+   "title": null,
+   "tags": [
+    "pausegame",
+    "pausechallenge",
+    "reelschallenge",
+    "relatable"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "16:36"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-18: \"Make 5 more ... 15 posts for insta ... Make enough needed\" (build-up timing ad, fills a slot tonight)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "vy4ezYs87QILVZkELqoK",
+   "created_at": "2026-12-18T17:57:25.926Z"
+  },
+  {
+   "plan_date": "2026-12-18",
+   "platform": "instagram",
+   "slot": "23:00",
+   "scheduled_for": "2026-12-19T04:00:00Z",
+   "video": "green-cap-pen",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/68736d8b06106de11d5a827627d93982fc7f0063/brand/social/unspool-ad-green-cap-pen.mp4",
+   "caption": "only 1% can cap the pen in the green 👀 what did you get? turn your notes into reels at unspool.cc (link in bio) #pausegame #pausechallenge #reelschallenge #relatable",
+   "title": null,
+   "tags": [
+    "pausegame",
+    "pausechallenge",
+    "reelschallenge",
+    "relatable"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "23:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-18: \"Make 5 more ... 15 posts for insta ... Make enough needed\" (build-up timing ad, fills a slot tonight)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "sKuoTpWQsFS42F67VgKo",
+   "created_at": "2026-12-18T17:57:27.630Z"
+  },
+  {
+   "plan_date": "2026-12-18",
+   "platform": "instagram",
+   "slot": "23:48",
+   "scheduled_for": "2026-12-19T04:48:00Z",
+   "video": "green-cap-glue",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/68736d8b06106de11d5a827627d93982fc7f0063/brand/social/unspool-ad-green-cap-glue.mp4",
+   "caption": "only 1% can cap the glue stick in the green 👀 what did you get? turn your notes into reels at unspool.cc (link in bio) #pausegame #pausechallenge #reelschallenge #relatable",
+   "title": null,
+   "tags": [
+    "pausegame",
+    "pausechallenge",
+    "reelschallenge",
+    "relatable"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "23:48"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-18: \"Make 5 more ... 15 posts for insta ... Make enough needed\" (build-up timing ad, fills a slot tonight)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "J7dai67oF3G9ydZk6Qbs",
+   "created_at": "2026-12-18T17:57:30.730Z"
+  },
+  {
+   "plan_date": "2026-12-18",
+   "platform": "instagram",
+   "slot": "26:12",
+   "scheduled_for": "2026-12-19T07:12:00Z",
+   "video": "green-cap-marker",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/68736d8b06106de11d5a827627d93982fc7f0063/brand/social/unspool-ad-green-cap-marker.mp4",
+   "caption": "only 1% can cap the permanent marker in the green 👀 what did you get? turn your notes into reels at unspool.cc (link in bio) #pausegame #pausechallenge #reelschallenge #relatable",
+   "title": null,
+   "tags": [
+    "pausegame",
+    "pausechallenge",
+    "reelschallenge",
+    "relatable"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "26:12"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-18: \"Make 5 more ... 15 posts for insta ... Make enough needed\" (build-up timing ad, fills a slot tonight)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "duLaDcs5XJQkxpQqZJU1",
+   "created_at": "2026-12-18T17:57:32.876Z"
+  },
+  {
+   "plan_date": "2026-12-18",
+   "platform": "instagram",
+   "slot": "27:00",
+   "scheduled_for": "2026-12-19T08:00:00Z",
+   "video": "green-cap-gel-pen",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/68736d8b06106de11d5a827627d93982fc7f0063/brand/social/unspool-ad-green-cap-gel-pen.mp4",
+   "caption": "only 1% can cap the gel pen in the green 👀 what did you get? turn your notes into reels at unspool.cc (link in bio) #pausegame #pausechallenge #reelschallenge #relatable",
+   "title": null,
+   "tags": [
+    "pausegame",
+    "pausechallenge",
+    "reelschallenge",
+    "relatable"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "27:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-18: \"Make 5 more ... 15 posts for insta ... Make enough needed\" (build-up timing ad, fills a slot tonight)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "hg3Oqm7Ghlw3FalPLZO6",
+   "created_at": "2026-12-18T17:57:34.141Z"
   }
  ],
  "comments": {
@@ -63516,26 +63721,6 @@
  },
  "runs": [
   {
-   "at": "2026-12-15T22:30:31.991Z",
-   "command": "plan"
-  },
-  {
-   "at": "2026-12-15T22:30:32.742Z",
-   "command": "plan"
-  },
-  {
-   "at": "2026-12-15T22:30:33.896Z",
-   "command": "plan"
-  },
-  {
-   "at": "2026-12-15T22:30:34.887Z",
-   "command": "plan"
-  },
-  {
-   "at": "2026-12-15T22:30:35.694Z",
-   "command": "plan"
-  },
-  {
    "at": "2026-12-15T22:30:43.281Z",
    "command": "collect"
   },
@@ -64314,6 +64499,26 @@
   {
    "at": "2026-12-18T17:32:13.774Z",
    "command": "sync"
+  },
+  {
+   "at": "2026-12-18T17:57:24.130Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-18T17:57:26.052Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-18T17:57:27.758Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-18T17:57:30.860Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-18T17:57:33.007Z",
+   "command": "plan"
   }
  ],
  "manual_matches": {
