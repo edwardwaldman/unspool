@@ -84,13 +84,21 @@ export async function experimentResults(rows: ExperimentRow[], range: ResultRang
   const fromMs = range === "1d" ? Date.now() - DAY_MS : range === "7d" ? Date.now() - 7 * DAY_MS : range === "30d" ? Date.now() - 30 * DAY_MS : 0;
   const db = adminClient();
   const keys = rows.map((r) => r.key).filter(isExperimentKey);
-  const { data: asg } = await db.from("experiment_assignments").select("experiment,visitor_id,user_id,variant,assigned_at").in("experiment", keys).limit(50_000);
-  const assignments = (asg ?? []) as Assignment[];
+  // Read in pages of 1,000 (the server's usual max-rows, which cuts a bigger .limit() short), in a fixed order.
+  const assignments: Assignment[] = [];
+  for (let page = 0; page < 50; page++) {
+    const { data } = await db.from("experiment_assignments").select("experiment,visitor_id,user_id,variant,assigned_at").in("experiment", keys).order("assigned_at").order("experiment").order("visitor_id").range(page * 1000, page * 1000 + 999);
+    assignments.push(...((data ?? []) as Assignment[]));
+    if (!data || data.length < 1000) break;
+  }
   const visitorIds = [...new Set(assignments.map((a) => a.visitor_id))];
   const visits: Visit[] = [];
   for (const ids of chunk(visitorIds)) {
-    const { data } = await db.from("visits").select("visitor_id,user_id,email,user_agent,started_at,events").in("visitor_id", ids).limit(20_000);
-    visits.push(...((data ?? []) as Visit[]));
+    for (let page = 0; page < 20; page++) {
+      const { data } = await db.from("visits").select("visitor_id,user_id,email,user_agent,started_at,events").in("visitor_id", ids).order("started_at").order("id").range(page * 1000, page * 1000 + 999);
+      visits.push(...((data ?? []) as Visit[]));
+      if (!data || data.length < 1000) break;
+    }
   }
   const visitsBy = new Map<string, Visit[]>();
   for (const v of visits) visitsBy.set(v.visitor_id, [...(visitsBy.get(v.visitor_id) ?? []), v]);
@@ -108,7 +116,9 @@ export async function experimentResults(rows: ExperimentRow[], range: ResultRang
       db.from("trial_users").select("user_id,created_at").in("user_id", ids),
       db.from("checkout_events").select("user_id,at").eq("event", "declined").in("user_id", ids),
       db.from("billing_events").select("user_id,event,amount,at").in("user_id", ids),
-      db.from("purchases").select("user_id,amount,created_at").gt("amount", 0).in("user_id", ids),
+      // Top-ups only: a subscription's own checkout is in billing_events as its first paid invoice, so counting its
+      // purchases row too added a direct (no-trial) purchase twice.
+      db.from("purchases").select("user_id,amount,created_at").eq("kind", "topup").gt("amount", 0).in("user_id", ids),
     ]);
     for (const r of (p.data ?? []) as { id: string; email: string | null; experiments: Record<string, unknown> | null }[]) profiles.set(r.id, r);
     for (const r of (t.data ?? []) as { user_id: string; created_at: string }[]) push(trials, r.user_id, r.created_at);
@@ -128,7 +138,9 @@ export async function experimentResults(rows: ExperimentRow[], range: ResultRang
       const stored = prof?.experiments?.[key];
       const variant = isVariant(stored) ? stored : isVariant(a.variant) ? a.variant : null;
       if (!variant) continue;
-      const bot = vs.length > 0 && vs.every((v) => v.user_agent && parseDevice(v.user_agent).kind === "Bot");
+      // A bot: every visit a bot's. No visit at all and no account (a script calling /api/exp, a link preview) counts the
+      // same: nothing of theirs can be measured, so as an exposed "person" they only diluted their arm.
+      const bot = vs.length > 0 ? vs.every((v) => v.user_agent && parseDevice(v.user_agent).kind === "Bot") : !user;
       const excluded = bot || excludedFromResults(prof?.email) || vs.some((v) => excludedFromResults(v.email));
       const id = user ? `u:${user}` : `v:${a.visitor_id}`;
       const cur = people.get(id);

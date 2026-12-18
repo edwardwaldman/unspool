@@ -15,7 +15,7 @@ import { useDraft } from "../ui/use-draft";
 
 type Ip = { ip: string; country: string | null };
 type CameFrom = { channel: string; via: string[]; landing: string | null; firstSeen: string | null };
-export type Account = { id: string; email: string; provider: string; joined: string; lastIn: string | null; owner: boolean; comp: string | null; subscription: string | null; documents: number; ips: Ip[]; cameFrom?: CameFrom };
+export type Account = { id: string; email: string; provider: string; joined: string; lastIn: string | null; owner: boolean; test?: boolean; comp: string | null; subscription: string | null; documents: number; ips: Ip[]; cameFrom?: CameFrom };
 type TrailEvent = { t: number; name: string; detail?: string };
 export type Visit = { id: string; email: string | null; owner: boolean; ip: string | null; country: string | null; returning: boolean; checkout: boolean; signedUp: boolean; duration: number; at: string; referrer: string | null; device: string | null; ua?: string | null; events: TrailEvent[] };
 export type StartCounts = { file: number; photo: number; topic: number; paste: number };
@@ -45,7 +45,7 @@ export type Data = {
   funnel?: { since: string; signups: number; signupsPaywall: number; signupsTapped: number; sawPaywall: number; tapped: number; byProof: Record<"one" | "two" | "three", { people: number; tapped: number }> };
   paywall?: { stale: boolean; last24h: PaywallCount; sinceUpdate: PaywallCount & { since: string }; recent: PaywallHit[] };
   openAccess: boolean;
-  stats: { accounts: number; paying: number; paid: number; trialing: number; comped: number; documents: number; readyReels: number };
+  stats: { accounts: number; paying: number; paid: number; trialing: number; pastDue?: number; comped: number; documents: number; readyReels: number };
   premium: { email: string; tier: string; interval: string; status: string; since: string | null; renews: string | null; next?: NextCharge }[];
   deployment: { name: string; on: boolean; hint: string }[];
   accounts: Account[];
@@ -58,6 +58,10 @@ export type Data = {
   social?: SocialData;
   daily?: { day: string; visitors: number }[];
   hourly?: { hour: string; visitors: number }[];
+  /** Different browsers (each once) over the last 24 hourly bars and the last 7 / 30 / 90 Eastern days. */
+  uniques?: { h24: number; d7: number; d30: number; d90: number };
+  /** What the visit cards cover: the 90 days, or (past the read cap) from `from`. */
+  coverage?: { since: string; from: string; visits: number; capped: boolean };
   arrivals?: Arrival[];
 };
 
@@ -152,15 +156,15 @@ function PaywallHits({ data }: { data: NonNullable<Data["paywall"]> }) {
       </div>
       <div className="mt-3 grid grid-cols-2 gap-3">
         <div className="border border-line p-3">
-          <div className="font-mono text-[28px] leading-none">{data.last24h.asks}</div>
+          <div className="font-mono text-[28px] leading-none">{data.last24h.people}</div>
           <div className="mt-1 text-[12.5px] text-muted">
-            {data.last24h.asks === 1 ? "Person" : "People"} in the last 24 h, {data.last24h.tapped} tapped
+            {data.last24h.people === 1 ? "Person" : "People"} in the last 24 h, {data.last24h.tapped} tapped
           </div>
         </div>
         <div className="border border-line p-3">
-          <div className="font-mono text-[28px] leading-none">{data.sinceUpdate.asks}</div>
+          <div className="font-mono text-[28px] leading-none">{data.sinceUpdate.people}</div>
           <div className="mt-1 text-[12.5px] text-muted">
-            {data.sinceUpdate.asks === 1 ? "Person" : "People"} since the last update ({when(data.sinceUpdate.since)}), {data.sinceUpdate.tapped} tapped
+            {data.sinceUpdate.people === 1 ? "Person" : "People"} since the last update ({when(data.sinceUpdate.since)}), {data.sinceUpdate.tapped} tapped
           </div>
         </div>
       </div>
@@ -573,12 +577,12 @@ export function OwnerPanel() {
       <IpEmailLookup />
       <WhereTheyCameFrom accounts={data.accounts} />
       {data.starts && <HowTheyStart starts={data.starts} />}
-      {data.daily && <VisitorsChart daily={data.daily} hourly={data.hourly ?? []} accounts={data.accounts} posts={data.social?.posts ?? []} />}
+      {data.daily && <VisitorsChart daily={data.daily} hourly={data.hourly ?? []} accounts={data.accounts} posts={data.social?.posts ?? []} uniques={data.uniques} />}
       <NewestArrivals accounts={data.accounts} visits={data.arrivals ?? []} />
       {data.devices && <WhatTheyUse devices={data.devices} />}
       {data.social?.videos && <VideosTable videos={data.social.videos} />}
       {data.social && <FromThePosts data={data.social} />}
-      <WhatPeopleDid data={data.visits} build={data.build} />
+      <WhatPeopleDid data={data.visits} build={data.build} coverage={data.coverage} />
       <BeforeTheySignedUp data={data.beforeSignup} />
       <AccountsByAddress rows={data.addresses} />
       <section className={card}>
@@ -724,7 +728,7 @@ function WhereTheyCameFrom({ accounts }: { accounts: Account[] }) {
   const [loadedAt] = useState(() => Date.now());
   const days = SOURCE_RANGES.find(([k]) => k === range)![2];
   const since = days ? loadedAt - days * 864e5 : 0;
-  const list = accounts.filter((a) => !a.owner && Date.parse(a.joined) >= since);
+  const list = accounts.filter((a) => !a.owner && !a.test && Date.parse(a.joined) >= since);
   const groups = new Map<string, Account[]>();
   for (const a of list) {
     const ch = a.cameFrom?.channel ?? "Not known";
@@ -1132,13 +1136,13 @@ type Bucket = { key: string; label: string; visitors: number; signups: number; p
  * Visitors and sign-ups over time, two charts on one time axis (never one chart with two scales): the last 24 hours by
  * hour, or 30 / 90 days by Eastern day. Bars or lines. Ticks under the axis mark when the autoposter posted.
  */
-function VisitorsChart({ daily, hourly, accounts, posts }: { daily: { day: string; visitors: number }[]; hourly: { hour: string; visitors: number }[]; accounts: Account[]; posts: SocialPost[] }) {
+function VisitorsChart({ daily, hourly, accounts, posts, uniques }: { daily: { day: string; visitors: number }[]; hourly: { hour: string; visitors: number }[]; accounts: Account[]; posts: SocialPost[]; uniques?: Data["uniques"] }) {
   const [range, setRange] = useState<1 | 30 | 90>(30);
   const [mode, setMode] = useState<"bars" | "lines">("bars");
   const [hover, setHover] = useState<number | null>(null);
   // "Now", fixed when the panel opens (the panel reloads its data to move on).
   const [now] = useState(() => Date.now());
-  const others = accounts.filter((a) => !a.owner && a.joined);
+  const others = accounts.filter((a) => !a.owner && !a.test && a.joined);
   let rows: Bucket[];
   if (range === 1) {
     const hourKey = (t: number) => new Date(Math.floor(t / 3600e3) * 3600e3).toISOString();
@@ -1166,7 +1170,8 @@ function VisitorsChart({ daily, hourly, accounts, posts }: { daily: { day: strin
       return { key: day, label: new Date(`${day}T12:00:00`).toLocaleDateString(undefined, { month: "short", day: "numeric" }), visitors: visitors.get(day) ?? 0, signups: signups.get(day) ?? 0, posts: posted.get(day) ?? [] };
     });
   }
-  const totV = rows.reduce((n, r) => n + r.visitors, 0);
+  // The total counts each browser once over the whole range (a sum of the bars counted a returning one once per bar).
+  const totV = uniques ? (range === 1 ? uniques.h24 : range === 30 ? uniques.d30 : uniques.d90) : rows.reduce((n, r) => n + r.visitors, 0);
   const totS = rows.reduce((n, r) => n + r.signups, 0);
   const W = 720, PADL = 34, PADR = 8, H1 = 120, H2 = 70, GAP = 26, TOP = 8;
   const plotW = W - PADL - PADR;
@@ -1205,7 +1210,7 @@ function VisitorsChart({ daily, hourly, accounts, posts }: { daily: { day: strin
       </div>
       <p className="mt-1 text-[12.5px] text-muted">
         {range === 1 ? "The last 24 hours, by hour (your time)." : "Per day, Eastern time."} Visitors: each browser once a {unit}, your own visits and bots left out. Sign-ups: new accounts,
-        yours left out. Ticks under the axis mark when the autoposter posted. {totV} visitors and {totS} sign-ups {range === 1 ? "in 24 hours" : `in ${range} days`}.
+        yours left out. Ticks under the axis mark when the autoposter posted. {totV} {uniques ? "different visitors" : "visitors"} and {totS} sign-ups {range === 1 ? "in 24 hours" : `in ${range} days`}.
       </p>
       <div className="relative mt-3 rounded-[18px] bg-surface p-3">
         <svg viewBox={`0 0 ${W} ${total}`} className="block w-full" role="img" aria-label={`Visitors and sign-ups per ${unit}`} onMouseLeave={() => setHover(null)}>
@@ -1293,7 +1298,7 @@ export type Arrival = { at: string; channel: string; detail: string | null; land
 function NewestArrivals({ accounts, visits }: { accounts: Account[]; visits: Arrival[] }) {
   const [tab, setTab] = useState<"signups" | "visitors">("signups");
   const signups: Arrival[] = accounts
-    .filter((a) => !a.owner && a.joined)
+    .filter((a) => !a.owner && !a.test && a.joined)
     .sort((a, b) => b.joined.localeCompare(a.joined))
     .slice(0, 25)
     .map((a) => ({ at: a.joined, channel: a.cameFrom?.channel ?? "Not known", detail: a.cameFrom ? cameFromDetail(a.cameFrom) || null : null, landing: null, email: a.email }));
@@ -1344,14 +1349,15 @@ function NewestArrivals({ accounts, visits }: { accounts: Account[]; visits: Arr
   );
 }
 
-function WhatPeopleDid({ data: bySegment, build }: { data: Data["visits"]; build: string }) {
+function WhatPeopleDid({ data: bySegment, build, coverage }: { data: Data["visits"]; build: string; coverage?: Data["coverage"] }) {
   const [seg, setSeg] = useState<Segment>("external");
   const data = bySegment[seg] ?? bySegment.all;
   return (
     <section className={card}>
       <h2 className="text-[16px] font-semibold">What people did</h2>
       <p className="mt-1 text-[12.5px] text-muted">
-        Last 90 days. {seg === "all" ? "Your own visits included (marked OWNER)." : "Your own visits left out: signed in as you, or the same browser or network as one that was."}
+        {coverage?.capped ? `Since ${new Date(coverage.from).toLocaleDateString(undefined, { month: "short", day: "numeric" })} (the newest ${coverage.visits.toLocaleString()} visits).` : "Last 90 days."}{" "}
+        {seg === "all" ? "Your own visits included (marked OWNER)." : "Your own visits and bots left out: signed in as you or a test account of yours, or the same browser or network as one that was."}
       </p>
       <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Filter visits">
         {SEGMENT_LABELS.map(([key, label]) => (
@@ -2018,6 +2024,11 @@ function PremiumCard({ data }: { data: Data }) {
           <div className="mt-1 text-[13px] text-muted">On the free trial</div>
         </div>
       </div>
+      {(data.stats.pastDue ?? 0) > 0 && (
+        <div className="mt-2 text-[13px] text-coral" data-testid="premium-past-due">
+          {data.stats.pastDue} payment{data.stats.pastDue === 1 ? "" : "s"} failing: Stripe is retrying the card (listed below as payment failed).
+        </div>
+      )}
       {!nextUp && data.premium.length > 0 && (
         <div className="mt-3 border border-coral/50 p-3 text-[13.5px]" data-testid="next-payment">
           <span className="text-coral">No payments coming.</span> <span className="text-muted">Everyone on a plan has cancelled; it ends when their paid time runs out.</span>
