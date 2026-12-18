@@ -10,6 +10,8 @@
 // - 1,200 documents, 6 of them deleted (2 past the first 1,000 folders): exactly those 6 documents' files are removed,
 //   except a voice clip written 10 minutes ago; videos/downloads/ and non-document names are left alone.
 // - one lookup answers 500 (statement timeout): nothing is removed from that bucket; the other buckets are swept.
+// - one lookup comes back with no error and no rows (an empty 404, which supabase-js reports as a success with no data):
+//   nothing is removed from that bucket either.
 // - a failed storage listing (a bucket's second page, one folder's contents) means "skip", never "empty, so orphan".
 // - slow storage (each call takes a second of the run's clock): the sweep stops at its budget, so voice repair, which
 //   runs after it and needs at least 70 s, still runs.
@@ -55,6 +57,8 @@ let removed: string[];
 let unexpected: string[];
 /** A documents lookup that asks for this id answers 500. */
 let failLookupWith: string | null;
+/** A documents lookup that asks for this id answers 404 with an empty body (no error, no data, in supabase-js). */
+let emptyLookupWith: string | null;
 /** A storage listing for which this returns true answers 500. */
 let failListing: (bucket: Bucket, prefix: string, offset: number) => boolean;
 let msPerStorageCall: number;
@@ -69,6 +73,7 @@ function reset() {
   removed = [];
   unexpected = [];
   failLookupWith = null;
+  emptyLookupWith = null;
   failListing = () => false;
   msPerStorageCall = 0;
   msForAnonymousStep = 0;
@@ -123,6 +128,10 @@ globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
     if (failLookupWith && asked.includes(failLookupWith)) {
       lookupStatuses.push(500);
       return reply({ code: "57014", details: null, hint: null, message: "canceling statement due to statement timeout" }, 500);
+    }
+    if (emptyLookupWith && asked.includes(emptyLookupWith)) {
+      lookupStatuses.push(404);
+      return new Response(null, { status: 404 });
     }
     lookupStatuses.push(200);
     // Like Postgres: a uuid matches in any case, and comes back in lowercase.
@@ -271,6 +280,26 @@ reset();
   check(!removed.some((p) => p.startsWith("videos/")), `nothing removed from videos (removed ${removed.filter((p) => p.startsWith("videos/")).length})`);
   check(sameSet(removed, want), `audio and documents still swept: exactly the 3 orphans' ${want.length} files removed (removed ${removed.length})`);
   check(logged.some((l) => /videos/.test(l)), "the skipped bucket is logged");
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+console.log("\nOne lookup comes back with no error and no rows (an empty 404: supabase-js reports a success with no data)");
+reset();
+{
+  const ids = makeIds(150);
+  const orphans = [ids[3], ids[75], ids[149]];
+  for (const id of ids) seed(id, !orphans.includes(id));
+  // A folder only the documents bucket has, named to sort last: the second documents lookup comes back empty.
+  const onlyInDocuments = "ffffffff-ffff-4fff-bfff-ffffffffffff";
+  liveDocs.add(onlyInDocuments);
+  objects.documents.set(`${onlyInDocuments}/source.pdf`, OLD);
+  emptyLookupWith = onlyInDocuments;
+  const want = [...filesOf("audio", orphans), ...filesOf("videos", orphans)];
+  const { logged } = await run();
+  check(lookupStatuses.includes(404), `a lookup came back empty (statuses: ${lookupStatuses.join(", ")})`);
+  check(!removed.some((p) => p.startsWith("documents/")), `nothing removed from documents (removed ${removed.filter((p) => p.startsWith("documents/")).length})`);
+  check(sameSet(removed, want), `audio and videos still swept: exactly the 3 orphans' ${want.length} files removed (removed ${removed.length})`);
+  check(logged.some((l) => /for documents; nothing removed/.test(l)), "the skipped bucket is logged");
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
