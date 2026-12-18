@@ -2722,7 +2722,9 @@
      "instagram"
     ],
     "why": "owner 2026-12-18: \"make that video, post that whatever time\" (new build-up timing ad)",
-    "done": {}
+    "done": {
+     "instagram": "nmF3x5wnggRSRe85BNx9"
+    }
    }
   ],
   "no_repeats": {
@@ -62562,6 +62564,45 @@
    "status": "scheduled",
    "created_at": "2026-12-18T08:40:57Z",
    "adopted": "found on Ayrshare, made by a run whose log wasn't saved"
+  },
+  {
+   "plan_date": "2026-12-18",
+   "platform": "instagram",
+   "slot": "20:12",
+   "scheduled_for": "2026-12-19T01:12:00Z",
+   "video": "green-cap",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/9145b1caad17e0687f37f1d0742e7f7fb15ddfbf/brand/social/unspool-ad-green-cap.mp4",
+   "caption": "only 1% can pause it in the green 👀 what did you get? turn your notes into reels at unspool.cc (link in bio) #pausegame #pausechallenge #reelschallenge #relatable",
+   "title": null,
+   "tags": [
+    "pausegame",
+    "pausechallenge",
+    "reelschallenge",
+    "relatable"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "20:12"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "owner 2026-12-18: \"make that video, post that whatever time\" (new build-up timing ad)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "nmF3x5wnggRSRe85BNx9",
+   "created_at": "2026-12-18T12:22:48.294Z"
   }
  ],
  "comments": {
@@ -63413,10 +63454,6 @@
  },
  "runs": [
   {
-   "at": "2026-12-15T22:30:30.433Z",
-   "command": "plan"
-  },
-  {
    "at": "2026-12-15T22:30:31.275Z",
    "command": "plan"
   },
@@ -64211,6 +64248,10 @@
   {
    "at": "2026-12-18T11:38:02.721Z",
    "command": "collect"
+  },
+  {
+   "at": "2026-12-18T12:22:46.386Z",
+   "command": "plan"
   }
  ],
  "manual_matches": {
