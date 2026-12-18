@@ -1,6 +1,8 @@
 import "server-only";
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { siteUrl } from "./config";
+// The link is built on the host the site is served from, never the bare domain: mail apps' one-click unsubscribe
+// POSTs straight to it, and the bare domain answers that POST with a redirect, which RFC 8058 forbids.
+import { canonicalSiteUrl as siteUrl } from "./config";
 import { adminClient } from "./supabase/admin";
 
 // Working unsubscribe for owner broadcasts: a signed link per address (and the one-click header mail apps use).
