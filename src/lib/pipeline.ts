@@ -333,7 +333,8 @@ function transient(err: unknown): boolean {
   const e = err as { status?: number; statusCode?: number | string; message?: string; name?: string };
   const status = Number(e?.status ?? e?.statusCode);
   if (status === 408 || status === 429 || status >= 500) return true;
-  return /timeout|timed out|gateway|ECONNRESET|ETIMEDOUT|EAI_AGAIN|fetch failed|socket hang up|network|overloaded|rate limit|temporarily/i.test(`${e?.name ?? ""} ${e?.message ?? String(err)}`);
+  // "Connection error.": the model API's SDK once its own retries are spent (APIConnectionError, no status).
+  return /timeout|timed out|gateway|ECONNRESET|ETIMEDOUT|EAI_AGAIN|fetch failed|socket hang up|network|overloaded|rate limit|temporarily|connection error/i.test(`${e?.name ?? ""} ${e?.message ?? String(err)}`);
 }
 
 /** Run `fn`, retrying transient failures with a short backoff (1 s, then 3 s). */
@@ -396,7 +397,7 @@ async function mapLimit<T, R>(items: T[], limit: number, fn: (item: T, i: number
  * document can be retried, the cause lands in error_detail and the failure alert counts it. It used to be reported as
  * an unreadable file in every case: no retry, cause lost, owner never told.
  */
-function downloadFailure(err: unknown): Error {
+export function downloadFailure(err: unknown): Error {
   const e = err as { status?: number; statusCode?: number | string; message?: string } | null;
   if (!e || Number(e.statusCode) === 404 || Number(e.status) === 404 || /not.?found/i.test(e.message ?? "")) return new ExtractionError("We couldn't read the uploaded file. Try uploading it again.");
   return Object.assign(new Error(`downloading the uploaded file failed: ${e.message ?? String(err)}`), { status: Number(e.status ?? e.statusCode) || undefined });

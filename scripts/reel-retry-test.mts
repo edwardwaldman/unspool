@@ -37,7 +37,7 @@ const check = (ok: boolean, what: string) => {
 // ---------------------------------------------------------------------------------------------------------------------
 const { SAMPLE_SPOOL } = await import("../src/lib/sample.ts");
 const SCRIPT = structuredClone(SAMPLE_SPOOL.reels.find((r) => r.script)!.script!);
-type WriterMode = "busy" | "timeout" | "ok";
+type WriterMode = "busy" | "timeout" | "connection" | "ok";
 let writer: WriterMode = "busy";
 let writes = 0;
 const claudeUrl = new URL("../src/lib/claude.ts", import.meta.url).href;
@@ -49,6 +49,8 @@ mock.module(claudeUrl, {
       writes++;
       if (writer === "busy") throw Object.assign(new Error('529 {"type":"error","error":{"type":"overloaded_error","message":"Overloaded"}}'), { status: 529 });
       if (writer === "timeout") throw Object.assign(new Error("Request timed out."), { name: "APIConnectionTimeoutError" });
+      // The SDK's APIConnectionError once its own retries are spent: no status, "Connection error.".
+      if (writer === "connection") throw new Error("Connection error.");
       return structuredClone(SCRIPT);
     },
   },
@@ -216,6 +218,19 @@ check(hasSchedule && pipeline.transientCount("transient 7: APIError 529: overloa
   // A writer that timed out counts its attempt (a call that runs long costs a whole call each time).
   await run({}, "timeout", { budgetMs: 11_000 });
   check(reel.status === "pending" && reel.attempts === 1 && String(reel.error_detail).startsWith("transient 1: ") && dispatches.length === 1, `a timed-out writer counts its attempt (attempts ${reel.attempts})`);
+}
+{
+  // The model API unreachable (the SDK's own retries spent): a hiccup like the others, not a failed reel.
+  await run({}, "connection", { budgetMs: 11_000 });
+  check(reel.status === "pending" && reel.attempts === 0 && dispatches.length === 1, `"Connection error." from the model API is retried, its attempt given back (status ${reel.status}, attempts ${reel.attempts})`);
+}
+{
+  // The uploaded file's download: unreadable only when the file isn't there.
+  const missing = pipeline.downloadFailure?.({ message: "Object not found", statusCode: "404", status: 400 });
+  const blip = pipeline.downloadFailure?.({ message: "upstream timeout", status: 504 });
+  const { ExtractionError } = await import("../src/lib/extract.ts");
+  check(missing instanceof ExtractionError, "a missing file is reported as unreadable, as before (final)");
+  check(blip instanceof Error && !(blip instanceof ExtractionError) && (blip as { status?: number }).status === 504 && /upstream timeout/.test(blip.message), "a storage 504 stays a retryable error with its cause (was reported as an unreadable file)");
 }
 {
   // Stopped during the pause: the re-queue doesn't land and nothing is sent.
