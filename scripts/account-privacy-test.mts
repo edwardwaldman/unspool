@@ -11,7 +11,8 @@
 //   deletes nothing if a cancel fails;
 // - deletion drops the account id from the checkout-step log and the subscription from the trial card fingerprint;
 // - /reset's rule (lib/recovery-session.ts): only a session that signed in from a reset link, recently;
-// - the Stripe customer follows an email change, but not over an address changed in the billing portal;
+// - the Stripe customer follows an email change, but not over an address changed in the billing portal, and only a
+//   customer the app made for this account;
 // - signing out ends this browser's session only (scope "local").
 import { readFileSync } from "node:fs";
 import { register } from "node:module";
@@ -280,6 +281,12 @@ check(customers[0].email === "new@example.test" && customers[0].metadata.account
 calls.length = 0;
 await syncCustomerEmail(USER);
 check(!calls.length, "email: a second sync changes nothing");
+
+account();
+customers = [{ id: CUS, email: "payer@example.test", metadata: {} }]; // made by Stripe for someone else who paid the plan
+authUsers[0].email = "new@example.test";
+await syncCustomerEmail(USER);
+check(customers[0].email === "payer@example.test" && !calls.some((c) => c.startsWith("customer.update")), "email: a customer the app didn't make for this account (another payer's) keeps its email");
 
 // ---- Signing out: this browser only ----
 for (const f of ["src/components/auth/leave-device.ts", "src/app/auth/signout/route.ts"]) {

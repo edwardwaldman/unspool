@@ -102,6 +102,10 @@ export async function syncCustomerEmail(userId: string, customerId?: string | nu
     const { data: auth } = await db.auth.admin.getUserById(userId);
     const c = known ?? (await getStripe().customers.retrieve(id));
     if ("deleted" in c && c.deleted) return;
+    // Only a customer this app made for this account (ensureCustomer has always tagged it with metadata.user_id). One
+    // that reached the profile another way, such as the customer Stripe made for someone else who paid the plan, keeps
+    // its own email.
+    if (c.metadata?.user_id !== userId) return;
     const update = customerEmailUpdate(c, auth?.user?.email);
     if (update) await getStripe().customers.update(id, update);
   } catch (err) {
