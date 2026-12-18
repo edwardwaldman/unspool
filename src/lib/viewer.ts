@@ -174,10 +174,15 @@ export async function getViewer(): Promise<Viewer> {
   return { userId, email, profile, anonToken, subscribed: isSubscribed(profile), ...owner, ownerUnlimited: ownerUnlimited(profile) };
 }
 
+// Used only when no salt is configured: random per server instance, so hashes still can't be reversed by anyone who
+// knows the code (a fixed default salt is as good as none: every IPv4 address can be hashed and looked up).
+let fallbackSalt: string | null = null;
+
 export async function clientIpHash(): Promise<string> {
   const h = await headers();
   const ip = networkOf(h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "unknown");
-  const salt = process.env.IP_HASH_SALT ?? process.env.SUPABASE_SERVICE_ROLE_KEY ?? "unspool";
+  // `||`, not `??`: an empty IP_HASH_SALT must not mean "no salt".
+  const salt = process.env.IP_HASH_SALT || process.env.SUPABASE_SERVICE_ROLE_KEY || (fallbackSalt ??= crypto.randomUUID());
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${salt}:${ip}`));
   return Buffer.from(digest).toString("hex").slice(0, 32);
 }

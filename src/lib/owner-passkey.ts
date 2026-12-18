@@ -136,7 +136,8 @@ export async function ownerAudit(ownerId: string | null, action: string, target?
   try {
     const h = await headers();
     const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || null;
-    const ipHash = ip ? createHmac("sha256", key() ?? "unspool").update(ip).digest("hex").slice(0, 32) : null;
+    const k = key();
+    const ipHash = ip && k ? createHmac("sha256", k).update(ip).digest("hex").slice(0, 32) : null;
     const { error } = await adminClient().from("owner_audit").insert({ owner_id: ownerId, action, target: target ?? null, detail: detail ?? null, ip_hash: ipHash });
     if (error) console.error("[owner-audit] not saved", error);
   } catch (e) {
