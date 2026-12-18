@@ -99,6 +99,18 @@ export function heatLevel(r: number | null): number | null {
 }
 
 /**
+ * The same six shades for the revenue cohort's "still paying" shares, which live much higher (a weekly plan keeps about
+ * 58% at its first renewal): 0 under 10%, then 10%, 25%, 40%, 55% and 75% and up.
+ */
+export const RENEW_STEPS = [0.1, 0.25, 0.4, 0.55, 0.75] as const;
+export function renewLevel(r: number | null): number | null {
+  if (r === null || !Number.isFinite(r)) return null;
+  let level = 0;
+  for (const step of RENEW_STEPS) if (r >= step) level++;
+  return level;
+}
+
+/**
  * The heatmap's flat fills, one per level: `mix`% of the accent (--thread) over the card (--surface), and the text
  * colour that stays readable on it (at least 4.5:1, checked by scripts/retention-test.mts against src/app/theme.css).
  */

@@ -19,6 +19,8 @@ import {
   pooled,
   rate,
   RENEWAL_BENCHMARKS,
+  renewLevel,
+  RENEW_STEPS,
   revenueCohorts,
   signupShare,
   sources,
@@ -85,6 +87,20 @@ test("heatLevel: six flat shades on retention's own scale", () => {
   assert.equal(heatLevel(0.25), 5);
   assert.equal(heatLevel(1), 5);
   assert.equal(HEAT_FILL.length, HEAT_STEPS.length + 1);
+});
+
+test("renewLevel: the revenue cohort's own scale, so 40% and 67% still paying don't share a shade", () => {
+  assert.equal(renewLevel(null), null);
+  assert.equal(renewLevel(0.05), 0);
+  assert.equal(renewLevel(0.1), 1);
+  assert.equal(renewLevel(0.33), 2);
+  assert.equal(renewLevel(0.4), 3);
+  assert.equal(renewLevel(0.58), 4); // RevenueCat's first-renewal median
+  assert.equal(renewLevel(0.67), 4);
+  assert.equal(renewLevel(1), 5);
+  assert.equal(RENEW_STEPS.length, HEAT_STEPS.length);
+  assert.notEqual(renewLevel(0.4), renewLevel(0.67));
+  assert.equal(heatLevel(0.4), heatLevel(0.67)); // why the retention scale wouldn't do here
 });
 
 test("every heatmap shade keeps its text readable (4.5:1) in the site's theme", () => {

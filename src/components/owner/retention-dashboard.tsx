@@ -15,6 +15,7 @@ import {
   pooled,
   rate,
   RENEWAL_BENCHMARKS,
+  renewLevel,
   revenueCohorts,
   signupShare,
   sourceName,
@@ -86,7 +87,7 @@ function HeatCell({ cell, size }: { cell: Cell; size: number }) {
   const level = heatLevel(r);
   if (level === null) {
     return (
-      <td className="px-1 py-1 text-center text-[12px] text-muted" title={size ? "Nobody in this week has reached this day yet" : "Nobody this week"}>
+      <td className="px-0.5 py-1 text-center text-[11px] leading-tight text-muted" title={size ? "Nobody in this week has reached this day yet" : "Nobody this week"}>
         {size ? "not yet" : "–"}
       </td>
     );
@@ -101,7 +102,7 @@ function HeatCell({ cell, size }: { cell: Cell; size: number }) {
         title={`${cell.n} of ${cell.of}${partial ? ` (${size - cell.of} more haven't reached this day yet)` : ""}`}
       >
         <div className="text-[13px] font-semibold leading-tight">{pct(r)}</div>
-        <div className="text-[10.5px] leading-tight opacity-80">
+        <div className="text-[10px] leading-tight opacity-80">
           {cell.n}/{cell.of}
           {partial ? "*" : ""}
         </div>
@@ -115,10 +116,10 @@ function Heatmap({ lines, group }: { lines: CohortLine[]; group: Group }) {
   const cols = group === "activated" ? COLUMNS.filter((c) => c === "d1" || c === "d7" || c === "d30") : COLUMNS;
   return (
     <div className="mt-3 overflow-x-auto">
-      <table className="w-full min-w-[330px] border-separate border-spacing-0 text-[12.5px]" data-testid="retention-heatmap">
+      <table className="w-full min-w-[300px] border-separate border-spacing-0 text-[12.5px]" data-testid="retention-heatmap">
         <thead>
-          <tr className="text-left text-muted">
-            <th className="py-1 pr-1.5 font-normal">Week of</th>
+          <tr className="text-left text-[11.5px] text-muted">
+            <th className="py-1 pr-1.5 font-normal">Week</th>
             <th className="py-1 pr-1.5 text-right font-normal">People</th>
             {cols.map((c) => (
               <th key={c} className="px-0.5 py-1 text-center font-normal leading-tight">
@@ -131,15 +132,15 @@ function Heatmap({ lines, group }: { lines: CohortLine[]; group: Group }) {
           {[...lines].reverse().map((l) => (
             <tr key={l.week}>
               <td className="whitespace-nowrap py-1 pr-1.5 text-muted">{fmtWeek(l.week)}</td>
-              <td className="py-1 pr-1.5 text-right font-mono tabular-nums text-ink">{l.size}</td>
+              <td className="py-1 pr-1.5 text-right tabular-nums text-ink">{l.size}</td>
               {cols.map((c) => (
                 <HeatCell key={c} cell={l.cells[c]} size={l.size} />
               ))}
             </tr>
           ))}
           <tr className="font-semibold">
-            <td className="border-t border-line py-1.5 pr-2 text-ink">All weeks</td>
-            <td className="border-t border-line py-1.5 pr-2 text-right font-mono tabular-nums text-ink">{all.size}</td>
+            <td className="border-t border-line py-1.5 pr-1.5 text-ink">All</td>
+            <td className="border-t border-line py-1.5 pr-1.5 text-right tabular-nums text-ink">{all.size}</td>
             {cols.map((c) => (
               <td key={c} className="border-t border-line px-1 py-1.5 text-center tabular-nums text-ink">
                 {pct(rate(all.cells[c].n, all.cells[c].of))}
@@ -198,6 +199,7 @@ function BenchmarkLines({ lines, group }: { lines: CohortLine[]; group: Group })
               <div className="relative mt-1 h-[26px] rounded-[6px] border border-line bg-paper">
                 {ci && <div className="absolute inset-y-[9px] bg-thread/25" style={{ left: at(ci.lo), width: `calc(${at(ci.hi)} - ${at(ci.lo)})` }} />}
                 {r !== null && <div className="absolute inset-y-[7px] left-0 rounded-r-[3px] bg-thread" style={{ width: at(r) }} />}
+                {!here.length && <span className="absolute inset-y-0 right-2 flex items-center text-[10.5px] text-muted">no published figure for this group</span>}
                 {here.map(({ m, i, v }) => (
                   <div key={m.label} className="absolute inset-y-0" style={{ left: at(v) }} title={`${m.source}: ${m.label} ${pct(v)}`}>
                     <div className="h-full w-[2px] -translate-x-1/2 bg-ink" />
@@ -296,7 +298,7 @@ function Revenue({ cohorts }: { cohorts: RevenueCohort[] }) {
                   {c.weeks.slice(0, show + 1).map((w) => {
                     if (!w.started) return <td key={w.index} className="px-0.5 py-1 text-center text-muted">–</td>;
                     const r = rate(w.paying, c.payers);
-                    const fill = HEAT_FILL[heatLevel(r) ?? 0];
+                    const fill = HEAT_FILL[renewLevel(r) ?? 0];
                     return (
                       <td key={w.index} className="p-0.5">
                         <div className="rounded-[6px] px-1 py-1 text-center tabular-nums" style={{ background: `color-mix(in srgb, var(--thread) ${fill.mix}%, var(--surface))`, color: `var(--${fill.text})` }} title={`${w.paying} of ${c.payers} paid ${money(w.revenueCents, c.currency)}${w.complete ? "" : " (week not over for everyone yet)"}`}>
@@ -341,13 +343,13 @@ function Notes() {
           <span className="text-ink">Day N</span> is the Nth 24 hours after someone&apos;s first visit (or sign-up). Day 1 counts people back on exactly that day; &ldquo;days 1–7&rdquo; counts anyone back on any of them. Someone only counts toward a day once it&apos;s over for them, so new weeks show &ldquo;not yet&rdquo;, never a false 0%.
         </li>
         <li>
-          <span className="text-ink">Watched a reel</span> is the research&apos;s definition of active: a reel on screen that day, not just a page load. <span className="text-ink">Activated</span> means watching a reel to its end and answering a quiz in the first 24 hours; both are logged from this change on, so that group starts empty.
+          <span className="text-ink">Watched a reel</span> is the research&apos;s definition of active: a reel on screen that day, not just a page load. <span className="text-ink">Activated</span> means watching a reel to its end and answering a quiz in the first 24 hours. Both are new events, so that group only fills from the day they are first logged.
         </li>
         <li>
           <span className="text-ink">First-time visitors</span> are browsers (one cookie each): a student on their phone and laptop counts twice, and the browsers inside Instagram and TikTok can keep cookies of their own, so visitor retention reads low. Accounts are people.
         </li>
         <li>You, your test accounts and anyone on a network you signed in from are left out.</li>
-        <li>Mid-December to mid-January is the holiday dip: compare those weeks with each other, not with exam season.</li>
+        <li>Mid-December to mid-January usually dips for the holidays: compare those weeks with each other, not with exam season.</li>
         <li>
           <span className="text-ink">Privacy:</span> this page only ever gets counts, never a name, email, address or upload. The raw visit log behind it (pages, actions and IP addresses) is deleted after 90 days, so visitor weeks reach back at most 12 weeks; accounts and payments stay while the account exists.
         </li>
@@ -363,7 +365,7 @@ function State({ d, onRetry }: { d: Exclude<RetentionReport, { state: "ok" }>; o
         <>
           <h2 className="text-[17px] font-semibold text-ink">Not switched on yet</h2>
           <p className="mt-1 text-[13px] leading-snug text-muted">
-            The retention numbers come from a database update that hasn&apos;t been applied: <span className="break-all font-mono text-[12px] text-ink">{d.migration}</span>. Apply it in Supabase (SQL editor, or <span className="font-mono text-[12px]">supabase db push</span>) and this page fills in on the next load. It only adds read-only functions; nothing changes for visitors.
+            The retention numbers come from a database update that hasn&apos;t been applied: <span className="break-all font-mono text-[12px] text-ink">{d.migration}</span>. Apply it in Supabase (SQL editor, or <span className="font-mono text-[12px]">supabase db push</span>) and this page fills in on the next load. It adds read-only functions and three indexes; nothing changes for visitors.
           </p>
         </>
       ) : d.state === "not_configured" ? (
@@ -384,12 +386,13 @@ function State({ d, onRetry }: { d: Exclude<RetentionReport, { state: "ok" }>; o
   );
 }
 
-export function RetentionDashboard({ initial, now: fixedNow }: { initial?: RetentionReport; now?: string }) {
+/** `view`: the toggles to open on (who, what counts as back, which source). */
+export function RetentionDashboard({ initial, now: fixedNow, view }: { initial?: RetentionReport; now?: string; view?: { group?: Group; measure?: Measure; source?: string } }) {
   const [weeks, setWeeks] = useState<number>(initial?.weeks ?? 8);
   const { d, err, load } = useRetention(weeks, initial);
-  const [group, setGroup] = useState<Group>("visitors");
-  const [measure, setMeasure] = useState<Measure>("watched");
-  const [source, setSource] = useState("all");
+  const [group, setGroup] = useState<Group>(view?.group ?? "visitors");
+  const [measure, setMeasure] = useState<Measure>(view?.measure ?? "watched");
+  const [source, setSource] = useState(view?.source ?? "all");
   const ok = d?.state === "ok" ? d : null;
   const now = useMemo(() => new Date(fixedNow ?? d?.at ?? 0), [fixedNow, d?.at]);
   const weekKeys = useMemo(() => weekList(now, d?.weeks ?? weeks), [now, d?.weeks, weeks]);
