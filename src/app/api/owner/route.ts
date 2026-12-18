@@ -87,6 +87,22 @@ async function accountEmails() {
   return out;
 }
 
+/**
+ * Every row a table read returns, 1,000 a request (the server's usual row cap) until a short page; `read` gives the
+ * order. A single read of profiles stopped at that cap in no fixed order: past 1,000 accounts whoever came back last
+ * (often the newest change, a new subscriber) lost their plan in the Accounts list and dropped off the Premium card.
+ */
+async function paged<T>(read: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: unknown }>): Promise<T[]> {
+  const out: T[] = [];
+  for (let page = 0; page < 50; page++) {
+    const { data, error } = await read(page * 1000, page * 1000 + 999);
+    if (error) console.error("[owner] paged read failed", error);
+    out.push(...(data ?? []));
+    if (!data || data.length < 1000) break;
+  }
+  return out;
+}
+
 type SubFields = { plan?: string | null; subscription_status?: string | null };
 /**
  * On a subscription right now: paid (active), on the free trial (trialing), or a renewal that failed and Stripe is still
@@ -117,8 +133,10 @@ export async function GET(req: Request) {
 
   // Every account: one page of 500 left the oldest out (no email on their payments and uploads, not findable to comp).
   const users = await allUsers();
-  const { data: profiles } = await db.from("profiles").select("id,email,plan,tier,comp_tier,subscription_status,billing_interval,current_period_end,stripe_subscription_id,updated_at,referred_by_share,signup_referrer,signup_landing,signup_app,signup_first_seen");
-  const byId = new Map((profiles ?? []).map((p) => [p.id, p]));
+  const profiles = await paged((from, to) =>
+    db.from("profiles").select("id,email,plan,tier,comp_tier,subscription_status,billing_interval,current_period_end,stripe_subscription_id,updated_at,referred_by_share,signup_referrer,signup_landing,signup_app,signup_first_seen").order("id").range(from, to),
+  );
+  const byId = new Map(profiles.map((p) => [p.id, p]));
   const { data: docs } = await db
     .from("documents")
     .select("id,user_id,file_name,status,error_detail,reel_count,created_at")
@@ -169,7 +187,7 @@ export async function GET(req: Request) {
   // the list used to keep 25 rows in no order before sorting and count only those, so a new payment could be dropped.
   // With each listed one's next payment, read live from Stripe (owner's call, Dec 9 2026: when the next charge is due,
   // trials included), one request each; the stored period end if Stripe can't be read.
-  const subscribers = (profiles ?? [])
+  const subscribers = profiles
     .filter((p) => onSubscription(p))
     .filter((p) => !excludedFromResults(emailOf.get(p.id) ?? (p.email as string | null) ?? null))
     .sort((a, b) => ((b.updated_at as string | null) ?? "").localeCompare((a.updated_at as string | null) ?? ""));
@@ -285,8 +303,8 @@ export async function POST(req: Request) {
     return json({ ok: true });
   }
   if (body.action === "outcomes") {
-    const { data: profiles } = await db.from("profiles").select("id,email,plan,tier,billing_interval,subscription_status,trial_used,comp_tier,updated_at");
-    const rows = (profiles ?? []).filter((p) => !excludedFromResults(p.email));
+    const profiles = await paged((from, to) => db.from("profiles").select("id,email,plan,tier,billing_interval,subscription_status,trial_used,comp_tier,updated_at").order("id").range(from, to));
+    const rows = profiles.filter((p) => !excludedFromResults(p.email));
     const KEYS = ["trialing", "active", "past_due", "canceled", "none"] as const;
     const bucket = (s: string | null) => ((KEYS as readonly string[]).includes(s ?? "") ? (s as (typeof KEYS)[number]) : "none");
     const since = new Date(Date.now() - 90 * 864e5).toISOString();

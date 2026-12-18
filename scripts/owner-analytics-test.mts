@@ -146,7 +146,7 @@ mock.module(new URL("../src/lib/viewer.ts", import.meta.url).href, {
 });
 const { visitAnalytics } = await import("../src/lib/visits.ts");
 const { socialAttribution } = await import("../src/lib/social-attribution.ts");
-const { GET: ownerGET } = await import("../src/app/api/owner/route.ts");
+const { GET: ownerGET, POST: ownerPOST } = await import("../src/app/api/owner/route.ts");
 const { GET: speedGET } = await import("../src/app/api/owner/speed/route.ts");
 const { GET: purchasesGET } = await import("../src/app/api/owner/purchases/route.ts");
 const { experimentResults } = await import("../src/lib/experiment-results.ts");
@@ -357,6 +357,21 @@ await at("2026-12-17T20:00:00Z", async () => {
   check(d.premium[0]?.email === "early-payer@example.test", "the oldest account's payment shows its email, not (no email)", d.premium[0]?.email);
   check(d.documents[0]?.email === "early-payer@example.test", "its upload shows its email, not (deleted)", d.documents[0]?.email);
   check((d.accounts as { email: string }[]).some((a) => a.email === "early-payer@example.test"), "it can be found in the Accounts list");
+})();
+
+// 9b. Every profile, past the 1,000-row cap: one unordered read of profiles kept whichever 1,000 rows came back first,
+// so the newest subscriber (the last row here) lost their plan in the Accounts list and dropped off the Premium card.
+await at("2026-12-17T20:00:00Z", async () => {
+  ownerSetup();
+  for (let i = 0; i < 1099; i++) addUser(`member${i}@example.test`, new Date(Date.parse("2026-10-20T00:00:00Z") + i * 3600e3).toISOString());
+  addUser("new-sub@example.test", "2026-12-17T19:00:00Z", { plan: "sub", tier: "plus", subscription_status: "active", billing_interval: "week", updated_at: "2026-12-17T19:30:00Z" });
+  users.sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
+  const d = await panel();
+  check(d.stats.accounts === 1101 && d.stats.paying === 1 && d.stats.paid === 1, "1,101 accounts, and the subscriber past the first 1,000 profiles is counted as paying", { accounts: d.stats.accounts, paying: d.stats.paying, paid: d.stats.paid });
+  check(d.premium[0]?.email === "new-sub@example.test", "and listed on the Premium card", d.premium[0]?.email);
+  check((d.accounts as { email: string; subscription: string | null }[]).find((a) => a.email === "new-sub@example.test")?.subscription === "plus, weekly, active", "and the Accounts list shows their plan");
+  const o = await json(await ownerPOST(new Request("https://www.unspool.test/api/owner", { method: "POST", body: JSON.stringify({ action: "outcomes" }) })));
+  check((o.groups as { key: string; count: number }[] | undefined)?.find((g) => g.key === "active")?.count === 1, "Trial outcomes counts them too", o.groups?.find((g: { key: string }) => g.key === "active"));
 })();
 
 // =====================================================================================================================
