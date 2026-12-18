@@ -14,7 +14,8 @@
     "test:email": "node --experimental-strip-types --no-warnings --import ./scripts/lib/ts-register.mjs scripts/email-alerts-test.mts",
     "test:slim-office": "node --experimental-strip-types --no-warnings --import ./scripts/lib/ts-register.mjs scripts/slim-office-test.mts",
     "test:experiments": "node --experimental-transform-types --experimental-test-module-mocks --no-warnings --import ./scripts/lib/ts-register.mjs scripts/experiments-test.mts",
-    "test:scan-first": "node --experimental-transform-types --experimental-test-module-mocks --no-warnings --import ./scripts/lib/ts-register.mjs scripts/scan-first-pages-test.mts"
+    "test:scan-first": "node --experimental-transform-types --experimental-test-module-mocks --no-warnings --import ./scripts/lib/ts-register.mjs scripts/scan-first-pages-test.mts",
+    "test:visits": "node --experimental-strip-types --no-warnings --test scripts/visit-credit-test.mts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.135.0",

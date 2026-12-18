@@ -2,13 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalH3, LegalHeader, LegalSection, LegalSummary, LegalTable, LegalToc, type TocItem } from "@/components/legal/legal-doc";
 import { MarketingPage } from "@/components/shell/marketing-page";
+import { onSite } from "@/components/analytics/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = onSite({
   title: "Data Processing Addendum",
   alternates: { canonical: "/dpa" },
   description:
     "The Data Processing Addendum for organizations that use Unspool for Teams: roles, the processing we do on your behalf, security measures, sub-processors, international transfers (EU Standard Contractual Clauses and the UK Addendum), breach notice, deletion, audits and US state privacy law terms.",
-};
+  openGraph: { url: "/dpa", title: "Unspool Data Processing Addendum", description: "The Data Processing Addendum for organizations that use Unspool for Teams.", siteName: "Unspool", type: "website", images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Unspool — One document into reels" }] },
+});
 
 const EFFECTIVE = "December 3, 2026";
 const CONTACT = "hello@unspool.cc";

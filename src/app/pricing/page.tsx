@@ -6,13 +6,14 @@ import { PricingTable } from "@/components/billing/pricing-table";
 import { DealBanner } from "@/components/billing/deal-banner";
 import { PlusWeekPrice } from "@/components/billing/plus-price";
 import { formatCents, FREE_REEL_INTERVAL_MIN, FREE_REELS_PER_DAY, PLANS, TOPUP, TRIAL } from "@/lib/plans";
+import { onSite } from "@/components/analytics/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = onSite({
   title: "Pricing",
   description: "Unspool plans: start free with one document, or pick Plus, Pro or Ultra for more reels every week. Yearly plans save the most.",
   alternates: { canonical: "/pricing" },
   openGraph: { url: "/pricing", title: "Unspool pricing", description: "Start free with one document. Plus, Pro and Ultra for more reels every week.", siteName: "Unspool", type: "website", images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Unspool — One document into reels" }] },
-};
+});
 
 
 export default function PricingPage() {

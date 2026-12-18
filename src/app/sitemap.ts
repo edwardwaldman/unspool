@@ -1,8 +1,7 @@
 import type { MetadataRoute } from "next";
 import { GUIDES } from "@/lib/guides";
 import { TOPICS } from "@/lib/topics";
-
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://unspool.cc";
+import { SITE_URL as SITE } from "@/components/analytics/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const at = new Date("2026-10-19");

@@ -4,9 +4,8 @@ import { notFound } from "next/navigation";
 import { MarketingPage } from "@/components/shell/marketing-page";
 import { guideBySlug, GUIDES, type Guide } from "@/lib/guides";
 import { topicBySlug } from "@/lib/topics";
+import { SITE_URL as SITE } from "@/components/analytics/site";
 import { JsonLd } from "./json-ld";
-
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://unspool.cc";
 
 export function guideMetadata(slug: string): Metadata {
   const g = guideBySlug(slug);
