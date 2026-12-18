@@ -1,0 +1,25 @@
+{
+ "id": "exam-gcse-tip-highlighting",
+ "status": "not_queued",
+ "activation": "Not queued anywhere. Only the owner, or the posting session acting on the owner's own words, can queue it. See POSTS.md.",
+ "file": "social/exam-season/gcse-tip-highlighting.mp4",
+ "family": "exam-tip",
+ "theme": "GCSE/A-level revision",
+ "format": "tip",
+ "duration_s": 14,
+ "size": "1080x1920",
+ "on_screen_text": [
+  "Highlighting feels like revising. Is it?",
+  "A 2013 review rated 10 study techniques:",
+  "HIGH UTILITY: Practice testing, Spacing it out",
+  "LOW UTILITY: Highlighting, Rereading",
+  "Swap the highlighter for a quiz.",
+  "Let Unspool write the quiz:",
+  "Snap a page.",
+  "Get study reels",
+  "in a feed, with a quiz.",
+  "First reel in about 13 seconds.",
+  "unspool.cc"
+ ],
+ "made_with": "scripts/social/exam-season.mjs (ffmpeg only: flat brand shapes, brand fonts, the brand's Maya cut-outs, synthesized audio; no voice, no AI images or audio)"
+}

@@ -1,0 +1,26 @@
+{
+ "id": "exam-ap-tip-spacing",
+ "status": "not_queued",
+ "activation": "Not queued anywhere. Only the owner, or the posting session acting on the owner's own words, can queue it. See POSTS.md.",
+ "file": "social/exam-season/ap-tip-spacing.mp4",
+ "family": "exam-tip",
+ "theme": "AP prep starting",
+ "format": "tip",
+ "duration_s": 14,
+ "size": "1080x1920",
+ "on_screen_text": [
+  "Cramming for APs in April? Try this instead.",
+  "Same 3 hours, two ways:",
+  "CRAM: one 3 h block on Sunday",
+  "SPACED: 1 h on Monday, Wednesday and Friday",
+  "Spread out, you remember more later.",
+  "AP exams: May 3-14, 2027",
+  "Let Unspool write the quiz:",
+  "Snap a page.",
+  "Get study reels",
+  "in a feed, with a quiz.",
+  "First reel in about 13 seconds.",
+  "unspool.cc"
+ ],
+ "made_with": "scripts/social/exam-season.mjs (ffmpeg only: flat brand shapes, brand fonts, the brand's Maya cut-outs, synthesized audio; no voice, no AI images or audio)"
+}

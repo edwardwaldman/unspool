@@ -1,0 +1,24 @@
+{
+ "id": "exam-mocks-quiz-chemistry",
+ "status": "not_queued",
+ "activation": "Not queued anywhere. Only the owner, or the posting session acting on the owner's own words, can queue it. See POSTS.md.",
+ "file": "social/exam-season/mocks-quiz-chemistry.mp4",
+ "family": "exam-quiz",
+ "theme": "UK January mocks",
+ "format": "quiz",
+ "duration_s": 14,
+ "size": "1080x1920",
+ "on_screen_text": [
+  "Chemistry mock warm-up: can you get 3/3?",
+  "QUESTION 1 OF 3: What is the pH of a neutral solution? [1 / 7 / 14] answer: 7",
+  "QUESTION 2 OF 3: Which gas burns with a squeaky pop? [Oxygen / Carbon dioxide / Hydrogen] answer: Hydrogen",
+  "QUESTION 3 OF 3: What is the chemical symbol for sodium? [Na / So / S] answer: Na",
+  "Get a quiz from your own notes:",
+  "Snap a page.",
+  "Get study reels",
+  "in a feed, with a quiz.",
+  "First reel in about 13 seconds.",
+  "unspool.cc"
+ ],
+ "made_with": "scripts/social/exam-season.mjs (ffmpeg only: flat brand shapes, brand fonts, the brand's Maya cut-outs, synthesized audio; no voice, no AI images or audio)"
+}

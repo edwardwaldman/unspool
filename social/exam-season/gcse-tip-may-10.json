@@ -1,0 +1,25 @@
+{
+ "id": "exam-gcse-tip-may-10",
+ "status": "not_queued",
+ "activation": "Not queued anywhere. Only the owner, or the posting session acting on the owner's own words, can queue it. See POSTS.md.",
+ "file": "social/exam-season/gcse-tip-may-10.mp4",
+ "family": "exam-tip",
+ "theme": "GCSE/A-level revision",
+ "format": "tip",
+ "duration_s": 14,
+ "size": "1080x1920",
+ "on_screen_text": [
+  "GCSE and A-level exams start 10 May 2027.",
+  "Revisit each topic on different days",
+  "JAN FEB MAR APR: week squares lit on different weeks",
+  "MAY: 10, exams start",
+  "Same hours, more remembered.",
+  "Let Unspool write the quiz:",
+  "Snap a page.",
+  "Get study reels",
+  "in a feed, with a quiz.",
+  "First reel in about 13 seconds.",
+  "unspool.cc"
+ ],
+ "made_with": "scripts/social/exam-season.mjs (ffmpeg only: flat brand shapes, brand fonts, the brand's Maya cut-outs, synthesized audio; no voice, no AI images or audio)"
+}

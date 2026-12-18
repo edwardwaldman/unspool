@@ -1,0 +1,26 @@
+{
+ "id": "exam-finals-bar-study-guide",
+ "status": "not_queued",
+ "activation": "Not queued anywhere. Only the owner, or the posting session acting on the owner's own words, can queue it. See POSTS.md.",
+ "file": "social/exam-season/finals-bar-study-guide.mp4",
+ "family": "exam-bar",
+ "theme": "US midterms and finals",
+ "format": "bar",
+ "duration_s": 14,
+ "size": "1080x1920",
+ "on_screen_text": [
+  "Stop the bar on green before the study guide is due",
+  "STUDY GUIDE DUE IN 0:10 ... 0:03",
+  "SO CLOSE",
+  "NAILED IT",
+  "0:03 TO SPARE",
+  "STOP",
+  "Next time, skip the panic:",
+  "Snap a page.",
+  "Get study reels",
+  "in a feed, with a quiz.",
+  "First reel in about 13 seconds.",
+  "unspool.cc"
+ ],
+ "made_with": "scripts/social/exam-season.mjs (ffmpeg only: flat brand shapes, brand fonts, the brand's Maya cut-outs, synthesized audio; no voice, no AI images or audio)"
+}

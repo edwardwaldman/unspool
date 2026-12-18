@@ -1,0 +1,30 @@
+{
+ "id": "exam-mocks-snap-biology",
+ "status": "not_queued",
+ "activation": "Not queued anywhere. Only the owner, or the posting session acting on the owner's own words, can queue it. See POSTS.md.",
+ "file": "social/exam-season/mocks-snap-biology.mp4",
+ "family": "exam-snap",
+ "theme": "UK January mocks",
+ "format": "snap",
+ "duration_s": 14,
+ "size": "1080x1920",
+ "on_screen_text": [
+  "Biology mock on Monday. My notes: chaos.",
+  "Snap a page of your notes",
+  "First reel in about 13 seconds",
+  "Swipe your reels in a feed",
+  "Then a quick quiz to check you got it",
+  "Photo of a page titled \"Osmosis\"",
+  "REEL 1: What osmosis is (water only)",
+  "REEL 2: Dilute to concentrated (across a membrane)",
+  "REEL 3: The potato practical (mass up or down)",
+  "QUICK CHECK: Osmosis is the diffusion of... [glucose / water / salt] answer: water",
+  "Try it on your own notes:",
+  "Snap a page.",
+  "Get study reels",
+  "in a feed, with a quiz.",
+  "First reel in about 13 seconds.",
+  "unspool.cc"
+ ],
+ "made_with": "scripts/social/exam-season.mjs (ffmpeg only: flat brand shapes, brand fonts, the brand's Maya cut-outs, synthesized audio; no voice, no AI images or audio)"
+}

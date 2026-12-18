@@ -1,0 +1,1210 @@
+{
+ "generator": "scripts/social/exam-season.mjs",
+ "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+ "spec": {
+  "size": "1080x1920",
+  "fps": 30,
+  "duration_s": 14,
+  "max_bytes": 1000000,
+  "text_safe_area": {
+   "x1": 100,
+   "x2": 970,
+   "y1": 250,
+   "y2": 1480
+  },
+  "drawing_safe_area": {
+   "x1": 90,
+   "x2": 990,
+   "y1": 240,
+   "y2": 1490
+  }
+ },
+ "reels": [
+  {
+   "slug": "mocks-bar",
+   "file": "social/exam-season/mocks-bar.mp4",
+   "bytes": 457542,
+   "sha256": "eb3bdd1eeeeecc0cff392d0ee35a1ae6b5a8a85a228959e3b418686b290f8ecb",
+   "probe": {
+    "width": 1080,
+    "height": 1920,
+    "fps": "30/1",
+    "video_codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "audio_codec": "aac",
+    "sample_rate": "44100",
+    "channels": 2,
+    "duration_s": 14,
+    "bytes": 457542
+   },
+   "audio": {
+    "mean_db": -25.3,
+    "max_db": -5
+   },
+   "text": {
+    "frames": 420,
+    "frames_without_text": 0,
+    "union": {
+     "x1": 142,
+     "x2": 938,
+     "y1": 270,
+     "y2": 1464
+    },
+    "inside_safe_area": true
+   },
+   "blank": {
+    "frames": 420,
+    "min_ymax": 159,
+    "blank_frames": 0
+   },
+   "outside_safe_area": {
+    "frames": 420,
+    "max_ymax": 38,
+    "frames_with_pixels_outside": 0
+   },
+   "frames": [
+    "mocks-bar-0.6s.png",
+    "mocks-bar-8.9s.png",
+    "mocks-bar-12.6s.png",
+    "mocks-bar-sheet.png"
+   ],
+   "problems": [],
+   "pass": true,
+   "attempt": 1,
+   "crf": 27,
+   "render_s": 32.7,
+   "motion": {
+    "near_miss_x": 595,
+    "hit_x": 668,
+    "green": [
+     627,
+     98
+    ],
+    "second_try_px_per_s": 1053,
+    "timeline": {
+     "barIn": 0.3,
+     "move1": 0.8,
+     "stop1": 4.2,
+     "move2": 5.4,
+     "stop2": 8.6,
+     "payoff": 10
+    }
+   }
+  },
+  {
+   "slug": "mocks-snap-biology",
+   "file": "social/exam-season/mocks-snap-biology.mp4",
+   "bytes": 441999,
+   "sha256": "1f0b678bb8b0ace17ec8bb3789ab57a84f2426ff3291d2592fe1be6cc652cbeb",
+   "probe": {
+    "width": 1080,
+    "height": 1920,
+    "fps": "30/1",
+    "video_codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "audio_codec": "aac",
+    "sample_rate": "44100",
+    "channels": 2,
+    "duration_s": 14,
+    "bytes": 441999
+   },
+   "audio": {
+    "mean_db": -27.6,
+    "max_db": -7.1
+   },
+   "text": {
+    "frames": 420,
+    "frames_without_text": 0,
+    "union": {
+     "x1": 140,
+     "x2": 941,
+     "y1": 276,
+     "y2": 1463
+    },
+    "inside_safe_area": true
+   },
+   "blank": {
+    "frames": 420,
+    "min_ymax": 158,
+    "blank_frames": 0
+   },
+   "outside_safe_area": {
+    "frames": 420,
+    "max_ymax": 37,
+    "frames_with_pixels_outside": 0
+   },
+   "frames": [
+    "mocks-snap-biology-0.6s.png",
+    "mocks-snap-biology-10.4s.png",
+    "mocks-snap-biology-12.6s.png",
+    "mocks-snap-biology-sheet.png"
+   ],
+   "problems": [],
+   "pass": true,
+   "attempt": 1,
+   "crf": 27,
+   "render_s": 56
+  },
+  {
+   "slug": "mocks-tip-blurting",
+   "file": "social/exam-season/mocks-tip-blurting.mp4",
+   "bytes": 451420,
+   "sha256": "db34243ec80288668367795a032928b55e7dae3a5e52d278cb1f34e79871e27f",
+   "probe": {
+    "width": 1080,
+    "height": 1920,
+    "fps": "30/1",
+    "video_codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "audio_codec": "aac",
+    "sample_rate": "44100",
+    "channels": 2,
+    "duration_s": 14,
+    "bytes": 451420
+   },
+   "audio": {
+    "mean_db": -29.3,
+    "max_db": -10.2
+   },
+   "text": {
+    "frames": 420,
+    "frames_without_text": 0,
+    "union": {
+     "x1": 133,
+     "x2": 946,
+     "y1": 289,
+     "y2": 1464
+    },
+    "inside_safe_area": true
+   },
+   "blank": {
+    "frames": 420,
+    "min_ymax": 158,
+    "blank_frames": 0
+   },
+   "outside_safe_area": {
+    "frames": 420,
+    "max_ymax": 37,
+    "frames_with_pixels_outside": 0
+   },
+   "frames": [
+    "mocks-tip-blurting-0.6s.png",
+    "mocks-tip-blurting-8s.png",
+    "mocks-tip-blurting-12.6s.png",
+    "mocks-tip-blurting-sheet.png"
+   ],
+   "problems": [],
+   "pass": true,
+   "attempt": 1,
+   "crf": 27,
+   "render_s": 45.6
+  },
+  {
+   "slug": "mocks-quiz-chemistry",
+   "file": "social/exam-season/mocks-quiz-chemistry.mp4",
+   "bytes": 384549,
+   "sha256": "e2db4121d566ec8419f3faaae3fbdeee0a047fbccf4f5584148903780c3ed4d1",
+   "probe": {
+    "width": 1080,
+    "height": 1920,
+    "fps": "30/1",
+    "video_codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "audio_codec": "aac",
+    "sample_rate": "44100",
+    "channels": 2,
+    "duration_s": 14,
+    "bytes": 384549
+   },
+   "audio": {
+    "mean_db": -25.8,
+    "max_db": -6.4
+   },
+   "text": {
+    "frames": 420,
+    "frames_without_text": 0,
+    "union": {
+     "x1": 133,
+     "x2": 949,
+     "y1": 289,
+     "y2": 1464
+    },
+    "inside_safe_area": true
+   },
+   "blank": {
+    "frames": 420,
+    "min_ymax": 161,
+    "blank_frames": 0
+   },
+   "outside_safe_area": {
+    "frames": 420,
+    "max_ymax": 37,
+    "frames_with_pixels_outside": 0
+   },
+   "frames": [
+    "mocks-quiz-chemistry-0.6s.png",
+    "mocks-quiz-chemistry-4.6s.png",
+    "mocks-quiz-chemistry-12.6s.png",
+    "mocks-quiz-chemistry-sheet.png"
+   ],
+   "problems": [],
+   "pass": true,
+   "attempt": 1,
+   "crf": 27,
+   "render_s": 38.3
+  },
+  {
+   "slug": "mocks-snap-macbeth",
+   "file": "social/exam-season/mocks-snap-macbeth.mp4",
+   "bytes": 443171,
+   "sha256": "2876f49dcdf5dd724d25192f648bdba34703a3be79041f0c4aec683d57ecc04a",
+   "probe": {
+    "width": 1080,
+    "height": 1920,
+    "fps": "30/1",
+    "video_codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "audio_codec": "aac",
+    "sample_rate": "44100",
+    "channels": 2,
+    "duration_s": 14,
+    "bytes": 443171
+   },
+   "audio": {
+    "mean_db": -27.6,
+    "max_db": -7.9
+   },
+   "text": {
+    "frames": 420,
+    "frames_without_text": 0,
+    "union": {
+     "x1": 142,
+     "x2": 937,
+     "y1": 276,
+     "y2": 1463
+    },
+    "inside_safe_area": true
+   },
+   "blank": {
+    "frames": 420,
+    "min_ymax": 159,
+    "blank_frames": 0
+   },
+   "outside_safe_area": {
+    "frames": 420,
+    "max_ymax": 37,
+    "frames_with_pixels_outside": 0
+   },
+   "frames": [
+    "mocks-snap-macbeth-0.6s.png",
+    "mocks-snap-macbeth-10.4s.png",
+    "mocks-snap-macbeth-12.6s.png",
+    "mocks-snap-macbeth-sheet.png"
+   ],
+   "problems": [],
+   "pass": true,
+   "attempt": 1,
+   "crf": 27,
+   "render_s": 38.4
+  },
+  {
+   "slug": "gcse-bar-pens-down",
+   "file": "social/exam-season/gcse-bar-pens-down.mp4",
+   "bytes": 448491,
+   "sha256": "60459c200ac1a53be2a63b6b303eae29de6acef61e0bfe66e203162bc1f4b426",
+   "probe": {
+    "width": 1080,
+    "height": 1920,
+    "fps": "30/1",
+    "video_codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "audio_codec": "aac",
+    "sample_rate": "44100",
+    "channels": 2,
+    "duration_s": 14,
+    "bytes": 448491
+   },
+   "audio": {
+    "mean_db": -25.4,
+    "max_db": -5.3
+   },
+   "text": {
+    "frames": 420,
+    "frames_without_text": 0,
+    "union": {
+     "x1": 130,
+     "x2": 951,
+     "y1": 270,
+     "y2": 1464
+    },
+    "inside_safe_area": true
+   },
+   "blank": {
+    "frames": 420,
+    "min_ymax": 159,
+    "blank_frames": 0
+   },
+   "outside_safe_area": {
+    "frames": 420,
+    "max_ymax": 38,
+    "frames_with_pixels_outside": 0
+   },
+   "frames": [
+    "gcse-bar-pens-down-0.6s.png",
+    "gcse-bar-pens-down-8.9s.png",
+    "gcse-bar-pens-down-12.6s.png",
+    "gcse-bar-pens-down-sheet.png"
+   ],
+   "problems": [],
+   "pass": true,
+   "attempt": 1,
+   "crf": 27,
+   "render_s": 31.2,
+   "motion": {
+    "near_miss_x": 639,
+    "hit_x": 567,
+    "green": [
+     527,
+     96
+    ],
+    "second_try_px_per_s": 1007,
+    "timeline": {
+     "barIn": 0.3,
+     "move1": 0.8,
+     "stop1": 3.9,
+     "move2": 5.1,
+     "stop2": 8.3,
+     "payoff": 10
+    }
+   }
+  },
+  {
+   "slug": "alevel-snap-psychology",
+   "file": "social/exam-season/alevel-snap-psychology.mp4",
+   "bytes": 456237,
+   "sha256": "5fe47e52f256f25ec1501afa20708b6d6f493ca89c4b1410c845fcdc31bd0967",
+   "probe": {
+    "width": 1080,
+    "height": 1920,
+    "fps": "30/1",
+    "video_codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "audio_codec": "aac",
+    "sample_rate": "44100",
+    "channels": 2,
+    "duration_s": 14,
+    "bytes": 456237
+   },
+   "audio": {
+    "mean_db": -27.6,
+    "max_db": -6.2
+   },
+   "text": {
+    "frames": 420,
+    "frames_without_text": 0,
+    "union": {
+     "x1": 138,
+     "x2": 940,
+     "y1": 280,
+     "y2": 1463
+    },
+    "inside_safe_area": true
+   },
+   "blank": {
+    "frames": 420,
+    "min_ymax": 159,
+    "blank_frames": 0
+   },
+   "outside_safe_area": {
+    "frames": 420,
+    "max_ymax": 37,
+    "frames_with_pixels_outside": 0
+   },
+   "frames": [
+    "alevel-snap-psychology-0.6s.png",
+    "alevel-snap-psychology-10.4s.png",
+    "alevel-snap-psychology-12.6s.png",
+    "alevel-snap-psychology-sheet.png"
+   ],
+   "problems": [],
+   "pass": true,
+   "attempt": 1,
+   "crf": 27,
+   "render_s": 37.9
+  },
+  {
+   "slug": "gcse-tip-may-10",
+   "file": "social/exam-season/gcse-tip-may-10.mp4",
+   "bytes": 422524,
+   "sha256": "0e6a7a5c1127d4f0720a7ff907adee714d740869ab128bd56e7c0b9b0cad83ee",
+   "probe": {
+    "width": 1080,
+    "height": 1920,
+    "fps": "30/1",
+    "video_codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "audio_codec": "aac",
+    "sample_rate": "44100",
+    "channels": 2,
+    "duration_s": 14,
+    "bytes": 422524
+   },
+   "audio": {
+    "mean_db": -29.4,
+    "max_db": -10.7
+   },
+   "text": {
+    "frames": 420,
+    "frames_without_text": 0,
+    "union": {
+     "x1": 128,
+     "x2": 950,
+     "y1": 286,
+     "y2": 1464
+    },
+    "inside_safe_area": true
+   },
+   "blank": {
+    "frames": 420,
+    "min_ymax": 159,
+    "blank_frames": 0
+   },
+   "outside_safe_area": {
+    "frames": 420,
+    "max_ymax": 37,
+    "frames_with_pixels_outside": 0
+   },
+   "frames": [
+    "gcse-tip-may-10-0.6s.png",
+    "gcse-tip-may-10-8s.png",
+    "gcse-tip-may-10-12.6s.png",
+    "gcse-tip-may-10-sheet.png"
+   ],
+   "problems": [],
+   "pass": true,
+   "attempt": 1,
+   "crf": 27,
+   "render_s": 26.4
+  },
+  {
+   "slug": "gcse-quiz-biology",
+   "file": "social/exam-season/gcse-quiz-biology.mp4",
+   "bytes": 416395,
+   "sha256": "3af4a532ef8a78283ed2c8ffa74e560389c854488a41dd9b68adaf445c635b0f",
+   "probe": {
+    "width": 1080,
+    "height": 1920,
+    "fps": "30/1",
+    "video_codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "audio_codec": "aac",
+    "sample_rate": "44100",
+    "channels": 2,
+    "duration_s": 14,
+    "bytes": 416395
+   },
+   "audio": {
+    "mean_db": -25.7,
+    "max_db": -7.1
+   },
+   "text": {
+    "frames": 420,
+    "frames_without_text": 0,
+    "union": {
+     "x1": 130,
+     "x2": 951,
+     "y1": 289,
+     "y2": 1464
+    },
+    "inside_safe_area": true
+   },
+   "blank": {
+    "frames": 420,
+    "min_ymax": 161,
+    "blank_frames": 0
+   },
+   "outside_safe_area": {
+    "frames": 420,
+    "max_ymax": 37,
+    "frames_with_pixels_outside": 0
+   },
+   "frames": [
+    "gcse-quiz-biology-0.6s.png",
+    "gcse-quiz-biology-4.6s.png",
+    "gcse-quiz-biology-12.6s.png",
+    "gcse-quiz-biology-sheet.png"
+   ],
+   "problems": [],
+   "pass": true,
+   "attempt": 1,
+   "crf": 27,
+   "render_s": 32.2
+  },
+  {
+   "slug": "gcse-tip-highlighting",
+   "file": "social/exam-season/gcse-tip-highlighting.mp4",
+   "bytes": 422252,
+   "sha256": "a79faa4ce7c11bbdfd7ce20019251433fd405d97bbc34b9bed9d4f51c299c804",
+   "probe": {
+    "width": 1080,
+    "height": 1920,
+    "fps": "30/1",
+    "video_codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "audio_codec": "aac",
+    "sample_rate": "44100",
+    "channels": 2,
+    "duration_s": 14,
+    "bytes": 422252
+   },
+   "audio": {
+    "mean_db": -29.4,
+    "max_db": -11.3
+   },
+   "text": {
+    "frames": 420,
+    "frames_without_text": 0,
+    "union": {
+     "x1": 130,
+     "x2": 947,
+     "y1": 289,
+     "y2": 1464
+    },
+    "inside_safe_area": true
+   },
+   "blank": {
+    "frames": 420,
+    "min_ymax": 158,
+    "blank_frames": 0
+   },
+   "outside_safe_area": {
+    "frames": 420,
+    "max_ymax": 37,
+    "frames_with_pixels_outside": 0
+   },
+   "frames": [
+    "gcse-tip-highlighting-0.6s.png",
+    "gcse-tip-highlighting-8s.png",
+    "gcse-tip-highlighting-12.6s.png",
+    "gcse-tip-highlighting-sheet.png"
+   ],
+   "problems": [],
+   "pass": true,
+   "attempt": 1,
+   "crf": 27,
+   "render_s": 30.7
+  },
+  {
+   "slug": "midterm-bar",
+   "file": "social/exam-season/midterm-bar.mp4",
+   "bytes": 465713,
+   "sha256": "9d3a9f247dcf2a0f3bd78a0768d909b24e73458b2491403c186a1376f554381a",
+   "probe": {
+    "width": 1080,
+    "height": 1920,
+    "fps": "30/1",
+    "video_codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "audio_codec": "aac",
+    "sample_rate": "44100",
+    "channels": 2,
+    "duration_s": 14,
+    "bytes": 465713
+   },
+   "audio": {
+    "mean_db": -25.2,
+    "max_db": -5.2
+   },
+   "text": {
+    "frames": 420,
+    "frames_without_text": 0,
+    "union": {
+     "x1": 133,
+     "x2": 946,
+     "y1": 270,
+     "y2": 1464
+    },
+    "inside_safe_area": true
+   },
+   "blank": {
+    "frames": 420,
+    "min_ymax": 159,
+    "blank_frames": 0
+   },
+   "outside_safe_area": {
+    "frames": 420,
+    "max_ymax": 38,
+    "frames_with_pixels_outside": 0
+   },
+   "frames": [
+    "midterm-bar-0.6s.png",
+    "midterm-bar-8.9s.png",
+    "midterm-bar-12.6s.png",
+    "midterm-bar-sheet.png"
+   ],
+   "problems": [],
+   "pass": true,
+   "attempt": 1,
+   "crf": 27,
+   "render_s": 39.1,
+   "motion": {
+    "near_miss_x": 675,
+    "hit_x": 745,
+    "green": [
+     707,
+     92
+    ],
+    "second_try_px_per_s": 1122,
+    "timeline": {
+     "barIn": 0.3,
+     "move1": 0.8,
+     "stop1": 4.5,
+     "move2": 5.7,
+     "stop2": 8.7,
+     "payoff": 10
+    }
+   }
+  },
+  {
+   "slug": "midterm-snap-history",
+   "file": "social/exam-season/midterm-snap-history.mp4",
+   "bytes": 453592,
+   "sha256": "947db8424caca1b21235c8c4c949bd99e17033a86eb858f129007458729079a4",
+   "probe": {
+    "width": 1080,
+    "height": 1920,
+    "fps": "30/1",
+    "video_codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "audio_codec": "aac",
+    "sample_rate": "44100",
+    "channels": 2,
+    "duration_s": 14,
+    "bytes": 453592
+   },
+   "audio": {
+    "mean_db": -27.5,
+    "max_db": -7.5
+   },
+   "text": {
+    "frames": 420,
+    "frames_without_text": 0,
+    "union": {
+     "x1": 135,
+     "x2": 944,
+     "y1": 276,
+     "y2": 1463
+    },
+    "inside_safe_area": true
+   },
+   "blank": {
+    "frames": 420,
+    "min_ymax": 159,
+    "blank_frames": 0
+   },
+   "outside_safe_area": {
+    "frames": 420,
+    "max_ymax": 37,
+    "frames_with_pixels_outside": 0
+   },
+   "frames": [
+    "midterm-snap-history-0.6s.png",
+    "midterm-snap-history-10.4s.png",
+    "midterm-snap-history-12.6s.png",
+    "midterm-snap-history-sheet.png"
+   ],
+   "problems": [],
+   "pass": true,
+   "attempt": 1,
+   "crf": 27,
+   "render_s": 36.2
+  },
+  {
+   "slug": "midterm-tip-reread",
+   "file": "social/exam-season/midterm-tip-reread.mp4",
+   "bytes": 406124,
+   "sha256": "9a0f3bfc6aaded44f5d72d43ee253c517e7b019bdf87dbd8dbb0608a759a58b2",
+   "probe": {
+    "width": 1080,
+    "height": 1920,
+    "fps": "30/1",
+    "video_codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "audio_codec": "aac",
+    "sample_rate": "44100",
+    "channels": 2,
+    "duration_s": 14,
+    "bytes": 406124
+   },
+   "audio": {
+    "mean_db": -29.3,
+    "max_db": -9.6
+   },
+   "text": {
+    "frames": 420,
+    "frames_without_text": 0,
+    "union": {
+     "x1": 131,
+     "x2": 947,
+     "y1": 290,
+     "y2": 1464
+    },
+    "inside_safe_area": true
+   },
+   "blank": {
+    "frames": 420,
+    "min_ymax": 159,
+    "blank_frames": 0
+   },
+   "outside_safe_area": {
+    "frames": 420,
+    "max_ymax": 37,
+    "frames_with_pixels_outside": 0
+   },
+   "frames": [
+    "midterm-tip-reread-0.6s.png",
+    "midterm-tip-reread-8s.png",
+    "midterm-tip-reread-12.6s.png",
+    "midterm-tip-reread-sheet.png"
+   ],
+   "problems": [],
+   "pass": true,
+   "attempt": 1,
+   "crf": 27,
+   "render_s": 26.3
+  },
+  {
+   "slug": "midterm-quiz-psych",
+   "file": "social/exam-season/midterm-quiz-psych.mp4",
+   "bytes": 420814,
+   "sha256": "7daae02731ebcf10d8ee1f249f1459b6b34668e801bd06adda140435ea741631",
+   "probe": {
+    "width": 1080,
+    "height": 1920,
+    "fps": "30/1",
+    "video_codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "audio_codec": "aac",
+    "sample_rate": "44100",
+    "channels": 2,
+    "duration_s": 14,
+    "bytes": 420814
+   },
+   "audio": {
+    "mean_db": -25.7,
+    "max_db": -7.4
+   },
+   "text": {
+    "frames": 420,
+    "frames_without_text": 0,
+    "union": {
+     "x1": 133,
+     "x2": 946,
+     "y1": 289,
+     "y2": 1464
+    },
+    "inside_safe_area": true
+   },
+   "blank": {
+    "frames": 420,
+    "min_ymax": 159,
+    "blank_frames": 0
+   },
+   "outside_safe_area": {
+    "frames": 420,
+    "max_ymax": 37,
+    "frames_with_pixels_outside": 0
+   },
+   "frames": [
+    "midterm-quiz-psych-0.6s.png",
+    "midterm-quiz-psych-4.6s.png",
+    "midterm-quiz-psych-12.6s.png",
+    "midterm-quiz-psych-sheet.png"
+   ],
+   "problems": [],
+   "pass": true,
+   "attempt": 1,
+   "crf": 27,
+   "render_s": 27.5
+  },
+  {
+   "slug": "finals-bar-study-guide",
+   "file": "social/exam-season/finals-bar-study-guide.mp4",
+   "bytes": 457157,
+   "sha256": "c28046fa51acceb1016debb83af0250ec984e4de21f949f7423b8bad473272b4",
+   "probe": {
+    "width": 1080,
+    "height": 1920,
+    "fps": "30/1",
+    "video_codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "audio_codec": "aac",
+    "sample_rate": "44100",
+    "channels": 2,
+    "duration_s": 14,
+    "bytes": 457157
+   },
+   "audio": {
+    "mean_db": -25.2,
+    "max_db": -5
+   },
+   "text": {
+    "frames": 420,
+    "frames_without_text": 0,
+    "union": {
+     "x1": 135,
+     "x2": 948,
+     "y1": 269,
+     "y2": 1464
+    },
+    "inside_safe_area": true
+   },
+   "blank": {
+    "frames": 420,
+    "min_ymax": 159,
+    "blank_frames": 0
+   },
+   "outside_safe_area": {
+    "frames": 420,
+    "max_ymax": 37,
+    "frames_with_pixels_outside": 0
+   },
+   "frames": [
+    "finals-bar-study-guide-0.6s.png",
+    "finals-bar-study-guide-8.9s.png",
+    "finals-bar-study-guide-12.6s.png",
+    "finals-bar-study-guide-sheet.png"
+   ],
+   "problems": [],
+   "pass": true,
+   "attempt": 1,
+   "crf": 27,
+   "render_s": 29.2,
+   "motion": {
+    "near_miss_x": 559,
+    "hit_x": 487,
+    "green": [
+     447,
+     96
+    ],
+    "second_try_px_per_s": 977,
+    "timeline": {
+     "barIn": 0.3,
+     "move1": 0.8,
+     "stop1": 4,
+     "move2": 5.2,
+     "stop2": 8.5,
+     "payoff": 10
+    }
+   }
+  },
+  {
+   "slug": "ap-bar-season",
+   "file": "social/exam-season/ap-bar-season.mp4",
+   "bytes": 447108,
+   "sha256": "2999069494889eba27fe8a25ffd742575c699bf2c7f122c6275e4fe7d3f5ef92",
+   "probe": {
+    "width": 1080,
+    "height": 1920,
+    "fps": "30/1",
+    "video_codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "audio_codec": "aac",
+    "sample_rate": "44100",
+    "channels": 2,
+    "duration_s": 14,
+    "bytes": 447108
+   },
+   "audio": {
+    "mean_db": -25.4,
+    "max_db": -5.2
+   },
+   "text": {
+    "frames": 420,
+    "frames_without_text": 0,
+    "union": {
+     "x1": 142,
+     "x2": 938,
+     "y1": 270,
+     "y2": 1464
+    },
+    "inside_safe_area": true
+   },
+   "blank": {
+    "frames": 420,
+    "min_ymax": 159,
+    "blank_frames": 0
+   },
+   "outside_safe_area": {
+    "frames": 420,
+    "max_ymax": 39,
+    "frames_with_pixels_outside": 0
+   },
+   "frames": [
+    "ap-bar-season-0.6s.png",
+    "ap-bar-season-8.9s.png",
+    "ap-bar-season-12.6s.png",
+    "ap-bar-season-sheet.png"
+   ],
+   "problems": [],
+   "pass": true,
+   "attempt": 1,
+   "crf": 27,
+   "render_s": 29.1,
+   "motion": {
+    "near_miss_x": 555,
+    "hit_x": 624,
+    "green": [
+     587,
+     90
+    ],
+    "second_try_px_per_s": 907,
+    "timeline": {
+     "barIn": 0.3,
+     "move1": 0.8,
+     "stop1": 4.4,
+     "move2": 5.6,
+     "stop2": 8.2,
+     "payoff": 10
+    }
+   }
+  },
+  {
+   "slug": "ap-snap-calculus",
+   "file": "social/exam-season/ap-snap-calculus.mp4",
+   "bytes": 436202,
+   "sha256": "48068b3e895693e0c708f57c4de55bf79992862b56c7b2f5778de55bf20a74fb",
+   "probe": {
+    "width": 1080,
+    "height": 1920,
+    "fps": "30/1",
+    "video_codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "audio_codec": "aac",
+    "sample_rate": "44100",
+    "channels": 2,
+    "duration_s": 14,
+    "bytes": 436202
+   },
+   "audio": {
+    "mean_db": -27.5,
+    "max_db": -7.5
+   },
+   "text": {
+    "frames": 420,
+    "frames_without_text": 0,
+    "union": {
+     "x1": 129,
+     "x2": 950,
+     "y1": 281,
+     "y2": 1463
+    },
+    "inside_safe_area": true
+   },
+   "blank": {
+    "frames": 420,
+    "min_ymax": 159,
+    "blank_frames": 0
+   },
+   "outside_safe_area": {
+    "frames": 420,
+    "max_ymax": 37,
+    "frames_with_pixels_outside": 0
+   },
+   "frames": [
+    "ap-snap-calculus-0.6s.png",
+    "ap-snap-calculus-10.4s.png",
+    "ap-snap-calculus-12.6s.png",
+    "ap-snap-calculus-sheet.png"
+   ],
+   "problems": [],
+   "pass": true,
+   "attempt": 1,
+   "crf": 27,
+   "render_s": 48.7
+  },
+  {
+   "slug": "ap-tip-spacing",
+   "file": "social/exam-season/ap-tip-spacing.mp4",
+   "bytes": 430297,
+   "sha256": "f9a529453b6108c8d6218ccb2bfbbe6de393375f9505d70719a5354cc4bae0f0",
+   "probe": {
+    "width": 1080,
+    "height": 1920,
+    "fps": "30/1",
+    "video_codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "audio_codec": "aac",
+    "sample_rate": "44100",
+    "channels": 2,
+    "duration_s": 14,
+    "bytes": 430297
+   },
+   "audio": {
+    "mean_db": -29.2,
+    "max_db": -11
+   },
+   "text": {
+    "frames": 420,
+    "frames_without_text": 0,
+    "union": {
+     "x1": 128,
+     "x2": 950,
+     "y1": 290,
+     "y2": 1464
+    },
+    "inside_safe_area": true
+   },
+   "blank": {
+    "frames": 420,
+    "min_ymax": 160,
+    "blank_frames": 0
+   },
+   "outside_safe_area": {
+    "frames": 420,
+    "max_ymax": 37,
+    "frames_with_pixels_outside": 0
+   },
+   "frames": [
+    "ap-tip-spacing-0.6s.png",
+    "ap-tip-spacing-8s.png",
+    "ap-tip-spacing-12.6s.png",
+    "ap-tip-spacing-sheet.png"
+   ],
+   "problems": [],
+   "pass": true,
+   "attempt": 1,
+   "crf": 27,
+   "render_s": 29.7
+  },
+  {
+   "slug": "ap-quiz-biology",
+   "file": "social/exam-season/ap-quiz-biology.mp4",
+   "bytes": 433425,
+   "sha256": "2ed489ad7dfd2eedcbb9d3ff8e768a12560cfeaf38f8c5aa300f807fdc902eb6",
+   "probe": {
+    "width": 1080,
+    "height": 1920,
+    "fps": "30/1",
+    "video_codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "audio_codec": "aac",
+    "sample_rate": "44100",
+    "channels": 2,
+    "duration_s": 14,
+    "bytes": 433425
+   },
+   "audio": {
+    "mean_db": -25.7,
+    "max_db": -6.9
+   },
+   "text": {
+    "frames": 420,
+    "frames_without_text": 0,
+    "union": {
+     "x1": 133,
+     "x2": 946,
+     "y1": 289,
+     "y2": 1464
+    },
+    "inside_safe_area": true
+   },
+   "blank": {
+    "frames": 420,
+    "min_ymax": 161,
+    "blank_frames": 0
+   },
+   "outside_safe_area": {
+    "frames": 420,
+    "max_ymax": 37,
+    "frames_with_pixels_outside": 0
+   },
+   "frames": [
+    "ap-quiz-biology-0.6s.png",
+    "ap-quiz-biology-4.6s.png",
+    "ap-quiz-biology-12.6s.png",
+    "ap-quiz-biology-sheet.png"
+   ],
+   "problems": [],
+   "pass": true,
+   "attempt": 1,
+   "crf": 27,
+   "render_s": 28
+  },
+  {
+   "slug": "ap-quiz-us-history",
+   "file": "social/exam-season/ap-quiz-us-history.mp4",
+   "bytes": 414199,
+   "sha256": "2d15e138b18951db60fed481a5a05199106540f847484cc1164c0b525a755f2b",
+   "probe": {
+    "width": 1080,
+    "height": 1920,
+    "fps": "30/1",
+    "video_codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "audio_codec": "aac",
+    "sample_rate": "44100",
+    "channels": 2,
+    "duration_s": 14,
+    "bytes": 414199
+   },
+   "audio": {
+    "mean_db": -25.7,
+    "max_db": -7.7
+   },
+   "text": {
+    "frames": 420,
+    "frames_without_text": 0,
+    "union": {
+     "x1": 130,
+     "x2": 945,
+     "y1": 289,
+     "y2": 1464
+    },
+    "inside_safe_area": true
+   },
+   "blank": {
+    "frames": 420,
+    "min_ymax": 161,
+    "blank_frames": 0
+   },
+   "outside_safe_area": {
+    "frames": 420,
+    "max_ymax": 37,
+    "frames_with_pixels_outside": 0
+   },
+   "frames": [
+    "ap-quiz-us-history-0.6s.png",
+    "ap-quiz-us-history-4.6s.png",
+    "ap-quiz-us-history-12.6s.png",
+    "ap-quiz-us-history-sheet.png"
+   ],
+   "problems": [],
+   "pass": true,
+   "attempt": 1,
+   "crf": 27,
+   "render_s": 28.4
+  }
+ ],
+ "dropped": []
+}

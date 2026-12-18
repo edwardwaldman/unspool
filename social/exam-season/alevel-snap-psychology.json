@@ -1,0 +1,30 @@
+{
+ "id": "exam-alevel-snap-psychology",
+ "status": "not_queued",
+ "activation": "Not queued anywhere. Only the owner, or the posting session acting on the owner's own words, can queue it. See POSTS.md.",
+ "file": "social/exam-season/alevel-snap-psychology.mp4",
+ "family": "exam-snap",
+ "theme": "GCSE/A-level revision",
+ "format": "snap",
+ "duration_s": 14,
+ "size": "1080x1920",
+ "on_screen_text": [
+  "A-level Psych: so many studies, so little time.",
+  "Snap a page of your notes",
+  "First reel in about 13 seconds",
+  "Swipe your reels in a feed",
+  "Then a quick quiz to check you got it",
+  "Photo of a page titled \"Memory models\"",
+  "REEL 1: Multi-store model (sensory, STM, LTM)",
+  "REEL 2: Working memory (Baddeley & Hitch)",
+  "REEL 3: Eyewitness testimony (Loftus & Palmer)",
+  "QUICK CHECK: Who proposed the multi-store model? [Baddeley & Hitch / Atkinson & Shiffrin / Loftus & Palmer] answer: Atkinson & Shiffrin",
+  "Try it on your own notes:",
+  "Snap a page.",
+  "Get study reels",
+  "in a feed, with a quiz.",
+  "First reel in about 13 seconds.",
+  "unspool.cc"
+ ],
+ "made_with": "scripts/social/exam-season.mjs (ffmpeg only: flat brand shapes, brand fonts, the brand's Maya cut-outs, synthesized audio; no voice, no AI images or audio)"
+}

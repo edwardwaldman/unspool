@@ -1,0 +1,30 @@
+{
+ "id": "exam-midterm-snap-history",
+ "status": "not_queued",
+ "activation": "Not queued anywhere. Only the owner, or the posting session acting on the owner's own words, can queue it. See POSTS.md.",
+ "file": "social/exam-season/midterm-snap-history.mp4",
+ "family": "exam-snap",
+ "theme": "US midterms and finals",
+ "format": "snap",
+ "duration_s": 14,
+ "size": "1080x1920",
+ "on_screen_text": [
+  "History midterm on Friday. Chapter: unopened.",
+  "Snap a page of your notes",
+  "First reel in about 13 seconds",
+  "Swipe your reels in a feed",
+  "Then a quick quiz to check you got it",
+  "Photo of a page titled \"The New Deal\"",
+  "REEL 1: Why the New Deal (the Great Depression)",
+  "REEL 2: Relief, recovery, reform (the 3 Rs)",
+  "REEL 3: Social Security (signed in 1935)",
+  "QUICK CHECK: Which president launched the New Deal? [Herbert Hoover / Franklin D. Roosevelt / Harry Truman] answer: Franklin D. Roosevelt",
+  "Try it on your own notes:",
+  "Snap a page.",
+  "Get study reels",
+  "in a feed, with a quiz.",
+  "First reel in about 13 seconds.",
+  "unspool.cc"
+ ],
+ "made_with": "scripts/social/exam-season.mjs (ffmpeg only: flat brand shapes, brand fonts, the brand's Maya cut-outs, synthesized audio; no voice, no AI images or audio)"
+}
