@@ -13,10 +13,22 @@ import { unsubscribeUrl } from "./unsubscribe";
 // reached them). Sent when Stripe expires the unfinished session. Once per account, ever; never to anyone who has
 // unsubscribed, already has a trial or plan, or has another checkout open (a newer checkout expires the older one).
 
+/**
+ * The free-trial checkout, not a pay-now one (a plan picked on /pricing or in All plans): both are subscription
+ * checkouts, and a pay-now one that was left used to get this email, which says they opened the free trial checkout.
+ * api/checkout marks the trial's session (metadata.trial); one opened before that mark existed is told apart by having
+ * nothing to pay today.
+ */
+export function isTrialCheckout(session: Pick<Stripe.Checkout.Session, "mode" | "metadata" | "amount_total">) {
+  if (session.mode !== "subscription") return false;
+  const mark = session.metadata?.trial;
+  return mark !== undefined ? mark === "1" : session.amount_total === 0;
+}
+
 /** Called from the Stripe webhook on checkout.session.expired. Never throws. */
 export async function sendCheckoutNudge(session: Stripe.Checkout.Session): Promise<void> {
   try {
-    if (!emailConfigured() || session.mode !== "subscription") return;
+    if (!emailConfigured() || !isTrialCheckout(session)) return;
     const userId = session.metadata?.user_id;
     if (!userId) return;
     const db = adminClient();
