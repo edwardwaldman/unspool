@@ -21,7 +21,8 @@ import type { SpoolDTO } from "./spool-types";
 //   Center, "Comparing Two Types of Online Survey Samples", 7 Sep 2023).
 // - Experiments: random assignment is what allows cause-and-effect conclusions; an observational study does not
 //   (Penn State STAT 800, 3.4, and STAT 500, 1.1.3). What an experiment needs is a baseline to compare with: a control
-//   group is one, another treatment is another (Penn State STAT 500, 1.1.5; Wikipedia, "Design of experiments").
+//   group is one, a standard treatment is another (Wikipedia, "Design of experiments": comparisons between treatments,
+//   often against "a scientific control or traditional treatment that acts as baseline").
 // - Placebos "may make you feel better, but they will not cure you" (Harvard Health Publishing, "The power of the
 //   placebo effect").
 // Nothing in the imagined notes says what a test will ask, so no line, headline or tag here may say it either.
