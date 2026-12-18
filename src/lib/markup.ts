@@ -1,4 +1,5 @@
 import type { HighlightColor } from "./schema";
+import { graphemes, isUnspaced, wordPieces } from "./segment";
 
 // Highlight markup used in scripts:
 //   *word* -> primary (thread accent)   #word# -> warn (coral: traps, risks)
@@ -71,7 +72,12 @@ export function stripMarkup(input: string): string {
     .join("");
 }
 
-export type Word = { text: string; color: HighlightColor | null };
+export type Word = {
+  text: string;
+  color: HighlightColor | null;
+  /** Set on caption words (captionWords): no space before this word in the line (Chinese, Japanese, Thai). */
+  glued?: boolean;
+};
 
 /** Words (whitespace-separated) with the highlight color they inherit. */
 export function markupWords(input: string): Word[] {
@@ -97,6 +103,71 @@ export function markupWords(input: string): Word[] {
     }
   }
   return words;
+}
+
+/** A word as the captions show it, and where it sits in the spoken line's word timings. */
+export type CaptionWord = Word & {
+  glued: boolean;
+  /** Index of the space-separated word it is part of: the line's word timings count those (splitWords, speech). */
+  spoken: number;
+  /** How far into that spoken word it starts (0..1, by characters): 0 for every word of a language with spaces. */
+  from: number;
+};
+
+/** Punctuation that belongs to the word before it (a line never starts with "，" or "。"). */
+const TRAILING = /^[\p{Pe}\p{Pf}\p{Po}]+$/u;
+
+/**
+ * The line's words for the captions. In languages with spaces these are markupWords, unchanged. A run written without
+ * spaces (Chinese, Japanese, Thai) is cut into its own words, shown with no space between them: the whole beat was
+ * one "word" before, set at the smallest size with no word lit as it was said, and a key term marked inside it
+ * coloured the whole sentence. Each such word keeps its own colour, and punctuation stays on the word before it.
+ */
+export function captionWords(input: string): CaptionWord[] {
+  // The pieces of each space-separated word with their colours (what markupWords merges into one word).
+  const spoken: { text: string; color: HighlightColor | null }[][] = [];
+  let pendingGlue = false;
+  for (const tok of parseMarkup(input)) {
+    for (const p of tok.text.split(/(\s+)/)) {
+      if (!p) continue;
+      if (/^\s+$/.test(p)) {
+        pendingGlue = false;
+        continue;
+      }
+      if (pendingGlue && spoken.length) spoken[spoken.length - 1].push({ text: p, color: tok.color });
+      else spoken.push([{ text: p, color: tok.color }]);
+      pendingGlue = true;
+    }
+  }
+  const words = markupWords(input);
+  const out: CaptionWord[] = [];
+  spoken.forEach((pieces, k) => {
+    const whole = words[k] ?? { text: pieces.map((p) => p.text).join(""), color: pieces[0].color };
+    if (!pieces.some((p) => isUnspaced(p.text))) {
+      out.push({ text: whole.text, color: whole.color, glued: false, spoken: k, from: 0 });
+      return;
+    }
+    const parts: { text: string; color: HighlightColor | null; at: number }[] = [];
+    let at = 0;
+    for (const p of pieces) {
+      for (const seg of isUnspaced(p.text) ? wordPieces(p.text).map((w) => w.segment) : [p.text]) {
+        const prev = parts[parts.length - 1];
+        // Punctuation joins the word before it (whatever its colour), so a line never starts with it.
+        if (prev && TRAILING.test(seg)) prev.text += seg;
+        else parts.push({ text: seg, color: p.color, at });
+        at += graphemes(seg).length;
+      }
+    }
+    // Opening punctuation (「, “, ( ) on its own goes with the word after it.
+    for (let i = parts.length - 2; i >= 0; i--) {
+      if (/^[\p{Ps}\p{Pi}]+$/u.test(parts[i].text)) {
+        parts[i + 1] = { ...parts[i + 1], text: parts[i].text + parts[i + 1].text, at: parts[i].at };
+        parts.splice(i, 1);
+      }
+    }
+    parts.forEach((p, i) => out.push({ text: p.text, color: p.color, glued: i > 0, spoken: k, from: at > 0 ? p.at / at : 0 }));
+  });
+  return out;
 }
 
 export const COLOR_VAR: Record<HighlightColor, string> = {

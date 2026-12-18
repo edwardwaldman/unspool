@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { SAMPLE_SPOOL } from "@/lib/sample";
 import { sentenceCase } from "../reel/text";
+import { stripMarkup } from "@/lib/markup";
 import { PaywallSheet } from "../reel/paywall-sheet";
 import { openAuth } from "../auth/auth-store";
 import { Sheet } from "../ui/sheet";
@@ -525,7 +526,7 @@ function DemoLeft({ index, onPick }: { index: number; onPick: (i: number) => voi
                   <span className="text-[11.5px] text-muted">Locked</span>
                 </span>
                 <span className="mt-0.5 block truncate text-[13.5px] font-semibold text-ink/70">{sentenceCase(r.title)}</span>
-                <span className="mt-0.5 line-clamp-2 text-[12px] leading-snug text-muted">{r.hook.replace(/[*~#]/g, "")}</span>
+                <span className="mt-0.5 line-clamp-2 text-[12px] leading-snug text-muted">{stripMarkup(r.hook)}</span>
               </span>
             </button>
           </li>

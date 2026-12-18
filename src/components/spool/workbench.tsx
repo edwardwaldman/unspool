@@ -49,7 +49,8 @@ function docStatus(spool: SpoolDTO | null, upload: UploadState | null) {
   ][stage];
 }
 
-const plain = (s: string) => s.replace(/[*#^~]/g, "");
+// Only the highlight marks go ("the #1 cause", "C#" and "~5 km" lost their signs when every * # ^ ~ was deleted).
+const plain = stripMarkup;
 
 function clock(sec: number) {
   const s = Math.max(0, Math.round(sec));

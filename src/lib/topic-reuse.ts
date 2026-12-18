@@ -8,10 +8,19 @@ import { VIDEO_BUCKET } from "./video/types";
 // seconds instead of a minute or two of research and writing, and everyone studying it sees the same reels.
 // Only typed topics (researched from the web) are reused, never uploaded files or pasted notes.
 
+/**
+ * What separates the words of a key: anything but a letter, a number or a script's own vowel sign or tone mark.
+ * Thai and Indic vowel signs and tone marks are marks (\p{M}), not letters, and counting them as separators made
+ * different topics one key ("ข้าว", rice, and "ข่าว", news, were both "ข าว"; "जेल" and "जाल" both "ज ल"), so the
+ * second was handed the first one's reels. Marks shared by every script (combining accents, Script=Inherited, and
+ * the few in Common) still separate as before, so every key for Latin text is exactly what it was.
+ */
+const KEY_SEPARATORS = /(?:[^\p{L}\p{M}\p{N}]|(?=\p{M})[\p{Script=Inherited}\p{Script=Common}])+/gu;
+
 /** Typed text as a lookup key: the same letters and numbers, ignoring case, punctuation and spacing. */
 export function topicKey(text: string | null | undefined): string | null {
   if (!text) return null;
-  const k = text.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim().slice(0, 300);
+  const k = text.normalize("NFKC").toLowerCase().replace(KEY_SEPARATORS, " ").trim().slice(0, 300);
   return k.length >= 2 ? k : null;
 }
 
@@ -46,7 +55,7 @@ export const reusable = (r: Pick<ReelRow, "status" | "script_json" | "edit_reque
  * Among those, the one with the most finished reels, then the newest. Null when there is none.
  */
 export async function findReusableTopic(docId: string, keys: { prompt: string | null; topic: string | null }, profile: { long: boolean; watermark: boolean }): Promise<ReusableTopic | null> {
-  // Keys hold only letters, numbers and single spaces (topicKey), so quoting them is enough for the filter.
+  // Keys hold only letters, their marks, numbers and single spaces (topicKey), so quoting them is enough for the filter.
   const match = [keys.prompt && `prompt_key.eq."${keys.prompt}"`, keys.topic && `topic_key.eq."${keys.topic}"`].filter(Boolean).join(",");
   if (!match) return null;
   const db = adminClient();

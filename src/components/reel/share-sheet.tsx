@@ -10,8 +10,11 @@ import { DOWNLOADS_ON, DownloadReelButton } from "./download-button";
 import { Sheet } from "../ui/sheet";
 import { toast } from "../ui/toast";
 import { track } from "../analytics/track";
+import { stripMarkup } from "@/lib/markup";
 
-const plain = (s: string) => s.replace(/[*#^~]/g, "");
+// The text people share: deleting every * # ^ ~ also took the ones that belong to the words ("the #1 cause" was
+// shared as "the 1 cause", "C#" as "C"). stripMarkup removes only the highlight marks.
+const plain = stripMarkup;
 
 export function shareText(hook: string) {
   return `${plain(hook)} (made with Unspool)`;
