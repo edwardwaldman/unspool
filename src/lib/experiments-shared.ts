@@ -6,7 +6,7 @@ import { PLANS } from "./plans";
 // Traffic is small (about 20 paywall visitors and 1-3 trials a day), so: at most 3 tests at once, each on its own
 // step, every one split 50/50 between "control" (the site as it was) and "test".
 
-export const EXPERIMENT_KEYS = ["price_week", "card_note", "paywall_once", "loading_5s", "paywall_headline"] as const;
+export const EXPERIMENT_KEYS = ["price_week", "card_note", "paywall_once", "loading_5s", "paywall_headline", "referrals"] as const;
 export type ExperimentKey = (typeof EXPERIMENT_KEYS)[number];
 export type Variant = "control" | "test";
 export type Assignments = Record<ExperimentKey, Variant>;
@@ -21,10 +21,21 @@ export const EXPERIMENT_INFO: Record<ExperimentKey, { name: string; control: str
   paywall_once: { name: "Wait paywall frequency", control: "reopens on every locked reel", test: "each reason at most once a minute", decides: "trials started per exposed visitor" },
   loading_5s: { name: "Loading card at 5 seconds", control: "steps tick for 8 s, as before", test: "at 5 s: reel 1's real title and hook, else “almost there”", decides: "loading screens that turn into a watched reel" },
   paywall_headline: { name: "Paywall headline", control: "“N reels locked in this document”", test: "“Don't stop now: N more reels in this document”", decides: "trials started per paywall visitor" },
+  referrals: { name: "Invite a friend", control: "no invite card", test: "Studio invite card: “you both get N free reels”", decides: "accounts that brought a friend who signed up, per exposed account" },
 };
 
-/** Which funnel decides a test: the paywall one (trials, revenue) or the loading one (watched reel after loading). */
-export const EXPERIMENT_KIND: Record<ExperimentKey, "paywall" | "loading"> = { price_week: "paywall", card_note: "paywall", paywall_once: "paywall", loading_5s: "loading", paywall_headline: "paywall" };
+/**
+ * Which funnel decides a test: the paywall one (trials, revenue), the loading one (watched reel after loading) or the
+ * referral one (a friend who made an account through the person's invite link, with trials and payments as guardrails).
+ */
+export type ExperimentKind = "paywall" | "loading" | "referral";
+export const EXPERIMENT_KIND: Record<ExperimentKey, ExperimentKind> = { price_week: "paywall", card_note: "paywall", paywall_once: "paywall", loading_5s: "loading", paywall_headline: "paywall", referrals: "referral" };
+
+/**
+ * People per arm before a test can be called. The owner's rule for the A/B tests from his design PDF (card 14, invite a
+ * friend): decide after 50 visitors per arm. The older paywall and loading tests keep 100 people (and 10 trials).
+ */
+export const MIN_EXPOSED_FOR: Record<ExperimentKey, number> = { price_week: 100, card_note: 100, paywall_once: 100, loading_5s: 100, paywall_headline: 100, referrals: 50 };
 
 /** loading_5s: when the card changes. */
 export const LOADING_SWITCH_MS = 5000;
@@ -40,7 +51,7 @@ export const NEXT_EXPERIMENTS = [
 ] as const;
 
 /** Everyone outside a test (or before it starts) sees the site as it was. */
-export const CONTROL: Assignments = { price_week: "control", card_note: "control", paywall_once: "control", loading_5s: "control", paywall_headline: "control" };
+export const CONTROL: Assignments = { price_week: "control", card_note: "control", paywall_once: "control", loading_5s: "control", paywall_headline: "control", referrals: "control" };
 
 /** Plus's weekly price (cents) for a price_week variant. Yearly Plus and the other tiers never change. */
 export const PLUS_TEST_CENTS = 599;

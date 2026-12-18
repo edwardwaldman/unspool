@@ -3,7 +3,7 @@ import { cookies } from "next/headers";
 import { emailProblem } from "./blocked-email";
 import { siteUrl } from "./config";
 import { entitlementFor } from "./credits";
-import { VISITOR_COOKIE } from "./experiments";
+import { experimentConfig, expired, resolveExperiments, VISITOR_COOKIE, type ExperimentWho } from "./experiments";
 import { networkOf } from "./network";
 import {
   easternMonthStart,
@@ -29,6 +29,11 @@ import { clientIpHash, withStoredView, type Profile } from "./viewer";
 // 4. when one of the friend's reels has been made, the abuse rules run once and, if they pass, both sides get
 //    `reward` free reels as top-up credits in the ledger (rewardReferralForDocument, from the pipeline).
 // Never at sign-up, at most `monthlyCap` rewards per inviter a calendar month, and never twice for one account.
+//
+// Card 14 of the owner's design PDF is an A/B test on top of the switch: public.experiments row 'referrals'. Both
+// must be on. Control (and everyone while the test is off) sees no invite card; test sees #26's card. New invites
+// (the /i/<code> link noting a browser, an account recorded as invited) need both switches; a friend already recorded
+// as invited is still paid while the master switch is on, so pausing the test never takes back a promised reward.
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const SETTINGS_TTL = 30_000;
@@ -64,6 +69,39 @@ export async function referralSettings(): Promise<ReferralSettings> {
   }
   settingsCache = { at: Date.now(), ttl, value };
   return value;
+}
+
+/**
+ * The referrals A/B test is running or forced to its test arm (public.experiments, read at most every 30 s). Off, ended,
+ * forced to control or a failed read: no new invites. Never throws.
+ */
+export async function referralTestLive(): Promise<boolean> {
+  try {
+    const row = (await experimentConfig()).get("referrals");
+    return Boolean(row?.enabled && !expired(row) && row.forced_variant !== "control");
+  } catch {
+    return false;
+  }
+}
+
+/** New invites need both: the master switch (app_settings.referrals) and the A/B test (experiments 'referrals'). */
+export async function referralsOpen(): Promise<{ open: boolean; settings: ReferralSettings }> {
+  const settings = await referralSettings();
+  return { open: settings.enabled && (await referralTestLive()), settings };
+}
+
+/**
+ * This signed-in viewer's arm of the referrals test, logged as an exposure (once per browser) while the test runs: the
+ * Studio asks on every visit, whichever arm, so both arms are counted the same way. "test" shows the invite card.
+ */
+export async function referralArm(who: ExperimentWho): Promise<{ show: boolean; fresh: { key: "referrals"; variant: "control" | "test" }[] }> {
+  try {
+    const { variants, fresh } = await resolveExperiments(who, { record: ["referrals"], createVisitor: true });
+    return { show: variants.referrals === "test", fresh: fresh.filter((f): f is { key: "referrals"; variant: "control" | "test" } => f.key === "referrals") };
+  } catch (err) {
+    console.error("[referral] experiment arm failed", err);
+    return { show: false, fresh: [] };
+  }
 }
 
 /** For tests: forget the cached settings. */
@@ -146,7 +184,7 @@ export async function attributeReferral(userId: string): Promise<void> {
     } catch {
       // Outside a route handler: the cookie expires on its own.
     }
-    if (!(await referralSettings()).enabled) return;
+    if (!(await referralsOpen()).open) return;
     const invite = await readInviteCookie(raw);
     if (!invite) return;
     const referrerId = await referrerOf(invite.code);

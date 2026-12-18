@@ -7,7 +7,9 @@
 // for accounts made after the link was opened; nothing paid at sign-up; the reward paid once a reel is made, to both
 // sides, through the ledger, once (a retry and two jobs at the same moment pay once); the abuse rules (same browser or
 // network as the inviter, a browser already used by another account, a temporary inbox, the inviter's own address);
-// the monthly cap; deleting an account; and that the hooks are where accounts are made and reels finish.
+// the monthly cap; deleting an account; that the hooks are where accounts are made and reels finish; and card 14's
+// A/B test on top of the switch (experiments row 'referrals': both on for new invites, control sees no card, both
+// arms' exposures logged, a paused test still pays a friend already invited).
 import { readFileSync } from "node:fs";
 import { register } from "node:module";
 import { mock, test } from "node:test";
@@ -36,7 +38,7 @@ process.env.NEXT_PUBLIC_SITE_URL = "https://www.unspool.test";
 
 // ---- The database: just the tables and functions these modules touch ----
 type Row = Record<string, unknown>;
-const TABLES = ["app_settings", "referral_codes", "referrals", "credit_events", "documents", "reels", "usage_events", "visits", "profiles"] as const;
+const TABLES = ["app_settings", "referral_codes", "referrals", "credit_events", "documents", "reels", "usage_events", "visits", "profiles", "experiments", "experiment_assignments"] as const;
 const db: Record<(typeof TABLES)[number], Row[]> = Object.fromEntries(TABLES.map((t) => [t, []])) as never;
 const users = new Map<string, { id: string; email: string; created_at: string }>();
 const rpcCalls: { fn: string; args: Row }[] = [];
@@ -154,7 +156,9 @@ globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
     return prefer.includes("return=representation") ? reply(hit) : reply(null, 204);
   }
   if (method === "POST") {
-    const list = (Array.isArray(body) ? body : [body]) as Row[];
+    let list = (Array.isArray(body) ? body : [body]) as Row[];
+    // The exposure log's upsert (primary key experiment + visitor_id, ignore-duplicates): only new rows come back.
+    if (table === "experiment_assignments" && prefer.includes("ignore-duplicates")) list = list.filter((r) => !rows.some((x) => x.experiment === r.experiment && x.visitor_id === r.visitor_id));
     for (const r of list) {
       for (const col of UNIQUE[table] ?? []) {
         if (r[col] != null && rows.some((x) => x[col] === r[col])) return reply({ code: "23505", message: `duplicate key value violates unique constraint (${col})` }, 409);
@@ -178,15 +182,23 @@ mock.module(new URL("../src/lib/viewer.ts", import.meta.url).href, {
 });
 
 const code = await import("../src/lib/referral-code.ts");
+const exp = await import("../src/lib/experiments.ts");
 const ref = await import("../src/lib/referral.ts");
 const { POST: openPOST } = await import("../src/app/api/referral/open/route.ts");
 const { GET: summaryGET } = await import("../src/app/api/referral/route.ts");
 
 // ---- Helpers: people, browsers, documents ----
 const VISITOR = "unspool_vid";
-const turnOn = (settings: Row = { enabled: true, reward: 3, monthly_cap: 10 }) => {
+/** The referrals A/B test's row: forced to test (everyone sees the card) unless a test says otherwise. */
+const setTest = (row: Row = {}) => {
+  db.experiments = [{ key: "referrals", name: "Invite a friend", variants: ["control", "test"], enabled: true, forced_variant: "test", forced_until: null, started_at: new Date().toISOString(), note: null, updated_at: new Date().toISOString(), ...row }];
+  exp.clearExperimentCache();
+};
+/** The master switch on, and the A/B test forced to its test arm (both on, everyone in): the loop as #26 built it. */
+const turnOn = (settings: Row = { enabled: true, reward: 3, monthly_cap: 10 }, testRow: Row = {}) => {
   db.app_settings = [{ id: true, referrals: settings }];
   ref.clearReferralSettingsCache();
+  setTest(testRow);
 };
 const person = (email: string, createdAt = new Date()) => {
   const id = crypto.randomUUID();
@@ -630,6 +642,79 @@ test("at most monthly_cap rewards per inviter a month; test-mode and signed-out 
   viewerId = null;
   assert.equal(s.rewardedThisMonth, 2);
   assert.equal(s.monthlyCap, 2);
+});
+
+// ================= Card 14: the A/B test on top of the switch =================
+
+test("A/B test: 50/50 by browser, the control arm gets no card (and no code), both arms' exposures logged once", async () => {
+  reset();
+  turnOn(undefined, { forced_variant: null });
+  const seen = { control: 0, test: 0 };
+  for (let i = 0; i < 24; i++) {
+    const u = person(`u${i}@example.test`);
+    const vid = uuid();
+    g.__jar.clear();
+    browser(vid, `198.51.100.${i + 1}`);
+    viewerId = u;
+    const first = await (await summaryGET()).json();
+    const again = await (await summaryGET()).json();
+    viewerId = null;
+    const arm = exp.bucket("referrals", vid);
+    seen[arm]++;
+    assert.equal(first.enabled, arm === "test", `the card follows the arm (${arm})`);
+    assert.deepEqual(first.fresh, [{ key: "referrals", variant: arm }], "the first visit is logged as an exposure");
+    assert.deepEqual(again.fresh, [], "once per browser");
+    assert.equal(db.referral_codes.some((c) => c.user_id === u), arm === "test", "only the test arm's accounts get an invite code");
+    const logged = db.experiment_assignments.filter((a) => a.visitor_id === vid);
+    assert.equal(logged.length, 1);
+    assert.equal(logged[0].variant, arm);
+    assert.equal(logged[0].user_id, u, "the exposure is tied to the account");
+  }
+  assert.ok(seen.control > 0 && seen.test > 0, `both arms are used (${JSON.stringify(seen)})`);
+});
+
+test("A/B test: master switch off, or the test off, ended or forced to control: no card, no new invites", async () => {
+  for (const [what, settings, row] of [
+    ["master switch off", { enabled: false }, {}],
+    ["test paused", undefined, { enabled: false }],
+    ["test ended", undefined, { forced_until: new Date(Date.now() - 1000).toISOString() }],
+    ["forced to control", undefined, { forced_variant: "control" }],
+    ["no test row (migration not run)", undefined, null],
+  ] as [string, Row | undefined, Row | null][]) {
+    reset();
+    turnOn(settings, row ?? {});
+    if (row === null) {
+      db.experiments = [];
+      exp.clearExperimentCache();
+    }
+    const inviter = person("inviter@example.test", new Date("2026-11-01T00:00:00Z"));
+    db.referral_codes.push({ user_id: inviter, code: "AbCdEfGhJkMn", seen_networks: [], seen_devices: [] });
+    browser(uuid(), "203.0.113.10");
+    viewerId = inviter;
+    assert.equal((await (await summaryGET()).json()).enabled, false, `${what}: no card`);
+    viewerId = null;
+    g.__jar.clear();
+    browser(uuid(), "198.51.100.20");
+    assert.equal((await (await openLink("AbCdEfGhJkMn")).json()).ok, false, `${what}: the link notes nothing`);
+    assert.equal(g.__jar.has(code.INVITE_COOKIE), false);
+    g.__jar.set(code.INVITE_COOKIE, await code.inviteCookieValue("AbCdEfGhJkMn", Date.now() - 1000));
+    const friend = person("friend@example.test", later(1000));
+    await ref.attributeReferral(friend);
+    assert.equal(db.referrals.length, 0, `${what}: no account recorded as invited`);
+    assert.equal(db.experiment_assignments.length, 0, `${what}: no exposure logged`);
+  }
+});
+
+test("A/B test paused after a friend was invited: no new invites, but that friend's reward is still paid", async () => {
+  reset();
+  turnOn();
+  const { inviter, friend } = await invitedFriend();
+  setTest({ enabled: false });
+  viewerId = inviter;
+  assert.equal((await (await summaryGET()).json()).enabled, false, "the card is gone while paused");
+  viewerId = null;
+  assert.equal(await ref.rewardReferralForDocument(docWithReadyReel(friend, { ipHash: "friend-net" })), "rewarded", "a promised reward is kept");
+  assert.equal(db.credit_events.length, 2);
 });
 
 test("hooks: attribution where accounts are made, the reward where reels finish, events allow-listed", () => {

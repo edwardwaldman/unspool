@@ -51,10 +51,11 @@ const db = {
   trial_users: [] as Row[],
   checkout_events: [] as Row[],
   purchases: [] as Row[],
+  referrals: [] as Row[],
 };
 const resetDb = () => {
   for (const k of Object.keys(db) as (keyof typeof db)[]) db[k] = [];
-  for (const key of ["price_week", "card_note", "paywall_once", "loading_5s", "paywall_headline"]) db.experiments.push({ key, name: key, variants: ["control", "test"], enabled: true, forced_variant: null, started_at: "2026-12-14T00:00:00Z", note: null, updated_at: "2026-12-14T00:00:00Z" });
+  for (const key of ["price_week", "card_note", "paywall_once", "loading_5s", "paywall_headline", "referrals"]) db.experiments.push({ key, name: key, variants: ["control", "test"], enabled: true, forced_variant: null, started_at: "2026-12-14T00:00:00Z", note: null, updated_at: "2026-12-14T00:00:00Z" });
 };
 /** PostgREST filters this test needs: eq., in.(...), is.null, gt. */
 function matches(row: Row, params: URLSearchParams) {
@@ -192,7 +193,7 @@ const fresh = () => {
 // 2. An even split, independent tests
 {
   const n = 20_000;
-  const counts: Record<string, number> = { price_week: 0, card_note: 0, paywall_once: 0, loading_5s: 0, paywall_headline: 0 };
+  const counts: Record<string, number> = { price_week: 0, card_note: 0, paywall_once: 0, loading_5s: 0, paywall_headline: 0, referrals: 0 };
   let both = 0;
   for (let i = 0; i < n; i++) {
     const id = uuid();
@@ -203,6 +204,7 @@ const fresh = () => {
     if (bucket("paywall_once", id) === "test") counts.paywall_once++;
     if (bucket("loading_5s", id) === "test") counts.loading_5s++;
     if (bucket("paywall_headline", id) === "test") counts.paywall_headline++;
+    if (bucket("referrals", id) === "test") counts.referrals++;
     if (p && c) both++;
   }
   for (const [k, x] of Object.entries(counts)) check(Math.abs(x / n - 0.5) < 0.015, `${k}: ${((x / n) * 100).toFixed(1)}% in test (50/50 within 1.5 points)`);
@@ -296,8 +298,63 @@ const fresh = () => {
   const { GET: widgetGET } = await import("../src/app/api/experiments/widget/route.ts");
   const body = (await (await widgetGET()).json()) as { tests: Record<string, unknown>[] };
   const keys = new Set(body.tests.flatMap((t) => Object.keys(t)));
-  check(body.tests.length === 5 && [...keys].every((k) => ["name", "on", "daysRunning", "verdict", "reason"].includes(k)), `widget fields are only name/on/daysRunning/verdict/reason (${[...keys].join(",")})`);
+  check(body.tests.length === 6 && [...keys].every((k) => ["name", "on", "daysRunning", "verdict", "reason"].includes(k)), `widget fields are only name/on/daysRunning/verdict/reason (${[...keys].join(",")})`);
   check(body.tests.every((t) => !/\$|%|\d+\s*\/\s*\d+/.test(`${t.verdict} ${t.reason}`)), "widget verdicts and reasons carry no money, rates or counts");
+}
+
+// 3f. The referrals test (card 14): called at 50 accounts per arm on accounts that brought a friend who signed up;
+// trials and payments per account are guardrails (significantly lower in test: control wins)
+{
+  const now = Date.now();
+  const iso = (ms: number) => new Date(ms).toISOString();
+  const row = db.experiments.find((e) => e.key === "referrals")!;
+  /** perArm accounts in each arm; `friends` test accounts brought a friend (one rewarded); trials per arm. */
+  const setup = (perArm: number, friends: number, trials: { control: number; test: number }) => {
+    fresh();
+    for (const variant of ["control", "test"] as const) {
+      for (let i = 0; i < perArm; i++) {
+        const user = uuid();
+        const vid = `v-${variant}-${i}`;
+        db.experiment_assignments.push({ experiment: "referrals", visitor_id: vid, user_id: user, variant, assigned_at: iso(now - 3600e3) });
+        db.profiles.push({ id: user, email: `${vid}@example.test`, experiments: { referrals: variant } });
+        db.visits.push({ visitor_id: vid, user_id: user, email: `${vid}@example.test`, user_agent: "Mozilla/5.0 (iPhone)", started_at: iso(now - 3600e3), events: [{ t: 0, name: "page" }] });
+        if (i < trials[variant]) db.trial_users.push({ user_id: user, created_at: iso(now) });
+        if (variant === "test" && i < friends) db.referrals.push({ referrer_id: user, created_at: iso(now), status: i === 0 ? "rewarded" : "pending" });
+        // A friend recorded before the exposure doesn't count.
+        if (variant === "control" && i === 0) db.referrals.push({ referrer_id: user, created_at: iso(now - 30 * 864e5), status: "rewarded" });
+      }
+    }
+    return row;
+  };
+  const arm = (r: Awaited<ReturnType<typeof experimentResults>>[number], v: string) => r.arms.find((a) => a.variant === v)!;
+
+  setup(49, 6, { control: 5, test: 5 });
+  const [early] = await experimentResults([row as never], "start");
+  check(early.kind === "referral" && arm(early, "test").broughtFriend === 6 && arm(early, "test").friendsSignedUp === 6 && arm(early, "test").friendRewarded === 1, "referrals counts accounts that brought a friend, friends and rewards");
+  check(arm(early, "control").broughtFriend === 0, "a friend recorded before the exposure isn't counted");
+  check(!early.call.ready && /49\/50 exposed/.test(early.call.note) && !/trials/.test(early.call.note), `too early at 49 per arm, and no trial threshold ("${early.call.note}")`);
+  check(early.verdict.tone === "leading" && /test is ahead/.test(early.verdict.label), `49 per arm: "${early.verdict.label}"`);
+  check(early.pace.arms.every((a) => a.bars.length === 1 && a.bars[0].what === "people" && a.bars[0].need === 50), "the call bar is 50 people per arm");
+  check(early.daily.reduce((n, d) => n + d.test.converted, 0) === 6, "the daily chart counts brought-a-friend");
+
+  setup(50, 6, { control: 5, test: 5 });
+  const [win] = await experimentResults([row as never], "start");
+  check(win.call.ready && win.verdict.tone === "winner" && win.verdict.label === "Winner: test", `50 per arm, 6 vs 0 friends, trials even: "${win.verdict.label}" (${win.verdict.reason})`);
+  check(win.significance[0].metric === "brought a friend who signed up / exposed" && (win.significance[0].p ?? 1) < 0.05, "decided on accounts that brought a friend");
+  check(win.guardrails.map((g) => g.metric).join("|") === "trial started / exposed|paid / exposed", "guardrails: trials and payments per account");
+
+  setup(50, 6, { control: 14, test: 2 });
+  const [cost] = await experimentResults([row as never], "start");
+  check(cost.verdict.label === "Winner: control" && /fewer trials per account/.test(cost.verdict.reason), `trials significantly lower in test: "${cost.verdict.label}" (${cost.verdict.reason})`);
+
+  setup(50, 1, { control: 5, test: 5 });
+  const [even] = await experimentResults([row as never], "start");
+  check(even.verdict.tone === "even", `1 friend in 50: no clear winner ("${even.verdict.label}")`);
+
+  row.forced_variant = "test";
+  const [forced] = await experimentResults([row as never], "start");
+  check(forced.forcedCompare === null && forced.verdict.label === "Winner: test (set by you)", "forced: no paywall before/after for the invite test");
+  row.forced_variant = null;
 }
 
 // 3d. A forced arm with an end date (the one-week $5.99): everyone gets it until then, then the site as before

@@ -12,7 +12,7 @@ const SEEN = "unspool_referral_rewards_seen";
 
 /**
  * The Studio card: "Invite a friend: you both get N free reels", with the account's own link to copy or share.
- * Nothing at all while referrals are off (or signed out). Never shown on a paywall.
+ * Nothing at all while referrals are off, in the referrals A/B test's control arm, or signed out. Never shown on a paywall.
  */
 export function InviteCard() {
   const [s, setS] = useState<ReferralSummary | null>(null);
@@ -22,8 +22,10 @@ export function InviteCard() {
   useEffect(() => {
     let live = true;
     fetch("/api/referral", { cache: "no-store" })
-      .then((r) => (r.ok ? (r.json() as Promise<ReferralSummary>) : null))
+      .then((r) => (r.ok ? (r.json() as Promise<ReferralSummary & { fresh?: { key: string; variant: string }[] }>) : null))
       .then((d) => {
+        // The referrals A/B test's first exposure (either arm), for the visit log, as /api/exp does for the others.
+        for (const f of d?.fresh ?? []) track("exp", `${f.key}:${f.variant}`);
         if (!live || !d?.enabled) return;
         setS(d);
         setCanShare(typeof navigator.share === "function");

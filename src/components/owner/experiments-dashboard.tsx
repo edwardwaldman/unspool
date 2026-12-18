@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { useState } from "react";
 import type { ArmStats, DayPoint, ExperimentResult, ResultRange } from "@/lib/experiment-results";
-import { NEXT_EXPERIMENTS } from "@/lib/experiments-shared";
+import { NEXT_EXPERIMENTS, type ExperimentKind } from "@/lib/experiments-shared";
 import { CallProgress, Confidence, ForcedPanel, TerminalConfidence } from "./experiment-confidence";
-import { MIN_EXPOSED_UI, MIN_TRIALS_UI } from "./experiments-limits";
+import { MIN_EXPOSED_UI, MIN_REFERRAL_UI, MIN_TRIALS_UI } from "./experiments-limits";
 import { money, rate, summary, useExperimentResults, type Experiments } from "./experiments-data";
 import type { PreviewCompare, PreviewSide } from "@/lib/preview-results";
 
@@ -42,7 +42,18 @@ const LOADING_ROWS: [string, (a: ArmStats) => string, boolean?][] = [
   ["Converted to paid", (a) => `${a.paid} · ${rate(a.paid, a.exposed)}`],
   ["Revenue per exposed", (a) => money(a.revenuePerExposedCents)],
 ];
-const rowsFor = (r: ExperimentResult) => (r.kind === "loading" ? LOADING_ROWS : PAYWALL_ROWS);
+const REFERRAL_ROWS: [string, (a: ArmStats) => string, boolean?][] = [
+  ["Exposed (accounts)", (a) => String(a.exposed)],
+  ["Brought a friend who signed up", (a) => `${a.broughtFriend} · ${rate(a.broughtFriend, a.exposed)}`, true],
+  ["Friends signed up", (a) => String(a.friendsSignedUp)],
+  ["A friend's reward paid", (a) => `${a.friendRewarded} · ${rate(a.friendRewarded, a.exposed)}`],
+  ["Trial started", (a) => `${a.trialStarted} · ${rate(a.trialStarted, a.exposed)}`],
+  ["Converted to paid", (a) => `${a.paid} · ${rate(a.paid, a.exposed)}`],
+  ["Revenue per exposed", (a) => money(a.revenuePerExposedCents)],
+];
+const rowsFor = (r: ExperimentResult) => (r.kind === "loading" ? LOADING_ROWS : r.kind === "referral" ? REFERRAL_ROWS : PAYWALL_ROWS);
+/** What the daily chart's dark part counts. */
+const convertedLabel = (kind: ExperimentKind) => (kind === "loading" ? "watched a reel" : kind === "referral" ? "brought a friend" : "started a trial");
 const status = (r: ExperimentResult) => (r.forced ? `winner forced: ${r.forced}` : r.enabled ? "running" : "paused");
 const since = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) : "not started");
 
@@ -57,7 +68,7 @@ function useSwitches(change: (body: Record<string, unknown>) => Promise<void>) {
 }
 
 /** Each day's share reaching the deciding step, control and test side by side. */
-function DailyChart({ daily, kind }: { daily: DayPoint[]; kind: "paywall" | "loading" }) {
+function DailyChart({ daily, kind }: { daily: DayPoint[]; kind: ExperimentKind }) {
   if (!daily.length) return <p className="mt-3 text-[12.5px] text-muted">No exposures in this range yet.</p>;
   const pts = daily.slice(-30);
   const max = Math.max(1, ...pts.flatMap((d) => [d.control.exposed, d.test.exposed]));
@@ -74,7 +85,7 @@ function DailyChart({ daily, kind }: { daily: DayPoint[]; kind: "paywall" | "loa
           <span className="mr-1 inline-block h-2 w-2 rounded-sm bg-thread align-middle" />
           test
         </span>
-        <span>bar: people exposed · dark part: {kind === "loading" ? "watched a reel" : "started a trial"}</span>
+        <span>bar: people exposed · dark part: {convertedLabel(kind)}</span>
       </div>
       <div className="overflow-x-auto">
         <svg width={W} height={H + 16} role="img" aria-label="Daily results by arm">
@@ -89,7 +100,7 @@ function DailyChart({ daily, kind }: { daily: DayPoint[]; kind: "paywall" | "loa
                 <g key={arm}>
                   <rect x={x + dx} y={H - h} width={10} height={h} rx={2} className={arm === "test" ? "fill-thread/35" : "fill-muted/25"} />
                   <rect x={x + dx} y={H - hc} width={10} height={hc} rx={2} className={arm === "test" ? "fill-thread" : "fill-muted/70"} />
-                  <title>{`${d.day} ${arm}: ${e} exposed, ${c} ${kind === "loading" ? "watched a reel" : "started a trial"}`}</title>
+                  <title>{`${d.day} ${arm}: ${e} exposed, ${c} ${convertedLabel(kind)}`}</title>
                 </g>
               );
             };
@@ -343,7 +354,7 @@ export function ExperimentsDashboard() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-[13px] text-muted">
-          {s.running} running · {s.called} with a result · counted per person from first exposure; you and owner-test accounts are left out. A call needs about {MIN_EXPOSED_UI} people and {MIN_TRIALS_UI}+ trials per arm (loading test: {MIN_EXPOSED_UI} loading screens).
+          {s.running} running · {s.called} with a result · counted per person from first exposure; you and owner-test accounts are left out. A call needs about {MIN_EXPOSED_UI} people and {MIN_TRIALS_UI}+ trials per arm (loading test: {MIN_EXPOSED_UI} loading screens; invite test: {MIN_REFERRAL_UI} accounts).
         </p>
         <div className="flex items-center gap-2">
           <RangeTabs range={range} setRange={setRange} />
@@ -409,7 +420,7 @@ export function ExperimentsTerminal() {
                 </div>
               ))}
               <div className="mt-1 text-[#3d8a52]">
-                daily ({r.kind === "loading" ? "watched/exposed" : "trials/exposed"}):{" "}
+                daily ({r.kind === "loading" ? "watched/exposed" : r.kind === "referral" ? "brought a friend/exposed" : "trials/exposed"}):{" "}
                 {r.daily.slice(-10).map((p) => `${p.day.slice(5)} ${p.control.converted}/${p.control.exposed}|${p.test.converted}/${p.test.exposed}`).join("  ") || "none yet"}
               </div>
               <div className={`mt-1 ${r.verdict.tone === "winner" ? "text-[#e9ff70]" : r.verdict.tone === "leading" ? "text-[#9effb0]" : "text-[#6fae80]"}`} data-testid={`verdict-${r.key}`}>

@@ -1,7 +1,7 @@
 import "server-only";
 import { parseDevice } from "./device";
 import { excludedFromResults, expired, type ExperimentRow } from "./experiments";
-import { EXPERIMENT_INFO, EXPERIMENT_KIND, isExperimentKey, isVariant, plusWeekCents, type ExperimentKey, type Variant } from "./experiments-shared";
+import { EXPERIMENT_INFO, EXPERIMENT_KIND, isExperimentKey, isVariant, MIN_EXPOSED_FOR, plusWeekCents, type ExperimentKey, type ExperimentKind, type Variant } from "./experiments-shared";
 import { bonferroni, breakEven, daysUntil, detectableAbove, familywiseChance, forcedWindows, isoInDays, latestEta, paceDays, probTestBeats, probTestBeatsScaled, progressTo, realisticLift, sampleSizePerArm, type FunnelPerson, type FunnelSide, type Progress } from "./experiment-power";
 import { adminClient } from "./supabase/admin";
 
@@ -12,6 +12,8 @@ import { adminClient } from "./supabase/admin";
 
 export const MIN_EXPOSED = 100;
 export const MIN_TRIALS = 10;
+/** The referrals test's deciding number. Control has no invite card, so its arm brings nobody by design. */
+export const REFERRAL_METRIC = "brought a friend who signed up / exposed";
 
 export type ArmStats = {
   variant: Variant;
@@ -30,6 +32,12 @@ export type ArmStats = {
   loadingSeen: number;
   reelAfterLoading: number;
   leftNoReel: number;
+  /** Referral funnel (the referrals test): made an account through this person's invite link, after exposure. */
+  broughtFriend: number;
+  /** Friends who made an account through their link (all of them, not people). */
+  friendsSignedUp: number;
+  /** People one of whose friends made a reel and was paid the reward. */
+  friendRewarded: number;
 };
 /** One day (Eastern) for one arm: people first exposed that day, and how many of them reached the deciding step. */
 export type Verdict = { tone: "winner" | "leading" | "even" | "early" | "paused"; label: string; reason: string };
@@ -45,7 +53,7 @@ export type ExperimentResult = {
   forcedUntil: string | null;
   startedAt: string | null;
   decides: string;
-  kind: "paywall" | "loading";
+  kind: ExperimentKind;
   arms: ArmStats[];
   daily: DayPoint[];
   /** "too early to call" until each arm has MIN_EXPOSED people and MIN_TRIALS trials. */
@@ -157,6 +165,8 @@ export async function experimentResults(rows: ExperimentRow[], range: ResultRang
   const trials = new Map<string, string[]>();
   const declines = new Map<string, string[]>();
   const billing = new Map<string, { event: string; amount: number; at: string }[]>();
+  const invites = new Map<string, { at: string; status: string }[]>();
+  const referralTest = keys.some((k) => EXPERIMENT_KIND[k] === "referral");
   const push = <T,>(m: Map<string, T[]>, k: string | null, v: T) => k && m.set(k, [...(m.get(k) ?? []), v]);
   for (const ids of chunk(userIds)) {
     const [p, t, c, b, pu] = await Promise.all([
@@ -171,12 +181,18 @@ export async function experimentResults(rows: ExperimentRow[], range: ResultRang
     for (const r of (c.data ?? []) as { user_id: string; at: string }[]) push(declines, r.user_id, r.at);
     for (const r of (b.data ?? []) as { user_id: string; event: string; amount: number; at: string }[]) push(billing, r.user_id, r);
     for (const r of (pu.data ?? []) as { user_id: string; amount: number; created_at: string }[]) push(billing, r.user_id, { event: "purchase", amount: r.amount, at: r.created_at });
+    // The referrals test: friends who made an account through each person's invite link (none before its migration).
+    if (referralTest) {
+      const { data: rf } = await db.from("referrals").select("referrer_id,created_at,status").in("referrer_id", ids);
+      for (const r of (rf ?? []) as { referrer_id: string; created_at: string; status: string }[]) push(invites, r.referrer_id, { at: r.created_at, status: r.status });
+    }
   }
 
   // A test forced to its test arm splits nobody: its forced stretch vs the same length of time before it (not randomized).
   const forcedBy = new Map<string, ForcedCompare | null>();
   for (const row of rows) {
-    if (opts.forcedCompare === false || !isExperimentKey(row.key) || row.forced_variant !== "test" || !row.enabled) continue;
+    // The forced before/after reads the paywall: it says nothing about the invite card.
+    if (opts.forcedCompare === false || !isExperimentKey(row.key) || EXPERIMENT_KIND[row.key] === "referral" || row.forced_variant !== "test" || !row.enabled) continue;
     forcedBy.set(row.key, await forcedCompare(row, assignments).catch((err) => (console.error("[experiment-results] forced compare failed", err), null)));
   }
 
@@ -205,7 +221,7 @@ export async function experimentResults(rows: ExperimentRow[], range: ResultRang
 
     const kind = EXPERIMENT_KIND[key];
     const armStats = (fromAt: number, days: Map<string, DayPoint>): ArmStats[] => (["control", "test"] as Variant[]).map((variant) => {
-      const s: ArmStats = { variant, label: EXPERIMENT_INFO[key][variant], exposed: 0, paywallSeen: 0, tappedTrial: 0, checkoutStarted: 0, trialStarted: 0, cardDeclined: 0, trialCancelled: 0, paid: 0, revenueCents: 0, revenuePerExposedCents: 0, loadingSeen: 0, reelAfterLoading: 0, leftNoReel: 0 };
+      const s: ArmStats = { variant, label: EXPERIMENT_INFO[key][variant], exposed: 0, paywallSeen: 0, tappedTrial: 0, checkoutStarted: 0, trialStarted: 0, cardDeclined: 0, trialCancelled: 0, paid: 0, revenueCents: 0, revenuePerExposedCents: 0, loadingSeen: 0, reelAfterLoading: 0, leftNoReel: 0, broughtFriend: 0, friendsSignedUp: 0, friendRewarded: 0 };
       for (const p of people.values()) {
         if (p.excluded || p.variant !== variant || p.since < fromAt) continue;
         s.exposed++;
@@ -213,7 +229,7 @@ export async function experimentResults(rows: ExperimentRow[], range: ResultRang
         const day = days.get(dayKey) ?? { day: dayKey, control: { exposed: 0, converted: 0 }, test: { exposed: 0, converted: 0 } };
         days.set(dayKey, day);
         day[variant].exposed++;
-        const before = { trial: s.trialStarted, reel: s.reelAfterLoading };
+        const before = { trial: s.trialStarted, reel: s.reelAfterLoading, friend: s.broughtFriend };
         const from = p.since - 60_000; // the exposure is logged as the screen opens, a moment before the paywall
         const evs = [...p.visitors].flatMap((vid) => (visitsBy.get(vid) ?? []).flatMap((v) => v.events.map((e) => ({ ...e, at: Date.parse(v.started_at) + (e.t || 0) }))));
         const after = evs.filter((e) => e.at >= from);
@@ -227,7 +243,7 @@ export async function experimentResults(rows: ExperimentRow[], range: ResultRang
           else s.leftNoReel++;
         }
         const converted = () => {
-          if (kind === "loading" ? s.reelAfterLoading > before.reel : s.trialStarted > before.trial) day[variant].converted++;
+          if (kind === "loading" ? s.reelAfterLoading > before.reel : kind === "referral" ? s.broughtFriend > before.friend : s.trialStarted > before.trial) day[variant].converted++;
         };
         if (!p.user) {
           converted();
@@ -241,6 +257,10 @@ export async function experimentResults(rows: ExperimentRow[], range: ResultRang
         if (bill.some((b) => b.event === "trial_cancelled")) s.trialCancelled++;
         if (bill.some((b) => b.event === "paid" && b.amount > 0)) s.paid++;
         s.revenueCents += bill.filter((b) => b.event === "paid" || b.event === "purchase").reduce((t, b) => t + (b.amount || 0), 0);
+        const friends = (invites.get(p.user) ?? []).filter((r) => since(r.at));
+        if (friends.length) s.broughtFriend++;
+        s.friendsSignedUp += friends.length;
+        if (friends.some((r) => r.status === "rewarded")) s.friendRewarded++;
         converted();
       }
       s.revenuePerExposedCents = s.exposed ? s.revenueCents / s.exposed : 0;
@@ -252,8 +272,10 @@ export async function experimentResults(rows: ExperimentRow[], range: ResultRang
     const sinceStart = fromMs ? armStats(0, new Map()) : arms;
 
     const [c, t] = arms;
-    // Enough to call: the paywall tests need ~100 people and 10+ trials per arm; the loading test ~100 loading screens.
-    const ready = kind === "loading" ? arms.every((a) => a.loadingSeen >= MIN_EXPOSED) : arms.every((a) => a.exposed >= MIN_EXPOSED && a.trialStarted >= MIN_TRIALS);
+    // Enough to call: the paywall tests need ~100 people and 10+ trials per arm; the loading test ~100 loading screens;
+    // the referrals test 50 people per arm (the owner's rule for it: no trial count, it isn't decided on trials).
+    const minExposed = MIN_EXPOSED_FOR[key];
+    const ready = kind === "loading" ? arms.every((a) => a.loadingSeen >= minExposed) : kind === "referral" ? arms.every((a) => a.exposed >= minExposed) : arms.every((a) => a.exposed >= minExposed && a.trialStarted >= MIN_TRIALS);
     const sig = (metric: string, x: (a: ArmStats) => number, n: (a: ArmStats) => number) => {
       const r = twoProportion(x(c), n(c), x(t), n(t));
       return { metric, control: n(c) ? x(c) / n(c) : 0, test: n(t) ? x(t) / n(t) : 0, ...r, chance: n(c) && n(t) ? probTestBeats(x(c), n(c), x(t), n(t)) : null };
@@ -261,12 +283,14 @@ export async function experimentResults(rows: ExperimentRow[], range: ResultRang
     const significance =
       kind === "loading"
         ? [sig("watched a reel / loading screens", (a) => a.reelAfterLoading, (a) => a.loadingSeen), sig("trial started / exposed", (a) => a.trialStarted, (a) => a.exposed)]
-        : [
+        : kind === "referral"
+          ? [sig(REFERRAL_METRIC, (a) => a.broughtFriend, (a) => a.exposed), sig("trial started / exposed", (a) => a.trialStarted, (a) => a.exposed), sig("paid / exposed", (a) => a.paid, (a) => a.exposed)]
+          : [
             sig("trial started / exposed", (a) => a.trialStarted, (a) => a.exposed),
             sig("paid / exposed", (a) => a.paid, (a) => a.exposed),
             ...(key === "card_note" || key === "paywall_headline" ? [sig("trial started / paywall seen", (a) => a.trialStarted, (a) => a.paywallSeen)] : []),
           ];
-    const need = arms.map((a) => (kind === "loading" ? `${a.variant}: ${a.loadingSeen}/${MIN_EXPOSED} loading screens` : `${a.variant}: ${a.exposed}/${MIN_EXPOSED} exposed, ${a.trialStarted}/${MIN_TRIALS} trials`)).join(" · ");
+    const need = arms.map((a) => (kind === "loading" ? `${a.variant}: ${a.loadingSeen}/${minExposed} loading screens` : kind === "referral" ? `${a.variant}: ${a.exposed}/${minExposed} exposed` : `${a.variant}: ${a.exposed}/${minExposed} exposed, ${a.trialStarted}/${MIN_TRIALS} trials`)).join(" · ");
     let note = `Too early to call (${need}).`;
     if (ready) {
       const main = key === "price_week" ? null : significance[key === "card_note" || key === "paywall_headline" ? 2 : 0];
@@ -339,10 +363,11 @@ const DECIDING: Record<ExperimentKey, { metric: string; x: (a: ArmStats) => numb
   paywall_once: { metric: "trial started / exposed", x: (a) => a.trialStarted, n: (a) => a.exposed, per: "person" },
   loading_5s: { metric: "watched a reel / loading screens", x: (a) => a.reelAfterLoading, n: (a) => a.loadingSeen, per: "loading" },
   paywall_headline: { metric: "trial started / paywall seen", x: (a) => a.trialStarted, n: (a) => a.paywallSeen, per: "paywall" },
+  referrals: { metric: REFERRAL_METRIC, x: (a) => a.broughtFriend, n: (a) => a.exposed, per: "person" },
 };
 
 /** Each arm's bars toward the call thresholds, its 7-day pace and the dates; then how many people a sure answer takes. */
-function paceFor(key: ExperimentKey, kind: "paywall" | "loading", row: ExperimentRow, arms: ArmStats[], recent: Recent, now = Date.now()): CallPace {
+function paceFor(key: ExperimentKey, kind: ExperimentKind, row: ExperimentRow, arms: ArmStats[], recent: Recent, now = Date.now()): CallPace {
   // Off beats forced (experiments.ts shows a switched-off test's control to everyone, forced or not).
   const state: CallPace["state"] = expired(row, now) ? "ended" : !row.enabled ? "paused" : isVariant(row.forced_variant) ? "forced" : "running";
   const running = state === "running";
@@ -351,7 +376,13 @@ function paceFor(key: ExperimentKey, kind: "paywall" | "loading", row: Experimen
   const bar = (what: string, have: number, need: number, arrived: number) => ({ what, ...progressTo(have, need, running ? arrived : 0, days, now) });
   const paces: ArmPace[] = arms.map((a) => {
     const r = recent[a.variant];
-    const bars = kind === "loading" ? [bar("loading screens", a.loadingSeen, MIN_EXPOSED, r.loading)] : [bar("people", a.exposed, MIN_EXPOSED, r.exposed), bar("trials", a.trialStarted, MIN_TRIALS, r.trials)];
+    const minExposed = MIN_EXPOSED_FOR[key];
+    const bars =
+      kind === "loading"
+        ? [bar("loading screens", a.loadingSeen, minExposed, r.loading)]
+        : kind === "referral"
+          ? [bar("people", a.exposed, minExposed, r.exposed)]
+          : [bar("people", a.exposed, minExposed, r.exposed), bar("trials", a.trialStarted, MIN_TRIALS, r.trials)];
     return { variant: a.variant, bars, ready: latestEta(bars) };
   });
   const callable = latestEta(paces.flatMap((p) => p.bars));
@@ -376,7 +407,7 @@ function paceFor(key: ExperimentKey, kind: "paywall" | "loading", row: Experimen
     };
     const waits = arms.map((a) => daysUntil(needPerArm - d.n(a), perDay(a)));
     const eta = waits.every((w) => w !== null) ? isoInDays(now, Math.max(...(waits as number[]))) : null;
-    power = { metric: d.metric, base, target, needPerArm, eta, callN: MIN_EXPOSED, detectableAtCall: priceTest ? null : detectableAbove(base, MIN_EXPOSED), breakEven: priceTest };
+    power = { metric: d.metric, base, target, needPerArm, eta, callN: MIN_EXPOSED_FOR[key], detectableAtCall: priceTest ? null : detectableAbove(base, MIN_EXPOSED_FOR[key]), breakEven: priceTest };
   }
   return { state, days, arms: paces, callable, power };
 }
@@ -402,6 +433,11 @@ const GUARDRAILS: Record<ExperimentKey, [string, (a: ArmStats) => number, (a: Ar
   paywall_headline: [
     ["tapped trial / paywall seen", (a) => a.tappedTrial, (a) => a.paywallSeen, "higher"],
     ["trial cancelled / trial started", (a) => a.trialCancelled, (a) => a.trialStarted, "lower"],
+  ],
+  // Free reels for both sides could stand in for a trial or a payment: those mustn't fall.
+  referrals: [
+    ["trial started / exposed", (a) => a.trialStarted, (a) => a.exposed, "higher"],
+    ["paid / exposed", (a) => a.paid, (a) => a.exposed, "higher"],
   ],
 };
 
@@ -530,6 +566,26 @@ async function forcedCompare(row: ExperimentRow, assignments: Assignment[], now 
 }
 
 const pct = (x: number) => `${(x * 100).toFixed(0)}%`;
+
+/**
+ * The referrals test (card 14): the invite card is kept only if its arm brings friends who sign up (p < 0.05 against
+ * control, which has no card) and the free reels it hands out don't cost trials or payments (neither significantly
+ * lower in test). Either one significantly lower: control wins, whatever the friends brought. Called at 50 people per arm.
+ */
+function referralVerdict(arms: ArmStats[], ready: boolean, significance: { metric: string; control: number; test: number; p: number | null }[], need: string): Verdict {
+  const [c, t] = arms;
+  const main = significance.find((x) => x.metric === REFERRAL_METRIC) ?? significance[0];
+  const worse = significance.filter((x) => x !== main && x.p !== null && x.p < 0.05 && x.test < x.control);
+  const nums = `${t.broughtFriend} of ${t.exposed} in test brought a friend who signed up (${t.friendsSignedUp} friends, ${t.friendRewarded} paid out); control ${c.broughtFriend} of ${c.exposed}${main.p !== null ? ` (p = ${main.p.toFixed(2)})` : ""}.`;
+  const guard = significance.filter((x) => x !== main).map((x) => `${x.metric}: control ${pct(x.control)}, test ${pct(x.test)}`).join("; ");
+  if (!ready) {
+    const lead = worse.length ? "control" : main.test > main.control ? "test" : null;
+    return { tone: lead ? "leading" : "early", label: lead ? `Too early to call: ${lead} is ahead so far` : "Too early to call", reason: `${nums} ${guard}. Needs about ${need}.` };
+  }
+  if (worse.length) return { tone: "winner", label: "Winner: control", reason: `${nums} But the invite arm has significantly fewer ${worse.map((x) => (x.metric.startsWith("trial") ? "trials" : "payments")).join(" and ")} per account (${guard}), so the free reels cost more than the friends bring. Force control.` };
+  if (main.p !== null && main.p < 0.05 && main.test > main.control) return { tone: "winner", label: "Winner: test", reason: `${nums} Trials and payments aren't significantly lower (${guard}). Force test to show the invite card to everyone.` };
+  return { tone: "even", label: main.test > main.control ? "No clear winner yet (test slightly ahead)" : "No clear winner yet", reason: `${nums} ${guard}. Too few invited sign-ups to tell from chance; keep it running.` };
+}
 const dollars = (c: number) => `$${(c / 100).toFixed(2)}`;
 
 /**
@@ -540,7 +596,7 @@ const dollars = (c: number) => `$${(c / 100).toFixed(2)}`;
  */
 function verdictFor(
   key: ExperimentKey,
-  kind: "paywall" | "loading",
+  kind: ExperimentKind,
   row: ExperimentRow,
   arms: ArmStats[],
   ready: boolean,
@@ -555,7 +611,14 @@ function verdictFor(
   if (!row.enabled) return { tone: "paused", label: "Paused", reason: "Everyone sees the control (the site as before). Results below are from when it ran." };
   const [c, t] = arms;
   if (!c.exposed && !t.exposed) return { tone: "early", label: "Too early to call", reason: "Nobody has been in this test yet in this range." };
-  const need = kind === "loading" ? `${MIN_EXPOSED} loading screens per arm (now ${c.loadingSeen} and ${t.loadingSeen})` : `${MIN_EXPOSED} people and ${MIN_TRIALS} trials per arm (now ${c.exposed}/${c.trialStarted} and ${t.exposed}/${t.trialStarted})`;
+  const minExposed = MIN_EXPOSED_FOR[key];
+  const need =
+    kind === "loading"
+      ? `${minExposed} loading screens per arm (now ${c.loadingSeen} and ${t.loadingSeen})`
+      : kind === "referral"
+        ? `${minExposed} people per arm (now ${c.exposed} and ${t.exposed})`
+        : `${minExposed} people and ${MIN_TRIALS} trials per arm (now ${c.exposed}/${c.trialStarted} and ${t.exposed}/${t.trialStarted})`;
+  if (kind === "referral") return referralVerdict(arms, ready, significance, need);
   if (key === "price_week") {
     const lead = t.revenuePerExposedCents > c.revenuePerExposedCents ? t : t.revenuePerExposedCents < c.revenuePerExposedCents ? c : null;
     const nums = `Revenue per person: control ${dollars(c.revenuePerExposedCents)} (${EXPERIMENT_INFO.price_week.control}), test ${dollars(t.revenuePerExposedCents)} (${EXPERIMENT_INFO.price_week.test}).`;
