@@ -21,11 +21,11 @@ const REELS = [
     transcript: [[0.3, "A chef never eats the whole pot."], [2.4, "So how does she know the soup is salty?"], [4.3, "One spoonful."], [5.5, "That spoonful is your sample. The pot is the population."], [8.9, "In stats, the population is everyone you care about."], [12.0, "The sample is the few you actually measure."], [14.4, "Stir the pot first, and one spoon tells you everything."]] as [number, string][],
     quiz: { q: "A school surveys 50 of its 2,000 students. What are the 50?", options: ["The population", "The sample", "A parameter"], answer: 1 },
     summary: ["The population is everyone you want to know about: the whole pot.", "A sample is the part you actually measure: one spoonful.", "If the pot is stirred (a random sample), one spoonful tells you about the whole pot."] },
-  { src: "/demo/reel-2.mp4", poster: "/demo/reel-2.jpg", title: "Parameter vs statistic", caption: "P with P. S with S. Never lose these points again #apstats",
+  { src: "/demo/reel-2.mp4", poster: "/demo/reel-2.jpg", title: "Parameter vs statistic", caption: "P with P. S with S. The trick that keeps them apart #apstats",
     transcript: [[0.3, "Mix these two words up, and you lose points."], [3.0, "A parameter describes the whole population."], [5.7, "Like the true average sleep of every teen in the country."], [8.7, "You almost never get to know it."], [10.5, "A statistic comes from your sample."], [12.6, "So here's the trick. Parameter, population. Statistic, sample."], [16.7, "P with P. S with S."]] as [number, string][],
     quiz: { q: "Your survey of 200 teens finds they average 6.9 hours of sleep. Is 6.9 a parameter or a statistic?", options: ["Parameter", "Statistic"], answer: 1 },
     summary: ["A parameter describes a whole population, like the true average sleep of every teen. You almost never know it.", "A statistic is calculated from your sample, like the 6.9 hours your survey found.", "Memory trick: Parameter goes with Population, Statistic goes with Sample."] },
-  { src: "/demo/reel-3.mp4", poster: "/demo/reel-3.jpg", title: "4 sampling methods", caption: "The one the test always asks 🎯 #apstats #finals",
+  { src: "/demo/reel-3.mp4", poster: "/demo/reel-3.jpg", title: "4 sampling methods", caption: "Stratified or cluster? Don't mix them up 🎯 #apstats #finals",
     transcript: [[0.3, "Four ways to pick a sample, and the test will make you name one."], [3.9, "Simple random. Everyone has the same chance, like names in a hat."], [8.2, "Stratified. Split into groups, then sample from every group."], [11.8, "Cluster. Split into groups, then take a few whole groups."], [15.2, "Systematic. Pick a random start, then every tenth person."], [18.8, "Mix up stratified and cluster, and that's the trap."]] as [number, string][],
     quiz: { q: "A school picks 3 whole homerooms and surveys everyone in them. Which method is that?", options: ["Stratified", "Cluster", "Systematic", "Simple random"], answer: 1 },
     summary: ["Simple random: everyone has the same chance, like names in a hat.", "Stratified: split into groups, then sample some from every group.", "Cluster: split into groups, then take a few whole groups.", "Systematic: random start, then every k-th person.", "The trap: stratified takes some from every group; cluster takes all of a few groups."] },
@@ -464,7 +464,8 @@ function QuizDemo({ reel }: { reel: DemoReel }) {
       </div>
       {pick !== null && (
         <motion.p initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className={`mt-4 text-[15px] font-semibold ${right ? "text-sage" : "text-coral"}`}>
-          {right ? "Correct. That's one you won't lose on the test." : `Not quite: it's ${reel.quiz.options[reel.quiz.answer].toLowerCase()}.`}
+          {/* Says what the answer is, either way: no promise about a test nothing here has seen. */}
+          {right ? `Correct: it's ${reel.quiz.options[reel.quiz.answer].toLowerCase()}.` : `Not quite: it's ${reel.quiz.options[reel.quiz.answer].toLowerCase()}.`}
         </motion.p>
       )}
       <p className="mt-4 text-[12.5px] text-muted">Every reel Unspool makes from your notes comes with a question like this.</p>
