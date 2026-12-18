@@ -320,9 +320,12 @@ Allow one to two more weeks for review back-and-forth.
 1. **Website app mode.** `src/lib/native.ts` (`isApp()` from `UnspoolApp/` or `Capacitor.isNativePlatform()`,
    platform, storefront); `src/app/app/start/page.tsx` (Scan pages, Choose a file, Type a topic, Your reels); hide
    `site-footer`, `social-links`, "get the app" bits, Stripe, deal banners and the Google button in the app; the two
-   association files plus the `headers()` rule; the `appUrlOpen` listener; "Unspool app" in `src/lib/device.ts`;
-   `@capacitor/core` and the plugins' JS in the website's dependencies (they do nothing in a normal browser). Feature-
-   detect each plugin with `Capacitor.isPluginAvailable()` so a site deploy never breaks an older installed app.
+   association files plus the `headers()` rule; the `appUrlOpen` listener; "Unspool app" in `src/lib/device.ts`.
+   If the in-app-browser check from the auth PR (#11, `inAppBrowser()` in `src/lib/device.ts`) has merged, make it
+   return null for `UnspoolApp/`: it treats every Android web view (`; wv)`) as another app's browser, so the
+   Android app would tell people to open Unspool in Chrome to sign in. Add `@capacitor/core` and the plugins' JS to
+   the website's dependencies (they do nothing in a normal browser), and feature-detect each plugin with
+   `Capacitor.isPluginAvailable()` so a site deploy never breaks an older installed app.
 2. **Native sign-in.** `@capgo/capacitor-social-login` 9.0.3 (Apple's sheet on iOS; Google Sign-In on iOS and
    Credential Manager on Android) returns an id token for `supabase.auth.signInWithIdToken`, then `POST
    /api/auth/claim`. Save Apple's name on the first sign-in (Apple sends it only once). Supabase: put the web
@@ -352,8 +355,8 @@ All plugin versions are the latest on npm on 17 Dec 2026 and support Capacitor 9
    organization account needs a D-U-N-S number (up to 30 days to get); a personal account created after 13 Nov 2023
    needs the 12-tester, 14-day closed test before production.
 2. **Confirm the app id `cc.unspool.app`** before creating the App Store Connect and Play Console records: neither
-   store lets it change once a build has been uploaded. If it changes, update `capacitor.config.ts`, both native projects and both
-   templates (`npm test` catches a mismatch).
+   store lets it change once a build has been uploaded. If it changes, update `capacitor.config.ts`, both native
+   projects and both templates (`npm test` catches a mismatch).
 3. **Enrol and sign:** Apple Developer Program ($99 a year), the Paid Apps agreement, tax and banking, the Small
    Business Program; the Play Console ($25 once); a Firebase project for Android push.
 4. **Create the keys and ids the next PRs need:** the Team ID; a Sign in with Apple key and web Services ID; an APNs
