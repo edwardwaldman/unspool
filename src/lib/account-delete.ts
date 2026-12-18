@@ -55,6 +55,8 @@ async function closeOpenCheckouts(stripe: StripeClient, customerId: string): Pro
     }
     return true;
   } catch (err) {
+    // No such customer in this Stripe account (made with the other mode's keys, or deleted): nothing to close.
+    if ((err as { code?: string }).code === "resource_missing") return true;
     console.error("[account] couldn't close an open checkout", err);
     return false;
   }

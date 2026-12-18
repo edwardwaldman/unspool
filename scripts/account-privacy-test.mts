@@ -110,6 +110,7 @@ class FakeStripe {
   subscriptions = {
     list: async ({ customer }: { customer: string }) => {
       if (fail.has("list-subs")) throw stripeError();
+      if (fail.has("no-such-customer")) throw stripeError("resource_missing");
       return { data: subs.filter((s) => s.customer === customer) };
     },
     retrieve: async (id: string) => {
@@ -129,6 +130,7 @@ class FakeStripe {
     sessions: {
       list: async ({ customer, status }: { customer: string; status: string }) => {
         if (fail.has("list-sessions")) throw stripeError();
+        if (fail.has("no-such-customer")) throw stripeError("resource_missing");
         return { data: sessions.filter((s) => s.customer === customer && s.status === status) };
       },
       expire: async (id: string) => {
@@ -190,6 +192,11 @@ sessions = [{ id: "cs_trial", customer: CUS, status: "open", mode: "subscription
 fail.add("list-sessions");
 r = await deleteAccount(USER, "student@example.test");
 check(!r.ok && r.status === 502 && !deletedUsers.length, "Stripe unreachable: nothing is deleted (fails closed)");
+
+account();
+fail.add("no-such-customer");
+r = await deleteAccount(USER, "student@example.test");
+check(r.ok && deletedUsers.includes(USER), "a customer Stripe doesn't know (other mode's keys, or deleted) doesn't block the delete");
 
 account();
 sessions = [{ id: "cs_trial", customer: CUS, status: "open", mode: "subscription" }];
