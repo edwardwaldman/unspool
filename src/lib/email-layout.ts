@@ -28,6 +28,8 @@ export type Letter = {
   body: string[];
   /** A code to type in, shown large under the paragraphs (the Supabase templates pass {{ .Token }}). */
   code?: string;
+  /** A boxed note under the paragraphs: a bold line and an optional smaller one (a deadline, a date to act by). */
+  notice?: { title: string; detail?: string };
   /** A ticked list under the paragraphs (what a plan includes, the details of a request). */
   list?: string[];
   button?: { label: string; url: string };
@@ -94,6 +96,13 @@ export function letter(l: Letter): Omit<Mail, "to"> {
     ? `<table role="presentation" class="${delay()}" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:6px 0 20px"><tr><td bgcolor="${accent}" style="background:${accent};padding:18px 8px;text-align:center;font-family:Menlo,Consolas,'Courier New',monospace;font-size:36px;font-weight:800;letter-spacing:10px;color:${C.bg}">${esc(l.code)}</td></tr></table>`
     : "";
 
+  const notice = l.notice
+    ? `<table role="presentation" class="${delay()}" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:6px 0 20px"><tr><td bgcolor="${C.bg}" style="background:${C.bg};border:1px solid ${C.line};border-left:3px solid ${accent};padding:18px 20px">
+<p style="margin:0;font-family:${UI};font-size:17px;line-height:1.45;font-weight:700;color:${C.ink}">${gm(linked(l.notice.title))}</p>${
+        l.notice.detail ? `\n<p style="margin:10px 0 0;font-family:${UI};font-size:13px;line-height:1.55;color:${C.muted}">${gm(linked(l.notice.detail))}</p>` : ""
+      }</td></tr></table>`
+    : "";
+
   const list = l.list?.length
     ? `<table role="presentation" class="${delay()}" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:4px 0 18px">${l.list
         .map(
@@ -132,7 +141,7 @@ export function letter(l: Letter): Omit<Mail, "to"> {
 <tr><td class="u-pad" style="padding:30px 32px 12px">
 <h1 class="u-r u-h1" style="margin:0 0 16px;font-family:${HEAD};font-size:28px;line-height:1.2;font-weight:700;letter-spacing:-0.3px;color:${C.ink}">${gm(esc(l.headline))}</h1>
 ${body}
-${code}${list}${button}
+${notice}${code}${list}${button}
 ${after}
 </td></tr></table></td></tr>
 <tr><td style="padding:20px 6px 8px;font-family:${UI};font-size:12px;line-height:1.6;color:${C.muted};text-align:center">${gm(linked(l.footer) + unsub)}</td></tr>
@@ -142,6 +151,7 @@ ${after}
   const text = [
     l.headline,
     ...l.body,
+    ...(l.notice ? [[l.notice.title, l.notice.detail].filter(Boolean).join("\n")] : []),
     ...(l.code ? [`Your code: ${l.code}`] : []),
     ...(l.list?.length ? [l.list.map((i) => `- ${i}`).join("\n")] : []),
     ...(l.button ? [`${l.button.label}: ${l.button.url}`] : []),
