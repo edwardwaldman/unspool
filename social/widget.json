@@ -1,10 +1,10 @@
 {
- "updated_at": "2026-12-18T09:29:46.098Z",
+ "updated_at": "2026-12-18T09:37:36.889Z",
  "date_et": "2026-12-18",
  "note": "Posts that went live (Ayrshare status posted), by platform. today and date_et use New York time. Refreshed every time the autoposter syncs (at least every 2 hours).",
  "totals": {
   "today": 0,
-  "scheduled_today": 21,
+  "scheduled_today": 22,
   "last_7_days": 215,
   "all_time": 331
  },
@@ -39,7 +39,7 @@
   "facebook": {
    "name": "Facebook",
    "today": 0,
-   "scheduled_today": 3,
+   "scheduled_today": 4,
    "last_7_days": 32,
    "all_time": 61,
    "last_post_at": "2026-12-17T21:30:00Z",
