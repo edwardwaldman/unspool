@@ -126,6 +126,11 @@ export function DemoVideos() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      // Not while typing (each "m" typed in "Want it different?" turned the sound on or off), with a sheet open over
+      // the reel, or with a modifier key held (the browser's own shortcuts).
+      const t = e.target;
+      if (sheet !== null || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (t instanceof HTMLInputElement || t instanceof HTMLTextAreaElement || (t instanceof HTMLElement && t.isContentEditable)) return;
       if (e.key === "ArrowDown" || e.key === "j") go(index + 1);
       else if (e.key === "ArrowUp" || e.key === "k") go(index - 1);
       else if (e.key === "m" || e.key === "M") setMuted((m) => !m);
@@ -344,10 +349,25 @@ function SummarySheet({ reel }: { reel: DemoReel }) {
 function ShareDemo({ reel, index, onDone }: { reel: DemoReel; index: number; onDone: () => void }) {
   const url = typeof window === "undefined" ? "https://unspool.cc/s/demo" : `${window.location.origin}/s/demo?reel=${index + 1}`;
   const text = `${reel.title}: made with Unspool. Turn any document into reels like this at unspool.cc`;
+  // Phones share the video file itself, fetched as the sheet opens: fetched after the tap, the 3.5 MB download outlasted
+  // the few seconds a tap allows on a slow connection, and the share was refused. Until it's here, Share sends the link.
+  const [file, setFile] = useState<File | null>(null);
+  useEffect(() => {
+    if (typeof navigator.canShare !== "function" || !window.matchMedia?.("(pointer: coarse)").matches) return;
+    let live = true;
+    fetch(reel.src)
+      .then((r) => (r.ok ? r.blob() : Promise.reject(new Error("no video"))))
+      .then((b) => live && setFile(new File([b], `unspool-${index + 1}.mp4`, { type: "video/mp4" })))
+      .catch(() => undefined);
+    return () => {
+      live = false;
+    };
+  }, [reel.src, index]);
+  // Shown when copying is refused (some in-app browsers, permissions): the link to copy by hand.
+  const [manual, setManual] = useState(false);
   const native = async () => {
     try {
-      const file = await fetch(reel.src).then((r) => r.blob()).then((b) => new File([b], `unspool-${index + 1}.mp4`, { type: "video/mp4" }));
-      if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], text, url });
+      if (file && navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], text, url });
       else if (navigator.share) await navigator.share({ title: reel.title, text, url });
       else throw new Error("no share");
       onDone();
@@ -356,7 +376,14 @@ function ShareDemo({ reel, index, onDone }: { reel: DemoReel; index: number; onD
     }
   };
   const copy = async () => {
-    await navigator.clipboard.writeText(`${text} ${url}`).catch(() => {});
+    // "Link copied" only when it was: a refused write used to say so all the same, and there was nothing to paste.
+    try {
+      await navigator.clipboard.writeText(`${text} ${url}`);
+    } catch {
+      setManual(true);
+      toast("Couldn't copy. Select the link and copy it.");
+      return;
+    }
     toast("Link copied");
     onDone();
   };
@@ -376,6 +403,7 @@ function ShareDemo({ reel, index, onDone }: { reel: DemoReel; index: number; onD
           <Download size={22} strokeWidth={1.6} /> Save video
         </a>
       </div>
+      {manual && <input readOnly value={url} aria-label="Share link" onFocus={(e) => e.currentTarget.select()} className="field mt-3 w-full px-3 py-2.5 font-mono text-[12.5px]" data-testid="demo-share-url" />}
       <p className="mt-4 text-center font-mono text-[11.5px] text-muted">made with unspool at unspool.cc</p>
     </div>
   );

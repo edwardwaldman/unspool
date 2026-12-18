@@ -794,7 +794,8 @@ export function QuizCard({
             ) : null}
           </span>
         </div>
-        <div className="mt-3.5 text-[21px] font-bold leading-snug tracking-[-0.01em] text-white [text-wrap:pretty]">
+        {/* A word wider than the card (a German compound, a chemical name, a link) breaks rather than running off screen. */}
+        <div className="mt-3.5 text-[21px] font-bold leading-snug tracking-[-0.01em] text-white [overflow-wrap:anywhere] [text-wrap:pretty]">
           <MarkedText text={quiz.question} />
         </div>
         <div className="mt-3 flex flex-col gap-2">
@@ -834,7 +835,7 @@ export function QuizCard({
                 >
                   {revealed && correct ? <Check size={15} strokeWidth={3.2} /> : revealed && chosen ? <X size={15} strokeWidth={3.2} /> : LETTERS[i]}
                 </span>
-                <motion.span className="min-w-0" initial={false} animate={{ opacity: shown ? 1 : 0 }} transition={{ duration: 0.2 }}>
+                <motion.span className="min-w-0 [overflow-wrap:anywhere]" initial={false} animate={{ opacity: shown ? 1 : 0 }} transition={{ duration: 0.2 }}>
                   <MarkedText text={o} />
                 </motion.span>
               </motion.button>

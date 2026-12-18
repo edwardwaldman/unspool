@@ -1,18 +1,24 @@
 "use client";
 
-import { GUIDE_SIZE, Guide, guideShoulder } from "./people-2d";
-import { BackShapes, type ShapeBands } from "./back-shapes";
+import { GUIDE_SIZE, Guide as GuideView, guideShoulder } from "./people-2d";
+import { BackShapes as BackShapesView, type ShapeBands } from "./back-shapes";
 import { AnimatePresence, MotionConfig, animate, motion, useAnimationControls, useMotionValue, useReducedMotion, type AnimationPlaybackControls } from "motion/react";
 import dynamic from "next/dynamic";
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { DIAGRAM_TYPES, cleanObjects, type HighlightColor } from "@/lib/schema";
 import { MOOD_BG } from "./diagrams";
-import { ParticleField } from "./particle-field";
+import { ParticleField as ParticleFieldView } from "./particle-field";
 import { ReelLive } from "./reel-live";
 import { isNumber } from "./text";
 import { VisualStage, type StageProps } from "./visuals";
 
 const Scene3D = dynamic(() => import("./scene-3d"), { ssr: false });
+// The layers that don't follow the clock, kept as they are while the reel plays: ReelMedia renders again with every
+// step of the clock (the picture's progress), and these were drawn again each time with nothing changed (the shapes
+// and the beat's burst alone were a third of a playing reel's work).
+const BackShapes = memo(BackShapesView);
+const ParticleField = memo(ParticleFieldView);
+const Guide = memo(GuideView);
 const SCENE_TYPES = new Set(["hook", "bigword", "split", "flow", "list", "icons", "crowd", "stat"]);
 
 /** WebGL is there (checked once per page). */
@@ -318,7 +324,7 @@ function ReelVideo({ src, videoRef, muted }: { src: string; videoRef: React.RefO
 const BURST_AT = 0.18;
 
 /** A ring blasting out from the centre, speed lines and a spray of sparks in the reel's colour, once, as a beat lands (flat: no flash of glow). */
-function BeatBurst() {
+const BeatBurst = memo(function BeatBurst() {
   const sparks = Array.from({ length: 12 }, (_, i) => i);
   const lines = Array.from({ length: 16 }, (_, i) => i);
   return (
@@ -366,10 +372,10 @@ function BeatBurst() {
       })}
     </div>
   );
-}
+});
 
 /** A small ring and a few sparks from behind the graphic as a key word is said. */
-function KeyHit() {
+const KeyHit = memo(function KeyHit() {
   return (
     <div className="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden>
       <motion.span
@@ -394,12 +400,12 @@ function KeyHit() {
       })}
     </div>
   );
-}
+});
 
 /** A faint dot grid drifting diagonally, fading out towards the edges. Moved with a transform (the compositor's
  * job), not by animating the background, which repainted the whole frame every frame on phones. A pause freezes the
  * drift where it is (removing the animation snapped the grid back up to 24 px and started it over). */
-function DotGrid({ drifting, still }: { drifting: boolean; /** Never moves (held first frame, reduced motion). */ still: boolean }) {
+const DotGrid = memo(function DotGrid({ drifting, still }: { drifting: boolean; /** Never moves (held first frame, reduced motion). */ still: boolean }) {
   return (
     <div
       className="pointer-events-none absolute inset-0 z-[1] overflow-hidden"
@@ -417,7 +423,7 @@ function DotGrid({ drifting, still }: { drifting: boolean; /** Never moves (held
       />
     </div>
   );
-}
+});
 
 /**
  * A full-width layer whose middle is the graphic's middle: the stage's band of the frame (less the guide's strip
