@@ -1,7 +1,7 @@
 "use client";
 
 import type { ExperimentResult, ForcedCompare } from "@/lib/experiment-results";
-import type { Progress } from "@/lib/experiment-power";
+import { vsLine, type Progress } from "@/lib/experiment-power";
 import { money } from "./experiments-data";
 
 // /owner/experiments, per test: when it can be called (each arm's bars toward the thresholds, the pace of the last 7
@@ -162,8 +162,14 @@ const SIDE_ROWS: [string, (s: ForcedCompare["before"]) => number][] = [
 export function ForcedPanel({ f }: { f: ForcedCompare }) {
   const range = (s: ForcedCompare["before"]) => `${day(s.from)} – ${day(s.to)}`;
   const pr = f.price;
+  // Above, below or on the line by the same comparison as earnsMore, so a line of 0% (nothing converted before) still
+  // reads right. With no forced paywall visitors yet there is no forced rate (the 0% in f.rates is a stand-in): say so.
   const line = (what: string, l: NonNullable<ForcedCompare["price"]>["trials"], after: number) =>
-    l.line === null ? `${what}: nothing before to draw the line from yet.` : `${what}: the line is ${pct(l.line)}; forced is at ${pct(after)}, ${l.earnsMore ? "above it" : "below it"}${l.kept !== null ? ` (${Math.round(l.kept * 100)}% of before)` : ""}. Chance ${money(pr!.newCents)} earns more per visitor: ${chance(l.chance)}.`;
+    l.line === null
+      ? `${what}: nothing before to draw the line from yet.`
+      : !f.after.paywall
+        ? `${what}: the line is ${pct(l.line)}; no forced paywall visitors yet.`
+        : `${what}: the line is ${pct(l.line)}; forced is at ${pct(after)}, ${["below it", "on it", "above it"][vsLine(after, l.line) + 1]}${l.kept !== null ? ` (${Math.round(l.kept * 100)}% of before)` : ""}. Chance ${money(pr!.newCents)} earns more per visitor: ${chance(l.chance)}.`;
   return (
     <div className="mt-3 rounded-[14px] border border-line bg-paper px-3.5 py-3" data-testid="forced-compare">
       <div className="text-[14px] font-semibold text-ink">

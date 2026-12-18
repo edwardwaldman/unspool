@@ -213,6 +213,39 @@ describe("several comparisons, and a price test's break-even", () => {
     assert.equal(P.breakEven(399, 599, 0.12, 0.06).earnsMore, false);
     assert.equal(P.breakEven(399, 599, 0, 0.06).kept, null);
   });
+  test("break-even with nothing converted before, with no rate on a side, and right on the line", () => {
+    // Nothing converted before: the line is 0%, so any conversion at the new price earns more, and none doesn't.
+    assert.equal(P.breakEven(399, 599, 0, 0.06).earnsMore, true);
+    assert.equal(P.breakEven(399, 599, 0, 0).earnsMore, false);
+    // Nobody saw the paywall on a side: no rate there, so no answer (the line still stands when "before" has one).
+    assert.equal(P.breakEven(399, 599, null, 0.06).earnsMore, null);
+    const noForced = P.breakEven(399, 599, 0.12, null);
+    assert.deepEqual([noForced.earnsMore, noForced.kept], [null, null]);
+    near(noForced.line, 0.12 * (399 / 599), 1e-12, "the line without a forced rate");
+    // On the line earns the same, so not more, even where floating point puts it a hair above: 30% at $4.00 and 20% at
+    // $6.00 both make $1.20 a visitor, yet 0.3 × 400/600 is 0.19999999999999998.
+    assert.ok(0.3 * (400 / 600) < 0.2, "the floating-point tie this guards against");
+    assert.equal(P.breakEven(400, 600, 0.3, 0.2).earnsMore, false);
+    assert.deepEqual([P.vsLine(0.2, 0.3 * (400 / 600)), P.vsLine(0, 0), P.vsLine(0.06, 0), P.vsLine(0.06, 0.12 * (399 / 599))], [0, 0, 1, -1]);
+  });
+  test("earns more exactly when the new price makes more per visitor, checked in whole numbers for every count to 30", () => {
+    for (const [oldCents, newCents] of [[399, 599], [400, 600], [399, 798]] as const) {
+      const wrong: string[] = [];
+      let ties = 0;
+      for (let n1 = 1; n1 <= 30; n1++)
+        for (let x1 = 0; x1 <= n1; x1++)
+          for (let n2 = 1; n2 <= 30; n2++)
+            for (let x2 = 0; x2 <= n2; x2++) {
+              // (new revenue per visitor − old) × n1 × n2: whole numbers, so no rounding.
+              const gap = x2 * newCents * n1 - x1 * oldCents * n2;
+              if (gap === 0) ties++;
+              const b = P.breakEven(oldCents, newCents, x1 / n1, x2 / n2);
+              if (b.earnsMore !== gap > 0 || P.vsLine(x2 / n2, b.line!) !== Math.sign(gap)) wrong.push(`${x1}/${n1} → ${x2}/${n2}`);
+            }
+      assert.deepEqual(wrong.slice(0, 5), [], `${oldCents}/${newCents}: ${wrong.length} wrong`);
+      assert.ok(ties > 0, `${oldCents}/${newCents} has ties to check`);
+    }
+  });
 });
 
 describe("a forced test's windows", () => {

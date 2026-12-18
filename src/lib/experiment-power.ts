@@ -210,6 +210,17 @@ export const bonferroni = (m: number, alpha = 0.05) => (m > 0 ? alpha / m : alph
 // ---- A price test ----
 
 /**
+ * Where a rate sits against a break-even line: 1 above it, -1 below, 0 on it. The rates are ratios of whole counts, so
+ * an exact tie can land a hair apart in floating point (30% at $4.00 and 20% at $6.00 both make $1.20 a visitor, yet
+ * 0.3 × 400/600 comes out just under 0.2): a gap under a millionth of a millionth of the rate counts as on it.
+ */
+export function vsLine(rate: number, line: number): -1 | 0 | 1 {
+  const gap = rate - line;
+  if (Math.abs(gap) <= 1e-12 * Math.max(Math.abs(rate), Math.abs(line))) return 0;
+  return gap > 0 ? 1 : -1;
+}
+
+/**
  * The break-even line for a price change: the new price earns more per visitor only while its conversion stays above
  * oldCents / newCents of the old one (3.99 / 5.99 = 66.6%). `kept`: the share of the old conversion the new price kept.
  */
@@ -217,7 +228,10 @@ export function breakEven(oldCents: number, newCents: number, oldRate: number | 
   const share = oldCents / newCents;
   const line = oldRate === null ? null : oldRate * share;
   const kept = oldRate && newRate !== null ? newRate / oldRate : null;
-  return { share, line, kept, earnsMore: kept === null ? null : kept > share };
+  // Straight from the rates, so a before of 0% (a line of 0%, no share kept to divide by) still gives an answer: any
+  // conversion at the new price earns more, none doesn't. On the line earns the same, so not more. No rate on either
+  // side (nobody saw the paywall there): no answer.
+  return { share, line, kept, earnsMore: line === null || newRate === null ? null : vsLine(newRate, line) > 0 };
 }
 
 // ---- A forced test: the forced stretch vs the same length of time before it ----
