@@ -127,11 +127,44 @@ export async function startUpload(picked: File, onCreated: (documentId: string) 
   // Kept in the browser's storage until it has started, so it can carry on if the phone closes the tab mid-upload.
   void stashUpload(id, file, body.path, body.token);
   const result = await sendFile(job);
-  return result.error ? result : body.queued ? { queued: true } : {};
+  if (!result.error) return body.queued ? { queued: true } : {};
+  if (!body.queued) return result; // its feed shows the failure, with a retry
+  return settleQueued(job, result);
+}
+
+/**
+ * A queued upload that failed has no feed to show it: decide here, without saying "failed" about an upload that still
+ * goes through. It used to be reported failed while the retry (retryWhenBack) sent it anyway, and picking the file again
+ * made a second queued copy. Only the start failed: the file is there and the server queues it (spool.ts settleUploads).
+ * Otherwise each retry's answer is waited for (a blip on screen: a moment; away or offline: until they're back). Still
+ * failing with no retry left: given up here, so nothing carries on in the background and picking the file again can't
+ * make a second copy (the empty document is failed and its upload given back later).
+ */
+async function settleQueued(job: Job, result: { error?: string }): Promise<{ error?: string; queued?: boolean }> {
+  let last = result;
+  while (!job.uploaded && job.retrying) {
+    const again = await job.retrying;
+    if (!again) break;
+    if (!again.error) return { queued: true };
+    last = again;
+  }
+  if (job.uploaded) return { queued: true };
+  jobs.delete(job.id);
+  void dropUpload(job.id);
+  return last;
 }
 
 /** An upload in flight: what's needed to send the file again (a retry, or coming back to the app). */
-type Job = { id: string; file: File; path: string; token: string; tries: number; uploaded?: boolean };
+type Job = {
+  id: string;
+  file: File;
+  path: string;
+  token: string;
+  tries: number;
+  uploaded?: boolean;
+  /** The retry waiting or running (retryWhenBack): its answer, or null if it didn't send. */
+  retrying?: Promise<{ error?: string } | null>;
+};
 const jobs = new Map<string, Job>();
 
 /** Send the file to its signed slot and start unspooling it. Safe to run again after a failure. */
@@ -184,21 +217,28 @@ async function sendFile(job: Job): Promise<{ error?: string }> {
  * by itself as soon as the page is back on screen and online, a couple of times, instead of leaving it failed.
  */
 function retryWhenBack(job: Job) {
+  job.retrying = undefined;
   if (job.tries > 3 || typeof window === "undefined") return;
   const away = document.hidden || !navigator.onLine;
+  // On screen, one quiet retry only.
+  if (!away && job.tries >= 2) return;
+  let answer: (r: { error?: string } | null) => void = () => {};
+  job.retrying = new Promise((resolve) => (answer = resolve));
   const go = () => {
-    if (document.hidden || !navigator.onLine) return;
+    if (document.hidden || !navigator.onLine) {
+      // Away (or gone away before the quiet retry): when they're back.
+      document.addEventListener("visibilitychange", go);
+      window.addEventListener("online", go);
+      return;
+    }
     document.removeEventListener("visibilitychange", go);
     window.removeEventListener("online", go);
-    if (jobs.get(job.id) === job && uploads.get(job.id)?.phase === "error") void sendFile(job);
+    if (jobs.get(job.id) === job && uploads.get(job.id)?.phase === "error") void sendFile(job).then(answer, () => answer(null));
+    else answer(null);
   };
-  if (away) {
-    document.addEventListener("visibilitychange", go);
-    window.addEventListener("online", go);
-  } else if (job.tries < 2) {
-    // A blip while on screen: one quiet retry after a moment.
-    window.setTimeout(go, 2500);
-  }
+  // A blip while on screen: the quiet retry after a moment.
+  if (away) go();
+  else window.setTimeout(go, 2500);
 }
 
 /** The retry button on a failed upload: send the file again if we still have it. False if it isn't here any more. */

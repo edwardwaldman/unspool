@@ -84,9 +84,28 @@ function clean(text: string) {
     .trim();
 }
 
+/**
+ * What pdf.js throws for a file it can't open (a PDF with an open password, a damaged or cut-off one), as the message to
+ * show: final, since the same file fails the same way every time. They used to fail as a server fault ("Something went
+ * wrong... Tap retry"): retried until it ran out of tries, never refunded, and counted towards the owner's failure alert.
+ * Null for anything else (left as it is).
+ */
+export function unopenablePdf(err: unknown): ExtractionError | null {
+  const name = (err as { name?: unknown } | null)?.name;
+  if (name === "PasswordException") {
+    return new ExtractionError("This PDF is password-protected. Remove the password (or print it to a new PDF) and upload it again.");
+  }
+  if (name === "InvalidPDFException" || name === "MissingPDFException") {
+    return new ExtractionError("We couldn't open this PDF. It may be damaged or incomplete: try exporting it again.");
+  }
+  return null;
+}
+
 async function extractPdf(buf: Buffer, maxPages: number) {
   const { getDocumentProxy } = await import("unpdf");
-  const pdf = await getDocumentProxy(new Uint8Array(buf));
+  const pdf = await getDocumentProxy(new Uint8Array(buf)).catch((err: unknown) => {
+    throw unopenablePdf(err) ?? err;
+  });
   const totalPages = pdf.numPages;
   // Only parse the pages this tier reads, one at a time: unpdf's extractText() parses every page at once,
   // so a small file declaring tens of thousands of pages could exhaust the function's memory and time.
@@ -168,6 +187,29 @@ const MAX_ZIP_ENTRIES = 5000;
 const startsWith = (buf: Buffer, bytes: number[], offset = 0) => bytes.every((b, i) => buf[offset + i] === b);
 
 /**
+ * A text file saved as UTF-16 ("Unicode" in Notepad and Excel's Unicode Text, PowerShell 5's `>`): its byte order mark,
+ * or for one without a mark, NUL bytes on one side of every pair only (each ASCII letter is the letter and a 0). Such a
+ * file is full of NULs, so the binary check refused it as "not a real .txt file", and it was read as UTF-8 besides.
+ */
+function utf16Of(buf: Buffer): "utf-16le" | "utf-16be" | null {
+  if (startsWith(buf, [0xff, 0xfe])) return "utf-16le";
+  if (startsWith(buf, [0xfe, 0xff])) return "utf-16be";
+  const sample = buf.subarray(0, Math.min(buf.length, 64 * 1024) & ~1);
+  let even = 0;
+  let odd = 0;
+  for (let i = 0; i < sample.length; i += 2) {
+    if (sample[i] === 0) even++;
+    if (sample[i + 1] === 0) odd++;
+  }
+  const pairs = sample.length / 2;
+  // Mostly Latin text: most pairs have their 0 on the same side, and next to none on the other (a binary file has them
+  // on both sides, and stays refused).
+  if (pairs >= 8 && odd >= pairs * 0.3 && even <= odd / 50) return "utf-16le";
+  if (pairs >= 8 && even >= pairs * 0.3 && odd <= even / 50) return "utf-16be";
+  return null;
+}
+
+/**
  * Check the file's bytes match its extension before any parser or paid model sees it: the extension is
  * whatever the uploader typed. Text files must not be binary.
  */
@@ -184,7 +226,7 @@ function assertContentMatches(buf: Buffer, ext: string) {
             : ext === "webp"
               ? startsWith(buf, [0x52, 0x49, 0x46, 0x46]) && startsWith(buf, [0x57, 0x45, 0x42, 0x50], 8)
               : ext === "txt" || ext === "md"
-                ? !buf.subarray(0, 64 * 1024).includes(0)
+                ? Boolean(utf16Of(buf)) || !buf.subarray(0, 64 * 1024).includes(0)
                 : true; // unknown extensions are refused below
 
   if (!ok) throw new ExtractionError(`This file doesn't look like a real .${ext} file. Try exporting it again.`);
@@ -330,8 +372,10 @@ export async function extractDocument(
     truncated = pptx.truncated;
   } else if (ext === "txt" || ext === "md") {
     // Only as much as the word limit can use (a 50 MB text file used to be decoded and run through every regex whole).
-    const room = Math.min(buf.length, (limits.maxWords ?? MAX_WORDS) * 20);
-    text = buf.subarray(0, room).toString("utf8");
+    // UTF-16 (utf16Of) takes two bytes a character: twice the room, cut on a whole pair.
+    const utf16 = utf16Of(buf);
+    const room = Math.min(buf.length, (limits.maxWords ?? MAX_WORDS) * 20 * (utf16 ? 2 : 1));
+    text = utf16 ? new TextDecoder(utf16).decode(buf.subarray(0, room - (room % 2))) : buf.subarray(0, room).toString("utf8");
   } else if (IMAGE_TYPES[ext]) {
     // Phone photos are often 6-15 MB, over what the reader takes (about 5 MB): shrink them instead of refusing.
     const img = await fitImage(buf, IMAGE_TYPES[ext]);

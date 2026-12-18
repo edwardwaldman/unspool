@@ -5,7 +5,9 @@ import { CheckoutReturn } from "@/components/shell/account-actions";
 import { AppShell } from "@/components/shell/app-shell";
 import { Studio, type StudioDoc } from "@/components/studio/studio";
 import type { DailyRefreshQ } from "@/components/studio/daily-refresh";
-import { extensionOf, supabaseConfigured } from "@/lib/config";
+import { supabaseConfigured } from "@/lib/config";
+import { badgeType } from "@/lib/upload-rules";
+import { REEL_LINE_COLUMNS, pickDailyRefresh, reelsByDocument, type ReelLine } from "@/lib/studio-reels";
 import { parseReelStyle } from "@/lib/reel-style";
 import { listDocuments } from "@/lib/spool";
 import { canEditStyle } from "@/lib/studio";
@@ -55,15 +57,14 @@ async function studioDocs(viewer: Viewer): Promise<{ docs: StudioDoc[]; dripAt: 
   const docs = await listDocuments(viewer, 100);
   if (!docs.length) return { docs: [], dripAt: null, refresh: null };
   let dripAt: string | null = null;
-  const { data: reels } = await adminClient()
-    .from("reels")
-    .select("document_id,index,title,status,hook,headline:script_json->>headline,quiz:script_json->quiz")
-    .in(
-      "document_id",
-      docs.map((d) => d.id),
-    );
-  const out = docs.map((d) => {
-    const mine = (reels ?? []).filter((r) => r.document_id === d.id);
+  const db = adminClient();
+  // Every reel, a few documents at a time (one read of all of them was cut at the API's 1,000 rows: studio-reels.ts).
+  const reels = await reelsByDocument(
+    docs.map((d) => d.id),
+    (part) => db.from("reels").select(REEL_LINE_COLUMNS).in("document_id", part).order("document_id").order("index").overrideTypes<ReelLine[], { merge: false }>(),
+  );
+  const out: StudioDoc[] = docs.map((d) => {
+    const mine = reels.get(d.id) ?? [];
     const first = mine.find((r) => r.index === 1);
     const { playable, nextFreeAt } = freeReelLimit(d, viewer, { reelRows: mine.length });
     const unlocked = isUnlocked(d, viewer);
@@ -71,9 +72,8 @@ async function studioDocs(viewer: Viewer): Promise<{ docs: StudioDoc[]; dripAt: 
     return {
       id: d.id,
       name: d.title ?? d.file_name,
-      fileName: d.file_name,
-      fileType: extensionOf(d.file_name),
-      rawType: d.file_type ?? "",
+      // A typed topic or a paste by what it is (TOPIC / TEXT): its file name is its title, not a file name.
+      fileType: badgeType(d.file_type, d.file_name),
       status: d.status,
       error: d.status === "failed" ? d.error : null,
       unlocked,
@@ -81,32 +81,15 @@ async function studioDocs(viewer: Viewer): Promise<{ docs: StudioDoc[]; dripAt: 
       createdAt: d.created_at,
       total: d.reel_count || mine.length || null,
       readyCount: mine.filter((r) => r.status === "ready").length,
-      headline: (first?.headline as string | null) ?? null,
+      headline: first?.headline ?? null,
       hook: first?.hook ?? null,
-      reels: mine
-        .sort((a, b) => a.index - b.index)
-        .map((r) => ({ index: r.index, title: r.title, status: r.status, headline: (r.headline as string | null) ?? r.hook ?? null, locked: !d.unlocked && r.index > playable })),
     };
   });
-  // The daily refresh: one quiz question from a reel they can already watch, the same all day (Eastern), favouring
-  // documents from earlier days (a refresher, not a repeat of what they just watched).
-  const day = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
-  type Cand = DailyRefreshQ & { old: boolean };
-  const cands: Cand[] = [];
-  for (const d of out) {
-    for (const r of (reels ?? []).filter((x) => x.document_id === d.id)) {
-      const q = r.quiz as { question?: unknown; options?: unknown; answer?: unknown } | null;
-      const options = Array.isArray(q?.options) ? (q!.options as unknown[]).filter((o): o is string => typeof o === "string" && o.trim() !== "").slice(0, 4) : [];
-      const answer = typeof q?.answer === "number" ? q.answer : -1;
-      const watchable = r.status === "ready" && (d.unlocked || r.index <= d.freeReels);
-      if (!watchable || typeof q?.question !== "string" || options.length < 2 || answer < 0 || answer >= options.length) continue;
-      cands.push({ day, docId: d.id, docName: d.name, reel: r.index, question: q.question, options, answer, old: Date.now() - Date.parse(d.createdAt) > 18 * 3600e3 });
-    }
-  }
-  const pool = cands.some((c) => c.old) ? cands.filter((c) => c.old) : cands;
-  const hash = (t: string) => [...t].reduce((h, ch) => (Math.imul(h, 31) + ch.charCodeAt(0)) | 0, 7);
-  const pick = pool.sort((a, b) => hash(`${viewer.userId}${day}${a.docId}${a.reel}`) - hash(`${viewer.userId}${day}${b.docId}${b.reel}`))[0];
-  const refresh: DailyRefreshQ | null = pick ? { day: pick.day, docId: pick.docId, docName: pick.docName, reel: pick.reel, question: pick.question, options: pick.options, answer: pick.answer } : null;
+  // The daily refresh: one quiz question from a reel they can already watch (only the first few quizzes in the day's
+  // order are read). A failed read leaves it out for now rather than the whole list.
+  const refresh = await pickDailyRefresh(viewer.userId!, out, reels, (ids, indexes) =>
+    db.from("reels").select("document_id,index,quiz:script_json->quiz").in("document_id", ids).in("index", indexes).eq("status", "ready").overrideTypes<{ document_id: string; index: number; quiz: unknown }[], { merge: false }>(),
+  ).catch((err) => (console.error("studio: daily refresh", err), null));
   return { docs: out, dripAt, refresh };
 }
 
