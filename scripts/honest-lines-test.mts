@@ -2,6 +2,7 @@
 // call is mocked (the Anthropic API answers from this file), nothing real is called or charged, no database. Run with
 //   node --experimental-strip-types --no-warnings --import ./scripts/lib/ts-register.mjs scripts/honest-lines-test.mts
 import { readFileSync } from "node:fs";
+import { register } from "node:module";
 
 process.env.ANTHROPIC_API_KEY = "test-key";
 process.env.NEXT_PUBLIC_SUPABASE_URL = "https://supabase.test";
@@ -115,6 +116,10 @@ const code = (path: string) => source(path).replace(/\/\*[\s\S]*?\*\//g, "").rep
 // 7. Owner panel: ChatGPT and Facebook visit filters match how visits are stored (utm_source lowercased, dots taken
 //    out, so "chatgpt.com" is "chatgptcom"), and "fb" never matches inside a reel's id.
 {
+  // visits.ts can reach next/headers (PR #35 has it read the A/B tests' exclusions from lib/experiments.ts), which plain
+  // node can't load: a stub that throws if called. Only the filters run here, and they never read a request.
+  const headersStub = `data:text/javascript,${encodeURIComponent('const none = () => { throw new Error("no request in this test"); }; export { none as cookies, none as headers, none as draftMode };')}`;
+  register(`data:text/javascript,${encodeURIComponent(`export async function resolve(s, c, next) { return s === "next/headers" ? { url: ${JSON.stringify(headersStub)}, shortCircuit: true } : next(s, c); }`)}`);
   const { SEGMENTS } = await import("../src/lib/visits.ts");
   type Row = Parameters<(typeof SEGMENTS)["chatgpt"]>[0];
   const row = (referrer: string | null, landing: string | null) => ({ referrer, landing }) as Row;
