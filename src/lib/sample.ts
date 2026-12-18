@@ -124,7 +124,7 @@ const reel2: ReelScript = {
 const reel3: ReelScript = {
   index: 3,
   title: "4 SAMPLING METHODS",
-  headline: "There are four ways to pick a random sample, and only one is *simple random*. Know them all.",
+  headline: "Four ways to pick a random sample, and only one is *simple random*. Know them all.",
   summary: "Simple random, stratified, cluster and systematic sampling, and how to tell them apart.",
   stats: [{ label: "methods", value: 4, prefix: "", suffix: "", at_beat: 1 }],
   beats: [
