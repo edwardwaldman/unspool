@@ -25,6 +25,10 @@ export type TrackName =
   | "plan_picked"
   | "unlock_bar_shown"
   | "unlock_bar_tapped"
+  /** Opened someone's invite link, /i/<code> (detail: the code). */
+  | "referral_link_opened"
+  /** The invite card saw a referral reward this browser hadn't shown yet (detail: rewards in all, inviter + invited). */
+  | "referral_rewarded"
   /** First exposure to an A/B test: "key:variant" (once per visitor, from /api/exp). */
   | "exp"
   | "open"
