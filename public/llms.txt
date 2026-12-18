@@ -41,7 +41,7 @@ Each page says what the other product does well, where Unspool differs, and whic
 - [Unspool vs Knowt](https://www.unspool.cc/unspool-vs-knowt): study videos, or flashcards, notes and AP, SAT and ACT prep
 - [Unspool vs Gemini Notebook (formerly NotebookLM)](https://www.unspool.cc/unspool-vs-gemini-notebook): a feed of short reels, or Video Overviews from a notebook
 - [Unspool vs StudyFetch](https://www.unspool.cc/unspool-vs-studyfetch): short reels, or longer explainer videos plus a tutor
-- [Unspool vs Turbo AI](https://www.unspool.cc/unspool-vs-turbo-ai): videos of your material, or lecture notes, flashcards and practice questions
+- [Unspool vs Turbolearn (formerly Turbo AI)](https://www.unspool.cc/unspool-vs-turbo-ai): videos of your material, or bite-sized lessons, lecture notes, flashcards and podcasts
 
 ## Optional
 

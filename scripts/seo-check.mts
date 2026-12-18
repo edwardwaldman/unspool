@@ -16,6 +16,8 @@
 // --static runs only the checks that need no server. Links to the pages checked here are always fetched; links to
 // the rest of the site are matched against the app's routes (src/app, and the /learn topics), because fetching them
 // makes a dev server compile the whole site. --fetch-links fetches those too (use it against next start or a preview).
+// A preview behind Vercel's deployment protection needs the project's protection bypass secret: set
+// VERCEL_AUTOMATION_BYPASS_SECRET and every request sends it in the x-vercel-protection-bypass header.
 // --vocab checks properties against the whole schema.org vocabulary as published in the schema-dts package's
 // schema.d.ts, instead of the subset below.
 
@@ -189,8 +191,11 @@ const bodyOf = (html: string) => html.slice(html.search(/<body\b/i));
 /** A URL on the canonical host, fetched from the server under test. */
 const local = (u: string) => (u.startsWith(SEO_SITE) ? BASE + u.slice(SEO_SITE.length) : u.startsWith("/") ? BASE + u : u);
 
+const BYPASS = process.env.VERCEL_AUTOMATION_BYPASS_SECRET;
+const HEADERS: Record<string, string> = { "user-agent": "unspool-seo-check", ...(BYPASS ? { "x-vercel-protection-bypass": BYPASS } : {}) };
+
 async function get(u: string) {
-  const res = await fetch(local(u), { redirect: "follow", headers: { "user-agent": "unspool-seo-check" } });
+  const res = await fetch(local(u), { redirect: "follow", headers: HEADERS });
   return { status: res.status, type: res.headers.get("content-type") ?? "", body: Buffer.from(await res.arrayBuffer()) };
 }
 
@@ -352,7 +357,7 @@ async function checkPage(p: SeoPage) {
 
 if (!flag("--static")) {
   try {
-    await fetch(BASE, { method: "HEAD" });
+    await fetch(BASE, { method: "HEAD", headers: HEADERS });
   } catch {
     console.error(`No server at ${BASE}. Start one (next dev or next start), or pass --static.`);
     process.exit(2);

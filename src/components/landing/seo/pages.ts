@@ -190,6 +190,10 @@ export const SEO_PAGES: SeoPage[] = [
   // - research/ai-study-competitors.md (17 Dec 2026): Audio Overviews, flashcards, quizzes, reports, mind maps;
   //   free with usage limits, more through Google AI plans; needs a Google account
   //   (https://support.google.com/gemininotebook/answer/16213268?hl=en).
+  // - Corroborated 18 Dec 2026 (research/teardown-gemini-notebook.md, 17 Dec, and press coverage such as
+  //   https://www.androidauthority.com/notebooklm-vertical-video-3683044/): a Short is a vertical video of about 60
+  //   seconds made for phones, with captions in Google's samples. So "vertical, made for a phone, with captions" is not
+  //   a difference to claim here. One video per request, and quizzes as a separate item, still are.
   // Deliberately not used (per the 17 Dec fact-check): generation time and the free-plan watermark. Unspool's own
   // free reels carry a watermark too (PLANS.free.watermark).
   {
@@ -201,7 +205,7 @@ export const SEO_PAGES: SeoPage[] = [
     label: "Compare",
     rival: "Gemini Notebook",
     intro: [
-      "Google renamed NotebookLM to Gemini Notebook in July 2026. It's a research and study tool: you add sources to a notebook, chat with them, and have it make things from them, including Video Overviews in an Explainer, Short (about 60 seconds) or Cinematic format.",
+      "Google renamed NotebookLM to Gemini Notebook in July 2026. It's a research and study tool: you add sources to a notebook, chat with them, and have it make things from them, including Video Overviews in an Explainer, Short (a vertical video of about 60 seconds) or Cinematic format.",
       "Unspool is narrower. It turns one document into a set of short study reels, one per key idea, in order, each ending with a quiz question, and plays them like a feed.",
     ],
     table: [
@@ -219,7 +223,6 @@ export const SEO_PAGES: SeoPage[] = [
     unspoolDiff: [
       "A feed, not a single video. Unspool splits a document into its key ideas and makes one short reel for each, in the document's order, so a whole chapter becomes something you can swipe through.",
       "A quiz in every reel. Each one ends with a question, so you test yourself as you go.",
-      "Made for a phone screen: vertical reels with word-by-word captions and a visual for every point.",
       "No Google account needed: sign in with email, Google or Apple.",
     ],
     pick: [
@@ -290,7 +293,7 @@ export const SEO_PAGES: SeoPage[] = [
     related: ["unspool-vs-turbo-ai", "unspool-vs-gemini-notebook", "textbook-to-video", "lecture-slides-to-video"],
   },
 
-  // Turbo AI / Turbolearn, checked 17 Dec 2026:
+  // Turbolearn (called Turbo AI until 16 Nov 2026), checked 17 Dec 2026:
   // - https://www.turbo.ai/ (page title "Turbolearn - Fastest Way to Learn"): turns study materials (PDFs, videos,
   //   recordings, docs) into interactive activities; an AI notetaker that listens to lectures; practice questions
   //   (multiple choice, fill-in-the-blank, short answer shown); "a huge library of pre-made AP study guides and books";
@@ -298,47 +301,58 @@ export const SEO_PAGES: SeoPage[] = [
   //   quizzes; a Google Docs style editor for notes; says it handles math formulas, chemical equations and diagrams.
   // - research/ai-study-competitors.md (17 Dec 2026), from the App Store listing: also podcasts, summaries and a chat
   //   that answers from your uploads.
+  // - https://www.turbo.ai/blog/turbo-ai-is-now-turbolearn (16 Nov 2026): the name went back from Turbo AI to
+  //   Turbolearn; accounts, notes, flashcards, quizzes and podcasts carry on, and the website is still turbo.ai.
+  // - https://apps.apple.com/us/app/turbo-ai-notetaker/id6502794561: turns what you upload into "bite-sized lessons,
+  //   quizzes, flashcards, podcasts, and summaries"; no generated video is listed (research/teardown-coconote-turbo.md,
+  //   17 Dec: card-based lessons with audio, not video). Both corroborated again by web search on 18 Dec 2026. The
+  //   lessons are its closest feature to Unspool's reels, so the page names them instead of notes and flashcards only.
   {
     kind: "compare",
     slug: "unspool-vs-turbo-ai",
-    title: "Unspool vs Turbo AI (Turbolearn): how they differ",
-    description: "Turbo AI turns lectures and files into notes, flashcards and practice questions. Unspool turns your notes and PDFs into short study videos with a quiz.",
-    h1: "Unspool vs Turbo AI",
+    title: "Unspool vs Turbolearn (Turbo AI): how they differ",
+    description: "Turbolearn, formerly Turbo AI, turns lectures and files into lessons, notes and quizzes. Unspool turns your notes into short study videos with a quiz.",
+    h1: "Unspool vs Turbolearn (Turbo AI)",
     label: "Compare",
-    rival: "Turbo AI",
+    rival: "Turbolearn",
     rivalUrl: "https://www.turbo.ai",
     intro: [
-      "Turbo AI, whose website calls the product Turbolearn, listens to your lectures and turns them and your files into notes, flashcards, quizzes and other study activities. It also has a library of ready-made AP study guides, and works on the web and in its mobile app.",
+      "Turbolearn, which was called Turbo AI until November 2026, listens to your lectures and turns them and your files into bite-sized lessons, notes, flashcards, quizzes and podcasts. It also has a library of ready-made AP study guides, and works on the web and in its mobile app.",
       "Unspool turns your material into short narrated videos instead: one per key idea, each ending with a quiz question, played in order like a feed.",
     ],
     table: [
       ["Starts from", U_INPUT, "PDFs, docs, videos and recordings, or a lecture it records"],
-      ["You study with", U_OUTPUT, "Notes, flashcards, quizzes and practice questions"],
-      ["Testing yourself", "A quiz question at the end of every reel", "Practice questions in several formats"],
+      ["You study with", U_OUTPUT, "Bite-sized lessons, notes, flashcards, quizzes and podcasts"],
+      ["Testing yourself", "A quiz question at the end of every reel", "Quizzes, and practice questions in several formats"],
       ["Ready-made material", "Free topic explainers with quizzes on its Learn pages", "A library of pre-made AP study guides and books"],
     ],
     rivalGood: [
+      "Bite-sized lessons: it turns what you upload into short lessons, not only notes.",
       "Lecture notes: it can listen to a lecture and write organized notes you can review afterwards.",
       "Practice questions in several formats, like multiple choice, fill in the blank and short answer.",
       "Notes you can edit, and docs you can share and work on with classmates.",
-      "Pre-made AP study guides, and an app that syncs with the website.",
+      "Pre-made AP study guides, podcasts made from your material, and an app that syncs with the website.",
     ],
     unspoolDiff: [
-      "Videos, not notes. Each key idea becomes a short reel with a voiceover, word-by-word captions and a visual for each point.",
+      "Videos. Each key idea becomes a short reel with a voiceover, word-by-word captions and a visual for each point.",
       "A quiz in every reel, right after the idea it tests.",
       "It plays like a feed, in the order of your document, so you can review a chapter a few reels at a time.",
     ],
     pick: [
-      "you'd rather watch short videos of your material than read notes about it.",
-      "you want your lectures recorded and turned into notes, with flashcards and practice questions to go with them.",
+      "you'd rather watch short videos of your material than read or tap through it.",
+      "you want your lectures recorded and turned into notes or bite-sized lessons, with flashcards, practice questions and podcasts to go with them.",
     ],
     faqs: [
-      ["Is Turbo AI the same as Turbolearn?", "Yes. Its website, turbo.ai, calls the product Turbolearn."],
+      ["Is Turbo AI the same as Turbolearn?", "Yes. The app was called Turbo AI for a time and went back to the name Turbolearn in November 2026. Its website is still turbo.ai."],
       ["Can Unspool record my lecture?", "No. Unspool works from documents and photos: the lecture slides, a PDF, your notes or a photo of a page. If you recorded a lecture, its slides or your notes from it work well."],
       ["Is Unspool free?", FREE],
       ["What can I upload?", FILES],
     ],
-    sources: [{ label: "Turbolearn home page", url: "https://www.turbo.ai/" }],
+    sources: [
+      { label: "Turbolearn home page", url: "https://www.turbo.ai/" },
+      { label: "Turbo AI is now Turbolearn", url: "https://www.turbo.ai/blog/turbo-ai-is-now-turbolearn" },
+      { label: "Turbolearn on the App Store", url: "https://apps.apple.com/us/app/turbo-ai-notetaker/id6502794561" },
+    ],
     related: ["unspool-vs-studyfetch", "unspool-vs-knowt", "lecture-slides-to-video", "notes-to-video"],
   },
 
