@@ -294,7 +294,7 @@ export function TerminalView({ data, onExit, onRefresh }: { data: Data; onExit: 
           <div className="mt-1 flex justify-between text-[#6fae80]">
             <span>next up</span>
             <span className="flex gap-3">
-              <a href="/owner/ops" className="text-[#7ad7ff] hover:underline">
+              <a href="/owner/ops?view=terminal" className="text-[#7ad7ff] hover:underline">
                 agents ↗
               </a>
               <a href="/owner/schedule" className="text-[#7ad7ff] hover:underline">
