@@ -65,8 +65,10 @@ async function checkout(req: Request) {
   }
   const sep = returnPath.includes("?") ? "&" : "?";
   const success_url = `${origin}${returnPath}${sep}checkout_session={CHECKOUT_SESSION_ID}`;
-  // Tagged so the visit log records who backed out of Stripe (and on which kind of checkout).
-  const cancel_url = `${origin}${returnPath}${sep}checkout=cancelled&kind=${kind}`;
+  // Tagged so the visit log records who backed out of Stripe (and on which kind of checkout), with what was picked, so
+  // the "No charge was made" sheet's Try again opens that same checkout (it used to open weekly Plus or the smallest pack).
+  const picked = kind === "subscription" ? `&tier=${tier}&billing=${billing}` : kind === "topup" ? `&pack=${topupPack(body.pack).id}` : "";
+  const cancel_url = `${origin}${returnPath}${sep}checkout=cancelled&kind=${kind}${picked}`;
   const stripe = getStripe();
   const current = tierOf(viewer.profile);
 
@@ -90,16 +92,20 @@ async function checkout(req: Request) {
     if (scheduled && body.releaseSchedule !== true) {
       return error(409, "You have a plan change booked for the end of this period. Switching now cancels it. Continue?", { code: "scheduled_change" });
     }
+    // Upgrades charge the difference at once, downgrades wait for the end of the paid period, no refunds or credits.
+    const configuration = await planSwitchConfiguration(origin);
+    // The standard price (no A/B cents): the switch configuration lists one price per interval per product.
+    const price = await priceIdFor(tier, billing);
+    // Released only once the switch page's setup is ready: it used to be released first, so a setup that then failed
+    // (Dec 16 2026, "price must have unique billing intervals") cancelled the booked change and switched nothing.
     if (scheduled) await stripe.subscriptionSchedules.release(scheduled).catch((err) => console.warn("[checkout] schedule not released", err));
     const portal = await stripe.billingPortal.sessions.create({
       customer: viewer.profile.stripe_customer_id,
-      // Upgrades charge the difference at once, downgrades wait for the end of the paid period, no refunds or credits.
-      configuration: await planSwitchConfiguration(origin),
+      configuration,
       return_url: `${origin}${returnPath}`,
       flow_data: {
         type: "subscription_update_confirm",
-        // The standard price (no A/B cents): the switch configuration lists one price per interval per product.
-        subscription_update_confirm: { subscription: sub.id, items: [{ id: item.id, price: await priceIdFor(tier, billing), quantity: 1 }] },
+        subscription_update_confirm: { subscription: sub.id, items: [{ id: item.id, price, quantity: 1 }] },
         after_completion: { type: "redirect", redirect: { return_url: `${origin}${returnPath}` } },
       },
     });
@@ -117,7 +123,9 @@ async function checkout(req: Request) {
   }
 
   const customer = await ensureCustomer(viewer.profile, viewer.email);
-  const metadata = { kind: kind === "trial" ? "subscription" : kind, tier, user_id: viewer.userId, document_id: body.documentId ?? "" };
+  // `trial`: the free-trial checkout, told apart from a pay-now one (both are kind "subscription"): only the trial's
+  // unfinished checkout gets the "No charge was made" email (lib/checkout-nudge.ts).
+  const metadata = { kind: kind === "trial" ? "subscription" : kind, tier, user_id: viewer.userId, document_id: body.documentId ?? "", ...(kind === "trial" ? { trial: "1" } : {}) };
 
   if (kind === "topup") {
     // The pack (and so the credits granted) is chosen from the server's list, never from the request's numbers.

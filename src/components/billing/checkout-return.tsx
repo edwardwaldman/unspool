@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { PLANS, TRIAL, formatCents } from "@/lib/plans";
 import { track } from "../analytics/track";
 import { AskParent, parentPayOn } from "./ask-parent";
 import { startCheckout, type CheckoutRequest } from "./checkout";
 import { usePlusWeekCents } from "./plus-price";
+import { checkoutAgain } from "./checkout";
 
 /** Set when a checkout opens (startCheckout), cleared on a successful return: tells a back-button return apart. */
 export const CHECKOUT_OUT_KEY = "unspool_checkout_out";
@@ -42,6 +43,8 @@ function readOut(): Out | null {
  */
 export function CheckoutReturn() {
   const [kind, setKind] = useState<string | null>(null);
+  // The cancel link's query (the plan or pack that was picked), so Try again opens that same checkout.
+  const cancelled = useRef(new URLSearchParams());
   const [answered, setAnswered] = useState(false);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
@@ -59,8 +62,8 @@ export function CheckoutReturn() {
     let how = "";
     if (q.get("checkout") === "cancelled") {
       k = (q.get("kind") ?? "").replace(/[^a-z]/g, "").slice(0, 20) || "subscription";
-      q.delete("checkout");
-      q.delete("kind");
+      cancelled.current = new URLSearchParams(q);
+      for (const p of ["checkout", "kind", "tier", "billing", "pack"]) q.delete(p);
       window.history.replaceState(window.history.state, "", url);
     } else if (out?.kind === "trial") {
       // Only the trial: a plan switch goes to Stripe's billing portal, whose way back carries no marker of its own.
@@ -92,7 +95,7 @@ export function CheckoutReturn() {
     const m = window.location.pathname.match(/^\/s\/([0-9a-f-]{36})/);
     const reel = Number(new URLSearchParams(window.location.search).get("reel")) || undefined;
     const returnTo = window.location.pathname.startsWith("/studio") ? ("/studio" as const) : undefined;
-    const req: CheckoutRequest = trial ? { kind: "trial", returnTo } : kind === "topup" ? { kind: "topup", returnTo } : { kind: "subscription", tier: "plus", returnTo };
+    const req: CheckoutRequest = checkoutAgain(kind, cancelled.current, returnTo);
     const e = await startCheckout(req, m?.[1], reel);
     if (e) {
       setErr(e);

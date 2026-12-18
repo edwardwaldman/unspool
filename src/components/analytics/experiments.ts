@@ -28,13 +28,39 @@ function set(next: ExpState) {
   listeners.forEach((l) => l());
 }
 
-async function load(record: ExperimentKey[]) {
+async function load(record: ExperimentKey[]): Promise<boolean> {
   const res = await fetch("/api/exp", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ keys: record }), cache: "no-store" }).catch(() => null);
   const body = res?.ok ? ((await res.json().catch(() => null)) as (ExpState & { fresh?: { key: ExperimentKey; variant: Variant }[] }) | null) : null;
-  if (!body?.variants) return;
+  if (!body?.variants) return false;
   // The visit log's exposure event, once per visitor (the server says which are new).
   for (const f of body.fresh ?? []) track("exp", `${f.key}:${f.variant}`);
   set({ variants: body.variants, plusWeekCents: body.plusWeekCents });
+  return true;
+}
+
+/** Waits before asking again after an unanswered ask; then it waits for the connection to come back. */
+const RETRY_MS = [1_500, 4_000, 10_000];
+let retries = 0;
+
+/**
+ * The ask went unanswered (a dropped request, a 5xx): those tests count as not asked, and it's asked again shortly.
+ * It used to count as asked, so after one failed request the prices waiting on it (Plus's on /pricing) stayed blank
+ * until a reload. No price is guessed meanwhile: the arm, and so the price, is the server's to say.
+ */
+function unanswered(record: ExperimentKey[]) {
+  record.forEach((k) => exposed.delete(k));
+  if (!state) fetched = false;
+  const wait = RETRY_MS[retries++];
+  if (wait !== undefined) window.setTimeout(() => ensure(record), wait);
+  else
+    window.addEventListener(
+      "online",
+      () => {
+        retries = 0;
+        ensure(record);
+      },
+      { once: true },
+    );
 }
 
 /** Ask the server (once per page load, plus once more for tests not yet logged as seen). */
@@ -43,7 +69,12 @@ function ensure(record: ExperimentKey[]) {
   todo.forEach((k) => exposed.add(k));
   if (fetched && !todo.length) return;
   fetched = true;
-  const p = (inflight ?? Promise.resolve()).then(() => load(todo));
+  const p = (inflight ?? Promise.resolve())
+    .then(() => load(todo))
+    .then((ok) => {
+      if (ok) retries = 0;
+      else unanswered(todo);
+    });
   inflight = p.finally(() => {
     if (inflight === p) inflight = null;
   });
