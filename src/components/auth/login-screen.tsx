@@ -21,12 +21,12 @@ export function LoginScreen({ next, error, mode = "login" }: { next: string; err
         <Wordmark size={26} />
       </Link>
       <h1 className="mt-10 font-display text-[32px] leading-none text-ink">Sign in</h1>
-      <p className="mt-3 text-[15px] text-muted">Keep your spools and pick up where you left off.</p>
+      <p className="mt-3 text-[15px] text-muted">Keep your reels and pick up where you left off.</p>
       {error && <p className="mt-4 rounded-[14px] bg-coral/10 px-4 py-3 text-[14px] text-coral">That sign-in didn&apos;t go through. Try again.</p>}
       <button type="button" onClick={open} className="mt-7 min-h-[50px] w-full rounded-full bg-thread text-[15.5px] font-semibold text-paper hover:opacity-90">
         Sign in or create an account
       </button>
-      <Link href="/" className="mt-4 inline-block text-[13.5px] text-muted hover:text-ink">
+      <Link href="/" className="mt-2 inline-flex min-h-[44px] items-center text-[14px] text-muted hover:text-ink">
         Back to Unspool
       </Link>
     </div>
