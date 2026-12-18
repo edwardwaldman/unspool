@@ -17,6 +17,7 @@ import { useHitCount } from "./hook-scene";
 import { getPrefs, setPrefs, usePrefs } from "./prefs";
 import { ReelMedia } from "./reel-media";
 import { usePlayback, type TapIntent } from "./use-playback";
+import { useWatchedProgress } from "./use-watched";
 import { unlockVoice } from "./voice";
 import { unlockReelAudio } from "./audio-session";
 import { BeatPop, useDoubleTapHeart } from "./gimmicks";
@@ -181,6 +182,8 @@ export function ReelView({
     playedLogged.current = reel.id;
     track("reel_played", reel.index);
   }, [preview, record, limitOn, active, pb.playing, pb.elapsed, reel.id, reel.index]);
+  // Teams progress: saved once the reel has played most of the way (being on screen no longer counts).
+  useWatchedProgress({ reelId: reel.id, spoolId: spool.id, off: preview || Boolean(record) || limitOn || !active, playing: pb.playing, progress: pb.progress, ended: pb.ended });
   // Free reels play once: finished here, remembered (watched-once.ts); gated once it leaves the screen.
   const endedHere = useRef(false);
   useEffect(() => {

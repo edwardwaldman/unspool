@@ -24,13 +24,17 @@ export function newJoinCode() {
   return out;
 }
 
-/** Give a team a fresh code, so links and codes handed out before stop working. */
+/**
+ * Give a team a fresh code, so links and codes handed out before stop working. A taken code tries another; any other
+ * failure (a dropped connection, a database hiccup) gets one more go before it reports false.
+ */
 export async function rotateJoinCode(teamId: string) {
   const db = adminClient();
-  for (let i = 0; i < 4; i++) {
+  let failures = 0;
+  for (let i = 0; i < 5; i++) {
     const { error: err } = await db.from("teams").update({ join_code: newJoinCode() }).eq("id", teamId);
     if (!err) return true;
-    if (err.code !== "23505") return false;
+    if (err.code !== "23505" && ++failures >= 2) return false;
   }
   return false;
 }
@@ -57,17 +61,62 @@ export async function activeTeams(teamIds: string[]): Promise<Set<string>> {
   return new Set((teams ?? []).filter((t) => on.has(t.owner_id as string)).map((t) => t.id as string));
 }
 
+/** Control, invisible and direction-changing characters. Not U+200C/U+200D (ZWNJ, ZWJ): those spell words and emoji. */
+const HIDDEN_CHARS = /[\u0000-\u001f\u007f-\u009f\u00ad\u061c\u115f\u1160\u180e\u200b\u200e\u200f\u202a-\u202e\u2060-\u206f\u3164\ufeff\uffa0]/g;
+/** A joiner with a space, a basic Latin character, another joiner or nothing on either side spells nothing: it only hides. */
+const STRAY_JOINER = /[\u200c\u200d](?=[\u0000-\u007f\s\u200c\u200d]|$)|(?<=^|[\u0000-\u007f\s\u200c\u200d])[\u200c\u200d]/g;
+const NAME_MAX = 40;
+/** A cap in UTF-16 units too, so 40 long emoji sequences can't make a 400-unit name. */
+const NAME_MAX_UNITS = 80;
+const graphemes = typeof Intl !== "undefined" && "Segmenter" in Intl ? new Intl.Segmenter(undefined, { granularity: "grapheme" }) : null;
+
 /**
  * A display name as other people see it: no control or direction-changing characters (which can make one name read
- * as another), single spaces, at most 40 characters. The name is set by the user, so never show it raw.
+ * as another), single spaces, at most 40 characters, cut between characters as people see them.
+ * The name is set by the user, so never show it raw.
+ *
+ * ZWNJ and ZWJ stay where they join letters or emoji (Persian "حسین‌زاده", Sinhala "ශ්‍රී", "👩‍💻"): stripping
+ * them misspelled those names and split emoji in two. Cutting at 40 UTF-16 units could also leave half an emoji (a
+ * lone surrogate, shown as �).
  */
 export function cleanName(raw: unknown) {
   if (typeof raw !== "string") return "";
-  return raw
-    .replace(/[\u0000-\u001f\u007f-\u009f\u00ad\u061c\u115f\u1160\u180e\u200b-\u200f\u202a-\u202e\u2060-\u206f\u3164\ufeff\uffa0]/g, "")
-    .replace(/\s+/g, " ")
-    .trim()
-    .slice(0, 40);
+  const s = raw.replace(HIDDEN_CHARS, "").replace(/\s+/g, " ").trim().replace(STRAY_JOINER, "");
+  if (!graphemes) return Array.from(s).slice(0, NAME_MAX).join("").trim();
+  let out = "";
+  let n = 0;
+  for (const { segment } of graphemes.segment(s)) {
+    if (n >= NAME_MAX || out.length + segment.length > NAME_MAX_UNITS) break;
+    out += segment;
+    n++;
+  }
+  return out.trim();
+}
+
+/** `list` in pieces of `size` (long `in.(...)` filters make a URL the database gateway refuses). */
+export function chunked<T>(list: T[], size: number): T[][] {
+  const out: T[][] = [];
+  for (let i = 0; i < list.length; i += size) out.push(list.slice(i, i + size));
+  return out;
+}
+
+/**
+ * Every row a query matches. A request returns at most the project's row limit (1,000 by default) with no error, so
+ * a bigger read came back cut short: page through it until the count is reached. `page` must give a stable order.
+ * Null when any page fails, so a caller never shows a partial read as the whole.
+ */
+export async function readAll<T>(page: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: unknown; count?: number | null }>, size = 1000): Promise<T[] | null> {
+  const out: T[] = [];
+  let total: number | null = null;
+  for (let guard = 0; guard < 500; guard++) {
+    const { data, error: err, count } = await page(out.length, out.length + size - 1);
+    if (err || !data) return null;
+    if (typeof count === "number") total = count;
+    out.push(...data);
+    // Done when the count is reached, or (no count) a short page; an empty page also ends it (rows deleted meanwhile).
+    if (!data.length || (total !== null ? out.length >= total : data.length < size)) return out;
+  }
+  return null;
 }
 
 /** Starting a team is for enterprise accounts (profiles.teams_enabled) and the owner; everyone else joins by invite link. */
@@ -115,6 +164,30 @@ export async function teamCanWatch(userId: string, documentId: string, teamId?: 
   if (!mine?.length) return false;
   const live = await activeTeams(mine.map((m) => m.team_id as string));
   return live.size > 0;
+}
+
+/** The same quiz question: its text, choices and right answer. */
+export function sameQuiz(a: unknown, b: unknown) {
+  const key = (x: unknown) => {
+    const q = (x ?? {}) as { question?: unknown; options?: unknown; answer?: unknown };
+    return JSON.stringify([q.question ?? null, q.options ?? null, q.answer ?? null]);
+  };
+  return key(a) === key(b);
+}
+
+/**
+ * An edit wrote this reel a new quiz: everyone's answers to the old question are cleared, so the next answer counts.
+ * The first answer is the one kept (api/progress), so after "Edit this reel" members could never answer the new
+ * question, and the manager's "quizzes right" mixed grades for two different questions. Only once the new quiz is the
+ * one saved: a failed or stopped edit keeps the old quiz, and its answers.
+ */
+export async function clearQuizAnswersAfterEdit(reelId: string, before: unknown, after: unknown) {
+  if (sameQuiz(before, after)) return;
+  const db = adminClient();
+  const { data: now } = await db.from("reels").select("status,quiz:script_json->quiz").eq("id", reelId).maybeSingle<{ status: string; quiz: unknown }>();
+  if (now?.status !== "ready" || !sameQuiz(now.quiz, after)) return;
+  const { error: err } = await db.from("reel_progress").update({ quiz_answer: null, quiz_correct: null }).eq("reel_id", reelId).not("quiz_answer", "is", null);
+  if (err) console.error("[teams] clearing the old quiz's answers failed", reelId, err);
 }
 
 /** "jo***@gmail.com": managers see who's who without every address spelled out on screen. */

@@ -26,6 +26,6 @@ export async function GET(_req: Request, ctx: RouteContext<"/api/teams/[id]/watc
   // was added to the team rather than when the manager uploaded it.
   const mine = doc.user_id === viewer.userId;
   const { data: shared } = await adminClient().from("team_spools").select("added_at").eq("team_id", id).eq("document_id", docId).maybeSingle<{ added_at: string }>();
-  const spool = mine ? built : { ...built, fileName: built.title ?? "Training", pageCount: null, wordCount: null, createdAt: shared?.added_at ?? built.createdAt };
+  const spool = mine ? built : { ...built, fileName: built.title ?? "Training", pageCount: null, wordCount: null, createdAt: shared?.added_at ?? built.createdAt, readOnly: true };
   return json({ spool, viewer: await viewerDTO(viewer) });
 }

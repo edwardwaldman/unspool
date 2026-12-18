@@ -26,6 +26,7 @@ import { draftMismatch, startReelOne, VoiceFeed, type ReelOneDraft, type ReelOne
 import { ReelStream, streamingMap, streamLines } from "./reel-stream";
 import { pipelineFlags, type PipelineFlags } from "./settings";
 import { afterCheck, passed } from "./check-gate";
+import { clearQuizAnswersAfterEdit } from "./teams";
 
 /** Text the database accepts: no NUL or other control characters (tabs and newlines stay), no lone surrogate halves. */
 function cleanText(t: string) {
@@ -1809,6 +1810,8 @@ async function runReel(reelId: string, opts: ReelRun) {
       // Before the video columns exist (migration not applied yet), save without them.
       if (error) await db.from("reels").update(ready).eq("id", reelId).eq("status", "generating");
     }
+    // An edit can write a new quiz: answers to the old question are cleared (Teams progress keeps the first answer).
+    if (edit) await clearQuizAnswersAfterEdit(reelId, edit.previous?.quiz, script.quiz).catch((e) => console.error("[pipeline] clearing old quiz answers failed", reelId, e));
     if (firstReel) {
       logTiming(doc.id, "save", Date.now() - saveStart, "reel=1", { reelId });
       const since = Date.parse(doc.created_at);

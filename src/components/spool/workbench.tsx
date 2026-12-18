@@ -611,7 +611,7 @@ export function Workbench({
   // A paid document's later reels are made as the viewer gets near them.
   useMakeAhead(spool, reel?.index ?? null, reel);
   // Visit log: loading_done and reel_viewed, as in the phone feed (desktop logged neither before Dec 15 2026).
-  useReelViewTracking(item, viewer);
+  useReelViewTracking(item);
   const lockedCount = reels.filter((r) => r.locked).length;
   const ready = reels.filter((r) => r.status === "ready").length;
   const writing = reels.filter((r) => r.status === "generating").length;

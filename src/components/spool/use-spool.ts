@@ -44,12 +44,16 @@ function signature(r: ReelDTO) {
  * video URLs each time; handing the player new URLs every 2 s restarted the reel being watched while the rest
  * of the document was still generating.
  */
-/** When each reel object was first handed to the player. Its signed links expire after a few hours, so a kept object
- * is swapped for the fresh one after a while (the player keys on content, so swapping doesn't restart anything). */
+/** When each reel object was first handed to the player. Its signed links expire after an hour (lib/spool.ts), so a
+ * kept object is swapped for the fresh one after a while (the player keys on content, so swapping doesn't restart
+ * anything). Shorter than the 40-minute re-fetch below: at 45 minutes that re-fetch kept the 40-minute-old objects, and
+ * their links ran out at 60 minutes, 20 minutes before the next one. */
 const born = new WeakMap<ReelDTO, number>();
-const RESIGN_MS = 45 * 60e3;
+export const RESIGN_MS = 30 * 60e3;
+/** A settled spool is still fetched this often while open, for fresh media links. */
+export const REFRESH_MS = 40 * 60e3;
 
-function keepStable(prev: SpoolDTO | null, next: SpoolDTO): SpoolDTO {
+export function keepStable(prev: SpoolDTO | null, next: SpoolDTO): SpoolDTO {
   next.reels.forEach((r) => born.set(r, Date.now()));
   if (!prev || prev.id !== next.id) return next;
   const old = new Map(prev.reels.map((r) => [r.id, r]));
@@ -65,8 +69,12 @@ function keepStable(prev: SpoolDTO | null, next: SpoolDTO): SpoolDTO {
   return same && rest(prev) === rest(next) ? prev : { ...next, reels };
 }
 
-/** Fetch a spool and keep polling while its reels are still being generated. */
-export function useSpool(id: string, opts: { keepPolling?: boolean } = {}) {
+/**
+ * Fetch a spool and keep polling while its reels are still being generated. `url`: where it comes from, when not the
+ * owner's /api/documents/<id> (a team's training: /api/teams/<team>/watch/<id>).
+ */
+export function useSpool(id: string, opts: { keepPolling?: boolean; url?: string } = {}) {
+  const url = opts.url ?? `/api/documents/${id}`;
   const [spool, setSpool] = useState<SpoolDTO | null>(null);
   const [viewer, setViewer] = useState<ViewerDTO | null>(null);
   const [error, setError] = useState<{ status: number; message: string } | null>(null);
@@ -101,7 +109,7 @@ export function useSpool(id: string, opts: { keepPolling?: boolean } = {}) {
       if (document.hidden && loadedOnce) return whenVisible();
       loadedOnce = true;
       try {
-        const res = await fetch(`/api/documents/${id}`, { cache: "no-store" });
+        const res = await fetch(url, { cache: "no-store" });
         const body = await res.json().catch(() => ({}));
         if (cancelled) return;
         if (!res.ok) {
@@ -114,10 +122,10 @@ export function useSpool(id: string, opts: { keepPolling?: boolean } = {}) {
         setViewer(body.viewer);
         if (!settled(body.spool) || keep.current) schedule(settled(body.spool) ? 2000 : waitingForFirst(body.spool) && Date.now() - mountedAt < FIRST_REEL_FAST_FOR_MS ? FIRST_REEL_POLL_MS : 1200);
         // Free drip: refetch when the next free reel can be unlocked, so the countdown flips to "ready".
-        else if (body.spool.nextFreeUnlockAt && Date.parse(body.spool.nextFreeUnlockAt) > Date.now()) schedule(Math.min(40 * 60e3, Math.max(1000, Date.parse(body.spool.nextFreeUnlockAt) - Date.now() + 1500)));
+        else if (body.spool.nextFreeUnlockAt && Date.parse(body.spool.nextFreeUnlockAt) > Date.now()) schedule(Math.min(REFRESH_MS, Math.max(1000, Date.parse(body.spool.nextFreeUnlockAt) - Date.now() + 1500)));
         // Everything made: still re-fetch every 40 minutes while it's open, so media links (signed for an hour) are
         // renewed before they run out mid-session.
-        else schedule(40 * 60e3);
+        else schedule(REFRESH_MS);
       } catch {
         schedule(4000);
       }
@@ -128,7 +136,7 @@ export function useSpool(id: string, opts: { keepPolling?: boolean } = {}) {
       if (timer) clearTimeout(timer);
       if (waiting) document.removeEventListener("visibilitychange", waiting);
     };
-  }, [id, nonce]);
+  }, [id, url, nonce]);
 
   const reload = useCallback(() => setNonce((n) => n + 1), []);
   // Back to a tab left open a long time (polling stopped once the reels were made): fetch again for fresh links.
