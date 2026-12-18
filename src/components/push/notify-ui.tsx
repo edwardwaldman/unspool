@@ -117,20 +117,21 @@ export function NotifyPopup({ onClose, name }: { onClose: () => void; /** The qu
           <span className="min-w-0 flex-1">
             <span className="flex items-baseline justify-between gap-2">
               <span className="text-[13.5px] font-semibold text-ink">Your free reel is ready</span>
-              <span className="shrink-0 text-[11.5px] text-muted">now</span>
             </span>
             <span className="mt-0.5 line-clamp-2 block text-[13px] leading-snug text-muted">{title}</span>
           </span>
         </motion.div>
 
-        <h2 className="mt-5 font-display text-[22px] leading-tight text-ink">Get this when it&apos;s your turn</h2>
+        <h2 className="mt-5 font-display text-[22px] leading-tight text-ink">Get a ping for your next free reel</h2>
         <p className="mt-1.5 text-[14px] leading-snug text-muted">
           {install ? (
             <>
               iPhones only allow it from the Home Screen. Tap <b className="font-semibold text-ink">Share</b>, then <b className="font-semibold text-ink">Add to Home Screen</b>, and open Unspool from there.
             </>
           ) : (
-            "One ping when your next free reel is ready. Nothing else unless you want it."
+            // What the daily notification run really sends: the ready ping on the day the free reel comes back (in the
+            // afternoon, US Eastern), and the Daily refresh question on other days. It used to promise nothing else.
+            "A ping on the day your next free reel is ready, and the Daily refresh question from your spools. Turn them off in the menu any time."
           )}
         </p>
         <div className="mt-5 flex items-center gap-2">

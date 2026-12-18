@@ -18,8 +18,11 @@ const MAKING = ["uploading", "uploaded", "extracting", "planning"];
 // One that hasn't moved in 30 minutes is stuck, not being made: it never holds up the queue.
 const stuckBefore = () => new Date(Date.now() - 30 * 60e3).toISOString();
 
+/** What the queue rules read about an account: a request's viewer, or a profile loaded by a background job (the push cron). */
+type Account = Pick<Viewer, "userId" | "profile">;
+
 /** When this account may make its next free reel: null means now. Free reels reset at 12:00 AM Eastern. */
-export async function nextFreeReelAt(viewer: Viewer): Promise<string | null> {
+export async function nextFreeReelAt(viewer: Account): Promise<string | null> {
   const subject = entitlementFor(viewer.profile, viewer.userId ? `u:${viewer.userId}` : null).subject;
   const { data, error } = await adminClient().rpc("free_reels_used", { p_subject: subject });
   // A failed count is "not now", never "none used" (that turned the daily limit off whenever the database struggled).
@@ -30,7 +33,7 @@ export async function nextFreeReelAt(viewer: Viewer): Promise<string | null> {
 
 /** Whether a free account may start another document now: no wait for a free reel and nothing it queued earlier still
  * being set up. Paid accounts always may. */
-async function mayStart(viewer: Viewer): Promise<{ ok: boolean; nextAt: string | null }> {
+async function mayStart(viewer: Account): Promise<{ ok: boolean; nextAt: string | null }> {
   if (tierOf(viewer.profile) !== "free") return { ok: true, nextAt: null };
   const nextAt = await nextFreeReelAt(viewer);
   if (nextAt) return { ok: false, nextAt };
@@ -47,7 +50,7 @@ async function mayStart(viewer: Viewer): Promise<{ ok: boolean; nextAt: string |
  * The queue as the Studio shows it, without starting anything: how many uploads wait, when the next free reel is
  * allowed, and whether one may be started now (then the oldest queued shows a Ready button).
  */
-export async function queueState(viewer: Viewer): Promise<{ queued: number; nextAt: string | null; ready: boolean }> {
+export async function queueState(viewer: Account): Promise<{ queued: number; nextAt: string | null; ready: boolean }> {
   if (!viewer.userId) return { queued: 0, nextAt: null, ready: false };
   const { count } = await adminClient().from("documents").select("id", { count: "exact", head: true }).eq("user_id", viewer.userId).eq("status", "queued");
   const queued = count ?? 0;
