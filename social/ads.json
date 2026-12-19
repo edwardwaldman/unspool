@@ -9935,6 +9935,50 @@
    },
    "transcript_final": "Pause it right when the cap clicks on, or just take a picture of your notes or upload a PDF, and Unspool turns them into reels and quizzes.",
    "created": "2026-12-18"
+  },
+  {
+   "id": "fade-cut",
+   "file": "brand/social/unspool-ad-fade-cut.mp4",
+   "family": "fade-cut",
+   "title": "Stop At The GREEN For A Clean Fade! Too Far And He's Bald 💀",
+   "duration_s": 12.0,
+   "size": "720x1280",
+   "caption_short_form": "stop at the green for a clean fade 💀 too far and he's bald. what did you get? snap your notes or upload a PDF, get reels and quizzes at unspool.cc (link in bio)",
+   "caption_instagram": "stop at the green for a clean fade 💀 too far and he's bald. what did you get? snap your notes or upload a PDF, get reels and quizzes at unspool.cc (link in bio)",
+   "eligible": true,
+   "format": "trend-explainer",
+   "format_why": "a pixel-art barbershop timing challenge (owner 2026-12-18: \"Do a timing like this where it's cutting hair and if it goes too long it cuts the main part out so it's a bad line on timing\"): the clipper rides the pointer on a yellow -> thin green -> red bar, the shaved line keeps the highest point; a build-up toward a dotted target, two green frames (239-240 of 360, on \"Unspool\") flash to a bright reward (a clean fade, CLEAN FADE, an Unspool phone), past the green a jagged line and a bald strip (\"too far. he's BALD now 💀\"), then the hair grows back; our pixel student Theo; the product band on every frame (brand/ads/fade-cut)",
+   "format_source_note": "the general idea of timing a haircut only, from a reel the owner shared; none of its art, words, characters, scene, numbers, music or shots",
+   "series": null,
+   "voice": "narrated",
+   "voice_why": "one ElevenLabs narrator take (Teke, eleven_v4), the silences between sentences shortened and sped up about 1.02x with pitch kept by build-vo.py; no take regenerated",
+   "voice_engine": "elevenlabs",
+   "voice_engine_why": "ElevenLabs eleven_v4: Teke - Documentary Narrator (QlCjkPJUp6HlitA0KpSD), voice-take.mp3 + words-take.json in brand/ads/fade-cut",
+   "says_snap_line": true,
+   "says_snap_line_note": "checked in the final transcript (scribe_v1 on the mp4, scribe-final.json): \"Only 1% can stop it on the green. Not too high, not too high. Or just take a picture of your notes or upload a PDF, and Unspool turns them into reels and quizzes.\"",
+   "topic_tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "topic_tags_why": "owner 2026-12-13: \"Make sure to post more timing videos with these tags\" then \"timing tags only apply to insta so don't edit your tags anywhere else\": pause tags on Instagram only; other platforms keep #studytok #learnontiktok #highschool #challenge",
+   "elevenlabs_characters": 174,
+   "elevenlabs_characters_why": "one take of the 174-character narrator line (voice-take.mp3); no other takes",
+   "music": "original, made in code (mix.py): beats, bass and pads, ticks that speed up until the green frame, a whoosh on each pass over the green, a chime after \"Unspool\"; no song",
+   "ai_generated": true,
+   "ai_generated_why": "realistic AI voiceover (ElevenLabs narrator) and AI-built 3D animation (our three.js kit): Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio. No AI video or image generation.",
+   "family_why": "its own family, so the no-reposts check does not treat it as a repost of another timing ad",
+   "topic_tags_by_platform": {
+    "instagram": [
+     "pausegame",
+     "pausechallenge",
+     "reelschallenge",
+     "relatable"
+    ]
+   },
+   "transcript_final": "Pause it right when the cap clicks on, or just take a picture of your notes or upload a PDF, and Unspool turns them into reels and quizzes.",
+   "created": "2026-12-19"
   }
  ],
  "duration_note": "duration_s measured with ffprobe on 2026-12-06 (3 decimals), used to match hand posts to ads by length.",
