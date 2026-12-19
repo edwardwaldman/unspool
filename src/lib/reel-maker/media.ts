@@ -1,5 +1,6 @@
 import "server-only";
 import { spawn } from "node:child_process";
+import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { resolveFfmpeg } from "@/lib/video/render";
 import { OUT_H, OUT_W, videoRect, type Box, type ReelSpec } from "./spec";
@@ -12,10 +13,10 @@ export class MediaError extends Error {}
 
 type Run = { code: number | null; stdout: Buffer; stderr: string };
 
-export async function ffmpeg(args: string[], opts: { timeoutMs?: number; signal?: AbortSignal } = {}): Promise<Run> {
+export async function ffmpeg(args: string[], opts: { timeoutMs?: number; signal?: AbortSignal; env?: NodeJS.ProcessEnv } = {}): Promise<Run> {
   const bin = await resolveFfmpeg();
   return new Promise((resolve, reject) => {
-    const child = spawn(bin, ["-hide_banner", "-nostdin", ...args], { stdio: ["ignore", "pipe", "pipe"] });
+    const child = spawn(bin, ["-hide_banner", "-nostdin", ...args], { stdio: ["ignore", "pipe", "pipe"], ...(opts.env ? { env: opts.env } : {}) });
     const out: Buffer[] = [];
     let err = "";
     child.stdout.on("data", (d: Buffer) => out.push(d));
@@ -437,9 +438,14 @@ export function plateFor(caption: Box | null, src: { width: number; height: numb
     const cy0 = rect.y + caption.y * rect.h;
     const cw = caption.w * rect.w;
     const ch = caption.h * rect.h;
-    w = Math.max(cw + 0.06, textW / OUT_W);
-    h = Math.max(ch + 0.03, textH / OUT_H);
-    x = cx0 + cw / 2 - w / 2;
+    // centred captions (nearly all of them) get a centred plate, as wide as their farther edge needs: the finder can
+    // miss a short word at one end, and the plate has to hide it too
+    const mid = cx0 + cw / 2;
+    const centred = Math.abs(mid - 0.5) < 0.15;
+    const span = centred ? 2 * Math.max(0.5 - cx0, cx0 + cw - 0.5) : cw;
+    w = Math.max(span + 0.1, textW / OUT_W);
+    h = Math.max(ch + 0.04, textH / OUT_H);
+    x = (centred ? 0.5 : mid) - w / 2;
     y = cy0 + ch / 2 - h / 2;
   } else {
     w = textW / OUT_W;
@@ -578,15 +584,53 @@ export function reelFontsDir() {
   return process.env.REEL_MAKER_FONTS_DIR ?? path.join(/*turbopackIgnore: true*/ process.cwd(), "assets", "reel-maker-fonts");
 }
 
+/**
+ * A private fontconfig that knows only the caption font. Vercel's functions have no /etc/fonts and no fonts at all;
+ * without this, libass there drew nothing (no plate, no caption) while the render still "succeeded".
+ */
+async function fontConfig(workDir: string) {
+  const cache = path.join(workDir, "fc-cache");
+  await mkdir(cache, { recursive: true });
+  const conf = path.join(workDir, "fonts.conf");
+  await writeFile(conf, `<?xml version="1.0"?>\n<!DOCTYPE fontconfig SYSTEM "fonts.dtd">\n<fontconfig>\n  <dir>${reelFontsDir()}</dir>\n  <cachedir>${cache}</cachedir>\n</fontconfig>\n`);
+  return conf;
+}
+
 /** Renders the edit to `out` (H.264 + AAC, 1080x1920, the clip's own sound). */
 export async function renderEdit(input: { file: string; out: string; assPath: string; spec: ReelSpec; probe: Probe; signal?: AbortSignal }) {
   const { file, out, assPath, spec, probe: p } = input;
+  const fontsConf = await fontConfig(path.dirname(assPath));
   const vf = videoFilter(spec, p, assPath, reelFontsDir());
   const args = ["-y", "-i", file, "-map", "0:v:0", ...(p.hasAudio ? ["-map", "0:a:0"] : []), "-vf", vf];
   if (p.fps > 60 || !Number.isFinite(p.fps)) args.push("-r", "30");
   args.push("-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-profile:v", "high", "-pix_fmt", "yuv420p");
   if (p.hasAudio) args.push("-c:a", "aac", "-b:a", "192k");
   args.push("-movflags", "+faststart", out);
-  const r = await ffmpeg(args, { timeoutMs: 270_000, signal: input.signal });
+  const r = await ffmpeg(args, { timeoutMs: 270_000, signal: input.signal, env: { ...process.env, FONTCONFIG_FILE: fontsConf } });
   if (r.code !== 0) throw new MediaError(`The render failed: ${r.stderr.split("\n").filter(Boolean).slice(-3).join(" ").slice(0, 400)}`);
+  await checkPlate(out, spec, p.duration);
+}
+
+/**
+ * Looks at the finished video: the plate has to be there, dark, on a frame before and a frame after the switch. A
+ * render where the captions didn't draw fails here instead of being handed over looking fine.
+ */
+export async function checkPlate(out: string, spec: ReelSpec, duration: number) {
+  if (spec.opacity < 0.5) return;
+  const b = spec.box;
+  const crop = `crop=${Math.round(b.w * OUT_W)}:${Math.round(b.h * OUT_H)}:${Math.round(b.x * OUT_W)}:${Math.round(b.y * OUT_H)}`;
+  const times = [Math.min(spec.switchAt / 2, duration - 0.1), Math.min((spec.switchAt + duration) / 2, duration - 0.1)].filter((t) => t > 0);
+  for (const t of times) {
+    const { stdout } = await ffmpeg(["-ss", t.toFixed(3), "-i", out, "-frames:v", "1", "-vf", `${crop},scale=96:-2,format=gray`, "-f", "rawvideo", "-"], { timeoutMs: 30_000 });
+    if (stdout.length < 100) throw new MediaError("The render couldn't be checked. Try again.");
+    const px = Uint8Array.from(stdout).sort();
+    // three quarters of the plate is background (the letters are the rest): all of it has to be dark
+    const dark = px[Math.floor(px.length * 0.75)];
+    const bright = px[Math.floor(px.length * 0.995)];
+    // a drawn plate: mostly dark, with the white letters on it
+    const limit = 255 * (1 - spec.opacity) + 40;
+    if (dark > limit || (bright < 150 && (t < spec.switchAt ? spec.before : spec.after).trim())) {
+      throw new MediaError("The caption box didn't come out in the video, so it wasn't kept. Try again, and tell Claude if it keeps happening.");
+    }
+  }
 }

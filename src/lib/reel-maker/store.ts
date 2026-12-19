@@ -95,8 +95,8 @@ export async function analyzeFile(file: string, id: string, meta: Pick<ClipInfo,
   return { clip, spec: cleanSpec({ ...base, switchAt: guess.at, box }, p.duration) };
 }
 
-/** Renders an edit of a stored clip, stores the MP4 and returns a download link (good for a day). */
-export async function renderClip(id: string, rawSpec: unknown, signal?: AbortSignal) {
+/** Renders an edit of a stored clip and stores the MP4. Returns its storage path. */
+export async function renderClip(id: string, rawSpec: unknown) {
   const { dir, file } = await localSource(id);
   try {
     const p = await probe(file);
@@ -106,18 +106,25 @@ export async function renderClip(id: string, rawSpec: unknown, signal?: AbortSig
     await writeFile(assPath, buildAss(spec, p.duration));
     const out = path.join(dir, "edit.mp4");
     const started = Date.now();
-    await renderEdit({ file, out, assPath, spec, probe: p, signal });
+    await renderEdit({ file, out, assPath, spec, probe: p });
     const mp4 = await readFile(out);
-    const name = `edit-${new Date().toISOString().replace(/[:.]/g, "-")}.mp4`;
-    const storePath = `${ROOT}/${id}/${name}`;
-    const db = adminClient();
-    const { error } = await db.storage.from(VIDEO_BUCKET).upload(storePath, mp4, { contentType: "video/mp4", upsert: true });
+    const storePath = `${ROOT}/${id}/edit-${new Date().toISOString().replace(/[:.]/g, "-")}.mp4`;
+    const { error } = await adminClient().storage.from(VIDEO_BUCKET).upload(storePath, mp4, { contentType: "video/mp4", upsert: true });
     if (error) throw new MediaError(`Couldn't store the video: ${error.message}`);
-    const { data } = await db.storage.from(VIDEO_BUCKET).createSignedUrl(storePath, 24 * 3600, { download: "unspool-before-after.mp4" });
-    const { data: view } = await db.storage.from(VIDEO_BUCKET).createSignedUrl(storePath, 24 * 3600);
-    if (!data || !view) throw new MediaError("The video rendered but its link couldn't be made.");
-    return { downloadUrl: data.signedUrl, viewUrl: view.signedUrl, bytes: mp4.length, ms: Date.now() - started, spec };
+    return { videoPath: storePath, ms: Date.now() - started, spec };
   } finally {
     await rm(dir, { recursive: true, force: true }).catch(() => undefined);
   }
+}
+
+/** Links to play and to download a stored export (good for a day). Only paths under this tool's folder. */
+export async function videoLinks(videoPath: string) {
+  if (!videoPath.startsWith(`${ROOT}/`) || videoPath.includes("..")) return null;
+  const db = adminClient();
+  const [dl, view] = await Promise.all([
+    db.storage.from(VIDEO_BUCKET).createSignedUrl(videoPath, 24 * 3600, { download: "unspool-before-after.mp4" }),
+    db.storage.from(VIDEO_BUCKET).createSignedUrl(videoPath, 24 * 3600),
+  ]);
+  if (!dl.data || !view.data) return null;
+  return { downloadUrl: dl.data.signedUrl, viewUrl: view.data.signedUrl };
 }
