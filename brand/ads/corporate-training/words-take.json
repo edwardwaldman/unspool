@@ -1,0 +1,504 @@
+{
+ "source": "ElevenLabs /with-timestamps",
+ "speaker": "main",
+ "voice_id": "IKne3meq5aSn9XLyUdCD",
+ "voice_name": "Charlie",
+ "model": "eleven_v4",
+ "characters": 462,
+ "made_at": "2026-12-08T17:24:06+00:00",
+ "text": "Be honest. Nobody reads the training manual. Forty pages of policy. They skim it in two minutes. Then the quiz comes back... and nobody remembers a thing! Unspool fixes that. Take a picture of your notes and turn it into reels and quizzes. Drop in the PDF, and BOOM! It turns into short TikTok-style videos, with captions and a quiz. So they scroll, like they already do, and it actually sticks. Next quiz? They actually know it. Try it free at unspool.cc/teams.",
+ "words": [
+  {
+   "text": "Be",
+   "start": 0.0,
+   "end": 0.12,
+   "type": "word"
+  },
+  {
+   "text": "honest.",
+   "start": 0.16,
+   "end": 0.72,
+   "type": "word"
+  },
+  {
+   "text": "Nobody",
+   "start": 1.2,
+   "end": 1.6,
+   "type": "word"
+  },
+  {
+   "text": "reads",
+   "start": 1.68,
+   "end": 1.92,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 1.96,
+   "end": 2.0,
+   "type": "word"
+  },
+  {
+   "text": "training",
+   "start": 2.08,
+   "end": 2.4,
+   "type": "word"
+  },
+  {
+   "text": "manual.",
+   "start": 2.48,
+   "end": 2.88,
+   "type": "word"
+  },
+  {
+   "text": "Forty",
+   "start": 3.36,
+   "end": 3.68,
+   "type": "word"
+  },
+  {
+   "text": "pages",
+   "start": 3.76,
+   "end": 4.08,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 4.16,
+   "end": 4.24,
+   "type": "word"
+  },
+  {
+   "text": "policy.",
+   "start": 4.32,
+   "end": 5.0,
+   "type": "word"
+  },
+  {
+   "text": "They",
+   "start": 5.2,
+   "end": 5.36,
+   "type": "word"
+  },
+  {
+   "text": "skim",
+   "start": 5.44,
+   "end": 5.6,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 5.64,
+   "end": 5.68,
+   "type": "word"
+  },
+  {
+   "text": "in",
+   "start": 5.76,
+   "end": 5.92,
+   "type": "word"
+  },
+  {
+   "text": "two",
+   "start": 6.0,
+   "end": 6.08,
+   "type": "word"
+  },
+  {
+   "text": "minutes.",
+   "start": 6.16,
+   "end": 6.64,
+   "type": "word"
+  },
+  {
+   "text": "Then",
+   "start": 7.04,
+   "end": 7.12,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 7.2,
+   "end": 7.24,
+   "type": "word"
+  },
+  {
+   "text": "quiz",
+   "start": 7.28,
+   "end": 7.52,
+   "type": "word"
+  },
+  {
+   "text": "comes",
+   "start": 7.6,
+   "end": 7.76,
+   "type": "word"
+  },
+  {
+   "text": "back...",
+   "start": 7.84,
+   "end": 8.48,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 8.56,
+   "end": 8.64,
+   "type": "word"
+  },
+  {
+   "text": "nobody",
+   "start": 8.8,
+   "end": 9.2,
+   "type": "word"
+  },
+  {
+   "text": "remembers",
+   "start": 9.28,
+   "end": 9.6,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 9.68,
+   "end": 9.76,
+   "type": "word"
+  },
+  {
+   "text": "thing!",
+   "start": 9.84,
+   "end": 10.24,
+   "type": "word"
+  },
+  {
+   "text": "Unspool",
+   "start": 10.8,
+   "end": 11.36,
+   "type": "word"
+  },
+  {
+   "text": "fixes",
+   "start": 11.52,
+   "end": 11.92,
+   "type": "word"
+  },
+  {
+   "text": "that.",
+   "start": 12.0,
+   "end": 12.24,
+   "type": "word"
+  },
+  {
+   "text": "Take",
+   "start": 12.64,
+   "end": 12.88,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 12.92,
+   "end": 12.96,
+   "type": "word"
+  },
+  {
+   "text": "picture",
+   "start": 13.04,
+   "end": 13.28,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 13.32,
+   "end": 13.36,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 13.44,
+   "end": 13.52,
+   "type": "word"
+  },
+  {
+   "text": "notes",
+   "start": 13.6,
+   "end": 13.92,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 14.0,
+   "end": 14.16,
+   "type": "word"
+  },
+  {
+   "text": "turn",
+   "start": 14.28,
+   "end": 14.4,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 14.44,
+   "end": 14.48,
+   "type": "word"
+  },
+  {
+   "text": "into",
+   "start": 14.56,
+   "end": 14.72,
+   "type": "word"
+  },
+  {
+   "text": "reels",
+   "start": 14.8,
+   "end": 15.12,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 15.2,
+   "end": 15.28,
+   "type": "word"
+  },
+  {
+   "text": "quizzes.",
+   "start": 15.36,
+   "end": 16.0,
+   "type": "word"
+  },
+  {
+   "text": "Drop",
+   "start": 16.24,
+   "end": 16.4,
+   "type": "word"
+  },
+  {
+   "text": "in",
+   "start": 16.48,
+   "end": 16.56,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 16.587,
+   "end": 16.613,
+   "type": "word"
+  },
+  {
+   "text": "PDF,",
+   "start": 16.64,
+   "end": 17.28,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 17.36,
+   "end": 17.44,
+   "type": "word"
+  },
+  {
+   "text": "BOOM!",
+   "start": 17.68,
+   "end": 18.32,
+   "type": "word"
+  },
+  {
+   "text": "It",
+   "start": 18.4,
+   "end": 18.48,
+   "type": "word"
+  },
+  {
+   "text": "turns",
+   "start": 18.6,
+   "end": 18.8,
+   "type": "word"
+  },
+  {
+   "text": "into",
+   "start": 18.92,
+   "end": 19.04,
+   "type": "word"
+  },
+  {
+   "text": "short",
+   "start": 19.12,
+   "end": 19.36,
+   "type": "word"
+  },
+  {
+   "text": "TikTok-style",
+   "start": 19.44,
+   "end": 20.16,
+   "type": "word"
+  },
+  {
+   "text": "videos,",
+   "start": 20.24,
+   "end": 20.8,
+   "type": "word"
+  },
+  {
+   "text": "with",
+   "start": 20.92,
+   "end": 21.04,
+   "type": "word"
+  },
+  {
+   "text": "captions",
+   "start": 21.16,
+   "end": 21.6,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 21.68,
+   "end": 21.76,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 21.84,
+   "end": 21.88,
+   "type": "word"
+  },
+  {
+   "text": "quiz.",
+   "start": 21.92,
+   "end": 22.64,
+   "type": "word"
+  },
+  {
+   "text": "So",
+   "start": 22.72,
+   "end": 22.8,
+   "type": "word"
+  },
+  {
+   "text": "they",
+   "start": 22.84,
+   "end": 22.88,
+   "type": "word"
+  },
+  {
+   "text": "scroll,",
+   "start": 22.96,
+   "end": 23.6,
+   "type": "word"
+  },
+  {
+   "text": "like",
+   "start": 23.72,
+   "end": 23.84,
+   "type": "word"
+  },
+  {
+   "text": "they",
+   "start": 23.92,
+   "end": 24.0,
+   "type": "word"
+  },
+  {
+   "text": "already",
+   "start": 24.2,
+   "end": 24.4,
+   "type": "word"
+  },
+  {
+   "text": "do,",
+   "start": 24.48,
+   "end": 24.88,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 24.96,
+   "end": 25.04,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 25.16,
+   "end": 25.28,
+   "type": "word"
+  },
+  {
+   "text": "actually",
+   "start": 25.36,
+   "end": 25.84,
+   "type": "word"
+  },
+  {
+   "text": "sticks.",
+   "start": 26.08,
+   "end": 26.72,
+   "type": "word"
+  },
+  {
+   "text": "Next",
+   "start": 26.8,
+   "end": 26.96,
+   "type": "word"
+  },
+  {
+   "text": "quiz?",
+   "start": 27.04,
+   "end": 27.68,
+   "type": "word"
+  },
+  {
+   "text": "They",
+   "start": 27.8,
+   "end": 27.92,
+   "type": "word"
+  },
+  {
+   "text": "actually",
+   "start": 28.12,
+   "end": 28.32,
+   "type": "word"
+  },
+  {
+   "text": "know",
+   "start": 28.4,
+   "end": 28.56,
+   "type": "word"
+  },
+  {
+   "text": "it.",
+   "start": 28.64,
+   "end": 29.12,
+   "type": "word"
+  },
+  {
+   "text": "Try",
+   "start": 29.2,
+   "end": 29.36,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 29.44,
+   "end": 29.52,
+   "type": "word"
+  },
+  {
+   "text": "free",
+   "start": 29.6,
+   "end": 30.0,
+   "type": "word"
+  },
+  {
+   "text": "at",
+   "start": 30.12,
+   "end": 30.24,
+   "type": "word"
+  },
+  {
+   "text": "unspool.cc/teams.",
+   "start": 30.36,
+   "end": 32.72,
+   "type": "word"
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "jake",
+ "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+ "voice_name": "Liam",
+ "model": "eleven_v4",
+ "characters": 32,
+ "made_at": "2026-12-08T04:39:16+00:00",
+ "text": "Wait... we get progress reports?",
+ "words": [
+  {
+   "text": "Wait...",
+   "start": 0.0,
+   "end": 0.88,
+   "type": "word"
+  },
+  {
+   "text": "we",
+   "start": 0.96,
+   "end": 1.04,
+   "type": "word"
+  },
+  {
+   "text": "get",
+   "start": 1.16,
+   "end": 1.28,
+   "type": "word"
+  },
+  {
+   "text": "progress",
+   "start": 1.52,
+   "end": 1.76,
+   "type": "word"
+  },
+  {
+   "text": "reports?",
+   "start": 1.84,
+   "end": 2.64,
+   "type": "word"
+  }
+ ]
+}

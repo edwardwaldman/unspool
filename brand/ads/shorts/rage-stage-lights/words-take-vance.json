@@ -1,0 +1,32 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "vance",
+ "voice_id": "bIHbv24MWmeRgasZH58o",
+ "voice_name": "Will",
+ "model": "eleven_v4",
+ "characters": 20,
+ "made_at": "2026-12-10T05:29:46+00:00",
+ "text": "You're off the crew.",
+ "words": [
+  {
+   "text": "You're",
+   "start": 0.0,
+   "end": 0.32
+  },
+  {
+   "text": "off",
+   "start": 0.4,
+   "end": 0.56
+  },
+  {
+   "text": "the",
+   "start": 0.6,
+   "end": 0.64
+  },
+  {
+   "text": "crew.",
+   "start": 0.8,
+   "end": 1.52
+  }
+ ]
+}

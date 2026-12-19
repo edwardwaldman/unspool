@@ -1,0 +1,42 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "max",
+ "voice_id": "bIHbv24MWmeRgasZH58o",
+ "voice_name": "Will",
+ "model": "eleven_v4",
+ "characters": 29,
+ "made_at": "2026-12-10T12:15:08+00:00",
+ "text": "Five grand? I spent eighteen.",
+ "words": [
+  {
+   "text": "Five",
+   "start": 0.0,
+   "end": 0.32,
+   "type": "word"
+  },
+  {
+   "text": "grand?",
+   "start": 0.48,
+   "end": 1.36,
+   "type": "word"
+  },
+  {
+   "text": "I",
+   "start": 1.4,
+   "end": 1.44,
+   "type": "word"
+  },
+  {
+   "text": "spent",
+   "start": 1.52,
+   "end": 1.84,
+   "type": "word"
+  },
+  {
+   "text": "eighteen.",
+   "start": 2.0,
+   "end": 2.88,
+   "type": "word"
+  }
+ ]
+}

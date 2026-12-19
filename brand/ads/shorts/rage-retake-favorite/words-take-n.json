@@ -1,0 +1,297 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "n",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke",
+ "model": "eleven_v4",
+ "characters": 304,
+ "made_at": "2026-12-10T04:23:17+00:00",
+ "text": "You guys chose: study all weekend.\n\nYou failed by one point. Mr. Kim said no retakes. Ever.\n\nLily failed by twenty. He let her retake it. At lunch.\n\nNext unit, you were ready: you took a picture of your notes. Unspool turned them into reels and quizzes.\n\nYou got a hundred. He said you must have cheated.",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "text": "guys",
+   "start": 0.24,
+   "end": 0.48
+  },
+  {
+   "text": "chose:",
+   "start": 0.56,
+   "end": 1.24
+  },
+  {
+   "text": "study",
+   "start": 1.44,
+   "end": 1.76
+  },
+  {
+   "text": "all",
+   "start": 1.92,
+   "end": 2.16
+  },
+  {
+   "text": "weekend.",
+   "start": 2.24,
+   "end": 3.04
+  },
+  {
+   "text": "You",
+   "start": 3.12,
+   "end": 3.2
+  },
+  {
+   "text": "failed",
+   "start": 3.28,
+   "end": 3.52
+  },
+  {
+   "text": "by",
+   "start": 3.6,
+   "end": 3.76
+  },
+  {
+   "text": "one",
+   "start": 3.92,
+   "end": 4.08
+  },
+  {
+   "text": "point.",
+   "start": 4.24,
+   "end": 4.8
+  },
+  {
+   "text": "Mr.",
+   "start": 4.96,
+   "end": 5.2
+  },
+  {
+   "text": "Kim",
+   "start": 5.36,
+   "end": 5.6
+  },
+  {
+   "text": "said",
+   "start": 5.72,
+   "end": 5.84
+  },
+  {
+   "text": "no",
+   "start": 6.0,
+   "end": 6.16
+  },
+  {
+   "text": "retakes.",
+   "start": 6.24,
+   "end": 6.96
+  },
+  {
+   "text": "Ever.",
+   "start": 7.12,
+   "end": 7.72
+  },
+  {
+   "text": "Lily",
+   "start": 7.92,
+   "end": 8.24
+  },
+  {
+   "text": "failed",
+   "start": 8.32,
+   "end": 8.56
+  },
+  {
+   "text": "by",
+   "start": 8.68,
+   "end": 8.8
+  },
+  {
+   "text": "twenty.",
+   "start": 9.0,
+   "end": 9.52
+  },
+  {
+   "text": "He",
+   "start": 9.6,
+   "end": 9.68
+  },
+  {
+   "text": "let",
+   "start": 9.76,
+   "end": 9.84
+  },
+  {
+   "text": "her",
+   "start": 9.92,
+   "end": 10.0
+  },
+  {
+   "text": "retake",
+   "start": 10.12,
+   "end": 10.4
+  },
+  {
+   "text": "it.",
+   "start": 10.48,
+   "end": 10.88
+  },
+  {
+   "text": "At",
+   "start": 10.96,
+   "end": 11.04
+  },
+  {
+   "text": "lunch.",
+   "start": 11.12,
+   "end": 11.76
+  },
+  {
+   "text": "Next",
+   "start": 12.0,
+   "end": 12.24
+  },
+  {
+   "text": "unit,",
+   "start": 12.32,
+   "end": 12.72
+  },
+  {
+   "text": "you",
+   "start": 12.8,
+   "end": 12.88
+  },
+  {
+   "text": "were",
+   "start": 12.96,
+   "end": 13.04
+  },
+  {
+   "text": "ready:",
+   "start": 13.2,
+   "end": 13.68
+  },
+  {
+   "text": "you",
+   "start": 13.72,
+   "end": 13.76
+  },
+  {
+   "text": "took",
+   "start": 13.84,
+   "end": 13.92
+  },
+  {
+   "text": "a",
+   "start": 14.0,
+   "end": 14.04
+  },
+  {
+   "text": "picture",
+   "start": 14.08,
+   "end": 14.4
+  },
+  {
+   "text": "of",
+   "start": 14.48,
+   "end": 14.56
+  },
+  {
+   "text": "your",
+   "start": 14.64,
+   "end": 14.72
+  },
+  {
+   "text": "notes.",
+   "start": 14.92,
+   "end": 15.44
+  },
+  {
+   "text": "Unspool",
+   "start": 15.56,
+   "end": 16.08
+  },
+  {
+   "text": "turned",
+   "start": 16.16,
+   "end": 16.4
+  },
+  {
+   "text": "them",
+   "start": 16.44,
+   "end": 16.48
+  },
+  {
+   "text": "into",
+   "start": 16.56,
+   "end": 16.8
+  },
+  {
+   "text": "reels",
+   "start": 16.88,
+   "end": 17.2
+  },
+  {
+   "text": "and",
+   "start": 17.32,
+   "end": 17.44
+  },
+  {
+   "text": "quizzes.",
+   "start": 17.52,
+   "end": 18.24
+  },
+  {
+   "text": "You",
+   "start": 18.28,
+   "end": 18.32
+  },
+  {
+   "text": "got",
+   "start": 18.4,
+   "end": 18.48
+  },
+  {
+   "text": "a",
+   "start": 18.56,
+   "end": 18.64
+  },
+  {
+   "text": "hundred.",
+   "start": 18.68,
+   "end": 19.36
+  },
+  {
+   "text": "He",
+   "start": 19.44,
+   "end": 19.52
+  },
+  {
+   "text": "said",
+   "start": 19.64,
+   "end": 19.76
+  },
+  {
+   "text": "you",
+   "start": 19.84,
+   "end": 19.92
+  },
+  {
+   "text": "must",
+   "start": 20.0,
+   "end": 20.16
+  },
+  {
+   "text": "have",
+   "start": 20.24,
+   "end": 20.32
+  },
+  {
+   "text": "cheated.",
+   "start": 20.4,
+   "end": 21.04
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "brandon",
+ "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+ "voice_name": "Liam",
+ "model": "eleven_v4",
+ "characters": 24,
+ "made_at": "2026-12-10T13:21:53+00:00",
+ "text": "Oops. My finger slipped.",
+ "words": [
+  {
+   "text": "Oops.",
+   "start": 0.0,
+   "end": 0.48,
+   "type": "word"
+  },
+  {
+   "text": "My",
+   "start": 0.8,
+   "end": 0.96,
+   "type": "word"
+  },
+  {
+   "text": "finger",
+   "start": 1.04,
+   "end": 1.28,
+   "type": "word"
+  },
+  {
+   "text": "slipped.",
+   "start": 1.36,
+   "end": 2.0,
+   "type": "word"
+  }
+ ]
+}

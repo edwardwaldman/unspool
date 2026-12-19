@@ -1,0 +1,317 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "n",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke",
+ "model": "eleven_v4",
+ "characters": 344,
+ "made_at": "2026-12-10T02:01:54+00:00",
+ "text": "You guys chose: lend him your login.\n\nYour little brother just sold your gaming account.\n\nTwo hundred fifty dollars. He bought a new bike.\n\nMom says you have to learn to share.\n\nYou quit gaming and studied instead: you took a picture of your notes, and Unspool turned them into reels and quizzes.\n\nNow Leo wants your headphones. Mom says share.",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "text": "guys",
+   "start": 0.24,
+   "end": 0.48
+  },
+  {
+   "text": "chose:",
+   "start": 0.56,
+   "end": 1.04
+  },
+  {
+   "text": "lend",
+   "start": 1.44,
+   "end": 1.68
+  },
+  {
+   "text": "him",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "text": "your",
+   "start": 1.92,
+   "end": 2.0
+  },
+  {
+   "text": "login.",
+   "start": 2.08,
+   "end": 2.76
+  },
+  {
+   "text": "Your",
+   "start": 2.96,
+   "end": 3.04
+  },
+  {
+   "text": "little",
+   "start": 3.12,
+   "end": 3.28
+  },
+  {
+   "text": "brother",
+   "start": 3.36,
+   "end": 3.68
+  },
+  {
+   "text": "just",
+   "start": 3.76,
+   "end": 3.92
+  },
+  {
+   "text": "sold",
+   "start": 4.0,
+   "end": 4.24
+  },
+  {
+   "text": "your",
+   "start": 4.28,
+   "end": 4.32
+  },
+  {
+   "text": "gaming",
+   "start": 4.48,
+   "end": 4.72
+  },
+  {
+   "text": "account.",
+   "start": 4.8,
+   "end": 5.48
+  },
+  {
+   "text": "Two",
+   "start": 5.68,
+   "end": 5.76
+  },
+  {
+   "text": "hundred",
+   "start": 5.92,
+   "end": 6.16
+  },
+  {
+   "text": "fifty",
+   "start": 6.4,
+   "end": 6.72
+  },
+  {
+   "text": "dollars.",
+   "start": 6.8,
+   "end": 7.52
+  },
+  {
+   "text": "He",
+   "start": 7.68,
+   "end": 7.76
+  },
+  {
+   "text": "bought",
+   "start": 7.84,
+   "end": 8.0
+  },
+  {
+   "text": "a",
+   "start": 8.04,
+   "end": 8.08
+  },
+  {
+   "text": "new",
+   "start": 8.16,
+   "end": 8.24
+  },
+  {
+   "text": "bike.",
+   "start": 8.32,
+   "end": 8.92
+  },
+  {
+   "text": "Mom",
+   "start": 9.12,
+   "end": 9.36
+  },
+  {
+   "text": "says",
+   "start": 9.44,
+   "end": 9.68
+  },
+  {
+   "text": "you",
+   "start": 9.76,
+   "end": 9.92
+  },
+  {
+   "text": "have",
+   "start": 10.0,
+   "end": 10.24
+  },
+  {
+   "text": "to",
+   "start": 10.32,
+   "end": 10.4
+  },
+  {
+   "text": "learn",
+   "start": 10.52,
+   "end": 10.64
+  },
+  {
+   "text": "to",
+   "start": 10.72,
+   "end": 10.8
+  },
+  {
+   "text": "share.",
+   "start": 10.88,
+   "end": 11.4
+  },
+  {
+   "text": "You",
+   "start": 11.6,
+   "end": 11.76
+  },
+  {
+   "text": "quit",
+   "start": 11.88,
+   "end": 12.0
+  },
+  {
+   "text": "gaming",
+   "start": 12.08,
+   "end": 12.48
+  },
+  {
+   "text": "and",
+   "start": 12.56,
+   "end": 12.64
+  },
+  {
+   "text": "studied",
+   "start": 12.72,
+   "end": 13.12
+  },
+  {
+   "text": "instead:",
+   "start": 13.4,
+   "end": 14.0
+  },
+  {
+   "text": "you",
+   "start": 14.08,
+   "end": 14.16
+  },
+  {
+   "text": "took",
+   "start": 14.24,
+   "end": 14.32
+  },
+  {
+   "text": "a",
+   "start": 14.373,
+   "end": 14.427
+  },
+  {
+   "text": "picture",
+   "start": 14.48,
+   "end": 14.72
+  },
+  {
+   "text": "of",
+   "start": 14.8,
+   "end": 14.88
+  },
+  {
+   "text": "your",
+   "start": 14.92,
+   "end": 14.96
+  },
+  {
+   "text": "notes,",
+   "start": 15.12,
+   "end": 15.56
+  },
+  {
+   "text": "and",
+   "start": 15.6,
+   "end": 15.68
+  },
+  {
+   "text": "Unspool",
+   "start": 15.76,
+   "end": 16.32
+  },
+  {
+   "text": "turned",
+   "start": 16.44,
+   "end": 16.56
+  },
+  {
+   "text": "them",
+   "start": 16.64,
+   "end": 16.72
+  },
+  {
+   "text": "into",
+   "start": 16.84,
+   "end": 16.96
+  },
+  {
+   "text": "reels",
+   "start": 17.04,
+   "end": 17.36
+  },
+  {
+   "text": "and",
+   "start": 17.44,
+   "end": 17.52
+  },
+  {
+   "text": "quizzes.",
+   "start": 17.6,
+   "end": 18.28
+  },
+  {
+   "text": "Now",
+   "start": 18.48,
+   "end": 18.72
+  },
+  {
+   "text": "Leo",
+   "start": 18.8,
+   "end": 19.04
+  },
+  {
+   "text": "wants",
+   "start": 19.12,
+   "end": 19.28
+  },
+  {
+   "text": "your",
+   "start": 19.36,
+   "end": 19.44
+  },
+  {
+   "text": "headphones.",
+   "start": 19.52,
+   "end": 20.32
+  },
+  {
+   "text": "Mom",
+   "start": 20.48,
+   "end": 20.72
+  },
+  {
+   "text": "says",
+   "start": 20.8,
+   "end": 21.04
+  },
+  {
+   "text": "share.",
+   "start": 21.2,
+   "end": 21.92
+  }
+ ]
+}

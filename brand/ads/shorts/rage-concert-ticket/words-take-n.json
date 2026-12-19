@@ -1,0 +1,282 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "n",
+ "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+ "voice_name": "Laura",
+ "model": "eleven_v4",
+ "characters": 287,
+ "made_at": "2026-12-10T00:55:34+00:00",
+ "text": "My best friend just sold my concert ticket. To her new friend.\n\nI paid for it. Eighty dollars.\n\nThen she posted a picture from my seat.\n\nI stayed home and studied: I took a picture of my notes, and Unspool turned them into reels and quizzes.\n\nToday she told everyone I'm jealous of Bree.",
+ "words": [
+  {
+   "text": "My",
+   "start": 0.0,
+   "end": 0.24
+  },
+  {
+   "text": "best",
+   "start": 0.32,
+   "end": 0.56
+  },
+  {
+   "text": "friend",
+   "start": 0.64,
+   "end": 0.96
+  },
+  {
+   "text": "just",
+   "start": 1.08,
+   "end": 1.2
+  },
+  {
+   "text": "sold",
+   "start": 1.28,
+   "end": 1.52
+  },
+  {
+   "text": "my",
+   "start": 1.6,
+   "end": 1.68
+  },
+  {
+   "text": "concert",
+   "start": 1.76,
+   "end": 2.16
+  },
+  {
+   "text": "ticket.",
+   "start": 2.24,
+   "end": 2.72
+  },
+  {
+   "text": "To",
+   "start": 3.2,
+   "end": 3.28
+  },
+  {
+   "text": "her",
+   "start": 3.36,
+   "end": 3.44
+  },
+  {
+   "text": "new",
+   "start": 3.52,
+   "end": 3.68
+  },
+  {
+   "text": "friend.",
+   "start": 3.76,
+   "end": 4.16
+  },
+  {
+   "text": "I",
+   "start": 4.56,
+   "end": 4.72
+  },
+  {
+   "text": "paid",
+   "start": 4.8,
+   "end": 5.04
+  },
+  {
+   "text": "for",
+   "start": 5.12,
+   "end": 5.2
+  },
+  {
+   "text": "it.",
+   "start": 5.28,
+   "end": 5.76
+  },
+  {
+   "text": "Eighty",
+   "start": 5.88,
+   "end": 6.08
+  },
+  {
+   "text": "dollars.",
+   "start": 6.16,
+   "end": 7.2
+  },
+  {
+   "text": "Then",
+   "start": 7.32,
+   "end": 7.44
+  },
+  {
+   "text": "she",
+   "start": 7.52,
+   "end": 7.68
+  },
+  {
+   "text": "posted",
+   "start": 7.76,
+   "end": 8.0
+  },
+  {
+   "text": "a",
+   "start": 8.08,
+   "end": 8.16
+  },
+  {
+   "text": "picture",
+   "start": 8.36,
+   "end": 8.56
+  },
+  {
+   "text": "from",
+   "start": 8.64,
+   "end": 8.72
+  },
+  {
+   "text": "my",
+   "start": 8.8,
+   "end": 8.96
+  },
+  {
+   "text": "seat.",
+   "start": 9.04,
+   "end": 9.92
+  },
+  {
+   "text": "I",
+   "start": 10.0,
+   "end": 10.08
+  },
+  {
+   "text": "stayed",
+   "start": 10.16,
+   "end": 10.4
+  },
+  {
+   "text": "home",
+   "start": 10.52,
+   "end": 10.64
+  },
+  {
+   "text": "and",
+   "start": 10.72,
+   "end": 10.8
+  },
+  {
+   "text": "studied:",
+   "start": 10.88,
+   "end": 11.76
+  },
+  {
+   "text": "I",
+   "start": 11.84,
+   "end": 11.92
+  },
+  {
+   "text": "took",
+   "start": 12.0,
+   "end": 12.08
+  },
+  {
+   "text": "a",
+   "start": 12.107,
+   "end": 12.133
+  },
+  {
+   "text": "picture",
+   "start": 12.16,
+   "end": 12.48
+  },
+  {
+   "text": "of",
+   "start": 12.52,
+   "end": 12.56
+  },
+  {
+   "text": "my",
+   "start": 12.64,
+   "end": 12.72
+  },
+  {
+   "text": "notes,",
+   "start": 12.8,
+   "end": 13.28
+  },
+  {
+   "text": "and",
+   "start": 13.32,
+   "end": 13.36
+  },
+  {
+   "text": "Unspool",
+   "start": 13.52,
+   "end": 14.0
+  },
+  {
+   "text": "turned",
+   "start": 14.08,
+   "end": 14.24
+  },
+  {
+   "text": "them",
+   "start": 14.32,
+   "end": 14.4
+  },
+  {
+   "text": "into",
+   "start": 14.52,
+   "end": 14.64
+  },
+  {
+   "text": "reels",
+   "start": 14.72,
+   "end": 15.04
+  },
+  {
+   "text": "and",
+   "start": 15.12,
+   "end": 15.2
+  },
+  {
+   "text": "quizzes.",
+   "start": 15.28,
+   "end": 16.24
+  },
+  {
+   "text": "Today",
+   "start": 16.44,
+   "end": 16.64
+  },
+  {
+   "text": "she",
+   "start": 16.88,
+   "end": 17.04
+  },
+  {
+   "text": "told",
+   "start": 17.12,
+   "end": 17.28
+  },
+  {
+   "text": "everyone",
+   "start": 17.44,
+   "end": 17.84
+  },
+  {
+   "text": "I'm",
+   "start": 17.92,
+   "end": 18.08
+  },
+  {
+   "text": "jealous",
+   "start": 18.16,
+   "end": 18.4
+  },
+  {
+   "text": "of",
+   "start": 18.48,
+   "end": 18.56
+  },
+  {
+   "text": "Bree.",
+   "start": 18.64,
+   "end": 19.36
+  }
+ ]
+}

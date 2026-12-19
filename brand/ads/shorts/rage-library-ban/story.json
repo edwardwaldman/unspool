@@ -1,0 +1,197 @@
+{
+ "cast": {
+  "ava": {
+   "name": "Ava",
+   "skin": "h",
+   "hair": "#151515",
+   "style": "curly",
+   "shirt": "#f0b429",
+   "glasses": "true",
+   "tagcol": "#c08a10"
+  },
+  "chloe": {
+   "name": "Chloe",
+   "skin": "a",
+   "hair": "#8a3a1e",
+   "style": "ponytail",
+   "shirt": "#7fb2a0",
+   "outfit": "cardigan",
+   "inner": "#ffffff",
+   "tagcol": "#3a8a6a"
+  },
+  "lib": {
+   "name": "Librarian",
+   "skin": "d",
+   "hair": "#dcdcdc",
+   "style": "bun",
+   "shirt": "#8a4a6a",
+   "outfit": "cardigan",
+   "glasses": "true",
+   "tagcol": "#6a2a4a"
+  }
+ },
+ "lines": [
+  {
+   "who": "n",
+   "text": "The librarian just banned Ava for a ripped book.",
+   "shots": [
+    {
+     "who": [
+      "lib",
+      "ava"
+     ],
+     "w": 0,
+     "type": "two",
+     "face": {
+      "lib": "angry",
+      "ava": "shock"
+     },
+     "pose": {
+      "lib": "holdup"
+     },
+     "prop": {
+      "lib": "paper:BANNED"
+     },
+     "crowd": "shock",
+     "tag": "CITY LIBRARY · 4:15 PM",
+     "names": {
+      "ava": "AVA"
+     },
+     "hit": true
+    },
+    {
+     "who": [
+      "ava"
+     ],
+     "w": 6,
+     "type": "cu",
+     "face": {
+      "ava": "hurt"
+     },
+     "zoom": true,
+     "crowd": "none"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "Ava didn't rip it. Chloe did.",
+   "shots": [
+    {
+     "who": [
+      "chloe"
+     ],
+     "w": 4,
+     "type": "low",
+     "face": {
+      "chloe": "smug"
+     },
+     "crowd": "none",
+     "names": {
+      "chloe": "CHLOE"
+     }
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "She tore out the answer key so nobody else could study.",
+   "shots": [
+    {
+     "who": [
+      "chloe"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "chloe": "grin"
+     },
+     "pose": {
+      "chloe": "hold"
+     },
+     "prop": {
+      "chloe": "paper:ANSWERS"
+     },
+     "crowd": "none"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "snap": true,
+   "text": "So Ava took a picture of her notes instead, and Unspool turned them into reels and quizzes."
+  },
+  {
+   "who": "n",
+   "text": "Now Chloe tells everyone Ava's a thief. And they believe her.",
+   "shots": [
+    {
+     "who": [
+      "chloe",
+      "ava"
+     ],
+     "w": 0,
+     "type": "wide",
+     "face": {
+      "chloe": "smug",
+      "ava": "cry"
+     },
+     "pose": {
+      "chloe": "point"
+     },
+     "crowd": "whisper"
+    },
+    {
+     "who": [
+      "ava"
+     ],
+     "w": 7,
+     "type": "cu",
+     "face": {
+      "ava": "cry"
+     },
+     "red": true,
+     "hit": true
+    }
+   ]
+  }
+ ],
+ "tempo": "auto",
+ "id": "rage-library-ban",
+ "title": "The Ripped Book",
+ "hook": "Chloe ripped the answers out of the library book... and Ava got BANNED for it 😡",
+ "tags": [
+  "library",
+  "school",
+  "friendship",
+  "storytime"
+ ],
+ "narrator": "Jessica",
+ "char_voice": "Liam",
+ "set": "library",
+ "subject": "history",
+ "snapper": "ava",
+ "boards": {
+  "library": [
+   "QUIET PLEASE",
+   "NO FOOD · NO PHONES"
+  ]
+ },
+ "key": [
+  "banned",
+  "ripped",
+  "chloe",
+  "ava",
+  "answers",
+  "thief",
+  "believe"
+ ],
+ "poll": {
+  "q": [
+   "WHAT SHOULD",
+   "AVA DO?"
+  ],
+  "a": "Make Chloe empty her bag",
+  "b": "Let it go and ace the test"
+ }
+}

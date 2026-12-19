@@ -1,0 +1,90 @@
+{
+ "cards": [
+  {
+   "shot": "dog",
+   "t0": 3.14,
+   "drop": 3.46,
+   "tb": 4.703,
+   "count": 0.6,
+   "sticker": 5.123
+  },
+  {
+   "shot": "piranha",
+   "t0": 6.118,
+   "drop": 6.438,
+   "tb": 7.145,
+   "count": 0.6,
+   "sticker": 7.565
+  },
+  {
+   "shot": "human",
+   "t0": 9.694,
+   "drop": 10.014,
+   "tb": 10.337,
+   "count": 0.6,
+   "sticker": 10.757
+  },
+  {
+   "shot": "lion",
+   "t0": 11.35,
+   "drop": 11.67,
+   "tb": 12.734,
+   "count": 0.6,
+   "sticker": 13.154
+  },
+  {
+   "shot": "hyena",
+   "t0": 13.98,
+   "drop": 14.3,
+   "tb": 15.427,
+   "count": 0.6,
+   "sticker": 15.847
+  },
+  {
+   "shot": "gator",
+   "t0": 21.468,
+   "drop": 21.788,
+   "tb": 23.281,
+   "count": 0.6,
+   "sticker": 23.701
+  },
+  {
+   "shot": "croc",
+   "t0": 24.556,
+   "drop": 24.876,
+   "tb": 25.797,
+   "count": 0.6,
+   "sticker": 26.217
+  },
+  {
+   "shot": "shark",
+   "t0": 29.038,
+   "drop": 29.358,
+   "tb": 30.779,
+   "count": 0.6,
+   "sticker": 31.199
+  },
+  {
+   "shot": "trex",
+   "t0": 32.447,
+   "drop": 32.767,
+   "tb": 33.367,
+   "count": 0.6,
+   "sticker": 33.787
+  },
+  {
+   "shot": "meg",
+   "t0": 35.06,
+   "drop": 35.38,
+   "tb": 36.301,
+   "count": 1.15,
+   "sticker": 36.721
+  }
+ ],
+ "snap0": 16.861,
+ "shutter": 19.25,
+ "reels0": 19.55,
+ "gator0": 21.468,
+ "cta0": 39.377,
+ "dur": 43.111
+}

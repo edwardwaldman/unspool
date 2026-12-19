@@ -1,0 +1,1 @@
+window.TL = {"words": [{"text": "You", "start": 0.12, "end": 0.265}, {"text": "guys", "start": 0.338, "end": 0.556}, {"text": "chose:", "start": 0.629, "end": 1.138}, {"text": "follow", "start": 1.438, "end": 1.729}, {"text": "Chloe.", "start": 1.802, "end": 2.356}], "voice_end": 2.356, "dur": 2.5, "line": "You guys chose: follow Chloe."};

@@ -1,0 +1,322 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "n",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke",
+ "model": "eleven_v4",
+ "characters": 348,
+ "made_at": "2026-12-10T03:16:29+00:00",
+ "text": "You guys chose: trust your best friend.\n\nYour best friend hid your scholarship letter. For two weeks.\n\nYou found it in her locker. The deadline was yesterday.\n\nToday Ashley won it.\n\nYou'd earned that interview: you took a picture of your notes, and Unspool turned them into reels and quizzes.\n\nShe hugged you and said, I knew you'd be happy for me.",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "text": "guys",
+   "start": 0.24,
+   "end": 0.48
+  },
+  {
+   "text": "chose:",
+   "start": 0.56,
+   "end": 1.04
+  },
+  {
+   "text": "trust",
+   "start": 1.36,
+   "end": 1.68
+  },
+  {
+   "text": "your",
+   "start": 1.76,
+   "end": 1.92
+  },
+  {
+   "text": "best",
+   "start": 2.08,
+   "end": 2.24
+  },
+  {
+   "text": "friend.",
+   "start": 2.44,
+   "end": 3.04
+  },
+  {
+   "text": "Your",
+   "start": 3.12,
+   "end": 3.2
+  },
+  {
+   "text": "best",
+   "start": 3.32,
+   "end": 3.44
+  },
+  {
+   "text": "friend",
+   "start": 3.52,
+   "end": 3.76
+  },
+  {
+   "text": "hid",
+   "start": 3.84,
+   "end": 4.0
+  },
+  {
+   "text": "your",
+   "start": 4.04,
+   "end": 4.08
+  },
+  {
+   "text": "scholarship",
+   "start": 4.16,
+   "end": 4.64
+  },
+  {
+   "text": "letter.",
+   "start": 4.72,
+   "end": 5.2
+  },
+  {
+   "text": "For",
+   "start": 5.36,
+   "end": 5.6
+  },
+  {
+   "text": "two",
+   "start": 5.68,
+   "end": 5.92
+  },
+  {
+   "text": "weeks.",
+   "start": 6.08,
+   "end": 6.88
+  },
+  {
+   "text": "You",
+   "start": 6.96,
+   "end": 7.04
+  },
+  {
+   "text": "found",
+   "start": 7.16,
+   "end": 7.28
+  },
+  {
+   "text": "it",
+   "start": 7.36,
+   "end": 7.44
+  },
+  {
+   "text": "in",
+   "start": 7.48,
+   "end": 7.52
+  },
+  {
+   "text": "her",
+   "start": 7.6,
+   "end": 7.68
+  },
+  {
+   "text": "locker.",
+   "start": 7.88,
+   "end": 8.4
+  },
+  {
+   "text": "The",
+   "start": 8.48,
+   "end": 8.56
+  },
+  {
+   "text": "deadline",
+   "start": 8.8,
+   "end": 9.04
+  },
+  {
+   "text": "was",
+   "start": 9.12,
+   "end": 9.2
+  },
+  {
+   "text": "yesterday.",
+   "start": 9.28,
+   "end": 10.16
+  },
+  {
+   "text": "Today",
+   "start": 10.4,
+   "end": 10.64
+  },
+  {
+   "text": "Ashley",
+   "start": 10.88,
+   "end": 11.2
+  },
+  {
+   "text": "won",
+   "start": 11.28,
+   "end": 11.44
+  },
+  {
+   "text": "it.",
+   "start": 11.52,
+   "end": 12.0
+  },
+  {
+   "text": "You'd",
+   "start": 12.04,
+   "end": 12.32
+  },
+  {
+   "text": "earned",
+   "start": 12.4,
+   "end": 12.64
+  },
+  {
+   "text": "that",
+   "start": 12.72,
+   "end": 12.88
+  },
+  {
+   "text": "interview:",
+   "start": 12.96,
+   "end": 13.76
+  },
+  {
+   "text": "you",
+   "start": 13.84,
+   "end": 13.92
+  },
+  {
+   "text": "took",
+   "start": 14.0,
+   "end": 14.08
+  },
+  {
+   "text": "a",
+   "start": 14.133,
+   "end": 14.187
+  },
+  {
+   "text": "picture",
+   "start": 14.24,
+   "end": 14.48
+  },
+  {
+   "text": "of",
+   "start": 14.52,
+   "end": 14.56
+  },
+  {
+   "text": "your",
+   "start": 14.64,
+   "end": 14.8
+  },
+  {
+   "text": "notes,",
+   "start": 15.0,
+   "end": 15.28
+  },
+  {
+   "text": "and",
+   "start": 15.4,
+   "end": 15.52
+  },
+  {
+   "text": "Unspool",
+   "start": 15.64,
+   "end": 16.08
+  },
+  {
+   "text": "turned",
+   "start": 16.2,
+   "end": 16.32
+  },
+  {
+   "text": "them",
+   "start": 16.36,
+   "end": 16.4
+  },
+  {
+   "text": "into",
+   "start": 16.48,
+   "end": 16.72
+  },
+  {
+   "text": "reels",
+   "start": 16.76,
+   "end": 17.04
+  },
+  {
+   "text": "and",
+   "start": 17.12,
+   "end": 17.28
+  },
+  {
+   "text": "quizzes.",
+   "start": 17.32,
+   "end": 18.16
+  },
+  {
+   "text": "She",
+   "start": 18.24,
+   "end": 18.32
+  },
+  {
+   "text": "hugged",
+   "start": 18.4,
+   "end": 18.64
+  },
+  {
+   "text": "you",
+   "start": 18.72,
+   "end": 18.96
+  },
+  {
+   "text": "and",
+   "start": 19.04,
+   "end": 19.12
+  },
+  {
+   "text": "said,",
+   "start": 19.2,
+   "end": 19.76
+  },
+  {
+   "text": "I",
+   "start": 19.84,
+   "end": 19.92
+  },
+  {
+   "text": "knew",
+   "start": 20.08,
+   "end": 20.32
+  },
+  {
+   "text": "you'd",
+   "start": 20.4,
+   "end": 20.48
+  },
+  {
+   "text": "be",
+   "start": 20.56,
+   "end": 20.64
+  },
+  {
+   "text": "happy",
+   "start": 20.72,
+   "end": 20.96
+  },
+  {
+   "text": "for",
+   "start": 21.04,
+   "end": 21.12
+  },
+  {
+   "text": "me.",
+   "start": 21.2,
+   "end": 21.6
+  }
+ ]
+}

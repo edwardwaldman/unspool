@@ -1,0 +1,213 @@
+{
+ "cast": {
+  "me": {
+   "name": "Me",
+   "skin": "f",
+   "hair": "#151515",
+   "style": "short",
+   "shirt": "#ffffff",
+   "outfit": "blazer",
+   "inner": "#2a3a5a",
+   "glasses": "true",
+   "tagcol": "#2a3a5a"
+  },
+  "viktor": {
+   "name": "Viktor",
+   "skin": "a",
+   "hair": "#2a1a12",
+   "style": "spiky",
+   "shirt": "#2c2c34",
+   "outfit": "suit",
+   "tie": "#7a1f2e",
+   "tagcol": "#c0392b"
+  },
+  "ref": {
+   "name": "Referee",
+   "skin": "d",
+   "hair": "#bdbdbd",
+   "style": "white",
+   "shirt": "#3a3f48",
+   "outfit": "suit",
+   "badge": "true",
+   "tagcol": "#3a3f48"
+  }
+ },
+ "lines": [
+  {
+   "who": "n",
+   "text": "I looked away for one second. He moved my bishop.",
+   "shots": [
+    {
+     "who": [
+      "viktor"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "viktor": "smug"
+     },
+     "crowd": "none",
+     "tag": "CHESS CLUB FINAL · ROUND 7",
+     "names": {
+      "viktor": "VIKTOR"
+     },
+     "hit": true
+    },
+    {
+     "who": [
+      "me"
+     ],
+     "w": 7,
+     "type": "cu",
+     "face": {
+      "me": "shock"
+     },
+     "zoom": true,
+     "crowd": "none"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "I told the referee. Viktor just smiled.",
+   "shots": [
+    {
+     "who": [
+      "me",
+      "ref"
+     ],
+     "w": 0,
+     "type": "ots",
+     "face": {
+      "me": "angry",
+      "ref": "neutral"
+     },
+     "pose": {
+      "me": "point"
+     },
+     "crowd": "none",
+     "names": {
+      "ref": "THE REFEREE"
+     }
+    },
+    {
+     "who": [
+      "viktor"
+     ],
+     "w": 4,
+     "type": "low",
+     "face": {
+      "viktor": "smug"
+     },
+     "crowd": "none"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "The referee said I was making excuses.",
+   "shots": [
+    {
+     "who": [
+      "ref",
+      "me"
+     ],
+     "w": 0,
+     "type": "two",
+     "face": {
+      "ref": "angry",
+      "me": "hurt"
+     },
+     "pose": {
+      "ref": "point"
+     },
+     "crowd": "whisper"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "snap": true,
+   "text": "I'd trained for months: I took a picture of my notes, and Unspool turned them into reels and quizzes."
+  },
+  {
+   "who": "n",
+   "text": "Two moves later: checkmate. Viktor goes to state. The cheater.",
+   "shots": [
+    {
+     "who": [
+      "viktor",
+      "me"
+     ],
+     "w": 0,
+     "type": "wide",
+     "face": {
+      "viktor": "grin",
+      "me": "hurt"
+     },
+     "pose": {
+      "viktor": "cheer"
+     },
+     "crowd": "clap"
+    },
+    {
+     "who": [
+      "viktor"
+     ],
+     "w": 6,
+     "type": "low",
+     "face": {
+      "viktor": "smug"
+     },
+     "pose": {
+      "viktor": "holdup"
+     },
+     "prop": {
+      "viktor": "trophy"
+     },
+     "crowd": "clap",
+     "red": true,
+     "hit": true
+    }
+   ]
+  }
+ ],
+ "tempo": "auto",
+ "id": "rage-chess-cheat",
+ "title": "The Chess Final",
+ "hook": "he moved my bishop when I looked away... and the referee believed HIM 😡",
+ "tags": [
+  "chess",
+  "competition",
+  "school",
+  "storytime"
+ ],
+ "narrator": "Toby",
+ "char_voice": "Liam",
+ "set": "classroom",
+ "subject": "physics",
+ "snapper": "me",
+ "boards": {
+  "classroom": [
+   "CHESS CLUB FINAL",
+   "WINNER → STATE"
+  ]
+ },
+ "key": [
+  "bishop",
+  "moved",
+  "referee",
+  "him",
+  "checkmate",
+  "state",
+  "cheater"
+ ],
+ "poll": {
+  "q": [
+   "WHAT DO",
+   "I DO?"
+  ],
+  "a": "Demand they check the camera",
+  "b": "Challenge him to a rematch"
+ }
+}

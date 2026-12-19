@@ -1,0 +1,78 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "tyler",
+ "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+ "voice_name": "Liam",
+ "model": "eleven_v4",
+ "characters": 48,
+ "made_at": "2026-12-10T12:35:29+00:00",
+ "text": "She begged to be my partner. I did all the work.",
+ "words": [
+  {
+   "text": "She",
+   "start": 0.0,
+   "end": 0.24,
+   "type": "word"
+  },
+  {
+   "text": "begged",
+   "start": 0.48,
+   "end": 0.88,
+   "type": "word"
+  },
+  {
+   "text": "to",
+   "start": 0.96,
+   "end": 1.0,
+   "type": "word"
+  },
+  {
+   "text": "be",
+   "start": 1.04,
+   "end": 1.12,
+   "type": "word"
+  },
+  {
+   "text": "my",
+   "start": 1.2,
+   "end": 1.28,
+   "type": "word"
+  },
+  {
+   "text": "partner.",
+   "start": 1.36,
+   "end": 1.84,
+   "type": "word"
+  },
+  {
+   "text": "I",
+   "start": 2.24,
+   "end": 2.4,
+   "type": "word"
+  },
+  {
+   "text": "did",
+   "start": 2.52,
+   "end": 2.64,
+   "type": "word"
+  },
+  {
+   "text": "all",
+   "start": 2.72,
+   "end": 2.88,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 2.96,
+   "end": 3.04,
+   "type": "word"
+  },
+  {
+   "text": "work.",
+   "start": 3.12,
+   "end": 3.76,
+   "type": "word"
+  }
+ ]
+}

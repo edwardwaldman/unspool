@@ -1,0 +1,247 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Unb;src:url(Unbounded-700.ttf)} @font-face{font-family:Ins;src:url(InstrumentSans-600.ttf)}
+html,body{margin:0;width:720px;height:1280px;overflow:hidden;background:#0a1024}
+#bg,#ov{position:absolute;inset:0;overflow:hidden} canvas{position:absolute;left:0;top:0}
+</style><script type="importmap">{ "imports": { "three": "./three/three.module.js" } }</script></head>
+<body><div id="bg"></div><canvas id="gl" width="720" height="1280"></canvas><div id="ov"></div>
+<script type="module">
+// "Why rereading your notes doesn't stick": the learn-it-fast explainer (hypergamy / teen-sleep-clock template) hosted by a
+// 3D character. Layers: #bg (backgrounds) | WebGL canvas (her, transparent) | #ov (title, cards, captions, product beat).
+// Fact: Roediger & Karpicke (2006), Psychological Science 17(3), 249-255, Experiment 1. See README.md.
+import * as THREE from "three";
+import { RoomEnvironment } from "./jsm/environments/RoomEnvironment.js";
+import { loadGirl, setRot, setArm } from "./girl.js";
+import { docToReels } from "./doc-to-reels.js";
+const TL = await (await fetch("tl.json")).json(); const lines = TL.lines, DUR = TL.dur; window.DUR = DUR;
+await Promise.all([document.fonts.load("700 40px Unb"), document.fonts.load("600 20px Ins")]);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, x) => a + (b - a) * x;
+const ease = (x) => { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const outBack = (x) => { x = clamp(x); const k = 1.7; return 1 + (k + 1) * Math.pow(x - 1, 3) + k * Math.pow(x - 1, 2); };
+const NAVY = "#0a1024", YEL = "#f6c744", LIME = "#d3f05a", CYAN = "#7fe8ff", MUTED = "#9aa5d6", SOFT = "#b9c2ea";
+const shotIdx = (t) => { let k = 0; for (let i = 0; i < lines.length; i++) if (t >= lines[i].s - 0.12) k = i; return k; };
+const L_ = (n) => lines.find((l) => l.shot === n), st = (n) => L_(n).s - 0.12;
+const bg = document.getElementById("bg"), ov = document.getElementById("ov");
+const A = (x, y, inner, extra = "") => `<div style="position:absolute;left:${x}px;top:${y}px;${extra}">${inner}</div>`;
+const popS = (k) => `transform:scale(${outBack(k)});opacity:${clamp(k * 3)}`;
+function caption(t, L) {
+  if (!L.text) return ""; const ws = L.text.split(" "); const tot = ws.reduce((a, w) => a + w.length + 1, 0); const u = clamp((t - L.s) / (L.e - L.s)) * tot; let acc = 0;
+  return ws.map((w) => { const on = u >= acc + 0.5; acc += w.length + 1; return `<span style="color:${on ? "#fff" : "rgba(255,255,255,.38)"}">${w}</span>`; }).join(" ");
+}
+
+// ---------------- 3D: renderer, light, her ----------------
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("gl"), antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setSize(720, 1280, false); renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.setClearColor(0x000000, 0);
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.6;
+const key = new THREE.DirectionalLight("#ffffff", 2.2); key.position.set(-1.5, 2.5, 3); scene.add(key);
+const rim = new THREE.DirectionalLight(CYAN, 2.5); rim.position.set(2, 1.5, -2.5); scene.add(rim);
+const rim2 = new THREE.DirectionalLight(LIME, 1.2); rim2.position.set(-2.5, 1.0, -2); scene.add(rim2);
+scene.add(new THREE.AmbientLight("#8090c0", 0.4));
+const G = await loadGirl("girl.glb"), B = G.bones; scene.add(G.mesh);
+// the materialise-in: below uReveal she is still a cyan hologram (fresnel rim, scanlines), with a bright scan band at the line
+const HU = { uReveal: { value: -1 }, uHolo: { value: 0 }, uTime: { value: 0 } };
+G.material.transparent = true;
+G.material.onBeforeCompile = (sh) => {
+  Object.assign(sh.uniforms, HU);
+  sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vHP;").replace("#include <skinning_vertex>", "#include <skinning_vertex>\nvHP = transformed;");
+  sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec3 vHP; uniform float uReveal, uHolo, uTime;").replace("#include <dithering_fragment>", `#include <dithering_fragment>
+    if (uHolo > 0.0) {
+      float fr = pow(1.0 - abs(dot(normalize(normal), normalize(vViewPosition))), 1.6);
+      float scan = 0.62 + 0.38 * sin(vHP.y * 1400.0 - uTime * 30.0);
+      vec3 hc = mix(vec3(0.25, 0.85, 1.0), vec3(0.83, 0.94, 0.35), smoothstep(0.2, 1.0, vHP.y) * 0.35) * (0.45 + 1.5 * fr) * scan;
+      float ha = clamp(0.28 + 0.85 * fr, 0.0, 1.0) * scan;
+      float below = step(vHP.y, uReveal);
+      vec4 holo = vec4(hc, ha);
+      gl_FragColor = mix(gl_FragColor, holo, below * uHolo);
+      float band = 1.0 - smoothstep(0.0, 0.01, abs(vHP.y - uReveal));
+      gl_FragColor = mix(gl_FragColor, vec4(0.85, 1.0, 1.0, 1.0), band * uHolo);
+    }`);
+};
+// the projector ring at her feet, only in the opening full-body frames
+const ring = new THREE.Mesh(new THREE.RingGeometry(0.16, 0.2, 64), new THREE.MeshBasicMaterial({ color: CYAN, transparent: true, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false }));
+ring.rotation.x = -Math.PI / 2; ring.position.y = 0.002; scene.add(ring);
+const disc = new THREE.Mesh(new THREE.CircleGeometry(0.16, 64), new THREE.MeshBasicMaterial({ color: CYAN, transparent: true, opacity: 0.25, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false }));
+disc.rotation.x = -Math.PI / 2; disc.position.y = 0.001; scene.add(disc);
+
+// framing in screen terms: her head top (y = 1.0) at `top` px, `ppu` pixels per model unit, centre shifted `off` px, orbit `yaw` degrees
+const cam = new THREE.PerspectiveCamera(30, 720 / 1280, 0.01, 20), TAN = Math.tan(15 * Math.PI / 180);
+const F = (top, ppu, off = 0, yaw = 0) => ({ top, ppu, off, yaw });
+const lerpF = (a, b, k) => ({ top: mix(a.top, b.top, k), ppu: Math.exp(mix(Math.log(a.ppu), Math.log(b.ppu), k)), off: mix(a.off, b.off, k), yaw: mix(a.yaw, b.yaw, k) });
+function frame(f) {
+  const d = 1280 / (2 * TAN * f.ppu), ly = 1 - (640 - f.top) / f.ppu, yaw = f.yaw * Math.PI / 180;
+  const right = new THREE.Vector3(Math.cos(yaw), 0, -Math.sin(yaw)), Lk = new THREE.Vector3(0, ly, 0).addScaledVector(right, -f.off / f.ppu);
+  cam.position.set(Lk.x + d * Math.sin(yaw), ly, Lk.z + d * Math.cos(yaw)); cam.lookAt(Lk);
+}
+// each shot: framing at its start and end (she drifts slowly), entered from the previous shot over 0.4 s
+const SHOT = {
+  hook: [F(330, 760), F(250, 3400, 0, -6)],
+  setup: [F(215, 1450, 0, 4), F(222, 1530, 0, -2)],
+  five: [F(225, 1500, -40, 16), F(228, 1540, -40, 20)],
+  week: [F(225, 1500, 40, -16), F(228, 1540, 40, -20)],
+  so: [F(240, 1300, 60, -6), F(244, 1340, 60, -9)],
+  learned: [F(610, 2300, 0, 12), F(615, 2380, 0, 8)],
+  reels: [F(930, 1200, 200, -25), F(925, 1230, 200, -22)],
+  cta: [F(790, 1650, 150, -4), F(785, 1690, 150, -1)], end: [F(785, 1690, 150, -1), F(782, 1700, 150, 0)],
+};
+const relaxed = { down: 72, fwd: 8, bend: 12 };
+const armMix = (a, b, k) => Object.fromEntries(Object.keys({ ...a, ...b }).map((n) => [n, mix(a[n] || 0, b[n] || 0, k)]));
+function girl(t, shot, lt, len) {
+  // idle: breathing and a slow head drift (all shots)
+  setRot(B.chest, 1.2 * Math.sin(t * 1.7), 1.5 * Math.sin(t * 0.6), 0); setRot(B.spine, 0, 0, 0.8 * Math.sin(t * 0.5));
+  let hx = 1.5 * Math.sin(t * 1.1), hy = 3 * Math.sin(t * 0.7), hz = 1.5 * Math.sin(t * 0.9);
+  let L = relaxed, R = relaxed;
+  HU.uHolo.value = 0; ring.visible = disc.visible = false;
+  if (shot === "hook") {   // boots up in her calibration T-pose as a hologram, solidifies top-down, relaxes her arms
+    const k = ease((lt - 0.5) / 0.8); L = R = armMix({}, relaxed, k);
+    HU.uHolo.value = t < 1.1 ? 1 : 0; HU.uReveal.value = mix(1.03, -0.02, clamp((lt - 0.1) / 0.95)); HU.uTime.value = t;
+    ring.visible = disc.visible = lt < 1.2; ring.material.opacity = disc.material.opacity = (1 - clamp((lt - 0.6) / 0.5)) * (0.75 + 0.25 * Math.sin(t * 40));
+    disc.material.opacity *= 0.3; ring.scale.setScalar(1 + 0.08 * Math.sin(t * 6));
+  }
+  if (shot === "five") { hy += 8; hz -= 4; hx += 2; }
+  if (shot === "week") { hy -= 8; hz += 4; const n = Math.sin(Math.PI * clamp((lt - 1.2) / 0.45)); hx += 9 * n; }   // nods on "testing won"
+  if (shot === "so") {     // raises her right hand: "quiz yourself"
+    const k = ease((lt - 0.15) / 0.45); R = armMix(relaxed, { down: 52, fwd: 32, bend: 88, twist: -45 }, k); hy -= 6 * k; hz += 3 * k;
+    R.bend += 4 * Math.sin(t * 5) * k;
+  }
+  if (shot === "learned") { const n = Math.sin(Math.PI * clamp((lt - 0.9) / 0.5)); hx += 8 * n; hz -= 5; }
+  if (shot === "reels") { hx -= 12; hy -= 20; }   // looks up at the reels
+  if (shot === "cta" || shot === "end") {         // waves goodbye with her right hand
+    const lc = t - st("cta"), k = ease((lc - 0.4) / 0.4); R = armMix(relaxed, { down: 30, fwd: 18, bend: 8, lift: 122 }, k); R.lift += 14 * Math.sin((lc - 0.4) * 11) * k; hz += 5 * k; hy -= 6 * k;
+  }
+  setArm(B, 1, L); setArm(B, -1, R); setRot(B.head, hx, hy, hz);
+}
+
+// ---------------- cards (holographic panels in front of her) ----------------
+const card = (inner, k, top = 590, h = 400) => `<div style="position:absolute;left:60px;top:${top}px;width:600px;height:${h}px;border-radius:26px;overflow:hidden;background:linear-gradient(160deg,rgba(22,32,72,.97),rgba(9,14,36,.98));border:2px solid rgba(127,232,255,.6);box-shadow:0 0 36px rgba(127,232,255,.28),0 24px 60px rgba(0,0,0,.55);transform:scale(${mix(0.9, 1, outBack(k))});opacity:${clamp(k * 4)};transform-origin:50% 0">${inner}</div>`;
+const tag = (txt, bg, col, extra = "") => `<span style="display:inline-block;background:${bg};color:${col};font:700 20px Unb;padding:7px 13px;border-radius:10px;white-space:nowrap;${extra}">${txt}</span>`;
+const SRC = `<div style="position:absolute;left:30px;bottom:20px;font:600 17px Ins;color:#8f9ad0">Roediger &amp; Karpicke (2006), <i>Psychological Science</i> 17(3), 249–255</div>`;
+const sheet = (w, n, k = 1, col = "#cfd3e6") => `<div style="position:relative;width:${w}px;height:${w * 1.3}px;background:#fbfaf6;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.4);padding:${w * 0.14}px ${w * 0.12}px;box-sizing:border-box">${Array.from({ length: n }, (_, i) => `<div style="height:${w * 0.06}px;margin-bottom:${w * 0.07}px;border-radius:3px;background:${col};width:${[92, 76, 88, 64, 84, 70][i % 6] * clamp(k * n - i)}%"></div>`).join("")}</div>`;
+const eye = `<svg width="46" height="30" viewBox="0 0 46 30"><path d="M2 15 Q23 -6 44 15 Q23 36 2 15 Z" fill="#fff" stroke="#14182b" stroke-width="3"/><circle cx="23" cy="15" r="7" fill="#14182b"/></svg>`;
+const pencil = `<div style="width:12px;height:64px;background:linear-gradient(#f6c744 80%,#e8b4a0 80%);border-radius:3px;transform:rotate(35deg);box-shadow:0 0 0 2px #14182b"></div>`;
+function setupCard(lt, k, top) {   // the experiment: read, then reread or write down all you remember
+  const r1 = (lt - 1.85) / 0.3, r2 = (lt - 2.75) / 0.3, write = clamp((lt - 2.9) / 1.4);
+  let h = A(30, 24, `<div style="font:700 20px Unb;letter-spacing:2px;color:${CYAN}">THE EXPERIMENT</div>`);
+  h += A(44, 92, sheet(112, 6), popS(lt / 0.3)) + A(26, 250, `<div style="width:150px;text-align:center;font:600 22px/1.2 Ins;color:${SOFT}">read a short passage</div>`);
+  h += `<svg style="position:absolute;left:0;top:0" width="600" height="400"><path d="M172 150 C 210 150, 220 112, 262 112" fill="none" stroke="${CYAN}" stroke-width="5" stroke-linecap="round" opacity="${clamp(r1 * 2)}"/><path d="M172 186 C 210 186, 220 252, 262 252" fill="none" stroke="${CYAN}" stroke-width="5" stroke-linecap="round" opacity="${clamp(r2 * 2)}"/></svg>`;
+  const row = (y, kk, icon, title, sub, col) => A(272, y, `<div style="display:flex;align-items:center;gap:18px;width:300px;height:116px;border-radius:18px;background:rgba(255,255,255,.06);border:2px solid ${col};box-sizing:border-box;padding:0 16px">${icon}<div><div style="font:700 28px Unb;color:#fff">${title}</div><div style="font:600 20px/1.2 Ins;color:${SOFT};margin-top:4px">${sub}</div></div></div>`, `${popS(kk)};transform-origin:0 50%`);
+  if (r1 > 0) h += row(56, r1, `<div style="position:relative">${sheet(56, 5)}<div style="position:absolute;left:5px;top:22px">${eye}</div></div>`, "Reread", "read it again", YEL);
+  if (r2 > 0) h += row(196, r2, `<div style="position:relative">${sheet(56, 5, write, "#3b4a7a")}<div style="position:absolute;left:${30 + 8 * Math.sin(lt * 9)}px;top:${-6 + 50 * write}px">${pencil}</div></div>`, "Recall test", "write down all<br>you remember", LIME);
+  h += A(30, 348, `<div style="font:600 19px Ins;color:#8f9ad0">120 college students · passages on the Sun and on sea otters</div>`);
+  return card(h, k, top);
+}
+function bars(title, vals, cols, win, wk, lt) {   // vals: [reread, tested] in %
+  let h = A(30, 24, `<div style="font:700 36px Unb;color:#fff">${title}</div><div style="font:600 22px Ins;color:${SOFT};margin-top:6px">% of the passage recalled</div>`);
+  [["Reread", 0], ["Tested", 1]].forEach(([lab, i]) => {
+    const y = 146 + i * 96, v = vals[i], w = win === i;
+    h += A(30, y + 8, `<div style="font:600 30px Ins;color:${w && wk > 0 ? "#fff" : SOFT}">${lab}</div>`);
+    h += A(168, y, `<div style="position:relative;width:300px;height:56px;border-radius:14px;background:#1a2350;overflow:hidden;${w && wk > 0 ? `box-shadow:0 0 0 3px ${cols[i]}` : ""}"><div style="width:${v * 3}px;height:100%;background:${cols[i]};border-radius:14px"></div></div>`);
+    h += A(482, y + 6, `<div style="font:700 36px Unb;color:${w && wk > 0 ? cols[i] : "#fff"}">${Math.round(v)}%</div>`);
+    if (w && wk > 0) h += A(390, y - 34, tag("✓ WON", cols[i], NAVY, popS(wk)));
+  });
+  return h + SRC;
+}
+function fiveCard(lt, k, top) { const g = ease((lt - 0.15) / 0.7); return card(bars("5 MINUTES LATER", [81 * g, 75 * g], [YEL, "#5b6694"], 0, (lt - 1.45) / 0.3, lt), k, top); }
+function weekCard(lt, k, top) {   // the bars start where the 5-minute test left them and fall to the one-week scores
+  const m = ease((lt - 0.3) / 0.8), c = clamp((lt - 1.05) / 0.25);
+  const mixC = (a, b) => `color-mix(in srgb, ${a} ${Math.round((1 - c) * 100)}%, ${b})`;
+  return card(bars("1 WEEK LATER", [mix(81, 42, m), mix(75, 56, m)], [mixC(YEL, "#5b6694"), mixC("#5b6694", LIME)], 1, (lt - 1.5) / 0.3, lt), k, top);
+}
+function soCard(lt, k, top) {
+  const r1 = (lt - 0.1) / 0.3, r2 = (lt - 0.95) / 0.3, flip = clamp((lt - 1.25) / 0.3);
+  const book = `<div style="position:relative;width:84px;height:104px;border-radius:8px 12px 12px 8px;background:#1f8a8a;box-shadow:inset 10px 0 0 #166b6b,0 8px 18px rgba(0,0,0,.4)"><div style="position:absolute;right:16px;top:0;width:8px;height:100%;background:#0e4f4f"></div><div style="position:absolute;left:22px;top:22px;width:40px;height:14px;border-radius:4px;background:#fbfaf6"></div></div>`;
+  const qc = `<div style="width:84px;height:104px;border-radius:12px;background:${flip > 0.5 ? LIME : "#fbfaf6"};display:flex;align-items:center;justify-content:center;font:700 54px Unb;color:${NAVY};transform:scaleX(${Math.abs(Math.cos(flip * Math.PI))});box-shadow:0 8px 18px rgba(0,0,0,.4)">${flip > 0.5 ? "✓" : "?"}</div>`;
+  let h = "";
+  if (r1 > 0) h += A(40, 34, `<div style="display:flex;align-items:center;gap:28px">${book}<div style="font:700 36px/1.15 Unb;color:#fff">Close<br>your notes</div></div>`, `${popS(r1)};transform-origin:0 50%`);
+  if (r2 > 0) h += A(40, 184, `<div style="display:flex;align-items:center;gap:28px">${qc}<div style="font:700 36px/1.15 Unb;color:${LIME}">Quiz<br>yourself</div></div>`, `${popS(r2)};transform-origin:0 50%`);
+  return card(h, k, top, 330);
+}
+
+// ---------------- the product beat: snap a page, flash, reels, the quiz ----------------
+const page = (w) => `<div style="width:${w}px;height:${w * 1.3}px;background:#fdfdfb;border-radius:${w * 0.015}px;box-shadow:0 ${w * 0.04}px ${w * 0.1}px rgba(0,0,0,.35);position:relative;overflow:hidden;box-sizing:border-box;padding:${w * 0.08}px">
+  <div style="font:700 ${w * 0.034}px Ins;color:#7a8194;letter-spacing:${w * 0.004}px">SCIENCE NOTES</div>
+  <div style="font:700 ${w * 0.085}px/1.1 Unb;color:#14182b;margin-top:${w * 0.02}px">The Sun</div>
+  <div style="height:${w * 0.008}px;background:#14182b;margin:${w * 0.03}px 0 ${w * 0.035}px"></div>
+  ${["The Sun is a star, a giant ball of hot plasma.", "In its core, nuclear fusion turns hydrogen into helium.", "Sunlight takes about 8 minutes to reach Earth."].map((tx) => `<div style="display:flex;gap:${w * 0.025}px;font:600 ${w * 0.05}px/1.32 Ins;color:#2b3142;margin-bottom:${w * 0.035}px"><span>•</span><span>${tx}</span></div>`).join("")}
+  <div style="position:absolute;right:${w * 0.1}px;bottom:${w * 0.09}px;width:${w * 0.24}px;height:${w * 0.24}px;border-radius:50%;border:${w * 0.012}px solid #14182b;box-sizing:border-box"></div>
+  <div style="position:absolute;right:${w * 0.1 + w * 0.06}px;bottom:${w * 0.09 + w * 0.06}px;width:${w * 0.12}px;height:${w * 0.12}px;border-radius:50%;background:#14182b"></div>
+  <div style="position:absolute;left:${w * 0.08}px;bottom:${w * 0.1}px;font:600 ${w * 0.04}px Ins;color:#9aa0ae">core → fusion → light</div></div>`;
+const SNAP = 0.9;
+function cameraPhone(lt, y) {
+  const lock = ease((lt - 0.25) / 0.3), pressed = lt > SNAP - 0.1 && lt < SNAP + 0.06, sp = mix(34, 0, lock);
+  const corners = [[18 - sp, 132 - sp, 0], [276 + sp, 132 - sp, 90], [276 + sp, 552 + sp, 180], [18 - sp, 552 + sp, 270]].map(([cx, cy, r]) => `<div style="position:absolute;left:${cx}px;top:${cy}px;width:40px;height:40px;border-left:6px solid ${LIME};border-top:6px solid ${LIME};border-radius:8px 0 0 0;transform:rotate(${r}deg);box-sizing:border-box;filter:drop-shadow(0 0 ${6 * lock}px ${LIME})"></div>`).join("");
+  return A(180, y, `<div style="position:relative;width:362px;height:744px;border-radius:54px;background:#111;padding:14px;box-sizing:border-box;box-shadow:0 30px 80px rgba(0,0,0,.55)">
+    <div style="position:relative;width:100%;height:100%;border-radius:42px;overflow:hidden;background:#2a2118">
+      <div style="position:absolute;left:-30px;top:-30px;width:400px;height:780px;background:#b98454;background-image:repeating-linear-gradient(95deg,rgba(0,0,0,.06) 0 3px,transparent 3px 26px)"></div>
+      <div style="position:absolute;left:26px;top:150px;transform:rotate(-4deg) scale(${mix(1.04, 1, lock)})">${page(282)}</div>
+      ${corners}
+      <div style="position:absolute;left:0;right:0;top:52px;text-align:center;font:700 16px Unb;color:#ffd84a;letter-spacing:3px">PHOTO</div>
+      <div style="position:absolute;left:0;right:0;bottom:0;height:130px;background:rgba(0,0,0,.55)"></div>
+      <div style="position:absolute;left:50%;bottom:28px;width:80px;height:80px;margin-left:-40px;border-radius:50%;border:6px solid #fff;box-sizing:border-box;display:flex;align-items:center;justify-content:center"><div style="width:58px;height:58px;border-radius:50%;background:#fff;transform:scale(${pressed ? 0.78 : 1})"></div></div>
+      <div style="position:absolute;left:36px;bottom:44px;width:46px;height:46px;border-radius:10px;border:3px solid #fff;box-sizing:border-box;background:#333"></div>
+      <div style="position:absolute;left:131px;top:12px;width:72px;height:22px;border-radius:12px;background:#000"></div>
+    </div></div>`);
+}
+function quizZoom(ld) {   // the centre reel (the quiz) comes forward and gets tapped
+  const z = ease((ld - 1.95) / 0.35); if (z <= 0) return "";
+  const w = mix(205, 318, z), hh = w * 16 / 9, cx = 360, cy = mix(582, 600, z), top = cy - hh / 2;
+  let h = `<div style="position:absolute;inset:0;background:rgba(5,8,6,${0.55 * z})"></div>`;
+  h += `<div style="position:absolute;left:${cx - w / 2}px;top:${top}px;width:${w}px;height:${hh}px;border-radius:26px;overflow:hidden;border:6px solid #000;box-shadow:0 0 0 3px ${LIME},0 24px 60px rgba(0,0,0,.6)"><img src="quiz.jpg" style="width:100%;height:100%;object-fit:cover"></div>`;
+  const ty = top + hh * (800 / 960), tp = ld - 2.55;      // the tap on "Tap to answer the quiz"
+  if (tp > 0) { const r = 30 + 90 * clamp(tp / 0.5); h += `<div style="position:absolute;left:${cx + 40 - r}px;top:${ty - r}px;width:${2 * r}px;height:${2 * r}px;border-radius:50%;border:4px solid ${LIME};opacity:${1 - clamp(tp / 0.5)}"></div>`;
+    h += `<div style="position:absolute;left:${cx + 40 - 22}px;top:${ty - 22}px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.85);transform:scale(${mix(1.3, 0.85, clamp(tp / 0.15))});opacity:${1 - clamp((tp - 0.5) / 0.3)}"></div>`; }
+  h += A(0, top + hh + 22, `<div style="width:720px;text-align:center;font:700 34px Unb;color:#fff;opacity:${z}">Every reel ends with a <span style="color:${LIME}">quiz</span></div>`);
+  return h;
+}
+
+// ---------------- the frame ----------------
+const GRID = `<div style="position:absolute;inset:0;background-image:linear-gradient(rgba(127,232,255,.06) 2px,transparent 2px),linear-gradient(90deg,rgba(127,232,255,.06) 2px,transparent 2px);background-size:60px 60px;-webkit-mask:radial-gradient(circle at 50% 45%,#000 30%,transparent 75%)"></div>`;
+const story = ["hook", "setup", "five", "week", "so"];
+let prevShot = null;
+window.renderAt = (t) => {
+  const i = shotIdx(t), L = lines[i], shot = L.shot, lt = t - (L.s - 0.12), len = (lines[i + 1] ? lines[i + 1].s : DUR + 0.12) - L.s;
+  // camera: drift within the shot, enter from the previous shot's end framing over 0.4 s
+  const [f0, f1] = SHOT[shot], k = clamp(lt / len);
+  let f = shot === "hook" ? lerpF(f0, f1, ease((lt - 0.35) / 1.1)) : lerpF(f0, f1, k);
+  if (i > 0 && shot !== "end" && story.includes(shot) && story.includes(lines[i - 1].shot)) f = lerpF(SHOT[lines[i - 1].shot][1], f, ease(lt / 0.45));
+  // a card's top edge never rises above her chin (about 0.14 below her head top): her face is never covered, and as
+  // the camera pulls back out of the hook's close-up the first card rises with her and covers her from the shoulders down
+  const cTop = (base) => Math.max(base, f.top + 0.14 * f.ppu + 30);
+  frame(f); girl(t, shot, lt, len);
+  let visible = true, b = "", h = "";
+  if (story.includes(shot)) {
+    b = `<div style="position:absolute;inset:0;background:${NAVY}"></div><div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 38%,rgba(60,140,220,.32),transparent 62%)"></div>${GRID}`;
+    h += `<div style="position:absolute;left:0;right:0;top:92px;text-align:center;font:700 50px/1.1 Unb;color:#fff;letter-spacing:-1px;text-shadow:0 4px 18px rgba(0,0,0,.6)">Why rereading<br><span style="color:${YEL}">doesn't stick</span></div>`;
+    if (shot === "setup") h += setupCard(lt, lt / 0.3, cTop(590));
+    if (shot === "five") h += fiveCard(lt, lt / 0.3, cTop(590));
+    if (shot === "week") h += weekCard(lt, lt / 0.3, cTop(590));
+    if (shot === "so") h += soCard(lt, lt / 0.3, cTop(640));
+    h += `<div style="position:absolute;left:0;right:0;top:960px;height:320px;background:linear-gradient(rgba(10,16,36,0),rgba(10,16,36,.82) 22%,rgba(10,16,36,.92))"></div>`;
+    h += `<div style="position:absolute;left:50px;right:50px;top:1010px;text-align:center;font:600 36px/1.28 Ins;text-shadow:0 2px 10px rgba(0,0,0,.6)">${caption(t, L)}</div>`;
+    h += `<div style="position:absolute;left:0;right:0;top:1222px;text-align:center;font:600 16px Ins;letter-spacing:4px;color:#7d87b3">UNSPOOL.CC</div>`;
+  } else {
+    b = `<div style="position:absolute;inset:0;background:#0b0f0d"></div><div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(211,240,90,.13),transparent 60%)"></div>`;
+    if (shot === "learned") { const w = ["You just learned", "that in", "15 seconds."]; const n = lt < 0.7 ? 1 : lt < 1.2 ? 2 : 3;
+      h += `<div style="position:absolute;left:40px;right:40px;top:250px;text-align:center;font:700 64px/1.1 Unb;color:#fff">${w.slice(0, n).map((s, j) => (j === 2 ? `<span style="color:${LIME}">${s}</span>` : s)).join(" ")}</div>`; }
+    if (shot === "reels") {
+      visible = lt > SNAP;
+      if (lt < SNAP + 0.06) {
+        h += `<div style="position:absolute;inset:0;background:#c8925c;background-image:repeating-linear-gradient(95deg,rgba(0,0,0,.05) 0 3px,transparent 3px 26px)"></div>`;
+        h += A(118, 330, page(470), `transform:rotate(-5deg)`);
+        h += `<div style="position:absolute;left:0;right:0;top:120px;text-align:center;font:700 52px/1.12 Unb;color:#14182b;text-shadow:0 2px 0 rgba(255,255,255,.4);transform:scale(${outBack(lt / 0.35)})">Snap any page.</div>`;
+        h += cameraPhone(lt, mix(1300, 290, ease(lt / 0.32)));
+      } else { const ld = lt - SNAP - 0.06;
+        h += docToReels(ld, { title: 'Your page<br>→ <span style="color:#d3f05a">reels</span>', reels: ["light", "fusion", "quiz"], docTitle: "The Sun", badge: "PHOTO" }) + quizZoom(ld); }
+      if (lt > SNAP && lt < SNAP + 0.2) h += `<div style="position:absolute;inset:0;background:#fff;opacity:${0.95 * (1 - (lt - SNAP) / 0.2)}"></div>`;
+    }
+    if (shot === "cta" || shot === "end") { const lc = t - st("cta"); const a = clamp(lc / 0.2);
+      h += `<img src="lockup-horizontal.svg" style="position:absolute;left:210px;width:300px;top:400px;opacity:${a}">`;
+      h += `<div style="position:absolute;left:0;right:0;top:520px;text-align:center;transform:scale(${mix(1.3, 1, ease(lc / 0.25))});opacity:${a};font:700 100px/1 Unb;color:#fff;letter-spacing:-2px;text-shadow:0 0 50px rgba(211,240,90,.45)">unspool<span style="color:${LIME}">.cc</span></div>`;
+      h += `<div style="position:absolute;left:50%;top:680px;transform:translateX(-50%) scale(${outBack((lc - 0.5) / 0.35)});background:${LIME};color:#0f1d18;font:600 30px Ins;padding:16px 32px;border-radius:40px;white-space:nowrap">First reel free</div>`; }
+  }
+  G.mesh.visible = visible;
+  bg.innerHTML = b; ov.innerHTML = h;
+  renderer.render(scene, cam);
+};
+await Promise.all(["lockup-horizontal.svg", "light.jpg", "fusion.jpg", "quiz.jpg"].map((s) => new Promise((r) => { const i = new Image(); i.onload = i.onerror = r; i.src = s; })));
+window.renderAt(0); setTimeout(() => (window.ready = true), 400);
+</script></body></html>

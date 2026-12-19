@@ -1,0 +1,277 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "n",
+ "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+ "voice_name": "Laura",
+ "model": "eleven_v4",
+ "characters": 307,
+ "made_at": "2026-12-10T02:05:55+00:00",
+ "text": "You guys chose: take the job.\n\nRosa babysat the Miller twins for ten Saturdays.\n\nMrs. Miller just paid her sister instead.\n\nGabi said thanks. And kept it.\n\nBetween naps, Rosa took a picture of her notes, and Unspool turned them into reels and quizzes.\n\nNow Mrs. Miller wants Gabi every Saturday. Same price.",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "text": "guys",
+   "start": 0.24,
+   "end": 0.48
+  },
+  {
+   "text": "chose:",
+   "start": 0.56,
+   "end": 1.24
+  },
+  {
+   "text": "take",
+   "start": 1.44,
+   "end": 1.6
+  },
+  {
+   "text": "the",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "text": "job.",
+   "start": 1.84,
+   "end": 2.24
+  },
+  {
+   "text": "Rosa",
+   "start": 2.72,
+   "end": 3.04
+  },
+  {
+   "text": "babysat",
+   "start": 3.12,
+   "end": 3.6
+  },
+  {
+   "text": "the",
+   "start": 3.64,
+   "end": 3.68
+  },
+  {
+   "text": "Miller",
+   "start": 3.76,
+   "end": 4.0
+  },
+  {
+   "text": "twins",
+   "start": 4.08,
+   "end": 4.4
+  },
+  {
+   "text": "for",
+   "start": 4.48,
+   "end": 4.64
+  },
+  {
+   "text": "ten",
+   "start": 4.72,
+   "end": 5.04
+  },
+  {
+   "text": "Saturdays.",
+   "start": 5.12,
+   "end": 5.96
+  },
+  {
+   "text": "Mrs.",
+   "start": 6.16,
+   "end": 6.48
+  },
+  {
+   "text": "Miller",
+   "start": 6.56,
+   "end": 6.8
+  },
+  {
+   "text": "just",
+   "start": 6.88,
+   "end": 7.04
+  },
+  {
+   "text": "paid",
+   "start": 7.12,
+   "end": 7.28
+  },
+  {
+   "text": "her",
+   "start": 7.4,
+   "end": 7.52
+  },
+  {
+   "text": "sister",
+   "start": 7.56,
+   "end": 7.92
+  },
+  {
+   "text": "instead.",
+   "start": 8.2,
+   "end": 8.72
+  },
+  {
+   "text": "Gabi",
+   "start": 8.96,
+   "end": 9.28
+  },
+  {
+   "text": "said",
+   "start": 9.4,
+   "end": 9.52
+  },
+  {
+   "text": "thanks.",
+   "start": 9.6,
+   "end": 10.2
+  },
+  {
+   "text": "And",
+   "start": 10.32,
+   "end": 10.4
+  },
+  {
+   "text": "kept",
+   "start": 10.48,
+   "end": 10.72
+  },
+  {
+   "text": "it.",
+   "start": 10.8,
+   "end": 11.36
+  },
+  {
+   "text": "Between",
+   "start": 11.52,
+   "end": 11.68
+  },
+  {
+   "text": "naps,",
+   "start": 11.76,
+   "end": 12.32
+  },
+  {
+   "text": "Rosa",
+   "start": 12.4,
+   "end": 12.64
+  },
+  {
+   "text": "took",
+   "start": 12.72,
+   "end": 12.8
+  },
+  {
+   "text": "a",
+   "start": 12.88,
+   "end": 12.96
+  },
+  {
+   "text": "picture",
+   "start": 13.12,
+   "end": 13.28
+  },
+  {
+   "text": "of",
+   "start": 13.32,
+   "end": 13.36
+  },
+  {
+   "text": "her",
+   "start": 13.44,
+   "end": 13.52
+  },
+  {
+   "text": "notes,",
+   "start": 13.6,
+   "end": 14.08
+  },
+  {
+   "text": "and",
+   "start": 14.16,
+   "end": 14.24
+  },
+  {
+   "text": "Unspool",
+   "start": 14.32,
+   "end": 14.88
+  },
+  {
+   "text": "turned",
+   "start": 15.0,
+   "end": 15.12
+  },
+  {
+   "text": "them",
+   "start": 15.16,
+   "end": 15.2
+  },
+  {
+   "text": "into",
+   "start": 15.28,
+   "end": 15.44
+  },
+  {
+   "text": "reels",
+   "start": 15.52,
+   "end": 15.84
+  },
+  {
+   "text": "and",
+   "start": 15.88,
+   "end": 15.92
+  },
+  {
+   "text": "quizzes.",
+   "start": 16.0,
+   "end": 16.72
+  },
+  {
+   "text": "Now",
+   "start": 16.96,
+   "end": 17.2
+  },
+  {
+   "text": "Mrs.",
+   "start": 17.36,
+   "end": 17.56
+  },
+  {
+   "text": "Miller",
+   "start": 17.6,
+   "end": 17.84
+  },
+  {
+   "text": "wants",
+   "start": 17.88,
+   "end": 18.08
+  },
+  {
+   "text": "Gabi",
+   "start": 18.16,
+   "end": 18.48
+  },
+  {
+   "text": "every",
+   "start": 18.56,
+   "end": 18.88
+  },
+  {
+   "text": "Saturday.",
+   "start": 18.96,
+   "end": 19.52
+  },
+  {
+   "text": "Same",
+   "start": 19.84,
+   "end": 20.0
+  },
+  {
+   "text": "price.",
+   "start": 20.08,
+   "end": 20.8
+  }
+ ]
+}

@@ -1,0 +1,912 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "main",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke",
+ "model": "eleven_v4",
+ "characters": 847,
+ "made_at": "2026-12-10T13:14:29+00:00",
+ "text": "So you grab Skyler's notebook, and run to Coach Dana. But the notebook is empty. Every page, torn out. And Skyler's already there, crying. Coach believes her. Again. She looks at you like she doesn't even know you. Then Skyler posts a video: \"stay strong, girls.\" Two thousand comments. Even your own squad: \"we stand with Sky.\" Then Coach checks grades. Your Spanish is a D. You're off the team, unless you pass the final. So every night, you take a picture of your notes, and Unspool turns them into reels and quizzes. Friday, you get a ninety-four. You're back. Then, in the trash, you find a torn page: Skyler, practicing your handwriting. \"I quit. I quit. I quit.\" You show Coach. And Coach just shrugs: \"Skyler's my captain now.\" Then Skyler texts you: \"cute handwriting btw.\" Do you take the page to the principal... or show the whole team?",
+ "words": [
+  {
+   "text": "So",
+   "start": 0.0,
+   "end": 0.16,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 0.24,
+   "end": 0.32,
+   "type": "word"
+  },
+  {
+   "text": "grab",
+   "start": 0.44,
+   "end": 0.56,
+   "type": "word"
+  },
+  {
+   "text": "Skyler's",
+   "start": 0.64,
+   "end": 1.04,
+   "type": "word"
+  },
+  {
+   "text": "notebook,",
+   "start": 1.16,
+   "end": 1.6,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 1.68,
+   "end": 1.76,
+   "type": "word"
+  },
+  {
+   "text": "run",
+   "start": 1.92,
+   "end": 2.16,
+   "type": "word"
+  },
+  {
+   "text": "to",
+   "start": 2.2,
+   "end": 2.24,
+   "type": "word"
+  },
+  {
+   "text": "Coach",
+   "start": 2.32,
+   "end": 2.56,
+   "type": "word"
+  },
+  {
+   "text": "Dana.",
+   "start": 2.64,
+   "end": 3.16,
+   "type": "word"
+  },
+  {
+   "text": "But",
+   "start": 3.36,
+   "end": 3.44,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 3.48,
+   "end": 3.52,
+   "type": "word"
+  },
+  {
+   "text": "notebook",
+   "start": 3.6,
+   "end": 3.92,
+   "type": "word"
+  },
+  {
+   "text": "is",
+   "start": 4.0,
+   "end": 4.08,
+   "type": "word"
+  },
+  {
+   "text": "empty.",
+   "start": 4.16,
+   "end": 4.88,
+   "type": "word"
+  },
+  {
+   "text": "Every",
+   "start": 4.96,
+   "end": 5.2,
+   "type": "word"
+  },
+  {
+   "text": "page,",
+   "start": 5.36,
+   "end": 6.0,
+   "type": "word"
+  },
+  {
+   "text": "torn",
+   "start": 6.04,
+   "end": 6.32,
+   "type": "word"
+  },
+  {
+   "text": "out.",
+   "start": 6.4,
+   "end": 7.04,
+   "type": "word"
+  },
+  {
+   "text": "And",
+   "start": 7.08,
+   "end": 7.12,
+   "type": "word"
+  },
+  {
+   "text": "Skyler's",
+   "start": 7.2,
+   "end": 7.68,
+   "type": "word"
+  },
+  {
+   "text": "already",
+   "start": 7.88,
+   "end": 8.08,
+   "type": "word"
+  },
+  {
+   "text": "there,",
+   "start": 8.24,
+   "end": 8.64,
+   "type": "word"
+  },
+  {
+   "text": "crying.",
+   "start": 8.68,
+   "end": 9.6,
+   "type": "word"
+  },
+  {
+   "text": "Coach",
+   "start": 9.76,
+   "end": 9.92,
+   "type": "word"
+  },
+  {
+   "text": "believes",
+   "start": 10.0,
+   "end": 10.32,
+   "type": "word"
+  },
+  {
+   "text": "her.",
+   "start": 10.44,
+   "end": 10.88,
+   "type": "word"
+  },
+  {
+   "text": "Again.",
+   "start": 11.12,
+   "end": 11.76,
+   "type": "word"
+  },
+  {
+   "text": "She",
+   "start": 11.84,
+   "end": 11.92,
+   "type": "word"
+  },
+  {
+   "text": "looks",
+   "start": 12.0,
+   "end": 12.16,
+   "type": "word"
+  },
+  {
+   "text": "at",
+   "start": 12.2,
+   "end": 12.24,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 12.32,
+   "end": 12.4,
+   "type": "word"
+  },
+  {
+   "text": "like",
+   "start": 12.48,
+   "end": 12.56,
+   "type": "word"
+  },
+  {
+   "text": "she",
+   "start": 12.64,
+   "end": 12.72,
+   "type": "word"
+  },
+  {
+   "text": "doesn't",
+   "start": 12.8,
+   "end": 12.96,
+   "type": "word"
+  },
+  {
+   "text": "even",
+   "start": 13.08,
+   "end": 13.2,
+   "type": "word"
+  },
+  {
+   "text": "know",
+   "start": 13.28,
+   "end": 13.44,
+   "type": "word"
+  },
+  {
+   "text": "you.",
+   "start": 13.52,
+   "end": 14.08,
+   "type": "word"
+  },
+  {
+   "text": "Then",
+   "start": 14.16,
+   "end": 14.32,
+   "type": "word"
+  },
+  {
+   "text": "Skyler",
+   "start": 14.4,
+   "end": 14.8,
+   "type": "word"
+  },
+  {
+   "text": "posts",
+   "start": 14.88,
+   "end": 15.12,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 15.2,
+   "end": 15.24,
+   "type": "word"
+  },
+  {
+   "text": "video:",
+   "start": 15.28,
+   "end": 16.0,
+   "type": "word"
+  },
+  {
+   "text": "\"stay",
+   "start": 16.04,
+   "end": 16.24,
+   "type": "word"
+  },
+  {
+   "text": "strong,",
+   "start": 16.32,
+   "end": 16.68,
+   "type": "word"
+  },
+  {
+   "text": "girls.\"",
+   "start": 16.72,
+   "end": 17.44,
+   "type": "word"
+  },
+  {
+   "text": "Two",
+   "start": 17.52,
+   "end": 17.68,
+   "type": "word"
+  },
+  {
+   "text": "thousand",
+   "start": 17.92,
+   "end": 18.32,
+   "type": "word"
+  },
+  {
+   "text": "comments.",
+   "start": 18.48,
+   "end": 19.28,
+   "type": "word"
+  },
+  {
+   "text": "Even",
+   "start": 19.4,
+   "end": 19.52,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 19.6,
+   "end": 19.68,
+   "type": "word"
+  },
+  {
+   "text": "own",
+   "start": 19.76,
+   "end": 19.84,
+   "type": "word"
+  },
+  {
+   "text": "squad:",
+   "start": 19.92,
+   "end": 20.72,
+   "type": "word"
+  },
+  {
+   "text": "\"we",
+   "start": 20.8,
+   "end": 20.96,
+   "type": "word"
+  },
+  {
+   "text": "stand",
+   "start": 21.04,
+   "end": 21.36,
+   "type": "word"
+  },
+  {
+   "text": "with",
+   "start": 21.44,
+   "end": 21.52,
+   "type": "word"
+  },
+  {
+   "text": "Sky.\"",
+   "start": 21.6,
+   "end": 22.4,
+   "type": "word"
+  },
+  {
+   "text": "Then",
+   "start": 22.52,
+   "end": 22.64,
+   "type": "word"
+  },
+  {
+   "text": "Coach",
+   "start": 22.72,
+   "end": 23.04,
+   "type": "word"
+  },
+  {
+   "text": "checks",
+   "start": 23.12,
+   "end": 23.36,
+   "type": "word"
+  },
+  {
+   "text": "grades.",
+   "start": 23.44,
+   "end": 24.24,
+   "type": "word"
+  },
+  {
+   "text": "Your",
+   "start": 24.28,
+   "end": 24.32,
+   "type": "word"
+  },
+  {
+   "text": "Spanish",
+   "start": 24.4,
+   "end": 24.88,
+   "type": "word"
+  },
+  {
+   "text": "is",
+   "start": 24.96,
+   "end": 25.04,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 25.12,
+   "end": 25.2,
+   "type": "word"
+  },
+  {
+   "text": "D.",
+   "start": 25.28,
+   "end": 25.84,
+   "type": "word"
+  },
+  {
+   "text": "You're",
+   "start": 25.88,
+   "end": 26.0,
+   "type": "word"
+  },
+  {
+   "text": "off",
+   "start": 26.08,
+   "end": 26.24,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 26.293,
+   "end": 26.347,
+   "type": "word"
+  },
+  {
+   "text": "team,",
+   "start": 26.4,
+   "end": 26.88,
+   "type": "word"
+  },
+  {
+   "text": "unless",
+   "start": 27.04,
+   "end": 27.2,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 27.24,
+   "end": 27.28,
+   "type": "word"
+  },
+  {
+   "text": "pass",
+   "start": 27.36,
+   "end": 27.52,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 27.6,
+   "end": 27.68,
+   "type": "word"
+  },
+  {
+   "text": "final.",
+   "start": 27.84,
+   "end": 28.4,
+   "type": "word"
+  },
+  {
+   "text": "So",
+   "start": 28.52,
+   "end": 28.64,
+   "type": "word"
+  },
+  {
+   "text": "every",
+   "start": 28.76,
+   "end": 28.88,
+   "type": "word"
+  },
+  {
+   "text": "night,",
+   "start": 28.96,
+   "end": 29.24,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 29.28,
+   "end": 29.36,
+   "type": "word"
+  },
+  {
+   "text": "take",
+   "start": 29.44,
+   "end": 29.52,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 29.6,
+   "end": 29.68,
+   "type": "word"
+  },
+  {
+   "text": "picture",
+   "start": 29.8,
+   "end": 29.92,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 30.0,
+   "end": 30.08,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 30.16,
+   "end": 30.24,
+   "type": "word"
+  },
+  {
+   "text": "notes,",
+   "start": 30.4,
+   "end": 30.64,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 30.72,
+   "end": 30.8,
+   "type": "word"
+  },
+  {
+   "text": "Unspool",
+   "start": 30.88,
+   "end": 31.36,
+   "type": "word"
+  },
+  {
+   "text": "turns",
+   "start": 31.48,
+   "end": 31.64,
+   "type": "word"
+  },
+  {
+   "text": "them",
+   "start": 31.68,
+   "end": 31.76,
+   "type": "word"
+  },
+  {
+   "text": "into",
+   "start": 31.88,
+   "end": 32.0,
+   "type": "word"
+  },
+  {
+   "text": "reels",
+   "start": 32.08,
+   "end": 32.4,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 32.48,
+   "end": 32.56,
+   "type": "word"
+  },
+  {
+   "text": "quizzes.",
+   "start": 32.64,
+   "end": 33.44,
+   "type": "word"
+  },
+  {
+   "text": "Friday,",
+   "start": 33.52,
+   "end": 34.08,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 34.12,
+   "end": 34.16,
+   "type": "word"
+  },
+  {
+   "text": "get",
+   "start": 34.24,
+   "end": 34.32,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 34.36,
+   "end": 34.4,
+   "type": "word"
+  },
+  {
+   "text": "ninety-four.",
+   "start": 34.48,
+   "end": 35.36,
+   "type": "word"
+  },
+  {
+   "text": "You're",
+   "start": 35.44,
+   "end": 35.6,
+   "type": "word"
+  },
+  {
+   "text": "back.",
+   "start": 35.76,
+   "end": 36.32,
+   "type": "word"
+  },
+  {
+   "text": "Then,",
+   "start": 36.4,
+   "end": 36.88,
+   "type": "word"
+  },
+  {
+   "text": "in",
+   "start": 36.92,
+   "end": 36.96,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 37.04,
+   "end": 37.08,
+   "type": "word"
+  },
+  {
+   "text": "trash,",
+   "start": 37.12,
+   "end": 37.76,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 37.84,
+   "end": 37.92,
+   "type": "word"
+  },
+  {
+   "text": "find",
+   "start": 38.0,
+   "end": 38.08,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 38.16,
+   "end": 38.24,
+   "type": "word"
+  },
+  {
+   "text": "torn",
+   "start": 38.28,
+   "end": 38.56,
+   "type": "word"
+  },
+  {
+   "text": "page:",
+   "start": 38.64,
+   "end": 39.44,
+   "type": "word"
+  },
+  {
+   "text": "Skyler,",
+   "start": 39.52,
+   "end": 40.16,
+   "type": "word"
+  },
+  {
+   "text": "practicing",
+   "start": 40.24,
+   "end": 40.72,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 40.76,
+   "end": 40.8,
+   "type": "word"
+  },
+  {
+   "text": "handwriting.",
+   "start": 40.92,
+   "end": 41.76,
+   "type": "word"
+  },
+  {
+   "text": "\"I",
+   "start": 41.84,
+   "end": 41.92,
+   "type": "word"
+  },
+  {
+   "text": "quit.",
+   "start": 42.0,
+   "end": 42.72,
+   "type": "word"
+  },
+  {
+   "text": "I",
+   "start": 42.8,
+   "end": 42.88,
+   "type": "word"
+  },
+  {
+   "text": "quit.",
+   "start": 42.96,
+   "end": 43.68,
+   "type": "word"
+  },
+  {
+   "text": "I",
+   "start": 43.8,
+   "end": 43.92,
+   "type": "word"
+  },
+  {
+   "text": "quit.\"",
+   "start": 44.0,
+   "end": 44.8,
+   "type": "word"
+  },
+  {
+   "text": "You",
+   "start": 44.88,
+   "end": 44.96,
+   "type": "word"
+  },
+  {
+   "text": "show",
+   "start": 45.08,
+   "end": 45.2,
+   "type": "word"
+  },
+  {
+   "text": "Coach.",
+   "start": 45.4,
+   "end": 45.84,
+   "type": "word"
+  },
+  {
+   "text": "And",
+   "start": 45.92,
+   "end": 46.0,
+   "type": "word"
+  },
+  {
+   "text": "Coach",
+   "start": 46.08,
+   "end": 46.32,
+   "type": "word"
+  },
+  {
+   "text": "just",
+   "start": 46.4,
+   "end": 46.56,
+   "type": "word"
+  },
+  {
+   "text": "shrugs:",
+   "start": 46.64,
+   "end": 47.36,
+   "type": "word"
+  },
+  {
+   "text": "\"Skyler's",
+   "start": 47.4,
+   "end": 47.84,
+   "type": "word"
+  },
+  {
+   "text": "my",
+   "start": 47.92,
+   "end": 48.0,
+   "type": "word"
+  },
+  {
+   "text": "captain",
+   "start": 48.12,
+   "end": 48.4,
+   "type": "word"
+  },
+  {
+   "text": "now.\"",
+   "start": 48.48,
+   "end": 49.04,
+   "type": "word"
+  },
+  {
+   "text": "Then",
+   "start": 49.12,
+   "end": 49.2,
+   "type": "word"
+  },
+  {
+   "text": "Skyler",
+   "start": 49.28,
+   "end": 49.68,
+   "type": "word"
+  },
+  {
+   "text": "texts",
+   "start": 49.84,
+   "end": 50.0,
+   "type": "word"
+  },
+  {
+   "text": "you:",
+   "start": 50.08,
+   "end": 50.56,
+   "type": "word"
+  },
+  {
+   "text": "\"cute",
+   "start": 50.6,
+   "end": 50.8,
+   "type": "word"
+  },
+  {
+   "text": "handwriting",
+   "start": 50.92,
+   "end": 51.36,
+   "type": "word"
+  },
+  {
+   "text": "btw.\"",
+   "start": 51.6,
+   "end": 52.8,
+   "type": "word"
+  },
+  {
+   "text": "Do",
+   "start": 52.84,
+   "end": 52.88,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 52.96,
+   "end": 53.04,
+   "type": "word"
+  },
+  {
+   "text": "take",
+   "start": 53.12,
+   "end": 53.2,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 53.28,
+   "end": 53.36,
+   "type": "word"
+  },
+  {
+   "text": "page",
+   "start": 53.44,
+   "end": 53.68,
+   "type": "word"
+  },
+  {
+   "text": "to",
+   "start": 53.76,
+   "end": 53.8,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 53.84,
+   "end": 53.88,
+   "type": "word"
+  },
+  {
+   "text": "principal...",
+   "start": 53.92,
+   "end": 54.88,
+   "type": "word"
+  },
+  {
+   "text": "or",
+   "start": 54.92,
+   "end": 54.96,
+   "type": "word"
+  },
+  {
+   "text": "show",
+   "start": 55.12,
+   "end": 55.28,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 55.36,
+   "end": 55.44,
+   "type": "word"
+  },
+  {
+   "text": "whole",
+   "start": 55.52,
+   "end": 55.76,
+   "type": "word"
+  },
+  {
+   "text": "team?",
+   "start": 55.92,
+   "end": 56.4,
+   "type": "word"
+  }
+ ]
+}

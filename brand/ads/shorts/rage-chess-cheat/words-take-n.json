@@ -1,0 +1,277 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "n",
+ "voice_id": "9rsicjjKdYCqJToSadMQ",
+ "voice_name": "Toby",
+ "model": "eleven_v4",
+ "characters": 297,
+ "made_at": "2026-12-10T00:48:46+00:00",
+ "text": "I looked away for one second. He moved my bishop.\n\nI told the referee. Viktor just smiled.\n\nThe referee said I was making excuses.\n\nI'd trained for months: I took a picture of my notes, and Unspool turned them into reels and quizzes.\n\nTwo moves later: checkmate. Viktor goes to state. The cheater.",
+ "words": [
+  {
+   "text": "I",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "text": "looked",
+   "start": 0.24,
+   "end": 0.36
+  },
+  {
+   "text": "away",
+   "start": 0.4,
+   "end": 0.56
+  },
+  {
+   "text": "for",
+   "start": 0.64,
+   "end": 0.88
+  },
+  {
+   "text": "one",
+   "start": 0.96,
+   "end": 1.2
+  },
+  {
+   "text": "second.",
+   "start": 1.36,
+   "end": 1.96
+  },
+  {
+   "text": "He",
+   "start": 2.08,
+   "end": 2.24
+  },
+  {
+   "text": "moved",
+   "start": 2.36,
+   "end": 2.48
+  },
+  {
+   "text": "my",
+   "start": 2.6,
+   "end": 2.72
+  },
+  {
+   "text": "bishop.",
+   "start": 2.96,
+   "end": 3.52
+  },
+  {
+   "text": "I",
+   "start": 3.6,
+   "end": 3.68
+  },
+  {
+   "text": "told",
+   "start": 3.72,
+   "end": 3.84
+  },
+  {
+   "text": "the",
+   "start": 3.88,
+   "end": 3.92
+  },
+  {
+   "text": "referee.",
+   "start": 4.0,
+   "end": 4.72
+  },
+  {
+   "text": "Viktor",
+   "start": 4.96,
+   "end": 5.28
+  },
+  {
+   "text": "just",
+   "start": 5.36,
+   "end": 5.52
+  },
+  {
+   "text": "smiled.",
+   "start": 5.6,
+   "end": 6.48
+  },
+  {
+   "text": "The",
+   "start": 6.56,
+   "end": 6.64
+  },
+  {
+   "text": "referee",
+   "start": 6.72,
+   "end": 7.12
+  },
+  {
+   "text": "said",
+   "start": 7.2,
+   "end": 7.28
+  },
+  {
+   "text": "I",
+   "start": 7.32,
+   "end": 7.36
+  },
+  {
+   "text": "was",
+   "start": 7.44,
+   "end": 7.52
+  },
+  {
+   "text": "making",
+   "start": 7.68,
+   "end": 7.84
+  },
+  {
+   "text": "excuses.",
+   "start": 8.0,
+   "end": 9.04
+  },
+  {
+   "text": "I'd",
+   "start": 9.08,
+   "end": 9.28
+  },
+  {
+   "text": "trained",
+   "start": 9.44,
+   "end": 9.6
+  },
+  {
+   "text": "for",
+   "start": 9.72,
+   "end": 9.84
+  },
+  {
+   "text": "months:",
+   "start": 9.92,
+   "end": 10.64
+  },
+  {
+   "text": "I",
+   "start": 10.72,
+   "end": 10.8
+  },
+  {
+   "text": "took",
+   "start": 10.84,
+   "end": 10.88
+  },
+  {
+   "text": "a",
+   "start": 10.96,
+   "end": 11.04
+  },
+  {
+   "text": "picture",
+   "start": 11.16,
+   "end": 11.28
+  },
+  {
+   "text": "of",
+   "start": 11.36,
+   "end": 11.44
+  },
+  {
+   "text": "my",
+   "start": 11.52,
+   "end": 11.6
+  },
+  {
+   "text": "notes,",
+   "start": 11.68,
+   "end": 12.08
+  },
+  {
+   "text": "and",
+   "start": 12.16,
+   "end": 12.24
+  },
+  {
+   "text": "Unspool",
+   "start": 12.36,
+   "end": 12.8
+  },
+  {
+   "text": "turned",
+   "start": 12.88,
+   "end": 12.96
+  },
+  {
+   "text": "them",
+   "start": 13.04,
+   "end": 13.12
+  },
+  {
+   "text": "into",
+   "start": 13.28,
+   "end": 13.44
+  },
+  {
+   "text": "reels",
+   "start": 13.48,
+   "end": 13.76
+  },
+  {
+   "text": "and",
+   "start": 13.84,
+   "end": 13.92
+  },
+  {
+   "text": "quizzes.",
+   "start": 14.0,
+   "end": 14.8
+  },
+  {
+   "text": "Two",
+   "start": 14.88,
+   "end": 14.96
+  },
+  {
+   "text": "moves",
+   "start": 15.04,
+   "end": 15.28
+  },
+  {
+   "text": "later:",
+   "start": 15.44,
+   "end": 16.0
+  },
+  {
+   "text": "checkmate.",
+   "start": 16.16,
+   "end": 16.88
+  },
+  {
+   "text": "Viktor",
+   "start": 16.96,
+   "end": 17.28
+  },
+  {
+   "text": "goes",
+   "start": 17.36,
+   "end": 17.52
+  },
+  {
+   "text": "to",
+   "start": 17.6,
+   "end": 17.68
+  },
+  {
+   "text": "state.",
+   "start": 17.76,
+   "end": 18.36
+  },
+  {
+   "text": "The",
+   "start": 18.56,
+   "end": 18.64
+  },
+  {
+   "text": "cheater.",
+   "start": 18.88,
+   "end": 19.68
+  }
+ ]
+}

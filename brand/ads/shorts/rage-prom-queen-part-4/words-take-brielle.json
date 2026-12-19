@@ -1,0 +1,47 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "brielle",
+ "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+ "voice_name": "Laura",
+ "model": "eleven_v4",
+ "characters": 41,
+ "made_at": "2026-12-14T00:12:23+00:00",
+ "text": "Those are fake. She printed them herself.",
+ "words": [
+  {
+   "text": "Those",
+   "start": 0.0,
+   "end": 0.32
+  },
+  {
+   "text": "are",
+   "start": 0.44,
+   "end": 0.56
+  },
+  {
+   "text": "fake.",
+   "start": 0.8,
+   "end": 1.36
+  },
+  {
+   "text": "She",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "text": "printed",
+   "start": 1.6,
+   "end": 1.84
+  },
+  {
+   "text": "them",
+   "start": 1.92,
+   "end": 2.0
+  },
+  {
+   "text": "herself.",
+   "start": 2.04,
+   "end": 2.96
+  }
+ ]
+}

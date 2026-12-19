@@ -1,0 +1,315 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Arc; src: url(Archivo-ExtraBold.ttf); }
+html, body { margin: 0; width: 720px; height: 1280px; overflow: hidden; background: #14121c; }
+canvas { position: absolute; left: 0; top: 0; }
+</style></head>
+<body><canvas id="gl" width="720" height="1280"></canvas><canvas id="ui" width="720" height="1280"></canvas>
+<script src="tl.js"></script>
+<script type="module">
+// "Apple Bite" (apple-bite): a timing challenge ("pause it right when she bites the apple, can you stop at 0 ms?"), our own
+// words, look and models, in the splat-drop / popcorn-pop / ruler-twang / door-close pipeline. Eight rounds ("BITE 1/8" ...
+// "BITE 8/8"), 36 frames each: at lunch in the school cafeteria our student (Imani, teal sweatshirt, glasses, hair in a bun,
+// invented) lifts a red apple to her mouth, faster and faster, mouth open, until her teeth hit it: a "CRUNCH!" burst, drops of
+// juice, a bitten patch in the apple, and she chews. Seen from a three-quarter view so the apple meeting her teeth is in profile.
+// Her biology notes are on the table and the poster (digestion: all correct). The bottom panel (verdict, signed ms readout,
+// Early -> 0 ms -> Late bar) follows the time to the bite on every frame. Each round's bite falls between two frames (so no frame
+// reads 0 ms) except round 6, whose bite is exactly ONE frame (WIN, on the word "Unspool"): "0 ms ✓ PERFECT", her teeth just
+// touching the apple, and a phone held up in front shows her notes as an Unspool reel + quiz. The product band stays on screen
+// the whole time. Rounds cut hard into each other and round 8 runs straight into round 1, so the loop is seamless. Everything is
+// drawn here: no outside art.
+import * as THREE from "./three/three.module.js";
+const TITLE = "Pause When She Bites The Apple!", LABEL = "BITE";
+const FPS = 30, LOOP = window.TL.loop, NF = Math.round(LOOP * FPS), ROUNDS = 8, RL = NF / ROUNDS, FALL = 24, FT = 16;   // FT: frames of the apple coming up to her mouth
+const WIN_ROUND = 5;                                   // "BITE 6/8"
+const WIN = WIN_ROUND * RL + FALL;                     // the one 0 ms frame
+window.DUR = LOOP; window.WIN = WIN;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+await document.fonts.load("40px Arc");
+// each round's bite, in (fractional) frames after the round starts: off the frame grid except the win round
+const OFF = [0.45, -0.4, 0.35, -0.5, 0.4, 0, -0.45, 0.5];
+const LATE = ["CRUNCH! 🍎", "she already bit it 😭", "you blinked", "she's chewing now", "that crunch tho", "unspool has a copy tho", "bitten. again.", "too late, it's lunch 💀"];
+const EARLY = ["too early", "early", "hold it…", "almost…"];
+const PLAN = [];
+for (let f = 0; f < NF; f++) {
+  const r = Math.floor(f / RL), a = f - r * RL, imp = FALL + OFF[r];
+  const ms = Math.round((a - imp) * 1000 / FPS);
+  const P = { f, r, a, imp, ms, st: f === WIN ? "win" : a < imp ? "fall" : "late" };
+  P.p = ms === 0 ? 0.5 : 0.5 + Math.sign(ms) * (0.02 + 0.45 * Math.min(1, Math.abs(ms) / 600));
+  if (P.st === "fall") P.txt = `−${Math.abs(ms)} ms · ` + (Math.abs(ms) > 400 ? EARLY[0] : Math.abs(ms) > 150 ? EARLY[1] : Math.abs(ms) > 50 ? EARLY[2] : EARLY[3]);
+  if (P.st === "late") { P.txt = `+${ms} ms · ` + LATE[r]; P.cap = LATE[r]; }
+  if (f === WIN - 1) P.txt = "−33 ms";
+  if (f === WIN + 1) P.txt = "+33 ms 😩";
+  if (f === WIN) P.txt = "0 ms ✓ PERFECT";
+  PLAN.push(P);
+}
+if (PLAN.filter((x) => x.ms === 0).length !== 1 || PLAN[WIN].ms !== 0 || PLAN[WIN - 1].ms !== -33 || PLAN[WIN + 1].ms !== 33 || PLAN[WIN + 1].st !== "late") throw new Error("plan: not exactly one 0 ms frame");
+window.PLAN = PLAN.map(({ f, r, ms, st, p, txt }) => ({ f, r, ms, st, p, txt }));
+window.EVENTS = OFF.map((o, r) => ({ r, t: (r * RL + FALL + o) / FPS, release: (r * RL + FALL + o - FT) / FPS, win: r === WIN_ROUND }));
+const CAP = { x: 360, y: 900 };   // where the late caption sticker sits (page px)
+function caption(g, P) {   // a sticker on the late frames of a round ("CRUNCH! 🍎" ...), not on the near miss
+  if (P.st !== "late" || P.f === WIN + 1) return; const s = 0.82 + 0.18 * clamp((P.a - P.imp) / 2);
+  g.save(); g.translate(CAP.x, CAP.y); g.rotate(-0.06); g.scale(s, s); g.font = "34px Arc"; const w = g.measureText(P.cap).width + 36;
+  g.shadowColor = "rgba(0,0,0,.45)"; g.shadowBlur = 10; g.fillStyle = "rgba(255,255,255,.97)"; g.beginPath(); g.roundRect(-w / 2, -32, w, 58, 16); g.fill();
+  g.shadowBlur = 0; g.fillStyle = "#e0342a"; g.textAlign = "center"; g.fillText(P.cap, 0, 10); g.restore(); }
+
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("gl"), antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(720, 1280, false); renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.shadowMap.enabled = true;
+renderer.setScissorTest(true);
+const M = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.8, ...o });
+const box = (w, h, d, mat, x, y, z, parent) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; parent.add(m); return m; };
+const canvasTex = (w, h, draw) => { const c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d"); draw(g, w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+// ---------------- our low-poly cast (the same kit as brand/ads/the-text-part-5/web) ----------------
+const FACECACHE = {};
+const drawExpr = (g, kind, iris) => {
+  g.lineCap = "round"; g.lineJoin = "round";
+  const eye = (x, y, { r = 21, open = 1, look = 0, tear = false } = {}) => {
+    g.save(); g.beginPath(); g.ellipse(x, y, r, r * 1.18 * open, 0, 0, 7); g.fillStyle = "#fbfaf6"; g.fill(); g.clip();
+    g.fillStyle = iris; g.beginPath(); g.arc(x + look, y + 2, r * 0.62, 0, 7); g.fill(); g.fillStyle = "#120a06"; g.beginPath(); g.arc(x + look, y + 2, r * 0.32, 0, 7); g.fill();
+    g.fillStyle = "#fff"; g.beginPath(); g.arc(x + look - r * 0.25, y - r * 0.3, r * 0.2, 0, 7); g.fill(); g.restore();
+    g.strokeStyle = "#2a1a12"; g.lineWidth = 3.5; g.beginPath(); g.ellipse(x, y, r + 1, r * 1.18 * open + 1, 0, Math.PI * 1.08, Math.PI * 1.92); g.stroke();
+    if (tear) { g.fillStyle = "rgba(120,190,255,.9)"; g.beginPath(); g.moveTo(x - 4, y + r); g.quadraticCurveTo(x - 14, y + r + 34, x - 4, y + r + 52); g.quadraticCurveTo(x + 6, y + r + 34, x - 4, y + r); g.fill(); } };
+  const lid = (x, y, r = 21) => { g.strokeStyle = "#2a1a12"; g.lineWidth = 6; g.beginPath(); g.moveTo(x - r, y); g.quadraticCurveTo(x, y + 10, x + r, y); g.stroke(); };
+  const brow = (x, y, tilt, arch = 0) => { g.strokeStyle = "#3a2216"; g.lineWidth = 8; g.beginPath(); g.moveTo(x - 24, y + tilt); g.quadraticCurveTo(x, y - 8 - arch, x + 24, y - tilt); g.stroke(); };
+  const mouth = (k) => { g.strokeStyle = "#5a2a1e"; g.fillStyle = "#6a2020"; g.lineWidth = 6;
+    if (k === "smile") { g.beginPath(); g.moveTo(98, 182); g.quadraticCurveTo(128, 204, 158, 182); g.stroke(); }
+    else if (k === "grin") { g.beginPath(); g.moveTo(92, 178); g.quadraticCurveTo(128, 226, 164, 178); g.closePath(); g.fill(); g.fillStyle = "#fff"; g.fillRect(100, 179, 56, 10); }
+    else if (k === "o") { g.beginPath(); g.ellipse(128, 192, 13, 18, 0, 0, 7); g.fill(); }
+    else if (k === "sad") { g.beginPath(); g.moveTo(102, 196); g.quadraticCurveTo(128, 178, 154, 196); g.stroke(); }
+    else if (k === "cry") { g.beginPath(); g.moveTo(98, 200); g.quadraticCurveTo(128, 168, 158, 200); g.closePath(); g.fill(); }
+    else if (k === "smirk") { g.beginPath(); g.moveTo(104, 188); g.quadraticCurveTo(136, 196, 158, 176); g.stroke(); }
+    else if (k === "wavy") { g.beginPath(); g.moveTo(102, 190); g.quadraticCurveTo(115, 180, 128, 190); g.quadraticCurveTo(141, 200, 154, 190); g.stroke(); }
+    else if (k === "small") { g.beginPath(); g.ellipse(146, 190, 8, 6, 0, 0, 7); g.fill(); }
+    else { g.beginPath(); g.moveTo(108, 190); g.lineTo(148, 190); g.stroke(); } };
+  const blush = () => { g.fillStyle = "rgba(235,110,100,.22)"; g.beginPath(); g.ellipse(70, 160, 20, 11, 0, 0, 7); g.ellipse(186, 160, 20, 11, 0, 0, 7); g.fill(); };
+  const sweat = () => { g.fillStyle = "rgba(124,207,255,.95)"; g.beginPath(); g.moveTo(206, 52); g.quadraticCurveTo(192, 86, 206, 96); g.quadraticCurveTo(220, 86, 206, 52); g.fill(); };
+  if (kind.startsWith("look")) { const lk = parseFloat(kind.slice(4)); eye(90, 120, { open: 0.82, look: lk }); eye(166, 120, { open: 0.82, look: lk }); brow(90, 90, -5); brow(166, 90, 5); mouth(); return; }
+  switch (kind) {
+    case "happy": eye(90, 116); eye(166, 116); brow(90, 78, 0, 4); brow(166, 78, 0, 4); mouth("smile"); blush(); break;
+    case "grin": lid(90, 118); lid(166, 118); brow(90, 82, 0, 6); brow(166, 82, 0, 6); mouth("grin"); blush(); break;
+    case "shock": eye(90, 112, { r: 25, open: 1.1 }); eye(166, 112, { r: 25, open: 1.1 }); brow(90, 64, -2, 10); brow(166, 64, -2, 10); mouth("o"); sweat(); break;
+    case "cry": eye(90, 118, { open: 0.75, tear: true }); eye(166, 118, { open: 0.75, tear: true }); brow(90, 84, 8); brow(166, 84, -8); mouth("cry"); break;
+    case "worried": eye(90, 118); eye(166, 118); brow(90, 82, 9); brow(166, 82, -9); mouth("wavy"); sweat(); break;
+    case "angry": eye(90, 120, { open: 0.8 }); eye(166, 120, { open: 0.8 }); brow(90, 92, -10); brow(166, 92, 10); mouth("sad"); break;
+    case "determined": eye(90, 120, { open: 0.8 }); eye(166, 120, { open: 0.8 }); brow(90, 92, -6); brow(166, 92, 6); mouth(); break;
+    case "smug": eye(90, 120, { open: 0.55, look: 5 }); eye(166, 120, { open: 0.55, look: 5 }); brow(90, 90, 0); brow(166, 84, 0, 6); mouth("smirk"); break;
+    case "whisper": eye(90, 118, { look: 6 }); eye(166, 118, { look: 6 }); brow(90, 84, 4); brow(166, 84, -4); mouth("small"); break;
+    case "presneeze": lid(90, 112); lid(166, 112); brow(90, 70, -4, 12); brow(166, 70, -4, 12); mouth("o"); break;
+    case "squint": lid(90, 118); lid(166, 118); brow(90, 92, -8); brow(166, 92, 8); mouth("wavy"); break;
+    case "busted": eye(90, 112, { r: 25, open: 1.1, look: -6 }); eye(166, 112, { r: 25, open: 1.1, look: -6 }); brow(90, 64, -2, 10); brow(166, 64, -2, 10); mouth("small"); sweat(); break;
+    case "bite": eye(90, 116); eye(166, 116); brow(90, 76, 0, 6); brow(166, 76, 0, 6);
+      g.fillStyle = "#5a1a1a"; g.beginPath(); g.ellipse(128, 190, 32, 26, 0, 0, 7); g.fill(); g.fillStyle = "#fff"; g.fillRect(104, 166, 48, 11); g.fillRect(106, 204, 44, 9); break;
+    case "chew": lid(90, 118); lid(166, 118); brow(90, 82, 0, 6); brow(166, 82, 0, 6); mouth("wavy"); blush(); g.fillStyle = "rgba(160,90,60,.25)"; g.beginPath(); g.ellipse(64, 180, 22, 16, 0, 0, 7); g.ellipse(192, 180, 22, 16, 0, 0, 7); g.fill(); break;
+    case "sleep": lid(90, 120); lid(166, 120); brow(90, 92, 0); brow(166, 92, 0); mouth("small"); break;
+    default: eye(90, 118); eye(166, 118); brow(90, 82, 0); brow(166, 82, 0); mouth();
+  } };
+const faceTex = (skin, kind, iris = "#4a2e1a") => { const key = skin + kind + iris; if (FACECACHE[key]) return FACECACHE[key];
+  return (FACECACHE[key] = canvasTex(1024, 512, (g) => { g.fillStyle = skin; g.fillRect(0, 0, 1024, 512); g.save(); g.translate(256 - 118, 256 - 112); g.scale(236 / 256, 236 / 256); drawExpr(g, kind, iris); g.restore(); })); };
+
+function blocky({ skin = "#f1c9a0", shirt = "#ffffff", pants = "#24345c", hair = "#5a3a22", style = "short", scale = 1, nose = true, glasses = false, shoes = "#2a2a2a", iris = "#4a2e1a" } = {}) {
+  const g = new THREE.Group(), mSkin = M(skin, { roughness: 0.6 }), mShirt = M(shirt, { roughness: 0.75 }), mPants = M(pants, { roughness: 0.8 }), mHair = M(hair, { roughness: 0.7 });
+  const mesh = (geo, mat, x, y, z, parent) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; parent.add(m); return m; };
+  const hip = new THREE.Group(); hip.position.y = 1.1; g.add(hip);
+  const legs = [-1, 1].map((s) => { const p = new THREE.Group(); p.position.set(s * 0.27, 0, 0); hip.add(p);
+    mesh(new THREE.CapsuleGeometry(0.24, 0.62, 6, 14), mPants, 0, -0.5, 0, p); const sh = mesh(new THREE.SphereGeometry(0.26, 16, 12), M(shoes, { roughness: 0.4 }), 0, -1.0, 0.1, p); sh.scale.set(1, 0.55, 1.5); return p; });
+  mesh(new THREE.CapsuleGeometry(0.34, 0.2, 6, 14), mPants, 0, 1.12, 0, g).scale.set(1.5, 0.8, 0.95);
+  const torso = mesh(new THREE.CapsuleGeometry(0.5, 0.42, 8, 18), mShirt, 0, 1.74, 0, g); torso.scale.set(1.12, 0.9, 0.68);
+  mesh(new THREE.CylinderGeometry(0.16, 0.19, 0.3, 16), mSkin, 0, 2.47, 0, g);
+  const arms = [-1, 1].map((s) => { const p = new THREE.Group(); p.position.set(s * 0.7, 2.24, 0); g.add(p);
+    mesh(new THREE.CapsuleGeometry(0.19, 0.38, 6, 12), mShirt, 0, -0.26, 0, p); mesh(new THREE.CapsuleGeometry(0.15, 0.4, 6, 12), mSkin, 0, -0.76, 0, p); mesh(new THREE.SphereGeometry(0.19, 14, 10), mSkin, 0, -1.12, 0.02, p); return p; });
+  const head = new THREE.Group(); head.position.y = 2.74; g.add(head);
+  const hd = mesh(new THREE.SphereGeometry(0.6, 48, 32), new THREE.MeshStandardMaterial({ map: faceTex(skin, "neutral", iris), roughness: 0.6 }), 0, 0.45, 0, head); hd.scale.set(0.92, 1.0, 0.95);
+  if (nose) { const n = mesh(new THREE.SphereGeometry(0.085, 14, 10), mSkin, 0, 0.36, 0.565, head); n.scale.set(1, 1.25, 1.1); }
+  for (const s of [-1, 1]) { const e = mesh(new THREE.SphereGeometry(0.12, 12, 10), mSkin, s * 0.54, 0.42, 0, head); e.scale.set(0.45, 1, 0.8); }
+  const cap = (r = 0.625, tilt = -0.3, cover = 0.4) => { const c = mesh(new THREE.SphereGeometry(r, 36, 20, 0, Math.PI * 2, 0, Math.PI * cover), mHair, 0, 0.45, 0, head); c.scale.set(0.95, 1, 0.98); c.rotation.x = tilt; return c; };
+  if (style === "short") cap();
+  if (style === "spiky") { cap(); for (let i = 0; i < 9; i++) { const c = mesh(new THREE.ConeGeometry(0.13, 0.32, 6), mHair, -0.4 + (i % 5) * 0.2, 1.0 - (i > 4 ? 0.04 : 0), (i > 4 ? -0.18 : 0.05), head); c.rotation.set(i > 4 ? -0.5 : 0.2, 0, (i % 5 - 2) * 0.22); } }
+  if (style === "curly" || style === "white") { const mh = style === "white" ? M("#eeeeee") : mHair; cap(0.62); for (let i = 0; i < 18; i++) { const a = (i / 18) * Math.PI * 2, rr = i % 2 ? 0.42 : 0.26; mesh(new THREE.SphereGeometry(0.15, 10, 8), mh, Math.cos(a) * rr, 0.98 + (i % 2 ? -0.06 : 0.04), Math.sin(a) * rr - 0.1, head); } }
+  if (style === "bun") { cap(); mesh(new THREE.SphereGeometry(0.24, 16, 12), mHair, 0, 1.0, -0.42, head); }
+  if (style === "long") { cap(0.635, -0.5, 0.5); const b = mesh(new THREE.CapsuleGeometry(0.42, 0.7, 8, 16), mHair, 0, 0.05, -0.3, head); b.scale.set(1.35, 1, 0.55);
+    for (const s of [-1, 1]) { const st = mesh(new THREE.CapsuleGeometry(0.13, 0.75, 6, 10), mHair, s * 0.5, 0.08, 0.1, head); st.rotation.z = -s * 0.08; } }
+  if (glasses) { const mg = M("#1d1d22", { roughness: 0.3 }); for (const s of [-1, 1]) { const r = mesh(new THREE.TorusGeometry(0.115, 0.018, 8, 24), mg, s * 0.2, 0.47, 0.545, head); r.rotation.y = s * 0.22; } mesh(new THREE.BoxGeometry(0.12, 0.02, 0.02), mg, 0, 0.5, 0.585, head); }
+  g.scale.setScalar(scale);
+  const P = { g, head, face: hd, arms, legs, hip, torso };
+  P.setFace = (n) => { hd.material.map = faceTex(skin, FACEALIAS[n] || n, iris); };
+  P.pose = ({ la = [0, 0.06], ra = [0, -0.06], headTilt = 0, headTurn = 0, ll = 0, rl = 0 } = {}) => {
+    arms[0].rotation.set(la[0], 0, la[1]); arms[1].rotation.set(ra[0], 0, ra[1]); legs[0].rotation.x = ll; legs[1].rotation.x = rl; head.rotation.set(head.rotation.x, headTurn, headTilt); };
+  P.pose(); return P;
+}
+const FACEALIAS = {};
+const sit = (P, on) => { P.legs.forEach((l) => (l.rotation.x = on ? -1.45 : 0)); P.g.position.y = on ? -0.42 : 0; };
+
+// ---------------- the scene: the school cafeteria at lunch, our student at a table with an apple ----------------
+const sc = new THREE.Scene(); sc.background = new THREE.Color("#1a1724");
+sc.add(new THREE.HemisphereLight("#fff4e0", "#2a2430", 1.1));
+const spot = new THREE.SpotLight("#fff0dc", 170, 30, 0.62, 0.5, 1.5); spot.position.set(2.5, 8.0, 6.0); spot.target.position.set(1.0, 2.0, 0.4); spot.castShadow = true; spot.shadow.mapSize.set(2048, 2048); sc.add(spot, spot.target);
+const fill = new THREE.DirectionalLight("#a8b4ff", 0.55); fill.position.set(-5, 4, 3); sc.add(fill);
+const tiles = canvasTex(1024, 1024, (g) => { g.fillStyle = "#d8e8e0"; g.fillRect(0, 0, 1024, 1024); g.strokeStyle = "#b4c8be"; g.lineWidth = 6; for (let i = 0; i <= 8; i++) { g.beginPath(); g.moveTo(i * 128, 0); g.lineTo(i * 128, 1024); g.moveTo(0, i * 128); g.lineTo(1024, i * 128); g.stroke(); } });
+tiles.wrapS = tiles.wrapT = THREE.RepeatWrapping; tiles.repeat.set(10, 5);
+const floorTex = canvasTex(512, 512, (g) => { for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { g.fillStyle = (i + j) % 2 ? "#c8c2b4" : "#9a948a"; g.fillRect(i * 128, j * 128, 128, 128); } });
+floorTex.wrapS = floorTex.wrapT = THREE.RepeatWrapping; floorTex.repeat.set(8, 8);
+box(30, 0.2, 30, new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.5 }), 0, -0.1, 0, sc);
+box(30, 14, 0.3, new THREE.MeshStandardMaterial({ map: tiles, roughness: 0.4 }), 0, 7, -2.6, sc);
+box(30, 1.1, 0.32, M("#2a9a8a"), 0, 0.55, -2.58, sc);   // a teal band of tiles along the bottom of the wall
+// the poster on the wall: digestion (all correct)
+const BOARD = new THREE.Group(); sc.add(BOARD); BOARD.position.set(1.6, 3.7, -2.43);
+{ const b = canvasTex(1100, 620, (g) => { g.fillStyle = "#fbf8ee"; g.fillRect(0, 0, 1100, 620); g.fillStyle = "#e0342a"; g.fillRect(0, 0, 1100, 24); g.fillStyle = "#1f2a5a"; g.font = "62px Arc"; g.fillText("Biology · digestion", 50, 105);
+    g.font = "44px Arc"; g.fillText("it starts in your mouth:", 50, 195); g.fillText("teeth cut + grind (mechanical)", 50, 265); g.fillText("saliva: amylase → starch (chemical)", 50, 335);
+    g.fillStyle = "#2a8a5a"; g.fillText("quiz Friday!", 50, 430); g.fillStyle = "#c03030"; g.font = "40px Arc"; g.fillText("(chew your food lol)", 50, 530); });
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 1.92), new THREE.MeshStandardMaterial({ map: b, roughness: 0.8 })); BOARD.add(m); }
+// a long cafeteria table and a bench
+const TY = 1.15, DX = 0.6, DW = 5.0;
+box(DW, 0.1, 1.5, M("#e6e2da", { roughness: 0.4 }), DX, TY - 0.05, 0.85, sc);
+for (const sx of [DX - DW / 2 + 0.1, DX + DW / 2 - 0.1]) for (const sz of [0.2, 1.5]) box(0.1, TY - 0.1, 0.1, M("#8a8e96", { metalness: 0.5, roughness: 0.4 }), sx, (TY - 0.1) / 2, sz, sc);
+const KX = 1.05;   // where she sits
+box(4.0, 0.1, 0.6, M("#8a8e96", { metalness: 0.4, roughness: 0.4 }), KX, 0.55, -0.3, sc);
+// her lunch tray: a carton of milk and a sandwich (plain, no labels)
+{ const tray = box(1.3, 0.05, 0.85, M("#5a8a6a", { roughness: 0.5 }), KX + 0.95, TY + 0.025, 0.85, sc);
+  box(0.22, 0.34, 0.22, M("#f4f4f0", { roughness: 0.5 }), KX + 1.3, TY + 0.22, 0.7, sc); box(0.23, 0.08, 0.23, M("#3a7ad8"), KX + 1.3, TY + 0.2, 0.7, sc);
+  const roof = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.12, 4), M("#f4f4f0")); roof.rotation.y = Math.PI / 4; roof.position.set(KX + 1.3, TY + 0.45, 0.7); sc.add(roof);
+  for (let i = 0; i < 3; i++) box(0.5, i === 1 ? 0.06 : 0.07, 0.36, M(["#e8c890", "#6ab04a", "#e8c890"][i]), KX + 0.75, TY + 0.09 + i * 0.065, 0.95, sc); }
+// the apple: red, a stem and a leaf; after the bite a pale bitten patch shows
+const RA = 0.19;
+const APPLE = new THREE.Group(); sc.add(APPLE);
+{ const ap = new THREE.Mesh(new THREE.SphereGeometry(RA, 36, 24), new THREE.MeshStandardMaterial({ color: "#c81e24", roughness: 0.35, emissive: "#2a0404" })); ap.scale.set(1.05, 0.95, 1.05); ap.castShadow = true; APPLE.add(ap);
+  const st = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.016, 0.09, 8), M("#5a3a1a")); st.position.y = RA * 0.95 + 0.02; APPLE.add(st);
+  const lf = new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 8), M("#4ab04a")); lf.scale.set(1.4, 0.25, 0.6); lf.position.set(0.05, RA * 0.95 + 0.04, 0); lf.rotation.z = 0.4; APPLE.add(lf);
+  const sh = new THREE.Mesh(new THREE.SphereGeometry(0.05, 12, 8), new THREE.MeshBasicMaterial({ color: "#ffd8d8", transparent: true, opacity: 0.5 })); sh.position.set(-RA * 0.4, RA * 0.4, RA * 0.75); APPLE.add(sh); }
+const BITE = new THREE.Group(); APPLE.add(BITE);   // the bitten patch, on the side that faces her mouth (local -z)
+{ const flesh = new THREE.Mesh(new THREE.CircleGeometry(RA * 0.62, 28), new THREE.MeshStandardMaterial({ color: "#f6ecc4", roughness: 0.7, side: THREE.DoubleSide })); flesh.position.z = -RA * 0.82; flesh.rotation.y = Math.PI; BITE.add(flesh);
+  for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2, n = new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 8), new THREE.MeshStandardMaterial({ color: "#f6ecc4", roughness: 0.7 })); n.position.set(Math.cos(a) * RA * 0.62, Math.sin(a) * RA * 0.62, -RA * 0.8); n.scale.z = 0.4; BITE.add(n); } }
+// our student: Imani (invented), teal sweatshirt, glasses, hair in a bun, sitting at the table facing us
+const KID = blocky({ skin: "#9a6440", shirt: "#2a9a8a", pants: "#2a3350", hair: "#1a120c", style: "bun", glasses: true, iris: "#3a2010" }); sc.add(KID.g);
+sit(KID, true); KID.g.position.set(KX, KID.g.position.y + 0.08, -0.1);
+// her notebook on the table: digestion (all correct)
+const notesTex = canvasTex(1400, 920, (g) => {
+  g.fillStyle = "#fbf8ee"; g.fillRect(0, 0, 1400, 920);
+  g.strokeStyle = "rgba(70,120,200,.28)"; g.lineWidth = 2; for (let y = 120; y < 900; y += 52) { g.beginPath(); g.moveTo(30, y); g.lineTo(670, y); g.moveTo(730, y); g.lineTo(1370, y); g.stroke(); }
+  g.fillStyle = "rgba(0,0,0,.12)"; g.fillRect(690, 0, 20, 920);
+  g.fillStyle = "#1f2a5a"; g.font = "54px Arc"; g.fillText("Digestion starts here", 50, 100);
+  g.font = "38px Arc"; ["your teeth cut + grind food", "→ mechanical digestion", "saliva has amylase", "   (an enzyme)", "it breaks down starch"].forEach((s, i) => g.fillText(s, 50, 190 + i * 66));
+  g.fillStyle = "#c03030"; g.fillText("→ chemical digestion", 50, 560);
+  g.fillStyle = "#1f2a5a"; g.font = "44px Arc"; g.fillText("teeth", 760, 100); g.font = "36px Arc"; ["incisors (front): cut", "molars (back): grind", "enamel = the hardest", "   stuff in your body"].forEach((s, i) => g.fillText(s, 760, 190 + i * 62));
+  g.fillStyle = "#c03030"; g.fillText("adults: 32 teeth", 760, 500); g.fillText("(with wisdom teeth)", 760, 560); });
+const NB = new THREE.Group(); sc.add(NB); NB.position.set(-0.45, TY + 0.06, 0.95); NB.rotation.set(0.3, 0.12, 0);
+box(1.7, 0.03, 1.16, M("#2a6ad8"), 0, 0.015, 0, NB);
+const pages = new THREE.Mesh(new THREE.BoxGeometry(1.64, 0.03, 1.08), [M("#f2eee2"), M("#f2eee2"), new THREE.MeshStandardMaterial({ map: notesTex, roughness: 0.9 }), M("#f2eee2"), M("#f2eee2"), M("#f2eee2")]);
+pages.position.y = 0.045; pages.receiveShadow = true; NB.add(pages);
+const REEL = { title: "Digestion starts in your mouth", lines: ["teeth cut + grind: mechanical", "saliva's amylase breaks down starch"], hl: "→ chemical digestion begins", q: "Saliva's enzyme amylase breaks down…", opts: ["fat", "starch", "protein"], right: 1,
+  illus: (g) => { g.fillStyle = "#c81e24"; g.beginPath(); g.arc(110, 158, 46, 0, 7); g.fill(); g.fillStyle = "#08110e"; g.beginPath(); g.arc(156, 150, 24, 0, 7); g.fill(); g.fillStyle = "#f6ecc4"; g.beginPath(); g.arc(150, 152, 16, 0, 7); g.fill();
+    g.fillStyle = "#5a3a1a"; g.fillRect(107, 104, 6, 16); g.font = "800 22px Arc"; g.fillStyle = "#b6f24a"; g.fillText("amylase", 200, 146); g.fillStyle = "#cfe8f2"; g.fillText("→ starch", 200, 176); } };
+// the phone held up in front on the one frame (on the right, clear of her face and the apple): the same notes as an Unspool reel + quiz
+const PH_W = 0.86, PH_H = PH_W * 740 / 360;
+const PHONE = new THREE.Group();   // held up in front of the view (attached to the camera below)
+box(PH_W + 0.08, 0.06, PH_H + 0.1, M("#16181f", { roughness: 0.35, metalness: 0.3 }), 0, 0, 0, PHONE);
+const SW = 360, SH = 740;
+const fit = (g, s, x, y, max, px) => { g.font = `800 ${px}px Arc`; const w = g.measureText(s).width; if (w > max) g.font = `800 ${Math.floor(px * max / w)}px Arc`; g.fillText(s, x, y); };
+const UNSPOOL_TEX = canvasTex(SW * 2, SH * 2, (g) => { g.scale(2, 2); g.fillStyle = "#08110e"; g.fillRect(0, 0, SW, SH); g.textAlign = "left";
+  for (let q = 0; q < 3; q++) { g.fillStyle = q === 0 ? "#b6f24a" : "rgba(255,255,255,.25)"; g.fillRect(16 + q * 112, 22, 104, 6); }
+  g.fillStyle = "#b6f24a"; g.font = "800 32px Arc"; g.fillText("unspool", 24, 74); g.fillStyle = "rgba(255,255,255,.6)"; g.font = "800 20px Arc"; g.textAlign = "right"; g.fillText("REEL · 1 of 3", 336, 72); g.textAlign = "left";
+  g.fillStyle = "rgba(255,255,255,.07)"; g.fillRect(0, 96, SW, 120); g.save(); REEL.illus(g); g.restore(); g.textAlign = "left";
+  g.fillStyle = "#cfe0d4"; fit(g, REEL.title, 24, 260, 312, 30);
+  g.fillStyle = "#f4f4ea"; fit(g, REEL.lines[0], 24, 300, 312, 22); fit(g, REEL.lines[1], 24, 332, 312, 22);
+  g.fillStyle = "#b6f24a"; fit(g, REEL.hl, 24, 370, 312, 22);
+  g.fillStyle = "rgba(255,255,255,.12)"; g.fillRect(24, 394, 312, 3);
+  g.fillStyle = "#b6f24a"; g.font = "800 24px Arc"; g.fillText("QUIZ", 24, 436); g.fillStyle = "#f4f4ea"; fit(g, REEL.q, 24, 474, 312, 25);
+  REEL.opts.forEach((o, i) => { const y = 494 + i * 62, right = i === REEL.right; g.fillStyle = right ? "#b6f24a" : "rgba(255,255,255,.1)"; g.beginPath(); g.roundRect(24, y, 312, 52, 14); g.fill();
+    g.fillStyle = right ? "#08110e" : "#f4f4ea"; fit(g, right ? o + " ✓" : o, 40, y + 34, 280, 24); });
+  g.fillStyle = "#b6f24a"; g.font = "800 28px Arc"; g.fillText("Correct!", 24, 712); g.fillStyle = "rgba(255,255,255,.7)"; g.font = "800 20px Arc"; g.textAlign = "right"; g.fillText("unspool.cc", 336, 712); });
+const scr = new THREE.Mesh(new THREE.PlaneGeometry(PH_W, PH_H), new THREE.MeshBasicMaterial({ map: UNSPOOL_TEX })); scr.rotation.x = -Math.PI / 2; scr.position.y = 0.034; PHONE.add(scr);
+const winGlow = new THREE.PointLight("#b6f24a", 0, 5, 1.4); winGlow.position.set(1.8, 2.8, 2.0); sc.add(winGlow);
+const VP = { y: 236, h: 754 };
+// a closer, three-quarter view from her left (our right), so the apple meeting her teeth is in profile
+const cam = new THREE.PerspectiveCamera(40, 720 / VP.h, 0.1, 100); cam.position.set(4.3, 3.0, 2.6); const LOOK = new THREE.Vector3(1.1, 2.2, 0.15); cam.lookAt(LOOK);
+cam.add(PHONE); sc.add(cam); PHONE.position.set(0.86, 0.42, -4); PHONE.rotation.set(Math.PI / 2 - 0.12, 0, 0.1);
+const CAM0 = cam.position.clone();
+
+const LV = new THREE.Vector3(), AP = new THREE.Vector3(), TGT = new THREE.Vector3();
+const reach = (arm, target) => {   // point an arm (shoulder pivot) at a world point: returns [rotation.x, rotation.z]
+  KID.g.updateMatrixWorld(true); LV.copy(target); KID.g.worldToLocal(LV); AP.copy(arm.position); LV.sub(AP).normalize();
+  return [Math.atan2(-LV.z, -LV.y), Math.asin(clamp(LV.x, -1, 1))]; };
+const A0 = new THREE.Vector3(KX - 0.4, TY + 0.36, 0.95), A1 = new THREE.Vector3(), A2 = new THREE.Vector3(KX - 0.5, TY + 0.62, 0.95), MOUTH = new THREE.Vector3();
+const mouthAt = (out, ahead) => { KID.head.updateMatrixWorld(true); return KID.head.localToWorld(out.set(0, 0.215, 0.535 + ahead)); };   // a point in front of her mouth (head space)
+function stage(P) {
+  const win = P.st === "win", late = P.st === "late", age = P.a - P.imp, start = P.imp - FT;
+  PHONE.visible = win; winGlow.intensity = win ? 3.5 : 0;
+  const u = clamp((P.a - start) / FT), e = P.a <= start ? 0 : u ** 1.7;
+  // she leans in a little as the apple comes up; on the bite her head gives a little nod (crunch), then she chews
+  const chew = late ? Math.sin(age * 1.3) * Math.exp(-age / 10) : 0;
+  KID.g.rotation.x = 0.06 + 0.08 * e - (late ? 0.06 * clamp(age / 6) : 0); KID.g.position.y = -0.42 + 0.08; KID.g.updateMatrixWorld(true);
+  KID.pose({ headTurn: 0.05, headTilt: 0 }); KID.head.rotation.x = 0.08 * e + (late ? 0.06 * Math.exp(-age / 1.5) + 0.03 * chew : 0);
+  mouthAt(A1, RA * 1.02);
+  // the apple: resting in her hand, then up to her mouth, faster and faster, until her teeth meet it; then down again, bitten
+  if (late) { const k = clamp(age / 7); APPLE.position.lerpVectors(A1, A2, 1 - (1 - k) ** 2); APPLE.position.y += 0.04 * Math.sin(Math.PI * k); }
+  else { APPLE.position.lerpVectors(A0, A1, e); APPLE.position.y += 0.18 * Math.sin(Math.PI * e); }
+  mouthAt(MOUTH, 0); TGT.subVectors(MOUTH, APPLE.position); const yaw = Math.atan2(-TGT.x, -TGT.z);   // its local -z (where the bite goes) faces her mouth
+  APPLE.rotation.set(0, late ? yaw + 2.2 * clamp(age / 7) : yaw, 0);
+  BITE.visible = late;
+  // her right hand holds the apple; the other rests on the table
+  const ra = reach(KID.arms[1], TGT.set(KX + 0.55, TY + 0.12, 0.55));
+  const la = reach(KID.arms[0], TGT.copy(APPLE.position).add(new THREE.Vector3(-0.05, -0.1, -0.12)));
+  KID.pose({ la, ra, headTurn: 0.05 }); KID.head.rotation.x = 0.08 * e + (late ? 0.06 * Math.exp(-age / 1.5) + 0.03 * chew : 0);
+  KID.setFace(win ? "bite" : late ? (age < 2 ? "bite" : age < 8 ? "chew" : P.r % 2 ? "happy" : "chew") : u > 0.45 ? "bite" : P.a <= start ? "happy" : "look-3");
+}
+const V = new THREE.Vector3();
+const toScreen = (p) => { V.copy(p).project(cam); return { x: (V.x + 1) / 2 * 720, y: VP.y + (1 - V.y) / 2 * VP.h }; };
+function overlay(g, P) {   // a comic "CRUNCH!" burst by her mouth, bite lines and drops of juice, on the first late frames
+  if (P.st !== "late" || P.f === WIN + 1) return; const age = P.a - P.imp; if (age > 6) return;
+  const { x, y } = toScreen(mouthAt(TGT, 0.1)), k = clamp(age / 6), R = 66 + 34 * k;
+  g.save(); g.strokeStyle = "#ffe14a"; g.lineWidth = 5; g.lineCap = "round"; g.globalAlpha = 1 - 0.6 * k;
+  for (let i = 0; i < 7; i++) { const a = Math.PI * 0.25 + (i - 3) * 0.32, r0 = 46 + 20 * k, r1 = r0 + 30; g.beginPath(); g.moveTo(x + Math.cos(a) * r0, y + Math.sin(a) * r0); g.lineTo(x + Math.cos(a) * r1, y + Math.sin(a) * r1); g.stroke(); }
+  g.fillStyle = "rgba(190,230,255,.9)"; for (let i = 0; i < 6; i++) { const a = -0.4 + i * 0.5; g.beginPath(); g.arc(x + 20 + Math.cos(a) * (30 + 70 * k), y + Math.sin(a) * (30 + 50 * k) + 40 * k * k, 6, 0, 7); g.fill(); }
+  g.globalAlpha = 1; g.translate(clamp(x - 150, R * 1.45 + 16, 720 - R * 1.45 - 16), y - 190); g.rotate(-0.06); g.fillStyle = "#ffe14a"; g.strokeStyle = "#e0342a"; g.lineWidth = 5; g.beginPath();
+  for (let i = 0; i < 24; i++) { const a = (i / 24) * Math.PI * 2, r = i % 2 ? R * 0.6 : R; g.lineTo(Math.cos(a) * r * 1.45, Math.sin(a) * r * 0.85); } g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = "#e0342a"; g.font = `${Math.round(28 + 8 * k)}px Arc`; g.textAlign = "center"; g.fillText("CRUNCH!", 0, 11); g.restore(); }
+
+// ---------------- the 2D layer ----------------
+const ui = document.getElementById("ui").getContext("2d");
+const LIME = "#b6f24a", GOLD = "#ffc93c";
+function headline(g) {
+  g.save(); g.textAlign = "center"; g.shadowColor = "rgba(0,0,0,.5)"; g.shadowOffsetY = 3; g.shadowBlur = 6;
+  g.fillStyle = "#fff"; g.font = "52px Arc"; const tw = g.measureText(TITLE).width; if (tw > 670) g.font = `${Math.floor(52 * 670 / tw)}px Arc`; g.fillText(TITLE, 360, 66);
+  g.fillStyle = GOLD; g.font = "38px Arc"; g.fillText("Can you actually stop at 0 ms?", 360, 116); g.restore(); }
+function band(g, win) {   // the product band, on every frame
+  const y = 138, h = 88;
+  g.save(); g.fillStyle = win ? "#1d2a12" : "#0e0d14"; g.strokeStyle = LIME; g.lineWidth = 3; g.beginPath(); g.roundRect(18, y, 684, h, 18); g.fill(); g.stroke();
+  g.textAlign = "center"; g.fillStyle = "#fff"; g.font = "26px Arc"; g.fillText("snap your notes or upload a PDF → reels + quizzes", 360, y + 36);
+  g.font = "28px Arc"; const t = "unspool.cc", w = g.measureText(t).width + 30; g.fillStyle = LIME; g.beginPath(); g.roundRect(360 - w / 2, y + 47, w, 34, 10); g.fill();
+  g.fillStyle = "#08110e"; g.fillText(t, 360, y + 74); g.restore(); }
+function panel(g, P) {   // the bottom panel: round, verdict, ms readout, Early -> 0 ms -> Late bar
+  const x0 = 30, y0 = 1002, w0 = 660, h0 = 196;
+  g.save(); g.fillStyle = "rgba(14,13,20,.94)"; g.strokeStyle = P.st === "win" ? LIME : "rgba(255,255,255,.14)"; g.lineWidth = 3; g.beginPath(); g.roundRect(x0, y0, w0, h0, 26); g.fill(); g.stroke();
+  g.fillStyle = "rgba(255,255,255,.6)"; g.font = "22px Arc"; g.textAlign = "left"; g.fillText(`${LABEL} ${P.r + 1}/8`, x0 + 28, y0 + 38);
+  const am = Math.abs(P.ms);
+  let verdict, col;
+  if (P.st === "win") { verdict = "0 ms ✓ PERFECT"; col = LIME; }
+  else if (P.f === WIN - 1 || P.f === WIN + 1) { verdict = "SO CLOSE"; col = "#ff9a3d"; }
+  else if (P.st === "late") { verdict = "TOO LATE"; col = "#ff4b3e"; }
+  else if (am > 60) { verdict = "TOO EARLY"; col = GOLD; }
+  else { verdict = "ALMOST…"; col = "#ff9a3d"; }
+  g.fillStyle = col; g.font = (P.st === "win" ? "50px" : "54px") + " Arc"; g.fillText(verdict, x0 + 26, y0 + 96);
+  const ro = P.f === WIN + 1 ? "+33 ms 😩" : P.ms === 0 ? "0 ms" : (P.ms > 0 ? "+" : "−") + am + " ms";
+  g.textAlign = "right"; g.fillStyle = P.st === "win" ? LIME : "#fff"; g.font = "50px Arc"; if (P.st !== "win") g.fillText(ro, x0 + w0 - 26, y0 + 96);
+  // the bar
+  const bx = x0 + 28, bw = w0 - 56, by = y0 + 118, bh = 26, ZA = 0.488, ZB = 0.512;
+  const gr = g.createLinearGradient(bx, 0, bx + bw, 0); gr.addColorStop(0, GOLD); gr.addColorStop(0.44, "#ff9a3d"); gr.addColorStop(ZA, "#7ad04a"); gr.addColorStop(0.5, LIME); gr.addColorStop(ZB, "#7ad04a"); gr.addColorStop(0.56, "#ff7a3d"); gr.addColorStop(1, "#ff3b3b");
+  g.fillStyle = gr; g.beginPath(); g.roundRect(bx, by, bw, bh, 13); g.fill(); g.lineWidth = 3; g.strokeStyle = "#0b0a10"; g.stroke();
+  g.font = "19px Arc"; g.fillStyle = "rgba(255,255,255,.7)"; g.textAlign = "left"; g.fillText("Early", bx, by + bh + 24); g.textAlign = "right"; g.fillText("Late", bx + bw, by + bh + 24); g.textAlign = "center"; g.fillStyle = LIME; g.fillText("0 ms", bx + bw / 2, by + bh + 24);
+  const px = bx + bw * P.p; g.fillStyle = "#fff"; g.strokeStyle = "#0b0a10"; g.lineWidth = 3;
+  g.beginPath(); g.roundRect(px - 5, by - 8, 10, bh + 16, 5); g.fill(); g.stroke();
+  g.fillStyle = "rgba(255,255,255,.4)"; g.font = "20px Arc"; g.textAlign = "center"; g.fillText("0 ms challenge", 360, y0 + h0 + 30); g.restore(); }
+
+window.renderAt = (t) => {
+  const f = ((Math.round(t * FPS) % NF) + NF) % NF, P = PLAN[f];
+  stage(P);
+  renderer.setClearColor("#0c0b12"); renderer.setViewport(0, 0, 720, 1280); renderer.setScissor(0, 0, 720, 1280); renderer.clear();
+  renderer.setViewport(0, 1280 - VP.y - VP.h, 720, VP.h); renderer.setScissor(0, 1280 - VP.y - VP.h, 720, VP.h); renderer.render(sc, cam);
+  const g = ui; g.clearRect(0, 0, 720, 1280);
+  g.fillStyle = "#0c0b12"; g.fillRect(0, 0, 720, VP.y);
+  { const gr = g.createLinearGradient(0, VP.y + VP.h - 120, 0, VP.y + VP.h); gr.addColorStop(0, "rgba(12,11,18,0)"); gr.addColorStop(1, "rgba(12,11,18,1)"); g.fillStyle = gr; g.fillRect(0, VP.y + VP.h - 120, 720, 120); }
+  if (P.st === "win") { g.strokeStyle = LIME; g.lineWidth = 8; g.strokeRect(4, VP.y + 4, 712, VP.h - 8); g.save(); g.textAlign = "center"; g.font = "30px Arc"; g.fillStyle = LIME; g.shadowColor = "rgba(0,0,0,.8)"; g.shadowBlur = 8; g.fillText("your notes → an Unspool reel + quiz", 360, VP.y + VP.h - 26); g.restore(); }
+  overlay(g, P); caption(g, P); headline(g); band(g, P.st === "win"); panel(g, P);
+};
+window.renderAt(0); setTimeout(() => (window.ready = true), 60);
+</script></body></html>

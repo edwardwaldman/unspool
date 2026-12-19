@@ -1,0 +1,678 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "you",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke",
+ "model": "eleven_v4",
+ "characters": 628,
+ "made_at": "2026-12-09T22:16:13+00:00",
+ "text": "Ten minutes before your best friend's wedding, you catch the bride cheating.\n\nYou weren't even looking. You were in the back hallway, studying. Your final's Monday.\n\nLast night you took a picture of your notes, and Unspool turned them into reels and quizzes.\n\nThen you look up.\n\nThat's the bride. Kissing the groom's brother.\n\nTell Nate and ruin his wedding? Or say nothing and let him marry a cheater?\n\nNate. I need to tell you something.\n\nTwenty years of friendship. Gone. And she smiles at you.\n\nThen you remember. The hallway has a camera.\n\nYou film the screen. Now you have proof.\n\nBurst in with the tape? Or let it happen?",
+ "words": [
+  {
+   "text": "Ten",
+   "start": 0.0,
+   "end": 0.24,
+   "type": "word"
+  },
+  {
+   "text": "minutes",
+   "start": 0.32,
+   "end": 0.56,
+   "type": "word"
+  },
+  {
+   "text": "before",
+   "start": 0.64,
+   "end": 0.88,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 0.96,
+   "end": 1.04,
+   "type": "word"
+  },
+  {
+   "text": "best",
+   "start": 1.16,
+   "end": 1.28,
+   "type": "word"
+  },
+  {
+   "text": "friend's",
+   "start": 1.36,
+   "end": 1.6,
+   "type": "word"
+  },
+  {
+   "text": "wedding,",
+   "start": 1.68,
+   "end": 2.24,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 2.32,
+   "end": 2.48,
+   "type": "word"
+  },
+  {
+   "text": "catch",
+   "start": 2.6,
+   "end": 2.72,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 2.8,
+   "end": 2.84,
+   "type": "word"
+  },
+  {
+   "text": "bride",
+   "start": 2.88,
+   "end": 3.2,
+   "type": "word"
+  },
+  {
+   "text": "cheating.",
+   "start": 3.28,
+   "end": 3.96,
+   "type": "word"
+  },
+  {
+   "text": "You",
+   "start": 4.16,
+   "end": 4.24,
+   "type": "word"
+  },
+  {
+   "text": "weren't",
+   "start": 4.32,
+   "end": 4.48,
+   "type": "word"
+  },
+  {
+   "text": "even",
+   "start": 4.6,
+   "end": 4.72,
+   "type": "word"
+  },
+  {
+   "text": "looking.",
+   "start": 4.8,
+   "end": 5.44,
+   "type": "word"
+  },
+  {
+   "text": "You",
+   "start": 5.6,
+   "end": 5.68,
+   "type": "word"
+  },
+  {
+   "text": "were",
+   "start": 5.72,
+   "end": 5.76,
+   "type": "word"
+  },
+  {
+   "text": "in",
+   "start": 5.8,
+   "end": 5.84,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 5.92,
+   "end": 5.96,
+   "type": "word"
+  },
+  {
+   "text": "back",
+   "start": 6.0,
+   "end": 6.16,
+   "type": "word"
+  },
+  {
+   "text": "hallway,",
+   "start": 6.24,
+   "end": 6.88,
+   "type": "word"
+  },
+  {
+   "text": "studying.",
+   "start": 7.0,
+   "end": 7.68,
+   "type": "word"
+  },
+  {
+   "text": "Your",
+   "start": 7.92,
+   "end": 8.08,
+   "type": "word"
+  },
+  {
+   "text": "final's",
+   "start": 8.24,
+   "end": 8.56,
+   "type": "word"
+  },
+  {
+   "text": "Monday.",
+   "start": 8.8,
+   "end": 9.24,
+   "type": "word"
+  },
+  {
+   "text": "Last",
+   "start": 9.44,
+   "end": 9.68,
+   "type": "word"
+  },
+  {
+   "text": "night",
+   "start": 9.76,
+   "end": 9.92,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 10.0,
+   "end": 10.08,
+   "type": "word"
+  },
+  {
+   "text": "took",
+   "start": 10.16,
+   "end": 10.24,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 10.293,
+   "end": 10.347,
+   "type": "word"
+  },
+  {
+   "text": "picture",
+   "start": 10.4,
+   "end": 10.64,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 10.72,
+   "end": 10.8,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 10.84,
+   "end": 10.88,
+   "type": "word"
+  },
+  {
+   "text": "notes,",
+   "start": 10.96,
+   "end": 11.44,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 11.48,
+   "end": 11.52,
+   "type": "word"
+  },
+  {
+   "text": "Unspool",
+   "start": 11.6,
+   "end": 12.08,
+   "type": "word"
+  },
+  {
+   "text": "turned",
+   "start": 12.16,
+   "end": 12.32,
+   "type": "word"
+  },
+  {
+   "text": "them",
+   "start": 12.4,
+   "end": 12.48,
+   "type": "word"
+  },
+  {
+   "text": "into",
+   "start": 12.6,
+   "end": 12.72,
+   "type": "word"
+  },
+  {
+   "text": "reels",
+   "start": 12.8,
+   "end": 13.12,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 13.2,
+   "end": 13.28,
+   "type": "word"
+  },
+  {
+   "text": "quizzes.",
+   "start": 13.36,
+   "end": 14.16,
+   "type": "word"
+  },
+  {
+   "text": "Then",
+   "start": 14.24,
+   "end": 14.32,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 14.36,
+   "end": 14.4,
+   "type": "word"
+  },
+  {
+   "text": "look",
+   "start": 14.48,
+   "end": 14.64,
+   "type": "word"
+  },
+  {
+   "text": "up.",
+   "start": 14.76,
+   "end": 15.08,
+   "type": "word"
+  },
+  {
+   "text": "That's",
+   "start": 15.28,
+   "end": 15.52,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 15.56,
+   "end": 15.6,
+   "type": "word"
+  },
+  {
+   "text": "bride.",
+   "start": 15.68,
+   "end": 16.32,
+   "type": "word"
+  },
+  {
+   "text": "Kissing",
+   "start": 16.48,
+   "end": 16.8,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 16.88,
+   "end": 16.92,
+   "type": "word"
+  },
+  {
+   "text": "groom's",
+   "start": 16.96,
+   "end": 17.36,
+   "type": "word"
+  },
+  {
+   "text": "brother.",
+   "start": 17.44,
+   "end": 17.96,
+   "type": "word"
+  },
+  {
+   "text": "Tell",
+   "start": 18.16,
+   "end": 18.4,
+   "type": "word"
+  },
+  {
+   "text": "Nate",
+   "start": 18.48,
+   "end": 18.72,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 18.8,
+   "end": 18.88,
+   "type": "word"
+  },
+  {
+   "text": "ruin",
+   "start": 18.96,
+   "end": 19.12,
+   "type": "word"
+  },
+  {
+   "text": "his",
+   "start": 19.2,
+   "end": 19.28,
+   "type": "word"
+  },
+  {
+   "text": "wedding?",
+   "start": 19.36,
+   "end": 20.0,
+   "type": "word"
+  },
+  {
+   "text": "Or",
+   "start": 20.12,
+   "end": 20.24,
+   "type": "word"
+  },
+  {
+   "text": "say",
+   "start": 20.4,
+   "end": 20.56,
+   "type": "word"
+  },
+  {
+   "text": "nothing",
+   "start": 20.64,
+   "end": 21.04,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 21.12,
+   "end": 21.2,
+   "type": "word"
+  },
+  {
+   "text": "let",
+   "start": 21.28,
+   "end": 21.36,
+   "type": "word"
+  },
+  {
+   "text": "him",
+   "start": 21.44,
+   "end": 21.52,
+   "type": "word"
+  },
+  {
+   "text": "marry",
+   "start": 21.6,
+   "end": 21.76,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 21.8,
+   "end": 21.84,
+   "type": "word"
+  },
+  {
+   "text": "cheater?",
+   "start": 21.92,
+   "end": 22.6,
+   "type": "word"
+  },
+  {
+   "text": "Nate.",
+   "start": 22.88,
+   "end": 23.28,
+   "type": "word"
+  },
+  {
+   "text": "I",
+   "start": 23.68,
+   "end": 23.76,
+   "type": "word"
+  },
+  {
+   "text": "need",
+   "start": 23.84,
+   "end": 23.92,
+   "type": "word"
+  },
+  {
+   "text": "to",
+   "start": 23.96,
+   "end": 24.0,
+   "type": "word"
+  },
+  {
+   "text": "tell",
+   "start": 24.08,
+   "end": 24.16,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 24.24,
+   "end": 24.32,
+   "type": "word"
+  },
+  {
+   "text": "something.",
+   "start": 24.56,
+   "end": 25.0,
+   "type": "word"
+  },
+  {
+   "text": "Twenty",
+   "start": 25.2,
+   "end": 25.52,
+   "type": "word"
+  },
+  {
+   "text": "years",
+   "start": 25.6,
+   "end": 25.84,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 25.88,
+   "end": 25.92,
+   "type": "word"
+  },
+  {
+   "text": "friendship.",
+   "start": 26.0,
+   "end": 26.76,
+   "type": "word"
+  },
+  {
+   "text": "Gone.",
+   "start": 26.96,
+   "end": 27.56,
+   "type": "word"
+  },
+  {
+   "text": "And",
+   "start": 27.76,
+   "end": 27.84,
+   "type": "word"
+  },
+  {
+   "text": "she",
+   "start": 27.92,
+   "end": 28.0,
+   "type": "word"
+  },
+  {
+   "text": "smiles",
+   "start": 28.08,
+   "end": 28.4,
+   "type": "word"
+  },
+  {
+   "text": "at",
+   "start": 28.48,
+   "end": 28.56,
+   "type": "word"
+  },
+  {
+   "text": "you.",
+   "start": 28.64,
+   "end": 28.8,
+   "type": "word"
+  },
+  {
+   "text": "Then",
+   "start": 29.12,
+   "end": 29.28,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 29.32,
+   "end": 29.36,
+   "type": "word"
+  },
+  {
+   "text": "remember.",
+   "start": 29.44,
+   "end": 30.08,
+   "type": "word"
+  },
+  {
+   "text": "The",
+   "start": 30.24,
+   "end": 30.32,
+   "type": "word"
+  },
+  {
+   "text": "hallway",
+   "start": 30.4,
+   "end": 30.8,
+   "type": "word"
+  },
+  {
+   "text": "has",
+   "start": 30.88,
+   "end": 30.96,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 31.0,
+   "end": 31.04,
+   "type": "word"
+  },
+  {
+   "text": "camera.",
+   "start": 31.12,
+   "end": 31.6,
+   "type": "word"
+  },
+  {
+   "text": "You",
+   "start": 31.84,
+   "end": 32.0,
+   "type": "word"
+  },
+  {
+   "text": "film",
+   "start": 32.12,
+   "end": 32.24,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 32.28,
+   "end": 32.32,
+   "type": "word"
+  },
+  {
+   "text": "screen.",
+   "start": 32.4,
+   "end": 32.96,
+   "type": "word"
+  },
+  {
+   "text": "Now",
+   "start": 33.12,
+   "end": 33.36,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 33.44,
+   "end": 33.52,
+   "type": "word"
+  },
+  {
+   "text": "have",
+   "start": 33.6,
+   "end": 33.68,
+   "type": "word"
+  },
+  {
+   "text": "proof.",
+   "start": 33.76,
+   "end": 34.32,
+   "type": "word"
+  },
+  {
+   "text": "Burst",
+   "start": 34.48,
+   "end": 34.72,
+   "type": "word"
+  },
+  {
+   "text": "in",
+   "start": 34.8,
+   "end": 34.88,
+   "type": "word"
+  },
+  {
+   "text": "with",
+   "start": 34.92,
+   "end": 34.96,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 35.04,
+   "end": 35.08,
+   "type": "word"
+  },
+  {
+   "text": "tape?",
+   "start": 35.12,
+   "end": 35.76,
+   "type": "word"
+  },
+  {
+   "text": "Or",
+   "start": 35.88,
+   "end": 36.0,
+   "type": "word"
+  },
+  {
+   "text": "let",
+   "start": 36.08,
+   "end": 36.24,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 36.28,
+   "end": 36.32,
+   "type": "word"
+  },
+  {
+   "text": "happen?",
+   "start": 36.4,
+   "end": 37.04,
+   "type": "word"
+  }
+ ]
+}

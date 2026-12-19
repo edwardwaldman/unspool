@@ -1,0 +1,405 @@
+id: rage-trip-money
+chose: pay in cash | pay online | WHAT SHOULD | I DO?
+title: The Trip Money
+hook: I paid $90 cash for the class trip... and the teacher said I never paid 😡
+tags: school, field trip, teachers, storytime
+voice: Toby
+set: classroom | subject: history | snapper: me
+board: classroom = MUSEUM TRIP | PAID: 27 OF 28
+key: ninety, trip, envelope, paid, owen
+cast: me = Me | skin b | hair #151515 | style short | shirt #f2a65a | outfit hoodie | tagcol #b5651d
+cast: mrsg = Mrs. Grant | skin a | hair #6a4628 | style bun | shirt #2f8f6a | outfit cardigan | glasses true | tagcol #2f8f6a
+cast: owen = Owen | skin c | hair #2a1a12 | style spiky | shirt #3a68c8 | outfit hoodie | tagcol #3a68c8
+n: I handed Mrs. Grant ninety dollars for the trip. In cash.
+  @0 cu mrsg:smug:hold:envelope crowd=none tag="MUSEUM TRIP · FRIDAY" name=mrsg:"MRS. GRANT" hit
+n: Friday, my name wasn't on the bus list.
+  @0 cu me:shock zoom crowd=stare
+n: She said I never paid. Everyone left without me.
+  @0 two mrsg:angry:point me:hurt crowd=whisper
+snap: I spent the day in the library: I took a picture of my notes. Unspool turned them into reels and quizzes.
+n: Monday, Owen found my envelope. In her desk drawer.
+  @0 cu owen:shock:hold:envelope crowd=none name=owen:"OWEN"
+  @4 cu me:angry zoom red hit
+poll: WHAT DO | I DO? | A: Take the envelope to the principal | B: Ask her in front of the class
+---
+id: rage-gym-uniform
+chose: change early | skip warmups | WHAT SHOULD | KIRA DO?
+title: The Gym Uniform
+hook: someone hid Kira's gym uniform on test day... and the coach gave her a zero 😡
+tags: school, gym, PE, storytime
+voice: Jessica / Bill
+set: gym | subject: physics | snapper: kira
+board: gym = PE · FITNESS TEST | NO UNIFORM = ZERO
+key: uniform, zero, brynn, locker, kira
+cast: kira = Kira | skin d | hair #151515 | style ponytail | shirt #c0392b | outfit jersey | num 5 | tagcol #c0392b
+cast: brynn = Brynn | skin a | hair #f0d080 | style long | shirt #1f5fbf | outfit jersey | num 8 | tagcol #1f5fbf
+cast: coach = Coach Fox | skin b | hair #4a4a4a | style short | shirt #2c2c34 | outfit hoodie | whistle true | tagcol #2c2c34
+n: Kira's gym uniform vanished from her locker. On test day.
+  @0 cu kira:shock crowd=none tag="PE · FITNESS TEST" name=kira:"KIRA" hit
+coach: No uniform, no grade. Zero.
+  @0 low coach:angry:point crowd=stare name=coach:"COACH FOX"
+n: Brynn laughed the whole class.
+  @0 cu brynn:grin:point crowd=laugh name=brynn:"BRYNN"
+snap: Kira studied for her other finals: she took a picture of her notes. Unspool turned them into reels and quizzes.
+n: Then Brynn's bag tipped over. Kira's uniform fell out.
+  @0 cu brynn:shock:hold:paper:KIRA crowd=none
+  @5 cu kira:angry zoom red hit
+poll: WHAT SHOULD | KIRA DO? | A: Show Coach Fox right now | B: Ask for a retest
+---
+id: rage-dented-car
+chose: let him drive | hide the keys | WHAT SHOULD | YOU DO?
+title: The Dent
+hook: your brother dented Dad's car... and told him YOU were driving 😡
+tags: family, siblings, cars, storytime
+voice: Teke / Liam
+set: garden | subject: physics | snapper: you
+board: garden = HOME | DRIVEWAY
+key: car, kai, license, clip, mailbox
+cast: you = You | skin e | hair #2a1a12 | style long | shirt #8e44ad | outfit hoodie | tagcol #8e44ad
+cast: kai = Kai | skin e | hair #151515 | style spiky | shirt #2f8f6a | outfit hoodie | tagcol #2f8f6a
+cast: dad = Dad | skin e | hair #4a4a4a | style short | shirt #3a68c8 | outfit cardigan | glasses true | tagcol #3a68c8
+n: Your brother Kai borrowed Dad's car. It came back dented.
+  @0 low kai:smug:hold:keys crowd=none tag="SATURDAY NIGHT" name=kai:"KAI · YOUR BROTHER" hit
+kai: She was driving, not me.
+  @0 cu kai:smug:point crowd=none
+n: Dad took your license. For the whole summer.
+  @0 two dad:angry:point you:hurt crowd=none name=dad:"DAD"
+snap: Stuck at home, you studied: you took a picture of your notes. Unspool turned them into reels and quizzes.
+n: Then the doorbell camera clip loaded. Kai, backing into the mailbox.
+  @0 phone you:angry screen={"kind":"video","title":"Front door · Sat 11:42 PM","emoji":"🚗","views":"Kai at the wheel","c1":"#1a2a3a","c2":"#3a2a1a"} red hit
+poll: WHAT DO | YOU DO? | A: Show Dad the clip | B: Make Kai pay for the dent
+---
+id: rage-borrowed-dress
+chose: lend her the dress | keep it hidden | WHAT SHOULD | YOU DO?
+title: The Dress
+hook: your sister wore YOUR prom dress to her prom... and ruined it a week before yours 😡
+tags: prom, siblings, family, storytime
+voice: Laura
+set: prom | subject: english | snapper: you
+board: prom = PROM NIGHT | ✨
+key: dress, june, stain, prom, mom
+cast: you = You | skin a | hair #6a4628 | style long | shirt #f2a7c0 | outfit hoodie | tagcol #d35d7a
+cast: june = June | skin a | hair #6a4628 | style long | shirt #c0392b | outfit gown | tagcol #c0392b
+cast: mom = Mom | skin a | hair #6a4628 | style bun | shirt #2f8f6a | outfit cardigan | tagcol #2f8f6a
+n: Your sister June wore your prom dress. To her prom. A week before yours.
+  @0 low june:grin:wave crowd=clap tag="HER PROM · SATURDAY" name=june:"JUNE · YOUR SISTER" hit
+  @6 cu you:shock zoom crowd=none
+n: It came back with a huge red stain.
+  @0 cu june:smug:shrug crowd=none
+n: Mom said, it's just a dress.
+  @0 two mom:smug:shrug you:hurt crowd=none name=mom:"MOM"
+snap: You stopped crying and studied: you took a picture of your notes. Unspool turned them into reels and quizzes.
+n: Then June posted the photos. Hashtag my dress.
+  @0 phone you:angry screen={"kind":"post","user":"@june.xo","caption":"my dress, my night 💃","likes":2210,"emoji":"👗","art":"","c1":"#c0392b","c2":"#f2a7c0"} red hit
+poll: WHAT DO | YOU DO? | A: Make her pay for a new dress | B: Wear it anyway, stain and all
+---
+id: rage-homecoming-ask
+chose: plan a big ask | just text him | WHAT SHOULD | LENA DO?
+title: The Homecoming Ask
+hook: Lena planned the perfect homecoming ask... and her best friend used it on him first 😡
+tags: homecoming, friendship, school, storytime
+voice: Jessica / Liam
+set: hallway | subject: spanish | snapper: lena
+board: hallway = HOMECOMING | SATURDAY 7 PM
+key: homecoming, sign, rory, miles, idea
+cast: lena = Lena | skin c | hair #2a1a12 | style long | shirt #f2c94c | outfit cardigan | inner #ffffff | tagcol #c99a1a
+cast: rory = Rory | skin a | hair #c89a4a | style ponytail | shirt #e84a7a | outfit blazer | inner #ffffff | tagcol #e84a7a
+cast: miles = Miles | skin d | hair #151515 | style short | shirt #1f5fbf | outfit jersey | num 3 | tagcol #1f5fbf
+n: Lena spent two weeks on a homecoming sign for Miles.
+  @0 cu lena:happy:holdup:paper:HOCO? crowd=none tag="HOMECOMING WEEK" name=lena:"LENA" hit
+n: She showed her best friend Rory. The next morning, Rory asked him. With Lena's idea.
+  @0 low rory:smug:holdup:paper:HOCO? crowd=clap name=rory:"RORY · BEST FRIEND" hit
+  @8 cu lena:shock zoom
+miles: Yeah, of course I'll go!
+  @0 two miles:happy:point rory:grin crowd=clap name=miles:"MILES"
+snap: Lena studied that weekend: she took a picture of her notes. Unspool turned them into reels and quizzes.
+n: Then Rory asked to borrow Lena's dress.
+  @0 cu rory:grin:point crowd=none zoom red hit
+poll: WHAT SHOULD | LENA DO? | A: Tell Miles the truth | B: Go with her friends instead
+---
+id: rage-chores-allowance
+chose: do all the chores | split them | WHAT SHOULD | I DO?
+title: The Allowance
+hook: I did every chore for a month... and my brother got the $200 allowance 😡
+tags: family, siblings, chores, storytime
+voice: Toby / Will
+set: dinner | subject: math | snapper: me
+board: dinner = CHORE CHART | ETHAN ⭐⭐⭐
+key: chore, ethan, two, headphones, money
+cast: me = Me | skin f | hair #151515 | style short | shirt #c0392b | outfit hoodie | tagcol #c0392b
+cast: ethan = Ethan | skin f | hair #151515 | style spiky | shirt #2c2c34 | outfit hoodie | acc headphones | tagcol #2c2c34
+cast: dad = Dad | skin f | hair #2a1a12 | style short | shirt #6a8a3a | outfit cardigan | tagcol #4a6a2a
+n: I did every chore for a month. Ethan put his name on the chart.
+  @0 cu ethan:smug:hold:paper:CHORE_CHART crowd=none tag="FAMILY DINNER" name=ethan:"ETHAN · MY BROTHER" hit
+  @7 cu me:shock zoom
+n: Dad gave him two hundred dollars. Cash.
+  @0 two dad:happy:hold:cash ethan:grin crowd=none name=dad:"DAD"
+dad: Learn from your brother.
+  @0 cu dad:smug:point crowd=none
+snap: I studied while doing dishes: I took a picture of my notes. Unspool turned them into reels and quizzes.
+n: Ethan bought headphones. With my money.
+  @0 cu ethan:grin:hold crowd=none zoom red hit
+poll: WHAT DO | I DO? | A: Show Dad my chore photos | B: Stop doing chores
+---
+id: rage-short-paycheck
+chose: work the summer | relax all summer | WHAT SHOULD | YOU DO?
+title: The Paycheck
+hook: you worked 80 hours at your first job... and your manager paid you for 40 😡
+tags: jobs, first job, money, storytime
+voice: Laura / Will
+set: office | subject: spanish | snapper: you
+board: office = PAYDAY | FRIDAY
+key: paycheck, eighty, forty, pratt, nephew
+cast: you = You | skin g | hair #151515 | style ponytail | shirt #ffffff | outfit blazer | inner #e84a7a | tagcol #e84a7a
+cast: mgr = Mr. Pratt | skin a | hair #6a4628 | style short | shirt #ffffff | outfit suit | tie #2f8f6a | tagcol #2f8f6a
+n: Your first paycheck. Eighty hours worked. Paid for forty.
+  @0 phone you:shock screen={"kind":"bank","title":"YOUR PAYCHECK","from":960,"to":480,"line":"Hours paid: 40 of 80","who":"approved by: Mr. Pratt"} tag="FIRST JOB · PAYDAY" hit
+n: Mr. Pratt said you clocked out early. You never did.
+  @0 low mgr:smug:shrug crowd=none name=mgr:"MR. PRATT · MANAGER"
+mgr: Read the fine print, kid.
+  @0 cu mgr:smug:point crowd=none
+snap: You still had finals: you took a picture of your notes. Unspool turned them into reels and quizzes.
+n: Then you saw the timesheet. His nephew was paid for your shifts.
+  @0 cu you:angry zoom crowd=none red hit
+poll: WHAT DO | YOU DO? | A: Report him to the labor board | B: Quit on the busiest day
+---
+id: rage-class-hamster
+chose: take the hamster home | leave it at school | WHAT SHOULD | YOU DO?
+title: The Class Hamster
+hook: you kept the class hamster alive all summer... and Harlow got the award for it 😡
+tags: school, pets, awards, storytime
+voice: Teke
+set: classroom | subject: bio | snapper: you
+board: classroom = CLASS PET · PEANUT | CARETAKER AWARD
+key: peanut, hamster, harlow, award, summer
+cast: you = You | skin h | hair #151515 | style short | shirt #2f8f6a | outfit hoodie | tagcol #2f8f6a
+cast: harlow = Harlow | skin a | hair #c89a4a | style long | shirt #f2a7c0 | outfit cardigan | acc bow | tagcol #d35d7a
+cast: msp = Ms. Price | skin c | hair #2a1a12 | style bun | shirt #3a68c8 | outfit cardigan | glasses true | tagcol #3a68c8
+n: You kept Peanut, the class hamster, alive all summer.
+  @0 cu you:happy crowd=none tag="BACK TO SCHOOL" name=you:"YOU" hit
+n: Harlow told Ms. Price she did. She got the caretaker award.
+  @0 low harlow:smug:holdup:trophy crowd=clap name=harlow:"HARLOW" hit
+  @5 cu you:shock zoom
+n: Plus a gift card.
+  @0 two msp:happy:point harlow:grin crowd=clap name=msp:"MS. PRICE"
+snap: You studied anyway: you took a picture of your notes. Unspool turned them into reels and quizzes.
+n: Then Peanut ran from Harlow. Straight to you.
+  @0 cu harlow:shock:point crowd=laugh zoom red hit
+poll: WHAT DO | YOU DO? | A: Tell Ms. Price the truth | B: Let Harlow take care of Peanut
+---
+id: rage-garage-sale
+chose: visit Grandma | stay home | WHAT SHOULD | NOOR DO?
+title: The Garage Sale
+hook: Noor's mom sold her whole comic collection at a garage sale... for $20 😡
+tags: family, collecting, garage sale, storytime
+voice: Teke
+set: garden | subject: history | snapper: noor
+board: garden = GARAGE SALE | EVERYTHING $1
+key: comic, twenty, rick, thousand, noor
+cast: noor = Noor | skin f | hair #151515 | style ponytail | shirt #8e44ad | outfit hoodie | acc headphones | tagcol #8e44ad
+cast: mom = Mom | skin f | hair #2a1a12 | style bun | shirt #f2a65a | outfit cardigan | tagcol #b5651d
+cast: buyer = Rick | skin a | hair #6a4628 | style short | shirt #2c2c34 | outfit hoodie | acc cap | capcol #c0392b | tagcol #2c2c34
+n: Noor's comic collection was on the lawn. Twenty dollars for all of it.
+  @0 cu noor:shock crowd=none tag="GARAGE SALE · SATURDAY" name=noor:"NOOR" hit
+n: Mom sold it to a guy named Rick.
+  @0 two mom:happy:hold:cash buyer:grin crowd=none name=mom:"MOM"
+n: Rick listed it that night. Four thousand dollars.
+  @0 phone noor:angry screen={"kind":"post","user":"@rick.collects","caption":"garage sale score 😂 $20 → $4,000","likes":890,"emoji":"📚","art":"","c1":"#1f2a44","c2":"#c0392b"} hit
+snap: Noor studied anyway: she took a picture of her notes. Unspool turned them into reels and quizzes.
+n: Mom said she should've cleaned her room.
+  @0 cu mom:smug:shrug crowd=none zoom red hit
+poll: WHAT SHOULD | NOOR DO? | A: Message Rick and ask for them back | B: Make Mom pay the difference
+---
+id: rage-game-night
+chose: play Uncle Ray | watch instead | WHAT SHOULD | YOU DO?
+title: Game Night
+hook: your uncle cheated at family game night... and you got stuck with a month of dishes 😡
+tags: family, game night, uncles, storytime
+voice: Laura / Bill
+set: dinner | subject: math | snapper: you
+board: dinner = FAMILY GAME NIGHT | LOSER: DISHES ALL MONTH
+key: dishes, ray, cash, sleeve, grandma
+cast: you = You | skin c | hair #2a1a12 | style long | shirt #1f5fbf | outfit hoodie | tagcol #1f5fbf
+cast: ray = Uncle Ray | skin c | hair #4a4a4a | style short | shirt #c0392b | outfit cardigan | acc cap | capcol #2c2c34 | tagcol #c0392b
+cast: grandma = Grandma | skin c | hair #e8e8e8 | style white | shirt #8e44ad | outfit cardigan | glasses true | tagcol #8e44ad
+n: Family game night. Loser does dishes for a month.
+  @0 two ray:grin:hold you:happy crowd=laugh tag="FAMILY GAME NIGHT" name=ray:"UNCLE RAY" hit
+n: You were winning. Then Uncle Ray's pile of cash doubled.
+  @0 cu ray:smug:hold:cash crowd=none hit
+  @3 cu you:shock zoom
+ray: Beginner's luck, kiddo.
+  @0 cu ray:smug:shrug crowd=laugh
+n: Grandma said, don't be a sore loser.
+  @0 cu grandma:angry:point crowd=none name=grandma:"GRANDMA"
+snap: Between dishes, you studied: you took a picture of your notes. Unspool turned them into reels and quizzes.
+n: Then you saw the extra money in his sleeve.
+  @0 cu ray:shock:hold:cash crowd=none zoom red hit
+poll: WHAT DO | YOU DO? | A: Call him out at the table | B: Demand a rematch, no sleeves
+---
+id: rage-phone-confiscated
+chose: use the calculator app | borrow a calculator | WHAT SHOULD | I DO?
+title: The Phone
+hook: the teacher took my phone for using the calculator... while his favorite texted all class 😡
+tags: school, phones, teachers, storytime
+voice: Toby / Will
+set: classroom | subject: chem | snapper: me
+board: classroom = CHEM QUIZ | NO PHONES
+key: phone, calculator, cole, answers, dunn
+cast: me = Me | skin d | hair #151515 | style short | shirt #f2c94c | outfit hoodie | tagcol #c99a1a
+cast: mrd = Mr. Dunn | skin a | hair #6a4628 | style short | shirt #ffffff | outfit blazer | inner #2c2c34 | glasses true | tagcol #2c2c34
+cast: cole = Cole | skin a | hair #c89a4a | style spiky | shirt #c0392b | outfit jersey | num 21 | tagcol #c0392b
+n: Mr. Dunn took my phone. I was using the calculator.
+  @0 low mrd:angry:holdup:phone crowd=stare tag="CHEMISTRY · QUIZ" name=mrd:"MR. DUNN" hit
+  @5 cu me:shock zoom
+mrd: Detention. Phones are cheating.
+  @0 cu mrd:angry:point crowd=whisper
+n: Cole texted all class. Mr. Dunn laughed at his jokes.
+  @0 cu cole:grin:hold:phone crowd=laugh name=cole:"COLE · STAR PLAYER"
+snap: I studied in detention: I took a picture of my notes. Unspool turned them into reels and quizzes.
+n: Then I saw Cole's phone. Quiz answers. From Mr. Dunn.
+  @0 phone me:angry screen={"kind":"text","time":"2:47","app":"MESSAGES","from":"Coach Dunn","msg":"answers for tmrw: B, D, A, A, C 👍"} red hit
+poll: WHAT DO | I DO? | A: Show the principal Cole's texts | B: Ask Mr. Dunn about it in front of class
+---
+id: rage-study-room
+chose: book the study room | study at home | WHAT SHOULD | ASHA DO?
+title: The Study Room
+hook: Asha booked the study room for finals... and the popular group threw her stuff in the hall 😡
+tags: school, library, finals, storytime
+voice: Teke / Bill
+set: library | subject: english | snapper: asha
+board: library = STUDY ROOM B | BOOKED: ASHA 3–5 PM
+key: room, bianca, finals, notes, asha
+cast: asha = Asha | skin g | hair #151515 | style long | shirt #2f8f6a | outfit cardigan | glasses true | tagcol #2f8f6a
+cast: bianca = Bianca | skin a | hair #f0d080 | style long | shirt #e84a7a | outfit blazer | inner #ffffff | tagcol #e84a7a
+cast: lib = Mr. Webb | skin e | hair #e8e8e8 | style white | shirt #6a4628 | outfit cardigan | glasses true | tagcol #6a4628
+n: Asha booked study room B for finals week.
+  @0 cu asha:happy:hold:paper:ROOM_B crowd=none tag="FINALS WEEK" name=asha:"ASHA" hit
+n: Bianca's group walked in and took it. Threw her stuff in the hall.
+  @0 low bianca:smug:point crowd=laugh name=bianca:"BIANCA" hit
+  @7 cu asha:shock zoom
+lib: They need it more, dear.
+  @0 two lib:smug:shrug asha:hurt crowd=none name=lib:"MR. WEBB · LIBRARIAN"
+snap: Asha studied on the floor: she took a picture of her notes. Unspool turned them into reels and quizzes.
+n: Then Bianca's group asked to copy her notes.
+  @0 cu bianca:grin:point crowd=none zoom red hit
+poll: WHAT SHOULD | ASHA DO? | A: Show Mr. Webb her booking | B: Say no to the notes
+---
+id: rage-stage-lights
+chose: run the lights | act in the play | WHAT SHOULD | YOU DO?
+title: The Spotlight
+hook: the lead forgot her lines on opening night... and blamed YOU, the light tech 😡
+tags: theater, school play, drama, storytime
+voice: Laura / Will
+set: stage | subject: physics | snapper: you
+board: stage = SPRING MUSICAL | OPENING NIGHT
+key: lights, skye, lines, crew, video
+cast: you = You | skin e | hair #151515 | style short | shirt #2c2c34 | outfit hoodie | acc headphones | tagcol #444444
+cast: skye = Skye | skin a | hair #c89a4a | style long | shirt #8e44ad | outfit gown | tagcol #8e44ad
+cast: vance = Mr. Vance | skin d | hair #4a4a4a | style short | shirt #ffffff | outfit blazer | inner #c0392b | tagcol #c0392b
+n: Opening night. Skye forgot her lines. Then she pointed at you.
+  @0 low skye:angry:point crowd=shock tag="SPRING MUSICAL · OPENING NIGHT" name=skye:"SKYE · THE LEAD" hit
+  @7 cu you:shock zoom
+n: She said your lights blinded her.
+  @0 cu skye:cry:hands crowd=whisper
+vance: You're off the crew.
+  @0 two vance:angry:point you:hurt crowd=stare name=vance:"MR. VANCE · DIRECTOR"
+snap: You had exams anyway: you took a picture of your notes. Unspool turned them into reels and quizzes.
+n: Then the video came out. Your light was never on her.
+  @0 phone you:angry screen={"kind":"video","title":"Opening night · full show","emoji":"🎭","views":"spotlight: off","c1":"#2a1a3a","c2":"#3a2a1a"} red hit
+poll: WHAT DO | YOU DO? | A: Show Mr. Vance the video | B: Let her try the next show without you
+---
+id: rage-practice-video
+chose: film your drills | skip the drills | WHAT SHOULD | YOU DO?
+title: The Practice Video
+hook: your teammate cut a practice video to make you look lazy... and Coach benched you 😡
+tags: basketball, sports, teammates, storytime
+voice: Teke / Liam
+set: gym | subject: physics | snapper: you
+board: gym = VARSITY BASKETBALL | PLAYOFFS
+key: video, cruz, benched, playoffs, position
+cast: you = You | skin b | hair #151515 | style short | shirt #1f5fbf | outfit jersey | num 11 | tagcol #1f5fbf
+cast: cruz = Cruz | skin e | hair #2a1a12 | style spiky | shirt #1f5fbf | outfit jersey | num 4 | tagcol #c99a1a
+cast: coach = Coach | skin a | hair #4a4a4a | style short | shirt #2c2c34 | outfit hoodie | whistle true | tagcol #2c2c34
+n: Cruz showed Coach a video. You, sitting down, every drill.
+  @0 phone coach:angry screen={"kind":"video","title":"practice 🏀 lol","emoji":"🪑","views":"posted by Cruz","c1":"#2a2a4a","c2":"#4a2a3a"} tag="VARSITY · TUESDAY" hit
+n: He'd cut out everything else. Coach benched you for the playoffs.
+  @0 low cruz:smug:point crowd=none name=cruz:"CRUZ" hit
+  @6 cu you:shock zoom
+cruz: Some of us actually work.
+  @0 cu cruz:smug:shrug crowd=laugh
+snap: Benched, you studied: you took a picture of your notes. Unspool turned them into reels and quizzes.
+n: Then Cruz started. In your position.
+  @0 cu cruz:grin:cheer crowd=clap zoom red hit
+poll: WHAT DO | YOU DO? | A: Show Coach the full video | B: Outwork him at every practice
+---
+id: rage-lost-earbuds
+chose: lend him my earbuds | keep them | WHAT SHOULD | I DO?
+title: The Earbuds
+hook: my friend borrowed my earbuds... and now swears they're HIS 😡
+tags: friendship, school, earbuds, storytime
+voice: Toby / Liam
+set: cafeteria | subject: spanish | snapper: me
+board: cafeteria = LUNCH · B PERIOD | NO PHONES IN LINE
+key: earbuds, jay, apologize, name, ruiz
+cast: me = Me | skin c | hair #6a4628 | style short | shirt #2f8f6a | outfit hoodie | tagcol #2f8f6a
+cast: jay = Jay | skin d | hair #151515 | style spiky | shirt #f2a65a | outfit hoodie | acc cap | capcol #2c2c34 | tagcol #b5651d
+cast: ruiz = Ms. Ruiz | skin e | hair #2a1a12 | style bun | shirt #8e44ad | outfit cardigan | tagcol #8e44ad
+n: I lent Jay my new earbuds. A week later, they were his.
+  @0 low jay:smug:point crowd=none tag="LUNCH · B PERIOD" name=jay:"JAY" hit
+  @6 cu me:shock zoom
+jay: Bro, I've had these forever.
+  @0 cu jay:smug:shrug crowd=laugh
+n: Ms. Ruiz made me apologize. For accusing him.
+  @0 two ruiz:angry:point me:hurt crowd=stare name=ruiz:"MS. RUIZ"
+snap: I studied at lunch alone: I took a picture of my notes. Unspool turned them into reels and quizzes.
+n: Then his phone connected. To my earbuds. With my name.
+  @0 phone me:angry screen={"kind":"notif","time":"12:31","app":"BLUETOOTH","from":"Connected","msg":"Sam's Earbuds 🎧"} red hit
+poll: WHAT DO | I DO? | A: Show Ms. Ruiz the Bluetooth name | B: Buy new ones and never lend again
+---
+id: rage-stolen-bike
+chose: ride to school | take the bus | WHAT SHOULD | INES DO?
+title: The Bike
+hook: Ines's bike was stolen... then Brock rode it to school, painted blue, and says he bought it 😡
+tags: school, bikes, theft, storytime
+voice: Jessica / Liam
+set: hallway | subject: bio | snapper: ines
+board: hallway = BIKE RACK | LOCK YOUR BIKE
+key: bike, brock, painted, name, lyle
+cast: ines = Ines | skin b | hair #2a1a12 | style long | shirt #3a68c8 | outfit hoodie | tagcol #3a68c8
+cast: brock = Brock | skin a | hair #6a4628 | style short | shirt #c0392b | outfit hoodie | tagcol #c0392b
+cast: vp = Mr. Lyle | skin d | hair #4a4a4a | style short | shirt #2c2c34 | outfit suit | tie #2f8f6a | tagcol #2c2c34
+n: Ines's bike was stolen. Two weeks later, Brock rode it to school. Painted blue.
+  @0 low brock:smug:point crowd=whisper tag="MONDAY MORNING" name=brock:"BROCK" hit
+  @5 cu ines:shock zoom
+brock: Bought it online. Prove it's yours.
+  @0 cu brock:smug:shrug crowd=laugh
+n: The vice principal said there was nothing he could do.
+  @0 two vp:smug:shrug ines:hurt crowd=none name=vp:"MR. LYLE"
+snap: Ines studied that night: she took a picture of her notes. Unspool turned them into reels and quizzes.
+n: Then she saw her name scratched under the paint.
+  @0 cu ines:angry zoom crowd=none red hit
+poll: WHAT SHOULD | INES DO? | A: Scrape the paint in front of Mr. Lyle | B: Call the police with her receipt
+---
+id: rage-dance-dj
+chose: DJ the dance | go as a guest | WHAT SHOULD | YOU DO?
+title: The DJ
+hook: you were hired to DJ the winter dance... then replaced by her cousin, who played YOUR playlist 😡
+tags: school dance, music, student council, storytime
+voice: Laura
+set: party | subject: english | snapper: you
+board: party = WINTER DANCE | DJ TREY 🎧
+key: playlist, avery, trey, dance, music
+cast: you = You | skin d | hair #151515 | style short | shirt #2c2c34 | outfit hoodie | acc headphones | tagcol #444444
+cast: avery = Avery | skin a | hair #c89a4a | style long | shirt #ffffff | outfit blazer | inner #3a68c8 | tagcol #3a68c8
+cast: trey = Trey | skin a | hair #6a4628 | style spiky | shirt #e84a7a | outfit hoodie | acc cap | capcol #ffd23f | tagcol #e84a7a
+n: You spent a month on the playlist for the winter dance.
+  @0 cu you:happy crowd=none tag="WINTER DANCE" name=you:"YOU · THE DJ" hit
+n: The night before, Avery gave the job to her cousin Trey.
+  @0 low avery:smug:point crowd=none name=avery:"AVERY · STUDENT COUNCIL" hit
+  @8 cu trey:grin crowd=none name=trey:"TREY"
+n: Trey played your playlist. Song for song.
+  @0 wide trey:grin:cheer crowd=clap hit
+snap: You studied at home: you took a picture of your notes. Unspool turned them into reels and quizzes.
+n: Avery thanked Trey for the amazing music.
+  @0 cu avery:grin:hold:mic crowd=clap zoom red hit
+poll: WHAT DO | YOU DO? | A: Post the playlist with the date | B: Ask Avery for your fee anyway

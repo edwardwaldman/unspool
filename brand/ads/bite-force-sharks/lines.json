@@ -1,0 +1,73 @@
+{
+ "voice": "ElevenLabs Teke - Documentary Narrator (QlCjkPJUp6HlitA0KpSD), eleven_v4, one take per speaker (tools/take.py, 2026-12-14); was Kokoro",
+ "lead": 0.35,
+ "tail": 0,
+ "gap": 0.22,
+ "lines": [
+  [
+   "hook",
+   "Which shark bites the hardest? Let's work our way up.",
+   0.22
+  ],
+  [
+   "dogfish",
+   "A spiny dogfish bites with about two kilos.",
+   0.2
+  ],
+  [
+   "bonnet",
+   "A bonnethead, the mini hammerhead: an estimated three.",
+   0.2
+  ],
+  [
+   "horn",
+   "A horn shark, the shell cracker: nineteen.",
+   0.2
+  ],
+  [
+   "blacktip",
+   "A blacktip shark: an estimated forty-three.",
+   0.05
+  ],
+  [
+   "snap",
+   "Studying this for bio? Take a picture of your notes, and Unspool turns them into reels and quizzes.",
+   0.25
+  ],
+  [
+   "bull",
+   "Back to it. A bull shark: an estimated two hundred twenty.",
+   0.2
+  ],
+  [
+   "hammer",
+   "A great hammerhead edges past it: an estimated two hundred fifty.",
+   0.2
+  ],
+  [
+   "white",
+   "A great white: an estimated nine hundred fifty.",
+   0.2
+  ],
+  [
+   "meg",
+   "And megalodon? An estimated nine thousand four hundred ninety kilos.",
+   0.25
+  ],
+  [
+   "cta",
+   "Try Unspool free at unspool dot c c.",
+   0.2,
+   "Try Unspool free at unspool.cc"
+  ],
+  [
+   "end",
+   "",
+   1.2
+  ]
+ ],
+ "snap_text_on_screen": "Take a picture of your notes, and Unspool turns them into reels and quizzes",
+ "engine": "files",
+ "files_tempo": 1.12,
+ "kokoro_voice_was": "QlCjkPJUp6HlitA0KpSD"
+}

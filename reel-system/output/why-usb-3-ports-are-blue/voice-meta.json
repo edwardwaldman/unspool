@@ -1,0 +1,77 @@
+{
+  "engine": "ElevenLabs text-to-speech with-timestamps",
+  "voice_id": "QlCjkPJUp6HlitA0KpSD",
+  "voice_name": "Teke - Documentary Narrator",
+  "model": "eleven_v4",
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.8,
+    "style": 0.3
+  },
+  "text": "Why are some USB ports blue? Blue marks five extra pins. Every USB-A port has four: power, ground, and one data pair. That pair takes turns, one direction at a time. Top speed: 480 megabits a second. USB 3.0 adds a second row near the opening. Two new pairs: one only sends, one only receives, both at once. The fifth pin grounds the drain wires in their shields. That's 5 gigabits a second, about ten times faster. Old plugs never touch that row, so you get the old speed. And the blue? Pantone 300 C, a USB-IF recommendation, not a rule. Yellow or red ports? Usually the maker's sign for charging while asleep. Snap your notes, and Unspool turns them into reels and quizzes. Now, which of your ports is blue?",
+  "characters": 710,
+  "words": 131,
+  "take_wps": 2.6,
+  "stretch": 1.05,
+  "final_wps": 2.78,
+  "duration_s": 47.073,
+  "made_at": "2026-12-13T20:55:54.704Z",
+  "edits": [
+    {
+      "what": "pauses between sentences trimmed, then sped up x1.05 (pitch kept, rubberband)",
+      "cuts_s": [
+        [
+          2.264,
+          2.391
+        ],
+        [
+          4.56,
+          4.643
+        ],
+        [
+          6.894,
+          7.014
+        ],
+        [
+          9.624,
+          9.694
+        ],
+        [
+          12.617,
+          12.678
+        ],
+        [
+          15.78,
+          15.889
+        ],
+        [
+          19.398,
+          19.46
+        ],
+        [
+          24.504,
+          24.556
+        ],
+        [
+          31.166,
+          31.234
+        ],
+        [
+          34.362,
+          34.454
+        ],
+        [
+          39.871,
+          39.984
+        ],
+        [
+          44.402,
+          44.463
+        ]
+      ],
+      "removed_s": 1.018,
+      "speed": 1.05,
+      "why": "owner rule: no held pause over about 0.35 s; every silence over 0.28 s (silencedetect -40 dB, all between sentences) was shortened to 0.26 s by cutting out its middle; nothing inside a sentence was touched; one take, no regeneration. Then x1.05 tempo with pitch kept (allowed up to 1.15) to bring the take from 2.6 to about 2.8 words/s. Pre-trim files: render/voice-before-trim.mp3, render/words-before-trim.json."
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "noah",
+ "voice_id": "bIHbv24MWmeRgasZH58o",
+ "voice_name": "Will",
+ "model": "eleven_v4",
+ "characters": 28,
+ "made_at": "2026-12-10T13:06:55+00:00",
+ "text": "Nobody even knows your name.",
+ "words": [
+  {
+   "text": "Nobody",
+   "start": 0.0,
+   "end": 0.48,
+   "type": "word"
+  },
+  {
+   "text": "even",
+   "start": 0.6,
+   "end": 0.72,
+   "type": "word"
+  },
+  {
+   "text": "knows",
+   "start": 0.8,
+   "end": 1.04,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 1.16,
+   "end": 1.28,
+   "type": "word"
+  },
+  {
+   "text": "name.",
+   "start": 1.52,
+   "end": 2.08,
+   "type": "word"
+  }
+ ]
+}

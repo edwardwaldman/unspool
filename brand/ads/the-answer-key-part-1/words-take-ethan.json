@@ -1,0 +1,90 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "ethan",
+ "voice_id": "bIHbv24MWmeRgasZH58o",
+ "voice_name": "Will - Relaxed Optimist",
+ "model": "eleven_v4",
+ "characters": 68,
+ "made_at": "2026-12-09T01:27:39+00:00",
+ "text": "Tell anyone, and who do you think they check first? His best friend.",
+ "words": [
+  {
+   "text": "Tell",
+   "start": 0.0,
+   "end": 0.24,
+   "type": "word"
+  },
+  {
+   "text": "anyone,",
+   "start": 0.4,
+   "end": 1.12,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 1.24,
+   "end": 1.36,
+   "type": "word"
+  },
+  {
+   "text": "who",
+   "start": 1.52,
+   "end": 1.6,
+   "type": "word"
+  },
+  {
+   "text": "do",
+   "start": 1.68,
+   "end": 1.72,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 1.76,
+   "end": 1.84,
+   "type": "word"
+  },
+  {
+   "text": "think",
+   "start": 1.92,
+   "end": 2.0,
+   "type": "word"
+  },
+  {
+   "text": "they",
+   "start": 2.08,
+   "end": 2.16,
+   "type": "word"
+  },
+  {
+   "text": "check",
+   "start": 2.28,
+   "end": 2.4,
+   "type": "word"
+  },
+  {
+   "text": "first?",
+   "start": 2.48,
+   "end": 3.28,
+   "type": "word"
+  },
+  {
+   "text": "His",
+   "start": 3.36,
+   "end": 3.52,
+   "type": "word"
+  },
+  {
+   "text": "best",
+   "start": 3.6,
+   "end": 3.84,
+   "type": "word"
+  },
+  {
+   "text": "friend.",
+   "start": 4.04,
+   "end": 4.56,
+   "type": "word"
+  }
+ ]
+}

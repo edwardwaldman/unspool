@@ -1,0 +1,532 @@
+[
+  {
+    "word": "Four",
+    "start": 0,
+    "end": 0.24
+  },
+  {
+    "word": "rooms,",
+    "start": 0.32,
+    "end": 1.04
+  },
+  {
+    "word": "four",
+    "start": 1.16,
+    "end": 1.28
+  },
+  {
+    "word": "doors,",
+    "start": 1.36,
+    "end": 2
+  },
+  {
+    "word": "one",
+    "start": 2.08,
+    "end": 2.32
+  },
+  {
+    "word": "exact",
+    "start": 2.48,
+    "end": 2.88
+  },
+  {
+    "word": "order.",
+    "start": 2.96,
+    "end": 3.36
+  },
+  {
+    "word": "That's",
+    "start": 3.76,
+    "end": 3.96
+  },
+  {
+    "word": "your",
+    "start": 4,
+    "end": 4.08
+  },
+  {
+    "word": "heart,",
+    "start": 4.16,
+    "end": 4.72
+  },
+  {
+    "word": "about",
+    "start": 4.88,
+    "end": 5.04
+  },
+  {
+    "word": "100,000",
+    "start": 5.12,
+    "end": 5.6
+  },
+  {
+    "word": "beats",
+    "start": 5.76,
+    "end": 6.4
+  },
+  {
+    "word": "a",
+    "start": 6.48,
+    "end": 6.52
+  },
+  {
+    "word": "day.",
+    "start": 6.56,
+    "end": 6.88
+  },
+  {
+    "word": "Room",
+    "start": 7.36,
+    "end": 7.6
+  },
+  {
+    "word": "one,",
+    "start": 7.68,
+    "end": 8.16
+  },
+  {
+    "word": "the",
+    "start": 8.24,
+    "end": 8.28
+  },
+  {
+    "word": "right",
+    "start": 8.32,
+    "end": 8.56
+  },
+  {
+    "word": "atrium,",
+    "start": 8.64,
+    "end": 9.28
+  },
+  {
+    "word": "takes",
+    "start": 9.4,
+    "end": 9.52
+  },
+  {
+    "word": "blood",
+    "start": 9.6,
+    "end": 9.84
+  },
+  {
+    "word": "from",
+    "start": 9.92,
+    "end": 10
+  },
+  {
+    "word": "your",
+    "start": 10.08,
+    "end": 10.16
+  },
+  {
+    "word": "body.",
+    "start": 10.24,
+    "end": 10.56
+  },
+  {
+    "word": "Through",
+    "start": 10.96,
+    "end": 11.12
+  },
+  {
+    "word": "the",
+    "start": 11.16,
+    "end": 11.2
+  },
+  {
+    "word": "tricuspid",
+    "start": 11.28,
+    "end": 11.84
+  },
+  {
+    "word": "valve",
+    "start": 11.92,
+    "end": 12.24
+  },
+  {
+    "word": "to",
+    "start": 12.32,
+    "end": 12.4
+  },
+  {
+    "word": "room",
+    "start": 12.52,
+    "end": 12.64
+  },
+  {
+    "word": "two,",
+    "start": 12.8,
+    "end": 13.28
+  },
+  {
+    "word": "the",
+    "start": 13.32,
+    "end": 13.36
+  },
+  {
+    "word": "right",
+    "start": 13.44,
+    "end": 13.6
+  },
+  {
+    "word": "ventricle.",
+    "start": 13.68,
+    "end": 14.24
+  },
+  {
+    "word": "Out",
+    "start": 14.56,
+    "end": 14.72
+  },
+  {
+    "word": "the",
+    "start": 14.76,
+    "end": 14.8
+  },
+  {
+    "word": "pulmonary",
+    "start": 14.88,
+    "end": 15.28
+  },
+  {
+    "word": "valve,",
+    "start": 15.36,
+    "end": 15.92
+  },
+  {
+    "word": "to",
+    "start": 15.96,
+    "end": 16
+  },
+  {
+    "word": "your",
+    "start": 16.08,
+    "end": 16.16
+  },
+  {
+    "word": "lungs.",
+    "start": 16.24,
+    "end": 16.72
+  },
+  {
+    "word": "Room",
+    "start": 17.04,
+    "end": 17.28
+  },
+  {
+    "word": "three,",
+    "start": 17.44,
+    "end": 17.92
+  },
+  {
+    "word": "the",
+    "start": 17.96,
+    "end": 18
+  },
+  {
+    "word": "left",
+    "start": 18.08,
+    "end": 18.32
+  },
+  {
+    "word": "atrium,",
+    "start": 18.4,
+    "end": 18.96
+  },
+  {
+    "word": "takes",
+    "start": 19.08,
+    "end": 19.2
+  },
+  {
+    "word": "it",
+    "start": 19.28,
+    "end": 19.36
+  },
+  {
+    "word": "back.",
+    "start": 19.44,
+    "end": 19.76
+  },
+  {
+    "word": "Through",
+    "start": 20.08,
+    "end": 20.24
+  },
+  {
+    "word": "the",
+    "start": 20.32,
+    "end": 20.36
+  },
+  {
+    "word": "mitral",
+    "start": 20.4,
+    "end": 20.8
+  },
+  {
+    "word": "valve",
+    "start": 20.92,
+    "end": 21.2
+  },
+  {
+    "word": "to",
+    "start": 21.24,
+    "end": 21.28
+  },
+  {
+    "word": "room",
+    "start": 21.36,
+    "end": 21.6
+  },
+  {
+    "word": "four,",
+    "start": 21.76,
+    "end": 22.24
+  },
+  {
+    "word": "the",
+    "start": 22.28,
+    "end": 22.32
+  },
+  {
+    "word": "left",
+    "start": 22.4,
+    "end": 22.56
+  },
+  {
+    "word": "ventricle.",
+    "start": 22.64,
+    "end": 23.44
+  },
+  {
+    "word": "Out",
+    "start": 23.56,
+    "end": 23.68
+  },
+  {
+    "word": "the",
+    "start": 23.72,
+    "end": 23.76
+  },
+  {
+    "word": "aortic",
+    "start": 23.84,
+    "end": 24.24
+  },
+  {
+    "word": "valve:",
+    "start": 24.32,
+    "end": 24.88
+  },
+  {
+    "word": "5",
+    "start": 24.96,
+    "end": 25.12
+  },
+  {
+    "word": "to",
+    "start": 25.2,
+    "end": 25.36
+  },
+  {
+    "word": "6",
+    "start": 25.48,
+    "end": 25.6
+  },
+  {
+    "word": "liters",
+    "start": 25.68,
+    "end": 25.92
+  },
+  {
+    "word": "a",
+    "start": 25.96,
+    "end": 26
+  },
+  {
+    "word": "minute",
+    "start": 26.08,
+    "end": 26.32
+  },
+  {
+    "word": "at",
+    "start": 26.4,
+    "end": 26.48
+  },
+  {
+    "word": "rest.",
+    "start": 26.56,
+    "end": 27.28
+  },
+  {
+    "word": "The",
+    "start": 27.36,
+    "end": 27.44
+  },
+  {
+    "word": "classic",
+    "start": 27.64,
+    "end": 27.84
+  },
+  {
+    "word": "mistake:",
+    "start": 27.92,
+    "end": 28.64
+  },
+  {
+    "word": "reading",
+    "start": 28.8,
+    "end": 28.96
+  },
+  {
+    "word": "the",
+    "start": 29,
+    "end": 29.04
+  },
+  {
+    "word": "diagram's",
+    "start": 29.12,
+    "end": 29.68
+  },
+  {
+    "word": "left",
+    "start": 29.76,
+    "end": 30.08
+  },
+  {
+    "word": "as",
+    "start": 30.16,
+    "end": 30.24
+  },
+  {
+    "word": "the",
+    "start": 30.32,
+    "end": 30.4
+  },
+  {
+    "word": "heart's",
+    "start": 30.48,
+    "end": 30.8
+  },
+  {
+    "word": "left.",
+    "start": 30.88,
+    "end": 31.44
+  },
+  {
+    "word": "Diagrams",
+    "start": 31.52,
+    "end": 32
+  },
+  {
+    "word": "face",
+    "start": 32.08,
+    "end": 32.32
+  },
+  {
+    "word": "you,",
+    "start": 32.48,
+    "end": 32.88
+  },
+  {
+    "word": "so",
+    "start": 32.96,
+    "end": 33.12
+  },
+  {
+    "word": "its",
+    "start": 33.2,
+    "end": 33.36
+  },
+  {
+    "word": "left",
+    "start": 33.44,
+    "end": 33.76
+  },
+  {
+    "word": "is",
+    "start": 33.8,
+    "end": 33.84
+  },
+  {
+    "word": "on",
+    "start": 33.92,
+    "end": 34.08
+  },
+  {
+    "word": "your",
+    "start": 34.16,
+    "end": 34.32
+  },
+  {
+    "word": "right.",
+    "start": 34.4,
+    "end": 35.04
+  },
+  {
+    "word": "Unspool",
+    "start": 35.16,
+    "end": 35.6
+  },
+  {
+    "word": "turns",
+    "start": 35.68,
+    "end": 35.92
+  },
+  {
+    "word": "diagrams",
+    "start": 36,
+    "end": 36.56
+  },
+  {
+    "word": "into",
+    "start": 36.68,
+    "end": 36.8
+  },
+  {
+    "word": "quick",
+    "start": 36.88,
+    "end": 37.04
+  },
+  {
+    "word": "quizzes.",
+    "start": 37.12,
+    "end": 37.84
+  },
+  {
+    "word": "Say",
+    "start": 37.92,
+    "end": 38
+  },
+  {
+    "word": "it",
+    "start": 38.08,
+    "end": 38.16
+  },
+  {
+    "word": "back:",
+    "start": 38.32,
+    "end": 38.8
+  },
+  {
+    "word": "four",
+    "start": 38.92,
+    "end": 39.04
+  },
+  {
+    "word": "rooms,",
+    "start": 39.12,
+    "end": 39.76
+  },
+  {
+    "word": "four",
+    "start": 39.84,
+    "end": 40
+  },
+  {
+    "word": "doors...",
+    "start": 40.08,
+    "end": 40.72
+  }
+]

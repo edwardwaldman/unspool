@@ -1,0 +1,240 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "main",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke",
+ "model": "eleven_v4",
+ "characters": 188,
+ "made_at": "2026-12-19T15:23:11+00:00",
+ "text": "Only one percent can cap the felt tip when it flashes green. Wait for it, wait for it. Or just take a picture of your notes, or upload a PDF, and Unspool turns them into reels and quizzes.",
+ "words": [
+  {
+   "text": "Only",
+   "start": 0.0,
+   "end": 0.32,
+   "type": "word"
+  },
+  {
+   "text": "one",
+   "start": 0.48,
+   "end": 0.56,
+   "type": "word"
+  },
+  {
+   "text": "percent",
+   "start": 0.72,
+   "end": 1.12,
+   "type": "word"
+  },
+  {
+   "text": "can",
+   "start": 1.2,
+   "end": 1.36,
+   "type": "word"
+  },
+  {
+   "text": "cap",
+   "start": 1.44,
+   "end": 1.6,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 1.68,
+   "end": 1.76,
+   "type": "word"
+  },
+  {
+   "text": "felt",
+   "start": 1.84,
+   "end": 2.08,
+   "type": "word"
+  },
+  {
+   "text": "tip",
+   "start": 2.2,
+   "end": 2.32,
+   "type": "word"
+  },
+  {
+   "text": "when",
+   "start": 2.4,
+   "end": 2.48,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 2.52,
+   "end": 2.56,
+   "type": "word"
+  },
+  {
+   "text": "flashes",
+   "start": 2.64,
+   "end": 2.96,
+   "type": "word"
+  },
+  {
+   "text": "green.",
+   "start": 3.04,
+   "end": 3.68,
+   "type": "word"
+  },
+  {
+   "text": "Wait",
+   "start": 3.92,
+   "end": 4.16,
+   "type": "word"
+  },
+  {
+   "text": "for",
+   "start": 4.24,
+   "end": 4.4,
+   "type": "word"
+  },
+  {
+   "text": "it,",
+   "start": 4.48,
+   "end": 5.12,
+   "type": "word"
+  },
+  {
+   "text": "wait",
+   "start": 5.2,
+   "end": 5.52,
+   "type": "word"
+  },
+  {
+   "text": "for",
+   "start": 5.6,
+   "end": 5.76,
+   "type": "word"
+  },
+  {
+   "text": "it.",
+   "start": 5.84,
+   "end": 6.4,
+   "type": "word"
+  },
+  {
+   "text": "Or",
+   "start": 6.64,
+   "end": 6.88,
+   "type": "word"
+  },
+  {
+   "text": "just",
+   "start": 7.04,
+   "end": 7.2,
+   "type": "word"
+  },
+  {
+   "text": "take",
+   "start": 7.28,
+   "end": 7.44,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 7.48,
+   "end": 7.52,
+   "type": "word"
+  },
+  {
+   "text": "picture",
+   "start": 7.6,
+   "end": 7.84,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 7.92,
+   "end": 8.0,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 8.04,
+   "end": 8.08,
+   "type": "word"
+  },
+  {
+   "text": "notes,",
+   "start": 8.16,
+   "end": 8.64,
+   "type": "word"
+  },
+  {
+   "text": "or",
+   "start": 8.76,
+   "end": 8.88,
+   "type": "word"
+  },
+  {
+   "text": "upload",
+   "start": 8.96,
+   "end": 9.28,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 9.32,
+   "end": 9.36,
+   "type": "word"
+  },
+  {
+   "text": "PDF,",
+   "start": 9.44,
+   "end": 10.16,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 10.24,
+   "end": 10.32,
+   "type": "word"
+  },
+  {
+   "text": "Unspool",
+   "start": 10.4,
+   "end": 10.96,
+   "type": "word"
+  },
+  {
+   "text": "turns",
+   "start": 11.08,
+   "end": 11.28,
+   "type": "word"
+  },
+  {
+   "text": "them",
+   "start": 11.32,
+   "end": 11.36,
+   "type": "word"
+  },
+  {
+   "text": "into",
+   "start": 11.44,
+   "end": 11.68,
+   "type": "word"
+  },
+  {
+   "text": "reels",
+   "start": 11.76,
+   "end": 12.16,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 12.24,
+   "end": 12.32,
+   "type": "word"
+  },
+  {
+   "text": "quizzes.",
+   "start": 12.4,
+   "end": 13.12,
+   "type": "word"
+  }
+ ]
+}

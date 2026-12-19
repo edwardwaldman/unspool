@@ -1,0 +1,42 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "maddie",
+ "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+ "voice_name": "Laura",
+ "model": "eleven_v4",
+ "characters": 26,
+ "made_at": "2026-12-11T15:08:55+00:00",
+ "text": "Rules are rules, back row.",
+ "words": [
+  {
+   "text": "Rules",
+   "start": 0.0,
+   "end": 0.48,
+   "type": "word"
+  },
+  {
+   "text": "are",
+   "start": 0.56,
+   "end": 0.72,
+   "type": "word"
+  },
+  {
+   "text": "rules,",
+   "start": 0.8,
+   "end": 1.52,
+   "type": "word"
+  },
+  {
+   "text": "back",
+   "start": 1.6,
+   "end": 1.84,
+   "type": "word"
+  },
+  {
+   "text": "row.",
+   "start": 2.0,
+   "end": 2.48,
+   "type": "word"
+  }
+ ]
+}

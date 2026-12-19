@@ -1,0 +1,216 @@
+{
+  "name": "pc-board",
+  "about": "Original isometric computer board (remotion/lib/board/PcBoard.tsx): processor, RAM sticks, a separate graphics card with its own memory on a narrow PCIe lane, and the one-chip version (set:merge:1). Local px from remotion/lib/board/iso.ts.",
+  "size": [
+    1000,
+    760
+  ],
+  "layers": {
+    "shadow": {
+      "center": [
+        500,
+        500
+      ],
+      "bbox": [
+        60,
+        300,
+        940,
+        700
+      ],
+      "anchor": [
+        500,
+        412.3
+      ]
+    },
+    "board": {
+      "center": [
+        500,
+        406.2
+      ],
+      "bbox": [
+        15,
+        120,
+        985,
+        692.3
+      ],
+      "anchor": [
+        500,
+        400
+      ]
+    },
+    "ram": {
+      "center": [
+        613.5,
+        226.4
+      ],
+      "bbox": [
+        474.8,
+        97,
+        752.2,
+        355.8
+      ],
+      "anchor": [
+        596,
+        204.6
+      ]
+    },
+    "cpu": {
+      "center": [
+        378.8,
+        326.7
+      ],
+      "bbox": [
+        238.1,
+        233.7,
+        519.4,
+        419.6
+      ],
+      "anchor": [
+        378.8,
+        314.9
+      ]
+    },
+    "lane": {
+      "center": [
+        497.6,
+        410.9
+      ],
+      "bbox": [
+        423.4,
+        363.6,
+        571.8,
+        458.2
+      ],
+      "anchor": [
+        497.6,
+        415.4
+      ]
+    },
+    "gpu": {
+      "center": [
+        622.2,
+        491.3
+      ],
+      "bbox": [
+        429.2,
+        361.4,
+        815.2,
+        621.2
+      ],
+      "anchor": [
+        622.2,
+        479.5
+      ]
+    },
+    "soc": {
+      "center": [
+        490.3,
+        397.2
+      ],
+      "bbox": [
+        325.4,
+        293.6,
+        655.2,
+        500.8
+      ],
+      "anchor": [
+        521.8,
+        372.8
+      ]
+    },
+    "copies": {
+      "center": [
+        571.6,
+        317
+      ],
+      "bbox": [
+        388.5,
+        178.8,
+        754.6,
+        455.2
+      ],
+      "anchor": [
+        495.2,
+        395
+      ]
+    }
+  },
+  "points": {
+    "ramTop": [
+      631.9,
+      169.3
+    ],
+    "ramFront": [
+      596,
+      238.2
+    ],
+    "cpuTop": [
+      378.8,
+      314.9
+    ],
+    "laneMid": [
+      497.6,
+      415.4
+    ],
+    "laneStart": [
+      446.7,
+      386
+    ],
+    "laneEnd": [
+      548.5,
+      444.8
+    ],
+    "slot": [
+      537.3,
+      449
+    ],
+    "gpuDie": [
+      622.2,
+      479.5
+    ],
+    "vram": [
+      660,
+      411.2
+    ],
+    "vram2": [
+      752.2,
+      464.4
+    ],
+    "vram3": [
+      504.8,
+      500.8
+    ],
+    "vram4": [
+      597,
+      554
+    ],
+    "socDie": [
+      521.8,
+      372.8
+    ],
+    "socCpu": [
+      492.7,
+      356
+    ],
+    "socGpu": [
+      552.9,
+      390.8
+    ],
+    "pool": [
+      448.1,
+      416
+    ],
+    "page": [
+      521.8,
+      289.4
+    ],
+    "mem1": [
+      417.6,
+      398.9
+    ],
+    "mem2": [
+      478.7,
+      434.2
+    ]
+  }
+}

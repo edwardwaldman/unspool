@@ -1,0 +1,222 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "main",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke",
+ "model": "eleven_v4",
+ "characters": 175,
+ "made_at": "2026-12-19T15:23:10+00:00",
+ "text": "Only one percent can cap the paint marker in the green. Not yet, not yet. Or just take a picture of your notes, or upload a PDF, and Unspool turns them into reels and quizzes.",
+ "words": [
+  {
+   "text": "Only",
+   "start": 0.0,
+   "end": 0.32,
+   "type": "word"
+  },
+  {
+   "text": "one",
+   "start": 0.48,
+   "end": 0.64,
+   "type": "word"
+  },
+  {
+   "text": "percent",
+   "start": 0.72,
+   "end": 1.12,
+   "type": "word"
+  },
+  {
+   "text": "can",
+   "start": 1.2,
+   "end": 1.28,
+   "type": "word"
+  },
+  {
+   "text": "cap",
+   "start": 1.36,
+   "end": 1.52,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 1.6,
+   "end": 1.68,
+   "type": "word"
+  },
+  {
+   "text": "paint",
+   "start": 1.8,
+   "end": 1.92,
+   "type": "word"
+  },
+  {
+   "text": "marker",
+   "start": 2.0,
+   "end": 2.24,
+   "type": "word"
+  },
+  {
+   "text": "in",
+   "start": 2.32,
+   "end": 2.36,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 2.4,
+   "end": 2.44,
+   "type": "word"
+  },
+  {
+   "text": "green.",
+   "start": 2.48,
+   "end": 3.12,
+   "type": "word"
+  },
+  {
+   "text": "Not",
+   "start": 3.36,
+   "end": 3.52,
+   "type": "word"
+  },
+  {
+   "text": "yet,",
+   "start": 3.68,
+   "end": 4.0,
+   "type": "word"
+  },
+  {
+   "text": "not",
+   "start": 4.08,
+   "end": 4.16,
+   "type": "word"
+  },
+  {
+   "text": "yet.",
+   "start": 4.24,
+   "end": 4.72,
+   "type": "word"
+  },
+  {
+   "text": "Or",
+   "start": 4.96,
+   "end": 5.2,
+   "type": "word"
+  },
+  {
+   "text": "just",
+   "start": 5.44,
+   "end": 5.6,
+   "type": "word"
+  },
+  {
+   "text": "take",
+   "start": 5.68,
+   "end": 5.76,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 5.8,
+   "end": 5.84,
+   "type": "word"
+  },
+  {
+   "text": "picture",
+   "start": 5.92,
+   "end": 6.16,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 6.24,
+   "end": 6.32,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 6.36,
+   "end": 6.4,
+   "type": "word"
+  },
+  {
+   "text": "notes,",
+   "start": 6.48,
+   "end": 7.04,
+   "type": "word"
+  },
+  {
+   "text": "or",
+   "start": 7.16,
+   "end": 7.28,
+   "type": "word"
+  },
+  {
+   "text": "upload",
+   "start": 7.36,
+   "end": 7.68,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 7.72,
+   "end": 7.76,
+   "type": "word"
+  },
+  {
+   "text": "PDF,",
+   "start": 7.8,
+   "end": 8.44,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 8.56,
+   "end": 8.64,
+   "type": "word"
+  },
+  {
+   "text": "Unspool",
+   "start": 8.72,
+   "end": 9.2,
+   "type": "word"
+  },
+  {
+   "text": "turns",
+   "start": 9.28,
+   "end": 9.52,
+   "type": "word"
+  },
+  {
+   "text": "them",
+   "start": 9.56,
+   "end": 9.6,
+   "type": "word"
+  },
+  {
+   "text": "into",
+   "start": 9.68,
+   "end": 9.92,
+   "type": "word"
+  },
+  {
+   "text": "reels",
+   "start": 10.0,
+   "end": 10.4,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 10.44,
+   "end": 10.48,
+   "type": "word"
+  },
+  {
+   "text": "quizzes.",
+   "start": 10.64,
+   "end": 11.44,
+   "type": "word"
+  }
+ ]
+}

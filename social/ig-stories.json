@@ -1,0 +1,26 @@
+{
+  "note": "Instagram Stories posted by scripts/social/ig-story.mjs (24 h, followers mostly).",
+  "stories": [
+    {
+      "ad": "snap-a-page",
+      "at": "2026-12-16T02:32:27.163Z",
+      "media_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/193e167aa7b79ffef95e836ae3d5bc7e1eab8e9b/brand/social/unspool-ad-snap-a-page.mp4",
+      "ayrshare_id": "pAHRI0OLYXCvylvA7dap",
+      "status": "sent"
+    },
+    {
+      "ad": "notes-to-lesson-in-minutes",
+      "at": "2026-12-16T21:00:00.000Z",
+      "media_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/4aacfe56278031f7d75393f66beb30b2132d0bb3/brand/social/unspool-ad-notes-to-lesson-in-minutes.mp4",
+      "ayrshare_id": "gL2LT6ZCLwERTeKPFuUr",
+      "status": "scheduled"
+    },
+    {
+      "ad": "perfect-notes",
+      "at": "2026-12-17T01:00:00.000Z",
+      "media_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/dc72e91a3acc2330c4bfd021a6b1b180206f33db/brand/social/unspool-ad-perfect-notes.mp4",
+      "ayrshare_id": "zugk6XsWWROrlk1yPYJi",
+      "status": "scheduled"
+    }
+  ]
+}

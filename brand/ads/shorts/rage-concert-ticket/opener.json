@@ -1,0 +1,10 @@
+{
+ "line": "You guys chose: trust her.",
+ "q": [
+  "WHAT SHOULD",
+  "YOU DO?"
+ ],
+ "pick": "a",
+ "a": "Trust her",
+ "b": "Keep both tickets"
+}

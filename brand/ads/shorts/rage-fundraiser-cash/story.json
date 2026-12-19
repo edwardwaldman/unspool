@@ -1,0 +1,201 @@
+{
+ "cast": {
+  "you": {
+   "name": "You",
+   "skin": "g",
+   "hair": "#151515",
+   "style": "short",
+   "shirt": "#ffffff",
+   "outfit": "blazer",
+   "inner": "#c0392b",
+   "tagcol": "#8a1f2e"
+  },
+  "logan": {
+   "name": "Logan",
+   "skin": "b",
+   "hair": "#6a4628",
+   "style": "spiky",
+   "shirt": "#2c3e50",
+   "outfit": "hoodie",
+   "tagcol": "#c0392b"
+  },
+  "princ": {
+   "name": "Principal Shaw",
+   "skin": "d",
+   "hair": "#9a9a9a",
+   "style": "short",
+   "shirt": "#2a2f3a",
+   "outfit": "suit",
+   "tie": "#2a3a5a",
+   "glasses": "true",
+   "tagcol": "#2a2f3a"
+  }
+ },
+ "lines": [
+  {
+   "who": "n",
+   "text": "Six hundred dollars of fundraiser money just vanished.",
+   "shots": [
+    {
+     "who": [],
+     "w": 0,
+     "type": "board",
+     "crowd": "stare",
+     "tag": "STUDENT COUNCIL · MONDAY",
+     "hit": true
+    },
+    {
+     "who": [
+      "logan"
+     ],
+     "w": 6,
+     "type": "low",
+     "face": {
+      "logan": "smug"
+     },
+     "crowd": "none",
+     "names": {
+      "logan": "LOGAN · TREASURER"
+     }
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "Logan told the principal you took it.",
+   "shots": [
+    {
+     "who": [
+      "logan",
+      "princ"
+     ],
+     "w": 0,
+     "type": "two",
+     "face": {
+      "logan": "worried",
+      "princ": "angry"
+     },
+     "pose": {
+      "logan": "point"
+     },
+     "crowd": "none",
+     "names": {
+      "princ": "PRINCIPAL SHAW"
+     }
+    }
+   ]
+  },
+  {
+   "who": "logan",
+   "text": "I saw him. By the cash box.",
+   "shots": [
+    {
+     "who": [
+      "logan"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "logan": "smug"
+     },
+     "crowd": "none"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "You were in class. All day.",
+   "shots": [
+    {
+     "who": [
+      "you"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "you": "shock"
+     },
+     "zoom": true,
+     "crowd": "none"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "snap": true,
+   "text": "You were studying for your math final: you took a picture of your notes, and Unspool turned them into reels and quizzes."
+  },
+  {
+   "who": "n",
+   "text": "Today Logan wore brand-new six hundred dollar sneakers.",
+   "shots": [
+    {
+     "who": [
+      "logan"
+     ],
+     "w": 0,
+     "type": "wide",
+     "face": {
+      "logan": "grin"
+     },
+     "pose": {
+      "logan": "cheer"
+     },
+     "crowd": "stare"
+    },
+    {
+     "who": [
+      "you"
+     ],
+     "w": 7,
+     "type": "cu",
+     "face": {
+      "you": "angry"
+     },
+     "zoom": true,
+     "crowd": "none",
+     "red": true,
+     "hit": true
+    }
+   ]
+  }
+ ],
+ "tempo": "auto",
+ "id": "rage-fundraiser-cash",
+ "title": "The Fundraiser",
+ "hook": "the treasurer took $600 of fundraiser money... and told the principal YOU did it 😡",
+ "tags": [
+  "student council",
+  "school",
+  "friendship",
+  "storytime"
+ ],
+ "narrator": "Toby",
+ "char_voice": "Liam",
+ "set": "hallway",
+ "subject": "math",
+ "snapper": "you",
+ "boards": {
+  "hallway": [
+   "STUDENT COUNCIL",
+   "FUNDRAISER: $600"
+  ]
+ },
+ "key": [
+  "six",
+  "hundred",
+  "dollars",
+  "you",
+  "treasurer",
+  "sneakers",
+  "logan"
+ ],
+ "poll": {
+  "q": [
+   "WHAT DO",
+   "YOU DO?"
+  ],
+  "a": "Ask Logan for the receipt in front of everyone",
+  "b": "Demand the cash box camera"
+ }
+}

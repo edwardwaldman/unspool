@@ -1,0 +1,5 @@
+frames/
+*.wav
+__pycache__/
+sheets/*.log
+*/FAILED

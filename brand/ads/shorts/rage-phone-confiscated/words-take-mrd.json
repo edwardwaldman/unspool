@@ -1,0 +1,32 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "mrd",
+ "voice_id": "bIHbv24MWmeRgasZH58o",
+ "voice_name": "Will",
+ "model": "eleven_v4",
+ "characters": 31,
+ "made_at": "2026-12-10T05:21:27+00:00",
+ "text": "Detention. Phones are cheating.",
+ "words": [
+  {
+   "text": "Detention.",
+   "start": 0.0,
+   "end": 0.8
+  },
+  {
+   "text": "Phones",
+   "start": 1.36,
+   "end": 1.68
+  },
+  {
+   "text": "are",
+   "start": 1.76,
+   "end": 1.92
+  },
+  {
+   "text": "cheating.",
+   "start": 2.0,
+   "end": 2.8
+  }
+ ]
+}

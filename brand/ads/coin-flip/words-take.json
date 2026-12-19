@@ -1,0 +1,180 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "main",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke - Documentary Narrator",
+ "model": "eleven_v4",
+ "characters": 142,
+ "made_at": "2026-12-16T03:53:29+00:00",
+ "text": "Pause it right when the coin lands flat. Or just take a picture of your notes, or upload a PDF, and Unspool turns them into reels and quizzes.",
+ "words": [
+  {
+   "text": "Pause",
+   "start": 0.0,
+   "end": 0.32,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 0.4,
+   "end": 0.48,
+   "type": "word"
+  },
+  {
+   "text": "right",
+   "start": 0.64,
+   "end": 0.88,
+   "type": "word"
+  },
+  {
+   "text": "when",
+   "start": 0.96,
+   "end": 1.04,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 1.08,
+   "end": 1.12,
+   "type": "word"
+  },
+  {
+   "text": "coin",
+   "start": 1.2,
+   "end": 1.44,
+   "type": "word"
+  },
+  {
+   "text": "lands",
+   "start": 1.52,
+   "end": 1.76,
+   "type": "word"
+  },
+  {
+   "text": "flat.",
+   "start": 1.84,
+   "end": 2.44,
+   "type": "word"
+  },
+  {
+   "text": "Or",
+   "start": 2.64,
+   "end": 2.88,
+   "type": "word"
+  },
+  {
+   "text": "just",
+   "start": 3.12,
+   "end": 3.28,
+   "type": "word"
+  },
+  {
+   "text": "take",
+   "start": 3.36,
+   "end": 3.44,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 3.48,
+   "end": 3.52,
+   "type": "word"
+  },
+  {
+   "text": "picture",
+   "start": 3.6,
+   "end": 3.84,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 3.92,
+   "end": 4.0,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 4.04,
+   "end": 4.08,
+   "type": "word"
+  },
+  {
+   "text": "notes,",
+   "start": 4.16,
+   "end": 4.64,
+   "type": "word"
+  },
+  {
+   "text": "or",
+   "start": 4.76,
+   "end": 4.88,
+   "type": "word"
+  },
+  {
+   "text": "upload",
+   "start": 4.96,
+   "end": 5.28,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 5.307,
+   "end": 5.333,
+   "type": "word"
+  },
+  {
+   "text": "PDF,",
+   "start": 5.36,
+   "end": 6.08,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 6.16,
+   "end": 6.24,
+   "type": "word"
+  },
+  {
+   "text": "Unspool",
+   "start": 6.32,
+   "end": 6.88,
+   "type": "word"
+  },
+  {
+   "text": "turns",
+   "start": 7.0,
+   "end": 7.16,
+   "type": "word"
+  },
+  {
+   "text": "them",
+   "start": 7.2,
+   "end": 7.28,
+   "type": "word"
+  },
+  {
+   "text": "into",
+   "start": 7.36,
+   "end": 7.6,
+   "type": "word"
+  },
+  {
+   "text": "reels",
+   "start": 7.68,
+   "end": 8.08,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 8.16,
+   "end": 8.24,
+   "type": "word"
+  },
+  {
+   "text": "quizzes.",
+   "start": 8.32,
+   "end": 9.12,
+   "type": "word"
+  }
+ ]
+}

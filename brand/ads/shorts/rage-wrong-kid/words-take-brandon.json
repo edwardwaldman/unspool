@@ -1,0 +1,32 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "brandon",
+ "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+ "voice_name": "Liam",
+ "model": "eleven_v4",
+ "characters": 17,
+ "made_at": "2026-12-10T00:00:58+00:00",
+ "text": "Wasn't me, Mr. D.",
+ "words": [
+  {
+   "text": "Wasn't",
+   "start": 0.0,
+   "end": 0.4
+  },
+  {
+   "text": "me,",
+   "start": 0.48,
+   "end": 0.587
+  },
+  {
+   "text": "Mr.",
+   "start": 0.613,
+   "end": 0.88
+  },
+  {
+   "text": "D.",
+   "start": 0.96,
+   "end": 1.6
+  }
+ ]
+}

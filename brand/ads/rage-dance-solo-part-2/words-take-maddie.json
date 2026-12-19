@@ -1,0 +1,54 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "maddie",
+ "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+ "voice_name": "Laura",
+ "model": "eleven_v4",
+ "characters": 42,
+ "made_at": "2026-12-10T13:06:28+00:00",
+ "text": "She faked those. She's failing bio anyway.",
+ "words": [
+  {
+   "text": "She",
+   "start": 0.0,
+   "end": 0.24,
+   "type": "word"
+  },
+  {
+   "text": "faked",
+   "start": 0.4,
+   "end": 0.72,
+   "type": "word"
+  },
+  {
+   "text": "those.",
+   "start": 0.96,
+   "end": 1.36,
+   "type": "word"
+  },
+  {
+   "text": "She's",
+   "start": 1.52,
+   "end": 1.76,
+   "type": "word"
+  },
+  {
+   "text": "failing",
+   "start": 1.8,
+   "end": 2.08,
+   "type": "word"
+  },
+  {
+   "text": "bio",
+   "start": 2.16,
+   "end": 2.48,
+   "type": "word"
+  },
+  {
+   "text": "anyway.",
+   "start": 2.56,
+   "end": 3.36,
+   "type": "word"
+  }
+ ]
+}

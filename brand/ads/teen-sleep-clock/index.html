@@ -1,0 +1,200 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Unb;src:url(Unbounded-700.ttf)} @font-face{font-family:Ins;src:url(InstrumentSans-600.ttf)}
+html,body{margin:0;width:720px;height:1280px;overflow:hidden;background:#0a1024}
+#ov{position:absolute;inset:0;overflow:hidden}
+</style></head><body><div id="ov"></div>
+<script type="module">
+// "Why Teens Can't Fall Asleep Before 11": the hypergamy learn-it-fast template (title, one card per fact, word
+// captions, "you just learned that in 15 seconds", snap a page -> reels, unspool.cc). Facts: AAP, Pediatrics 2014.
+import { docToReels } from "./doc-to-reels.js";
+const TL = await (await fetch("tl.json")).json(); const lines = TL.lines, DUR = TL.dur; window.DUR = DUR;
+await Promise.all([document.fonts.load("700 40px Unb"), document.fonts.load("600 20px Ins")]);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, x) => a + (b - a) * x;
+const ease = (x) => { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const outBack = (x) => { x = clamp(x); const k = 1.7; return 1 + (k + 1) * Math.pow(x - 1, 3) + k * Math.pow(x - 1, 2); };
+const NAVY = "#0a1024", YEL = "#f6c744", LIME = "#d3f05a", RED = "#ff5a5f", INK = "#14182b", CREAM = "#fbfaf6", MUTED = "#8a8f9c";
+const shotIdx = (t) => { let k = 0; for (let i = 0; i < lines.length; i++) if (t >= lines[i].s - 0.12) k = i; return k; };
+const st = (n) => lines.find((l) => l.shot === n).s - 0.12;
+const ov = document.getElementById("ov");
+const A = (x, y, inner, extra = "") => `<div style="position:absolute;left:${x}px;top:${y}px;${extra}">${inner}</div>`;
+const maya = (n, x, y, k, extra = "") => A(x, y, `<img src="maya-${n}.png" style="display:block;width:${600 * k}px;height:${900 * k}px">`, extra);
+const popS = (k) => `transform:scale(${outBack(k)});opacity:${clamp(k * 3)}`;
+function caption(t, L) {
+  if (!L.text) return ""; const ws = L.text.split(" "); const tot = ws.reduce((a, w) => a + w.length + 1, 0); const u = clamp((t - L.s) / (L.e - L.s)) * tot; let acc = 0;
+  return ws.map((w) => { const on = u >= acc + 0.5; acc += w.length + 1; return `<span style="color:${on ? "#fff" : "rgba(255,255,255,.38)"}">${w}</span>`; }).join(" ");
+}
+let mid = 0;   // unique ids for SVG masks
+const moon = (r, col = "#ffe7a3") => { const id = `m${mid++}`; return `<svg width="${2 * r}" height="${2 * r}" style="display:block;overflow:visible"><mask id="${id}"><rect x="-10" y="-10" width="${2 * r + 20}" height="${2 * r + 20}" fill="#fff"/><circle cx="${r * 1.45}" cy="${r * 0.7}" r="${r * 0.85}" fill="#000"/></mask><circle cx="${r}" cy="${r}" r="${r}" fill="${col}" mask="url(#${id})"/></svg>`; };
+// the card window, as in the template
+const WIN = { x: 60, y: 330, w: 600, h: 640 };
+const card = (inner, bg, k = 1) => `<div style="position:absolute;left:${WIN.x}px;top:${WIN.y}px;width:${WIN.w}px;height:${WIN.h}px;border-radius:24px;overflow:hidden;background:${bg};box-shadow:0 24px 60px rgba(0,0,0,.5);transform:scale(${k})">${inner}</div>`;
+const tag = (txt, bg, col, extra = "") => `<span style="display:inline-block;background:${bg};color:${col};font:700 20px Unb;padding:7px 13px;border-radius:10px;white-space:nowrap;${extra}">${txt}</span>`;
+
+// the printed page Maya photographs (a health handout with the same five facts)
+const page = (w) => `<div style="width:${w}px;height:${w * 1.3}px;background:#fdfdfb;border-radius:${w * 0.015}px;box-shadow:0 ${w * 0.04}px ${w * 0.1}px rgba(0,0,0,.35);position:relative;overflow:hidden;box-sizing:border-box;padding:${w * 0.08}px ${w * 0.08}px">
+  <div style="font:700 ${w * 0.034}px Ins;color:#7a8194;letter-spacing:${w * 0.004}px">HEALTH · SLEEP</div>
+  <div style="font:700 ${w * 0.085}px/1.1 Unb;color:#14182b;margin-top:${w * 0.02}px">Teen sleep</div>
+  <div style="height:${w * 0.008}px;background:#14182b;margin:${w * 0.03}px 0 ${w * 0.035}px"></div>
+  ${["Around puberty, sleep shifts later (“phase delay”), by up to 2 hours.", "One cause: melatonin is released later at night.", "Teens need 8.5–9.5 hours of sleep a night.", "Most teens find it hard to fall asleep before 11:00 pm.", "AAP: middle and high schools should start at 8:30 am or later."].map((tx) => `<div style="display:flex;gap:${w * 0.025}px;font:600 ${w * 0.045}px/1.32 Ins;color:#2b3142;margin-bottom:${w * 0.03}px"><span>•</span><span>${tx}</span></div>`).join("")}
+  <div style="position:absolute;right:${w * 0.08}px;bottom:${w * 0.07}px;width:${w * 0.2}px;height:${w * 0.2}px;border-radius:50%;border:${w * 0.012}px solid #14182b;box-sizing:border-box"><div style="position:absolute;left:50%;top:18%;width:${w * 0.012}px;height:34%;margin-left:-${w * 0.006}px;background:#14182b"></div><div style="position:absolute;left:50%;top:50%;width:30%;height:${w * 0.012}px;background:#14182b;transform-origin:0 50%;transform:rotate(-30deg)"></div></div>
+  <div style="position:absolute;left:${w * 0.08}px;bottom:${w * 0.07}px;font:600 ${w * 0.03}px Ins;color:#9aa0ae">Source: AAP, Pediatrics 2014</div></div>`;
+
+// 1 · hook: Maya awake in bed, 11:00 PM, phone face-down
+function bedroom(t, L) {
+  const u = clamp((t - L.s) / (L.e - L.s));
+  let h = `<div style="position:absolute;inset:0;background:linear-gradient(#1d2759,#0e1437)"></div>`;
+  // window, moon, stars
+  const stars = [[24, 40], [70, 110], [40, 128], [150, 120], [128, 30]].map(([x, y], j) => `<div style="position:absolute;left:${x}px;top:${y}px;width:5px;height:5px;border-radius:50%;background:#fff;opacity:${0.4 + 0.6 * Math.abs(Math.sin(t * 2.2 + j * 1.7))}"></div>`).join("");
+  h += A(40, 40, `<div style="position:relative;width:200px;height:176px;border-radius:12px;background:linear-gradient(#0a1030,#1a2766);border:9px solid #34428a;box-sizing:border-box;overflow:hidden">${stars}<div style="position:absolute;left:92px;top:22px;filter:drop-shadow(0 0 14px rgba(255,231,163,.7))">${moon(28)}</div><div style="position:absolute;left:87px;top:0;width:8px;height:100%;background:#34428a"></div><div style="position:absolute;left:0;top:76px;width:100%;height:8px;background:#34428a"></div></div>`);
+  // bed: headboard and pillow, Maya sitting up, blanket
+  h += A(40, 252, `<div style="width:356px;height:270px;border-radius:46px 46px 0 0;background:#3a4688;box-shadow:inset 0 0 0 12px #2e3976"></div>`);
+  h += A(76, 384, `<div style="width:284px;height:72px;border-radius:36px;background:#cfd6f2"></div>`);
+  h += maya("facepalm", 22, 166, 0.62);
+  h += A(14, 482, `<div style="width:404px;height:200px;border-radius:30px 30px 0 0;background:#3f5bd2;box-shadow:inset 0 34px 0 #5c77e4"></div>`);
+  // phone face-down on the blanket (its back, camera bump up)
+  h += A(268, 548, `<div style="position:relative;width:60px;height:112px;border-radius:14px;background:#262a36;border:3px solid #474c5e;box-sizing:border-box;transform:rotate(-66deg)"><div style="position:absolute;left:7px;top:7px;width:26px;height:26px;border-radius:8px;background:#383d4c"><div style="position:absolute;left:3px;top:3px;width:9px;height:9px;border-radius:50%;background:#11131a"></div><div style="position:absolute;left:3px;top:14px;width:9px;height:9px;border-radius:50%;background:#11131a"></div></div></div>`);
+  // nightstand and the alarm clock
+  h += A(426, 476, `<div style="position:relative;width:174px;height:190px;background:#3b2f63;border-radius:8px 0 0 0;box-shadow:inset 0 16px 0 #4c3f7c"><div style="position:absolute;left:18px;right:18px;top:72px;height:3px;background:#2b2150"></div><div style="position:absolute;left:72px;top:90px;width:28px;height:9px;border-radius:5px;background:#9184c8"></div></div>`);
+  h += A(430, 366, `<div style="width:162px;height:110px;border-radius:18px;background:#0b0d16;border:4px solid #2c3142;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 40px rgba(255,90,95,.25)"><div style="font:700 44px/1 Unb;color:${RED};letter-spacing:-2px;text-shadow:0 0 14px rgba(255,90,95,.8)">11<span style="opacity:${Math.floor(t * 2) % 2 ? 0.25 : 1}">:</span>00</div><div style="font:700 16px Unb;color:${RED};margin-top:6px;letter-spacing:3px">PM</div></div>`);
+  // "It's not just your phone": the phone is face down
+  if (u > 0.5) { const k = (u - 0.5) / 0.12; h += A(246, 498, tag("face down ✓", "#fff", INK, `${popS(k)};transform-origin:50% 100%`)); }
+  return h;
+}
+
+// 2 · melatonin: the sleep hormone's evening rise comes later
+function melatonin(t, lt, L) {
+  // the curves draw in, then the teen curve slides later as the voice says "later at night"
+  const u = clamp((t - L.s) / (L.e - L.s)), sl = ease((u - 0.6) / 0.28), xk = 220, xt = mix(xk, 380, sl), dr = 40 + 520 * ease((lt - 0.1) / 1.1);
+  const curve = (x0) => { let d = ""; for (let x = 40; x <= 560; x += 5) d += `${x === 40 ? "M" : "L"}${x} ${(520 - 290 / (1 + Math.exp(-(x - x0) / 26))).toFixed(1)} `; return d; };
+  let h = `<div style="position:absolute;inset:0;background:linear-gradient(#1f2f78,#0d1338)"></div>`;
+  h += A(40, 34, `<div style="font:700 44px Unb;color:${YEL}">melatonin</div><div style="font:600 25px Ins;color:#b9c2ea;margin-top:4px">the sleep hormone</div>`);
+  h += A(470, 40, `<div style="filter:drop-shadow(0 0 18px rgba(255,231,163,.6));transform:translateY(${mix(60, 0, ease(lt / 0.8)) + mix(30, 0, sl) - 30}px)">${moon(42)}</div>`);
+  h += `<svg style="position:absolute;left:0;top:0" width="600" height="640"><defs><clipPath id="draw"><rect x="0" y="0" width="${dr}" height="640"/></clipPath></defs><line x1="40" y1="524" x2="560" y2="524" stroke="#5a67ab" stroke-width="4"/><g clip-path="url(#draw)">
+    <path d="${curve(xk)} L560 524 L40 524 Z" fill="rgba(154,165,207,${0.16 * (1 - sl)})"/><path d="${curve(xk)}" fill="none" stroke="#9aa5cf" stroke-width="7" stroke-dasharray="14 10"/>
+    <g opacity="${clamp((u - 0.58) / 0.05)}"><path d="${curve(xt)} L560 524 L40 524 Z" fill="rgba(246,199,68,.16)"/><path d="${curve(xt)}" fill="none" stroke="${YEL}" stroke-width="9"/></g>
+    ${sl > 0.05 ? `<path d="M${xk + 8} 380 H${xt - 14}" stroke="${YEL}" stroke-width="7" stroke-linecap="round"/><path d="M${xt} 380 l-22 -14 v28 Z" fill="${YEL}"/>` : ""}</g></svg>`;
+  h += A(60, 290, tag("KIDS", "#9aa5cf", NAVY, popS((lt - 0.5) / 0.3)));
+  if (u > 0.58) h += A(xt + 26, 300, tag("TEENS", YEL, NAVY, popS((u - 0.58) / 0.08)));
+  if (sl > 0.3) h += A(xk + 20, 318, tag("LATER", "#fff", NAVY, popS((sl - 0.3) / 0.3)));
+  h += A(40, 540, `<div style="width:520px;display:flex;justify-content:space-between;font:600 22px Ins;color:#8f9ad0"><span>evening</span><span>late night →</span></div>`);
+  return h;
+}
+
+// 3 · body clock: the whole sleep window slides up to 2 hours later
+function bodyClock(t, lt) {
+  const sl = ease((lt - 0.45) / 0.9), X0 = 96, HR = 48, x = X0 + 2 * HR * sl;
+  let h = `<div style="position:absolute;inset:0;background:${CREAM}"></div>`;
+  // a little clock that spins while the window slides
+  const a = sl * 720, ah = sl * 60;
+  h += A(40, 36, `<div style="display:flex;align-items:center;gap:16px"><div style="position:relative;width:62px;height:62px;border-radius:50%;border:6px solid ${INK};box-sizing:border-box"><div style="position:absolute;left:23px;top:7px;width:4px;height:21px;background:${INK};border-radius:2px;transform-origin:2px 21px;transform:rotate(${a}deg)"></div><div style="position:absolute;left:22px;top:13px;width:6px;height:15px;background:${INK};border-radius:3px;transform-origin:3px 15px;transform:rotate(${ah}deg)"></div></div><div style="font:700 40px Unb;color:${INK}">body clock</div></div>`);
+  // timeline ticks
+  let tk = ""; for (let i = 0; i <= 10; i++) tk += `<div style="position:absolute;left:${X0 - 48 + i * HR}px;top:0;width:4px;height:${i % 2 ? 14 : 22}px;background:#b9bdc9;border-radius:2px"></div>`;
+  h += A(0, 418, `<div style="position:relative;width:600px;height:30px"><div style="position:absolute;left:44px;right:44px;top:0;height:4px;background:#b9bdc9"></div>${tk}</div>`);
+  const block = (bx, y, label, solid) => A(bx, y, `<div style="position:relative;width:520px;height:76px;border-radius:38px 0 0 38px;${solid ? `background:linear-gradient(90deg,${NAVY} 55%,rgba(10,16,36,0))` : `border:4px dashed #b9bdc9;border-right:none;box-sizing:border-box;-webkit-mask:linear-gradient(90deg,#000 50%,transparent)`}"><div style="position:absolute;left:14px;top:${solid ? 16 : 12}px">${moon(22, solid ? YEL : "#b9bdc9")}</div><div style="position:absolute;left:70px;top:${solid ? 22 : 18}px;font:700 26px Unb;color:${solid ? "#fff" : "#9aa0ae"}">${label}</div></div>`);
+  h += block(X0, 150, "KIDS", false);
+  h += block(x, 270, "TEENS", true);
+  // the bracket: +1 h, +2 h
+  if (sl > 0.02) { const n = sl > 0.75 ? 2 : sl > 0.3 ? 1 : 0;
+    h += A(X0, 362, `<div style="position:relative;width:${x - X0}px;height:20px;border:4px solid ${YEL};border-top:none;box-sizing:border-box"></div>`);
+    if (n) h += A(X0 + (x - X0) / 2 - 50, 380, `<div style="width:100px;text-align:center;font:700 26px Unb;color:#c9971a">+${n} h</div>`); }
+  h += A(0, 500, `<div style="width:600px;text-align:center;font:700 44px/1.2 Unb;color:${INK};${popS((lt - 1.1) / 0.35)}">up to <span style="background:${YEL};padding:0 10px;border-radius:8px">2 hours</span><br>later</div>`);
+  return h;
+}
+
+// 4 · sleep need: 8.5-9.5 hours, a battery filling to about 9
+function sleepNeed(t, lt) {
+  const f = 9 * ease((lt - 0.25) / 0.9);
+  let h = `<div style="position:absolute;inset:0;background:${CREAM}"></div>`;
+  h += A(0, 44, `<div style="width:600px;text-align:center;font:700 22px Ins;letter-spacing:4px;color:${MUTED}">TEENS NEED</div>`);
+  h += A(0, 86, `<div style="width:600px;text-align:center;font:700 104px/1 Unb;color:${INK};letter-spacing:-3px;${popS(lt / 0.35)}">8.5–9.5</div>`);
+  h += A(0, 210, `<div style="width:600px;text-align:center;font:600 32px Ins;color:${INK}">hours of sleep a night</div>`);
+  let seg = ""; for (let i = 0; i < 10; i++) { const k = clamp(f - i); seg += `<div style="position:absolute;left:${14 + i * 45}px;top:14px;width:39px;height:104px;border-radius:8px;background:#e3e5ec;overflow:hidden"><div style="width:${k * 100}%;height:100%;background:${i >= 8 ? YEL : NAVY}"></div></div>`; }
+  h += A(60, 320, `<div style="position:relative;width:478px;height:132px;border:7px solid ${INK};border-radius:24px;box-sizing:border-box">${seg}<div style="position:absolute;right:-26px;top:38px;width:16px;height:44px;border-radius:0 8px 8px 0;background:${INK}"></div></div>`);
+  if (f > 8.4) { const k = (f - 8.4) / 0.5; h += A(60 + 7 + 14 + 8.5 * 45 - 2, 292, `<div style="width:${45 + 4}px;height:16px;border:4px solid #c9971a;border-bottom:none;box-sizing:border-box;opacity:${clamp(k)}"></div>`); }
+  h += A(64, 470, `<div style="display:flex;align-items:center;gap:12px;font:600 24px Ins;color:${MUTED}">${moon(16, "#9aa0ae")}<span>a full night</span></div>`);
+  h += A(0, 528, `<div style="width:600px;text-align:center;font:700 40px Unb;color:${INK};${popS((lt - 1.15) / 0.35)}">about <span style="background:${YEL};padding:0 10px;border-radius:8px">9 hours</span></div>`);
+  return h;
+}
+
+// 5 · school: no earlier than 8:30 AM (AAP, 2014)
+function school(t, lt) {
+  let h = `<div style="position:absolute;inset:0;background:linear-gradient(#cfe8ff,#fff3da)"></div>`;
+  h += A(0, 34, `<div style="width:600px;text-align:center;font:700 24px Unb;letter-spacing:2px;color:#3b4a7a">SCHOOL STARTS NO EARLIER THAN</div>`);
+  h += A(0, 76, `<div style="width:600px;text-align:center;font:700 100px/1 Unb;color:${NAVY};letter-spacing:-2px;${popS((lt - 0.2) / 0.35)}">8:30 <span style="font-size:60px">AM</span></div>`);
+  // the school, its clock at 8:30
+  const hr = (8.5 / 12) * 360, mn = 180;
+  h += A(110, 222, `<div style="position:relative;width:380px;height:340px">
+    <div style="position:absolute;left:0;top:0;width:0;height:0;border-left:190px solid transparent;border-right:190px solid transparent;border-bottom:118px solid #8e3b33"></div>
+    <div style="position:absolute;left:20px;top:118px;width:340px;height:222px;background:#d65a4e"></div>
+    <div style="position:absolute;left:20px;top:118px;width:340px;height:40px;background:#f4e3c3;display:flex;align-items:center;justify-content:center;font:700 19px Unb;color:#8e3b33;letter-spacing:1px">MIDDLE &amp; HIGH SCHOOL</div>
+    ${[44, 114, 226, 296].map((wx) => `<div style="position:absolute;left:${wx}px;top:184px;width:40px;height:50px;background:#bfe2ff;border:5px solid #f4e3c3;box-sizing:border-box"></div>`).join("")}
+    <div style="position:absolute;left:158px;top:246px;width:64px;height:94px;border-radius:32px 32px 0 0;background:#5b2a24"></div>
+    <div style="position:absolute;left:154px;top:34px;width:72px;height:72px;border-radius:50%;background:#fff;border:6px solid #f4e3c3;box-sizing:border-box">
+      <div style="position:absolute;left:28px;top:12px;width:5px;height:20px;background:${INK};border-radius:3px;transform-origin:2.5px 20px;transform:rotate(${hr}deg)"></div>
+      <div style="position:absolute;left:28.5px;top:4px;width:4px;height:28px;background:${INK};border-radius:2px;transform-origin:2px 28px;transform:rotate(${mn}deg)"></div></div></div>`);
+  // the bell, ringing
+  const ring = lt > 0.35 && lt < 1.9 ? Math.sin(lt * 30) * 18 * (1 - (lt - 0.35) / 1.6) : 0;
+  h += A(470, 196, `<svg width="100" height="110" viewBox="-50 -10 100 110" style="overflow:visible"><g transform="rotate(${ring} 0 0)"><path d="M0 0 C-26 0 -30 30 -32 52 C-34 66 -42 72 -44 78 H44 C42 72 34 66 32 52 C30 30 26 0 0 0 Z" fill="${YEL}" stroke="#a07812" stroke-width="4"/><circle cx="0" cy="86" r="9" fill="#a07812"/></g>${Math.abs(ring) > 4 ? `<path d="M-58 20 q-10 22 0 44 M58 20 q10 22 0 44" fill="none" stroke="#a07812" stroke-width="5" stroke-linecap="round"/>` : ""}</svg>`);
+  h += A(0, 590, `<div style="width:600px;text-align:center;font:600 21px Ins;color:#4a5375">Source: American Academy of Pediatrics, 2014</div>`);
+  return h;
+}
+
+// 7 · the product: Maya snaps the page, the flash, the page turns into reels
+const SNAP = 0.95;
+function cameraPhone(t, lt, y) {
+  const lock = ease((lt - 0.25) / 0.3), pressed = lt > SNAP - 0.1 && lt < SNAP + 0.06, sp = mix(34, 0, lock);
+  const corners = [[18 - sp, 132 - sp, 0], [276 + sp, 132 - sp, 90], [276 + sp, 552 + sp, 180], [18 - sp, 552 + sp, 270]].map(([cx, cy, r]) => `<div style="position:absolute;left:${cx}px;top:${cy}px;width:40px;height:40px;border-left:6px solid ${LIME};border-top:6px solid ${LIME};border-radius:8px 0 0 0;transform:rotate(${r}deg);box-sizing:border-box;filter:drop-shadow(0 0 ${6 * lock}px ${LIME})"></div>`).join("");
+  return A(220, y, `<div style="position:relative;width:362px;height:744px;border-radius:54px;background:#111;padding:14px;box-sizing:border-box;box-shadow:0 30px 80px rgba(0,0,0,.55)">
+    <div style="position:relative;width:100%;height:100%;border-radius:42px;overflow:hidden;background:#2a2118">
+      <div style="position:absolute;left:-30px;top:-30px;width:400px;height:780px;background:#b98454;background-image:repeating-linear-gradient(95deg,rgba(0,0,0,.06) 0 3px,transparent 3px 26px)"></div>
+      <div style="position:absolute;left:26px;top:150px;transform:rotate(-4deg) scale(${mix(1.04, 1, lock)})">${page(282)}</div>
+      ${corners}
+      <div style="position:absolute;left:0;right:0;top:52px;text-align:center;font:700 16px Unb;color:#ffd84a;letter-spacing:3px">PHOTO</div>
+      <div style="position:absolute;left:0;right:0;bottom:0;height:130px;background:rgba(0,0,0,.55)"></div>
+      <div style="position:absolute;left:50%;bottom:28px;width:80px;height:80px;margin-left:-40px;border-radius:50%;border:6px solid #fff;box-sizing:border-box;display:flex;align-items:center;justify-content:center"><div style="width:58px;height:58px;border-radius:50%;background:#fff;transform:scale(${pressed ? 0.78 : 1})"></div></div>
+      <div style="position:absolute;left:36px;bottom:44px;width:46px;height:46px;border-radius:10px;border:3px solid #fff;box-sizing:border-box;background:#333"></div>
+      <div style="position:absolute;left:-10px;top:-10px;width:50px;height:50px"></div>
+      <div style="position:absolute;left:131px;top:12px;width:72px;height:22px;border-radius:12px;background:#000"></div>
+    </div></div>`);
+}
+
+window.renderAt = (t) => {
+  const i = shotIdx(t), L = lines[i], shot = L.shot, lt = t - (L.s - 0.12);
+  let h = `<div style="position:absolute;inset:0;background:${NAVY}"></div><div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(60,90,200,.25),transparent 65%)"></div>`;
+  const story = ["hook", "melatonin", "clock", "need", "school"].includes(shot);
+  if (story) {
+    h += `<div style="position:absolute;left:0;right:0;top:120px;text-align:center;font:700 48px/1.12 Unb;color:#fff;letter-spacing:-1px">Why teens can't<br>fall asleep <span style="color:${YEL}">before 11</span></div>`;
+    const k = shot === "hook" ? mix(0.9, 1, outBack(lt / 0.45)) : mix(0.94, 1, outBack(lt / 0.3));
+    if (shot === "hook") h += card(bedroom(t, L), "#0e1437", k);
+    if (shot === "melatonin") h += card(melatonin(t, lt, L), "#0d1338", k);
+    if (shot === "clock") h += card(bodyClock(t, lt), CREAM, k);
+    if (shot === "need") h += card(sleepNeed(t, lt), CREAM, k);
+    if (shot === "school") h += card(school(t, lt), "#fff3da", k);
+    h += `<div style="position:absolute;left:50px;right:50px;top:1010px;text-align:center;font:600 36px/1.28 Ins">${caption(t, L)}</div>`;
+    h += `<div style="position:absolute;left:0;right:0;top:1222px;text-align:center;font:600 16px Ins;letter-spacing:4px;color:#7d87b3">UNSPOOL.CC</div>`;
+  } else {
+    h += `<div style="position:absolute;inset:0;background:#0b0f0d"></div><div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(211,240,90,.13),transparent 60%)"></div>`;
+    if (shot === "learned") { const w = ["You just learned", "that in", "15 seconds."]; const n = lt < 0.7 ? 1 : lt < 1.2 ? 2 : 3;
+      h += `<div style="position:absolute;left:40px;right:40px;top:470px;text-align:center;font:700 64px/1.1 Unb;color:#fff">${w.slice(0, n).map((s, j) => (j === 2 ? `<span style="color:${LIME}">${s}</span>` : s)).join(" ")}</div>`; }
+    if (shot === "reels") {
+      if (lt < SNAP + 0.06) {
+        // the desk, the printed page, the phone camera rising over it
+        h += `<div style="position:absolute;inset:0;background:#c8925c;background-image:repeating-linear-gradient(95deg,rgba(0,0,0,.05) 0 3px,transparent 3px 26px)"></div>`;
+        h += A(118, 330, page(470), `transform:rotate(-5deg)`);
+        h += `<div style="position:absolute;left:0;right:0;top:120px;text-align:center;font:700 52px/1.12 Unb;color:#14182b;text-shadow:0 2px 0 rgba(255,255,255,.4);transform:scale(${outBack(lt / 0.35)})">Snap any page.</div>`;
+        h += cameraPhone(t, lt, mix(1300, 290, ease(lt / 0.32)));
+      } else h += docToReels(lt - SNAP - 0.06, { title: 'Your page<br>→ <span style="color:#d3f05a">reels</span>', reels: ["melatonin", "need", "clock"], docTitle: "Teen sleep", badge: "PHOTO" });
+      h += maya("phone", -40, 830, 0.5, popS(lt / 0.3));
+      if (lt > SNAP && lt < SNAP + 0.2) h += `<div style="position:absolute;inset:0;background:#fff;opacity:${0.95 * (1 - (lt - SNAP) / 0.2)}"></div>`;
+    }
+    if (shot === "cta" || shot === "end") { const lc = t - st("cta"); const a = clamp(lc / 0.2);
+      h += `<img src="lockup-horizontal.svg" style="position:absolute;left:210px;width:300px;top:400px;opacity:${a}">`;
+      h += `<div style="position:absolute;left:0;right:0;top:520px;text-align:center;transform:scale(${mix(1.3, 1, ease(lc / 0.25))});opacity:${a};font:700 100px/1 Unb;color:#fff;letter-spacing:-2px;text-shadow:0 0 50px rgba(211,240,90,.45)">unspool<span style="color:${LIME}">.cc</span></div>`;
+      h += `<div style="position:absolute;left:50%;top:680px;transform:translateX(-50%) scale(${outBack((lc - 0.5) / 0.35)});background:${LIME};color:#0f1d18;font:600 30px Ins;padding:16px 32px;border-radius:40px;white-space:nowrap">First reel free</div>`;
+      h += maya("cheer", 210, 770, 0.5, `${popS((lc - 0.7) / 0.35)};transform-origin:50% 100%`); }
+  }
+  ov.innerHTML = h;
+};
+await Promise.all(["lockup-horizontal.svg", "melatonin.jpg", "clock.jpg", "need.jpg", "maya-facepalm.png", "maya-phone.png", "maya-cheer.png"].map((s) => new Promise((r) => { const i = new Image(); i.onload = i.onerror = r; i.src = s; })));
+window.renderAt(0); setTimeout(() => (window.ready = true), 400);
+</script></body></html>

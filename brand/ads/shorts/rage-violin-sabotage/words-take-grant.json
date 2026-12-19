@@ -1,0 +1,32 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "grant",
+ "voice_id": "bIHbv24MWmeRgasZH58o",
+ "voice_name": "Will",
+ "model": "eleven_v4",
+ "characters": 28,
+ "made_at": "2026-12-10T02:13:06+00:00",
+ "text": "Tough luck, Theo. Seriously.",
+ "words": [
+  {
+   "text": "Tough",
+   "start": 0.0,
+   "end": 0.4
+  },
+  {
+   "text": "luck,",
+   "start": 0.48,
+   "end": 0.76
+  },
+  {
+   "text": "Theo.",
+   "start": 0.8,
+   "end": 1.28
+  },
+  {
+   "text": "Seriously.",
+   "start": 1.84,
+   "end": 2.8
+  }
+ ]
+}

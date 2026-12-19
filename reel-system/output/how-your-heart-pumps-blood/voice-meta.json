@@ -1,0 +1,19 @@
+{
+  "engine": "ElevenLabs text-to-speech with-timestamps",
+  "voice_id": "QlCjkPJUp6HlitA0KpSD",
+  "voice_name": "Teke - Documentary Narrator",
+  "model": "eleven_v4",
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.8,
+    "style": 0.3
+  },
+  "text": "Four rooms, four doors, one exact order. That's your heart, about 100,000 beats a day. Room one, the right atrium, takes blood from your body. Through the tricuspid valve to room two, the right ventricle. Out the pulmonary valve, to your lungs. Room three, the left atrium, takes it back. Through the mitral valve to room four, the left ventricle. Out the aortic valve: 5 to 6 liters a minute at rest. The classic mistake: reading the diagram's left as the heart's left. Diagrams face you, so its left is on your right. Unspool turns diagrams into quick quizzes. Say it back: four rooms, four doors...",
+  "characters": 601,
+  "words": 106,
+  "take_wps": 2.6,
+  "stretch": 1,
+  "final_wps": 2.6,
+  "duration_s": 40.673,
+  "made_at": "2026-12-13T00:23:53.085Z"
+}

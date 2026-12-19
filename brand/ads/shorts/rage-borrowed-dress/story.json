@@ -1,0 +1,199 @@
+{
+ "cast": {
+  "you": {
+   "name": "You",
+   "skin": "a",
+   "hair": "#6a4628",
+   "style": "long",
+   "shirt": "#f2a7c0",
+   "outfit": "hoodie",
+   "tagcol": "#d35d7a"
+  },
+  "june": {
+   "name": "June",
+   "skin": "a",
+   "hair": "#6a4628",
+   "style": "long",
+   "shirt": "#c0392b",
+   "outfit": "gown",
+   "tagcol": "#c0392b"
+  },
+  "mom": {
+   "name": "Mom",
+   "skin": "a",
+   "hair": "#6a4628",
+   "style": "bun",
+   "shirt": "#2f8f6a",
+   "outfit": "cardigan",
+   "tagcol": "#2f8f6a"
+  }
+ },
+ "lines": [
+  {
+   "who": "n",
+   "opener": true,
+   "text": "You guys chose: lend her the dress."
+  },
+  {
+   "who": "n",
+   "text": "Your sister June wore your prom dress. To her prom. A week before yours.",
+   "shots": [
+    {
+     "who": [
+      "june"
+     ],
+     "w": 0,
+     "type": "low",
+     "face": {
+      "june": "grin"
+     },
+     "pose": {
+      "june": "wave"
+     },
+     "crowd": "clap",
+     "tag": "HER PROM · SATURDAY",
+     "names": {
+      "june": "JUNE · YOUR SISTER"
+     },
+     "hit": true
+    },
+    {
+     "who": [
+      "you"
+     ],
+     "w": 6,
+     "type": "cu",
+     "face": {
+      "you": "shock"
+     },
+     "zoom": true,
+     "crowd": "none"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "It came back with a huge red stain.",
+   "shots": [
+    {
+     "who": [
+      "june"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "june": "smug"
+     },
+     "pose": {
+      "june": "shrug"
+     },
+     "crowd": "none"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "Mom said, it's just a dress.",
+   "shots": [
+    {
+     "who": [
+      "mom",
+      "you"
+     ],
+     "w": 0,
+     "type": "two",
+     "face": {
+      "mom": "smug",
+      "you": "hurt"
+     },
+     "pose": {
+      "mom": "shrug"
+     },
+     "crowd": "none",
+     "names": {
+      "mom": "MOM"
+     }
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "snap": true,
+   "text": "You stopped crying and studied: you took a picture of your notes. Unspool turned them into reels and quizzes."
+  },
+  {
+   "who": "n",
+   "text": "Then June posted the photos. Hashtag my dress.",
+   "shots": [
+    {
+     "who": [
+      "you"
+     ],
+     "screen": {
+      "kind": "post",
+      "user": "@june.xo",
+      "caption": "my dress, my night 💃",
+      "likes": 2210,
+      "emoji": "👗",
+      "art": "",
+      "c1": "#c0392b",
+      "c2": "#f2a7c0"
+     },
+     "w": 0,
+     "type": "phone",
+     "face": {
+      "you": "angry"
+     },
+     "red": true,
+     "hit": true
+    }
+   ]
+  }
+ ],
+ "tempo": "auto",
+ "id": "rage-borrowed-dress",
+ "prev": {
+  "q": [
+   "WHAT SHOULD",
+   "YOU DO?"
+  ],
+  "a": "Lend her the dress",
+  "b": "Keep it hidden",
+  "pick": "a"
+ },
+ "opener_line": "You guys chose: lend her the dress.",
+ "title": "The Dress",
+ "hook": "your sister wore YOUR prom dress to her prom... and ruined it a week before yours 😡",
+ "tags": [
+  "prom",
+  "siblings",
+  "family",
+  "storytime"
+ ],
+ "narrator": "Laura",
+ "char_voice": "Liam",
+ "set": "prom",
+ "subject": "english",
+ "snapper": "you",
+ "boards": {
+  "prom": [
+   "PROM NIGHT",
+   "✨"
+  ]
+ },
+ "key": [
+  "dress",
+  "june",
+  "stain",
+  "prom",
+  "mom"
+ ],
+ "poll": {
+  "q": [
+   "WHAT DO",
+   "YOU DO?"
+  ],
+  "a": "Make her pay for a new dress",
+  "b": "Wear it anyway, stain and all"
+ }
+}

@@ -1,0 +1,199 @@
+{
+ "cast": {
+  "maya": {
+   "name": "Maya",
+   "skin": "b",
+   "hair": "#2a1a12",
+   "style": "curly",
+   "shirt": "#f2c94c",
+   "outfit": "cardigan",
+   "inner": "#ffffff",
+   "tagcol": "#c99a1a"
+  },
+  "chase": {
+   "name": "Chase",
+   "skin": "a",
+   "hair": "#c89a4a",
+   "style": "short",
+   "shirt": "#ffffff",
+   "outfit": "blazer",
+   "inner": "#1f5fbf",
+   "tagcol": "#1f5fbf"
+  },
+  "vp": {
+   "name": "Mr. Ortiz",
+   "skin": "e",
+   "hair": "#4a4a4a",
+   "style": "short",
+   "shirt": "#2c2c34",
+   "outfit": "suit",
+   "tie": "#c0392b",
+   "glasses": "true",
+   "tagcol": "#2c2c34"
+  }
+ },
+ "lines": [
+  {
+   "who": "n",
+   "opener": true,
+   "text": "You guys chose: run for president."
+  },
+  {
+   "who": "n",
+   "text": "Maya's posters were torn down overnight. All forty.",
+   "shots": [
+    {
+     "who": [
+      "maya"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "maya": "shock"
+     },
+     "crowd": "none",
+     "tag": "ELECTION WEEK",
+     "names": {
+      "maya": "MAYA"
+     },
+     "hit": true
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "Chase told the principal she did it for attention.",
+   "shots": [
+    {
+     "who": [
+      "chase"
+     ],
+     "w": 0,
+     "type": "low",
+     "face": {
+      "chase": "smug"
+     },
+     "pose": {
+      "chase": "point"
+     },
+     "crowd": "whisper",
+     "names": {
+      "chase": "CHASE · RUNNING TOO"
+     }
+    }
+   ]
+  },
+  {
+   "who": "vp",
+   "text": "You're disqualified, Maya.",
+   "shots": [
+    {
+     "who": [
+      "vp",
+      "maya"
+     ],
+     "w": 0,
+     "type": "two",
+     "face": {
+      "vp": "angry",
+      "maya": "hurt"
+     },
+     "pose": {
+      "vp": "point"
+     },
+     "crowd": "stare",
+     "names": {
+      "vp": "MR. ORTIZ"
+     }
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "snap": true,
+   "text": "She still had a quiz Friday: she took a picture of her notes. Unspool turned them into reels and quizzes."
+  },
+  {
+   "who": "n",
+   "text": "Then Maya saw Chase's backpack. Full of torn posters.",
+   "shots": [
+    {
+     "who": [
+      "chase"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "chase": "grin"
+     },
+     "pose": {
+      "chase": "hold"
+     },
+     "prop": {
+      "chase": "paper:VOTE_MAYA"
+     },
+     "crowd": "none"
+    },
+    {
+     "who": [
+      "maya"
+     ],
+     "w": 5,
+     "type": "cu",
+     "face": {
+      "maya": "angry"
+     },
+     "zoom": true,
+     "red": true,
+     "hit": true
+    }
+   ]
+  }
+ ],
+ "tempo": "auto",
+ "id": "rage-election-posters",
+ "prev": {
+  "q": [
+   "WHAT SHOULD",
+   "MAYA DO?"
+  ],
+  "a": "Run for president",
+  "b": "Stay out of it",
+  "pick": "a"
+ },
+ "opener_line": "You guys chose: run for president.",
+ "title": "The Posters",
+ "hook": "someone ripped down all of Maya's election posters... and SHE got disqualified for it 😡",
+ "tags": [
+  "school",
+  "election",
+  "student council",
+  "storytime"
+ ],
+ "narrator": "Jessica",
+ "char_voice": "Bill",
+ "set": "hallway",
+ "subject": "english",
+ "snapper": "maya",
+ "boards": {
+  "hallway": [
+   "VOTE CHASE",
+   "ELECTION FRIDAY"
+  ]
+ },
+ "key": [
+  "posters",
+  "chase",
+  "disqualified",
+  "backpack",
+  "maya"
+ ],
+ "poll": {
+  "q": [
+   "WHAT SHOULD",
+   "MAYA DO?"
+  ],
+  "a": "Open his backpack in front of Mr. Ortiz",
+  "b": "Run a write-in campaign"
+ }
+}

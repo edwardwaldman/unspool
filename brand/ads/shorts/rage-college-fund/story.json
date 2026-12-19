@@ -1,0 +1,214 @@
+{
+ "cast": {
+  "you": {
+   "name": "You",
+   "skin": "e",
+   "hair": "#1a120c",
+   "style": "short",
+   "shirt": "#3a68c8",
+   "tagcol": "#3a68c8"
+  },
+  "max": {
+   "name": "Max",
+   "skin": "e",
+   "hair": "#1a120c",
+   "style": "spiky",
+   "shirt": "#2c2c34",
+   "outfit": "hoodie",
+   "tagcol": "#c0392b"
+  },
+  "dad": {
+   "name": "Dad",
+   "skin": "e",
+   "hair": "#555555",
+   "style": "short",
+   "shirt": "#6a7a8a",
+   "glasses": "true",
+   "tagcol": "#4a5a6a"
+  },
+  "mom": {
+   "name": "Mom",
+   "skin": "e",
+   "hair": "#2a1a12",
+   "style": "bun",
+   "shirt": "#c0392b",
+   "tagcol": "#8a2a2a"
+  }
+ },
+ "lines": [
+  {
+   "who": "n",
+   "text": "Your brother just spent your college fund on a car.",
+   "shots": [
+    {
+     "who": [
+      "you"
+     ],
+     "screen": {
+      "kind": "bank",
+      "title": "YOUR COLLEGE FUND",
+      "from": 18400,
+      "to": 0,
+      "line": "Withdrawal · Max",
+      "who": "approved by: Dad"
+     },
+     "w": 0,
+     "type": "phone",
+     "face": {
+      "you": "shock"
+     },
+     "tag": "SUNDAY DINNER",
+     "hit": true
+    },
+    {
+     "who": [
+      "max"
+     ],
+     "w": 8,
+     "type": "low",
+     "face": {
+      "max": "grin"
+     },
+     "pose": {
+      "max": "holdup"
+     },
+     "prop": {
+      "max": "keys"
+     },
+     "crowd": "none",
+     "names": {
+      "max": "MAX · YOUR BROTHER"
+     }
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "Your parents knew.",
+   "shots": [
+    {
+     "who": [
+      "dad",
+      "mom",
+      "max"
+     ],
+     "w": 0,
+     "type": "wide",
+     "face": {
+      "dad": "happy",
+      "mom": "happy",
+      "max": "grin"
+     },
+     "pose": {
+      "max": "holdup"
+     },
+     "prop": {
+      "max": "keys"
+     },
+     "crowd": "none"
+    }
+   ]
+  },
+  {
+   "who": "max",
+   "text": "Relax. You'll get a scholarship.",
+   "shots": [
+    {
+     "who": [
+      "max"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "max": "smug"
+     },
+     "pose": {
+      "max": "shrug"
+     },
+     "crowd": "none"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "snap": true,
+   "text": "So you did. You took a picture of your notes, and Unspool turned them into reels and quizzes."
+  },
+  {
+   "who": "n",
+   "text": "Then Dad read your scholarship letter and said it could pay for Max's insurance.",
+   "shots": [
+    {
+     "who": [
+      "dad"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "dad": "happy"
+     },
+     "pose": {
+      "dad": "hold"
+     },
+     "prop": {
+      "dad": "envelope"
+     },
+     "crowd": "none",
+     "names": {
+      "dad": "DAD"
+     }
+    },
+    {
+     "who": [
+      "you"
+     ],
+     "w": 8,
+     "type": "cu",
+     "face": {
+      "you": "angry"
+     },
+     "zoom": true,
+     "red": true,
+     "hit": true
+    }
+   ]
+  }
+ ],
+ "tempo": "auto",
+ "id": "rage-college-fund",
+ "title": "The College Fund",
+ "hook": "your brother spent your WHOLE college fund on a car... and your parents said yes 😡",
+ "tags": [
+  "family",
+  "siblings",
+  "college",
+  "storytime"
+ ],
+ "narrator": "Teke",
+ "char_voice": "Will",
+ "set": "dinner",
+ "subject": "math",
+ "snapper": "you",
+ "boards": {
+  "dinner": [
+   "HAPPY 18TH",
+   "MAX 🚗"
+  ]
+ },
+ "key": [
+  "college",
+  "fund",
+  "car",
+  "knew",
+  "scholarship",
+  "max"
+ ],
+ "poll": {
+  "q": [
+   "WHAT DO",
+   "YOU DO?"
+  ],
+  "a": "Hide the letter and move out",
+  "b": "Tell Grandma everything"
+ }
+}

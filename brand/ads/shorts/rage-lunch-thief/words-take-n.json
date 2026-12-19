@@ -1,0 +1,282 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "n",
+ "voice_id": "9rsicjjKdYCqJToSadMQ",
+ "voice_name": "Toby",
+ "model": "eleven_v4",
+ "characters": 275,
+ "made_at": "2026-12-10T04:11:56+00:00",
+ "text": "You guys chose: label my lunch.\n\nEvery day, my lunch vanished from the work fridge.\n\nI caught Greg eating it. He said it was his.\n\nI had a certification test, so I took a picture of my notes. Unspool turned them into reels and quizzes.\n\nNext day, my lunch had his name on it.",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "text": "guys",
+   "start": 0.24,
+   "end": 0.48
+  },
+  {
+   "text": "chose:",
+   "start": 0.56,
+   "end": 1.12
+  },
+  {
+   "text": "label",
+   "start": 1.44,
+   "end": 1.76
+  },
+  {
+   "text": "my",
+   "start": 1.84,
+   "end": 2.0
+  },
+  {
+   "text": "lunch.",
+   "start": 2.08,
+   "end": 2.56
+  },
+  {
+   "text": "Every",
+   "start": 3.04,
+   "end": 3.28
+  },
+  {
+   "text": "day,",
+   "start": 3.36,
+   "end": 3.84
+  },
+  {
+   "text": "my",
+   "start": 3.92,
+   "end": 4.08
+  },
+  {
+   "text": "lunch",
+   "start": 4.12,
+   "end": 4.4
+  },
+  {
+   "text": "vanished",
+   "start": 4.56,
+   "end": 4.96
+  },
+  {
+   "text": "from",
+   "start": 5.04,
+   "end": 5.12
+  },
+  {
+   "text": "the",
+   "start": 5.16,
+   "end": 5.2
+  },
+  {
+   "text": "work",
+   "start": 5.28,
+   "end": 5.52
+  },
+  {
+   "text": "fridge.",
+   "start": 5.56,
+   "end": 6.12
+  },
+  {
+   "text": "I",
+   "start": 6.32,
+   "end": 6.4
+  },
+  {
+   "text": "caught",
+   "start": 6.48,
+   "end": 6.64
+  },
+  {
+   "text": "Greg",
+   "start": 6.8,
+   "end": 7.12
+  },
+  {
+   "text": "eating",
+   "start": 7.28,
+   "end": 7.44
+  },
+  {
+   "text": "it.",
+   "start": 7.52,
+   "end": 7.68
+  },
+  {
+   "text": "He",
+   "start": 8.0,
+   "end": 8.16
+  },
+  {
+   "text": "said",
+   "start": 8.24,
+   "end": 8.32
+  },
+  {
+   "text": "it",
+   "start": 8.36,
+   "end": 8.4
+  },
+  {
+   "text": "was",
+   "start": 8.48,
+   "end": 8.56
+  },
+  {
+   "text": "his.",
+   "start": 8.64,
+   "end": 9.28
+  },
+  {
+   "text": "I",
+   "start": 9.52,
+   "end": 9.6
+  },
+  {
+   "text": "had",
+   "start": 9.68,
+   "end": 9.76
+  },
+  {
+   "text": "a",
+   "start": 9.8,
+   "end": 9.84
+  },
+  {
+   "text": "certification",
+   "start": 9.92,
+   "end": 10.56
+  },
+  {
+   "text": "test,",
+   "start": 10.64,
+   "end": 11.2
+  },
+  {
+   "text": "so",
+   "start": 11.32,
+   "end": 11.44
+  },
+  {
+   "text": "I",
+   "start": 11.52,
+   "end": 11.6
+  },
+  {
+   "text": "took",
+   "start": 11.68,
+   "end": 11.76
+  },
+  {
+   "text": "a",
+   "start": 11.8,
+   "end": 11.84
+  },
+  {
+   "text": "picture",
+   "start": 11.92,
+   "end": 12.16
+  },
+  {
+   "text": "of",
+   "start": 12.24,
+   "end": 12.32
+  },
+  {
+   "text": "my",
+   "start": 12.36,
+   "end": 12.4
+  },
+  {
+   "text": "notes.",
+   "start": 12.48,
+   "end": 13.08
+  },
+  {
+   "text": "Unspool",
+   "start": 13.28,
+   "end": 13.92
+  },
+  {
+   "text": "turned",
+   "start": 14.0,
+   "end": 14.16
+  },
+  {
+   "text": "them",
+   "start": 14.24,
+   "end": 14.32
+  },
+  {
+   "text": "into",
+   "start": 14.44,
+   "end": 14.56
+  },
+  {
+   "text": "reels",
+   "start": 14.64,
+   "end": 15.04
+  },
+  {
+   "text": "and",
+   "start": 15.08,
+   "end": 15.12
+  },
+  {
+   "text": "quizzes.",
+   "start": 15.28,
+   "end": 15.84
+  },
+  {
+   "text": "Next",
+   "start": 16.24,
+   "end": 16.4
+  },
+  {
+   "text": "day,",
+   "start": 16.48,
+   "end": 16.96
+  },
+  {
+   "text": "my",
+   "start": 17.04,
+   "end": 17.2
+  },
+  {
+   "text": "lunch",
+   "start": 17.24,
+   "end": 17.44
+  },
+  {
+   "text": "had",
+   "start": 17.56,
+   "end": 17.68
+  },
+  {
+   "text": "his",
+   "start": 17.76,
+   "end": 18.0
+  },
+  {
+   "text": "name",
+   "start": 18.08,
+   "end": 18.24
+  },
+  {
+   "text": "on",
+   "start": 18.32,
+   "end": 18.4
+  },
+  {
+   "text": "it.",
+   "start": 18.48,
+   "end": 18.88
+  }
+ ]
+}

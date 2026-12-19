@@ -1,0 +1,215 @@
+{
+ "cast": {
+  "you": {
+   "name": "You",
+   "skin": "e",
+   "hair": "#2a1a12",
+   "style": "ponytail",
+   "shirt": "#8e5bd6",
+   "glasses": "true",
+   "tagcol": "#6a3aa6"
+  },
+  "jordan": {
+   "name": "Jordan",
+   "skin": "f",
+   "hair": "#151515",
+   "style": "curly",
+   "shirt": "#e67e22",
+   "outfit": "jersey",
+   "num": "9",
+   "tagcol": "#c0392b"
+  },
+  "tch": {
+   "name": "Ms. Park",
+   "skin": "c",
+   "hair": "#151515",
+   "style": "bun",
+   "shirt": "#3a5a7a",
+   "outfit": "blazer",
+   "glasses": "true",
+   "tagcol": "#2a4a6a"
+  }
+ },
+ "lines": [
+  {
+   "who": "n",
+   "text": "You tutored Jordan for free. Three months.",
+   "shots": [
+    {
+     "who": [
+      "you",
+      "jordan"
+     ],
+     "w": 0,
+     "type": "wide",
+     "face": {
+      "you": "happy",
+      "jordan": "worried"
+     },
+     "pose": {
+      "you": "point"
+     },
+     "crowd": "none",
+     "set": "library",
+     "tag": "THREE MONTHS AGO",
+     "names": {
+      "jordan": "JORDAN"
+     }
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "Today he told the teacher you cheat off him.",
+   "shots": [
+    {
+     "who": [
+      "jordan"
+     ],
+     "w": 0,
+     "type": "low",
+     "face": {
+      "jordan": "smug"
+     },
+     "pose": {
+      "jordan": "point"
+     },
+     "crowd": "whisper",
+     "tag": "TODAY · MATH TEST",
+     "hit": true
+    },
+    {
+     "who": [
+      "you"
+     ],
+     "w": 7,
+     "type": "cu",
+     "face": {
+      "you": "shock"
+     },
+     "zoom": true,
+     "crowd": "none"
+    }
+   ]
+  },
+  {
+   "who": "jordan",
+   "text": "She's been copying me all year.",
+   "shots": [
+    {
+     "who": [
+      "jordan"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "jordan": "smug"
+     },
+     "pose": {
+      "jordan": "shrug"
+     },
+     "crowd": "none"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "Ms. Park moved your seat. Everyone stared.",
+   "shots": [
+    {
+     "who": [
+      "tch",
+      "you"
+     ],
+     "w": 0,
+     "type": "two",
+     "face": {
+      "tch": "angry",
+      "you": "hurt"
+     },
+     "pose": {
+      "tch": "point"
+     },
+     "crowd": "stare",
+     "names": {
+      "tch": "MS. PARK"
+     }
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "snap": true,
+   "text": "You don't even need him: you took a picture of your notes, and Unspool turned them into reels and quizzes."
+  },
+  {
+   "who": "n",
+   "text": "Then Jordan copied your answers from across the room.",
+   "shots": [
+    {
+     "who": [
+      "jordan"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "jordan": "grin"
+     },
+     "crowd": "none"
+    },
+    {
+     "who": [
+      "you"
+     ],
+     "w": 6,
+     "type": "cu",
+     "face": {
+      "you": "angry"
+     },
+     "zoom": true,
+     "crowd": "none",
+     "red": true,
+     "hit": true
+    }
+   ]
+  }
+ ],
+ "tempo": "auto",
+ "id": "rage-tutor-lie",
+ "title": "The Tutor",
+ "hook": "you tutored him for FREE for 3 months... then he told everyone you cheat off HIM 😡 the teacher moved YOUR seat.",
+ "tags": [
+  "school",
+  "friendship",
+  "tutoring",
+  "storytime"
+ ],
+ "narrator": "Jessica",
+ "char_voice": "Liam",
+ "set": "classroom",
+ "subject": "math",
+ "snapper": "you",
+ "boards": {
+  "classroom": [
+   "MATH TEST · TODAY",
+   "SEATS: AS ASSIGNED"
+  ]
+ },
+ "key": [
+  "free",
+  "three",
+  "months",
+  "cheat",
+  "him",
+  "seat",
+  "jordan"
+ ],
+ "poll": {
+  "q": [
+   "WHAT DO",
+   "YOU DO?"
+  ],
+  "a": "Raise your hand and tell Ms. Park",
+  "b": "Stop tutoring him forever"
+ }
+}

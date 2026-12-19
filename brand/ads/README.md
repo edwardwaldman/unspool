@@ -5,6 +5,18 @@ frame by frame (`index.html`), the voiceover script (`lines.json` or `tts.py`) a
 
 ## Rules for every ad
 
+**Instagram is stories only, written to make people as angry as possible (owner, 2026-12-09: "Only do stories on insta
+from now on and try to make people as angry as possible").** Every new Instagram ad is a story-series part. The anger
+comes from the story: betrayal, someone taking credit, an unfair teacher or friend, a villain who gets away with it for
+now, a cliffhanger that makes viewers argue in the comments. Within the other rules: invented characters only (never a
+real person), no slurs, no hate toward real groups, no violence or threats, nothing sexual (teen audience).
+
+0. **EVERY AD SAYS IT, INSIDE THE STORY (owner rule, 2026-12-08: "MUST ALWAYS HAVE THAT" and "NOOO PUT IT IN THE
+   STORY").** The voice names Unspool and says to take a picture of your notes and turn it into reels and quizzes,
+   as part of the story itself, e.g. tip 3 "Test yourself using Unspool: take a picture of your notes and turn it
+   into reels and quizzes", or a character who does exactly that. Never as a separate ending tacked on after the
+   story. The same words are on screen while it is said, with unspool.cc. No ad is posted without it. Check it in
+   the final transcript before the ad goes in social/ads.json and set `says_snap_line: true` on the entry.
 1. **The hook matches the ad.** The opening title and first line must promise exactly what the rest of the
    ad pays off. If the ad explains why rereading fails, the hook names rereading; if it tells the Netflix
    story, the hook is the Netflix moment. Check the hook against the payoff before rendering.
@@ -28,6 +40,15 @@ frame by frame (`index.html`), the voiceover script (`lines.json` or `tts.py`) a
    reel cards, first used in rise-and-fall) rather than a new animation. Copy it and its three reel stills
    (`shared/*.jpg`) next to the ad's `index.html` and call `docToReels(lt)` during the beat.
 5. Every ad ends on unspool.cc, and only states facts that can be checked.
+6. **The voice is ElevenLabs, read in one take, never rebuilt word by word.** (The owner, 2026-12-06: the voice
+   "was choppy" in ads whose take had been cut into single words and glued back with the gaps closed, and in the
+   Kokoro-voiced one.) Generate the whole script once with ElevenLabs (the connector's `creative_generate_speech`, or
+   `"engine": "elevenlabs"` in `lines.json` with a key), one take, and keep every sentence as it was read. Allowed
+   edits: cut between sentences inside silence, shorten long pauses between sentences, and speed the whole take up
+   with rubberband (`files_tempo` or `retime.py`, 1.15x at most). Not allowed: dropping or moving words inside a
+   sentence, closing the gaps between words, Kokoro. If ElevenLabs isn't available, don't make the ad: say so.
+   To fit a new take to a finished page, use `tools/retime.py` (see `the-text-part-3`). To re-voice a scripted ad
+   (`lines.json`), use `tools/take.py` then `tools/build.py` (below).
 6. **Every ad has a person in it.** Use Maya, the recurring student (`shared/maya-*.png` cut-outs, or the 3D toy in
    `life-of-a-textbook/world.js`), or another real character, never only phones, cards and text.
 7. **Open on a real hook, not a list.** A question, a confession or a story line ("Test tomorrow. Zero notes. Here's
@@ -64,11 +85,30 @@ Everything needed is in `brand/ads/tools/`:
    draws any moment with `window.renderAt(seconds)`). Copy an existing ad as a start.
 3. Voice: `brand/ads/tools/.venv/bin/python brand/ads/tools/vo.py <ad>` → `voice.wav` + `web/tl.json` (line timings).
    `"engine": "elevenlabs"` with an ElevenLabs voice id uses ElevenLabs (real shouting, acting; `eleven_v3` reads tags
-   like `[shouting]`, `[whispers]`, `[laughs]` in the line); without a key it falls back to Kokoro automatically.
+   like `[shouting]`, `[whispers]`, `[laughs]` in the line). Or generate one take with the ElevenLabs connector, cut it
+   per line between sentences (`teen-sleep-clock/edit.py`) and use `"engine": "files"`. Kokoro is not used for ads any
+   more (rule 6).
 4. Sound: a `mix.py` per ad (music + effects under `voice.wav`) → `mix.wav`.
 5. Frames: `node brand/ads/tools/render.mjs <ad> 4` → `<ad>/frames/`.
 6. Video: `bash brand/ads/tools/encode.sh <ad> <name>` → `brand/social/unspool-ad-<name>.mp4` (safe zone) and the
    full-frame copy.
+
+**Re-voicing a scripted ad with ElevenLabs** (every Kokoro ad was redone this way on 2026-12-06):
+
+```bash
+PY=brand/ads/tools/.venv/bin/python
+$PY brand/ads/tools/take.py brand/ads/<ad> --voice <voice id> --voice-name "<name>"   # one take per speaker
+$PY brand/ads/tools/build.py brand/ads/<ad> <name>    # page + assets, vo.py, the ad's mixer, -14 LUFS, render, encode
+```
+
+`take.py` reads the whole script once per speaker (a dialogue's second voice: `--speaker af_bella=<id>:<name>`),
+keeps the take and its word times in the ad folder (`voice-take.mp3`, `words-take.json`), cuts it only in the silence
+before each line and shortens long pauses between sentences, and switches `lines.json` to `"engine": "files"`
+(`files_tempo` 1.12, at most 1.15). It never makes a second take of the same ad unless given `--force`. Voices used:
+Teke (narrator, `QlCjkPJUp6HlitA0KpSD`) for the explainers, Jessica (`cgSgspJ2msm6clMCkdW9`) for the bright female
+reads, Liam (`TX3LPaxmHKxFdv7VOQHJ`) and James (`QhpsGjDKZmM9qRYdMhBD`) for the energetic male reads, Charlie
+(`IKne3meq5aSn9XLyUdCD`) for the rants. After a rebuild, the ad's old variants are stale (the autoposter checks
+`parent_sha256`): rebuild its hooks with `node scripts/social/variants.mjs build --ad <ad>`.
 
 **ElevenLabs:** add your API key to the cloud environment as a network secret for `api.elevenlabs.io` (header
 `xi-api-key`), or locally as `ELEVENLABS_API_KEY`. Pick voice ids in the ElevenLabs Voice Library.
@@ -84,6 +124,7 @@ Use art you own or have commercial rights to.
 
 ## Keys
 
+- **Every Instagram story opens with "You guys chose ___"** (the owner, 2026-12-09). The very first words are the narrator saying the choice the audience picked, short and direct: "You guys chose: slap him." "You guys chose: shove his desk." It drops the viewer into the middle of the story, with a PREVIOUSLY poll card on screen showing that option ticked. It is part of the narrator's single take, not a separate clip glued on (re-cuts of older ads may add a short one-take host line instead, never a regenerated story take). The only exception is the cheating story (Speak Now), which opens cold on the kiss. The ad entry carries `opens_you_chose: true`; Instagram won't plan a story without it.
 - **ElevenLabs** (better voices): cloud environment settings, network secret for `api.elevenlabs.io`, header
   `xi-api-key`; or an environment variable `ELEVENLABS_API_KEY`.
 - **Anthropic** (the reel-critic agent generating fresh reels with the real writer, `scripts/reel-lab/gen.ts`): an

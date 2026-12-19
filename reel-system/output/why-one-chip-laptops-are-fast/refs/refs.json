@@ -1,0 +1,581 @@
+{
+ "note": "element -> reference images (url, licence, author, use)",
+ "elements": {
+  "MacBook Pro 14 (Apple M5 laptop)": [
+   {
+    "title": "A 2021 14-inch Silver MacBook Pro.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:A_2021_14-inch_Silver_MacBook_Pro.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Oops4321",
+    "use": "reference (main): proportions, keyboard well, grilles, trackpad, notch; not shown in frames"
+   },
+   {
+    "title": "M3 Macbook Pro 14 inch Space Grey model.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:M3_Macbook_Pro_14_inch_Space_Grey_model.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Kyu3a",
+    "use": "reference: same 14-inch body, notch and bezel"
+   },
+   {
+    "title": "Apple Macbook Pro 14\" 2021 - Keyboard.png",
+    "url": "https://commons.wikimedia.org/wiki/File:Apple_Macbook_Pro_14%22_2021_-_Keyboard.png",
+    "license": "CC BY 3.0",
+    "author": "Gyasi Linje",
+    "use": "reference: keyboard, Touch ID key, speaker grilles"
+   },
+   {
+    "title": "Apple Macbook Pro 14\" 2021 - Back cover.png",
+    "url": "https://commons.wikimedia.org/wiki/File:Apple_Macbook_Pro_14%22_2021_-_Back_cover.png",
+    "license": "CC BY 3.0",
+    "author": "Gyasi Linje",
+    "use": "reference: lid and logo position"
+   }
+  ],
+  "Gaming laptop (RTX 5060 Laptop)": [
+   {
+    "title": "Lenovo Legion Y7000P Eclipse Gray Laptop.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Lenovo_Legion_Y7000P_Eclipse_Gray_Laptop.jpg",
+    "license": "CC0",
+    "author": "HuangWending18072009",
+    "use": "reference: dark-grey chassis, hinge, deck"
+   },
+   {
+    "title": "Lenovo legion (laptop) & Lenovo 400 Wireless (Mouse) IMG 6309ab.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Lenovo_legion_(laptop)_&_Lenovo_400_Wireless_(Mouse)_IMG_6309ab.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Atudu",
+    "use": "reference: backlit keyboard with number pad, large trackpad"
+   },
+   {
+    "title": "MSI Gaming Laptop on wood floor.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:MSI_Gaming_Laptop_on_wood_floor.jpg",
+    "license": "CC0",
+    "author": "Kurt Kaiser",
+    "use": "reference: rear vents, thicker base"
+   }
+  ],
+  "Laptop screen app UI": [
+   {
+    "title": "macOS window anatomy (Apple Human Interface Guidelines, Windows)",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/windows",
+    "license": "web page, read only",
+    "author": "Apple",
+    "use": "reference: title bar, traffic lights, sidebar + content layout"
+   },
+   {
+    "title": "A 2021 14-inch Silver MacBook Pro.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:A_2021_14-inch_Silver_MacBook_Pro.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Oops4321",
+    "use": "reference: screen size and notch"
+   }
+  ],
+  "Chip badge tile": [
+   {
+    "title": "Apple M1 Pro.png",
+    "url": "https://commons.wikimedia.org/wiki/File:Apple_M1_Pro.png",
+    "license": "CC0",
+    "author": "Henriok",
+    "use": "reference: the chip name printed on the real package"
+   },
+   {
+    "title": "NVIDIA logo.svg",
+    "url": "https://commons.wikimedia.org/wiki/File:NVIDIA_logo.svg",
+    "license": "Apache License 2.0 (trademark)",
+    "author": "Nvidia",
+    "use": "used: eye mark + wordmark on the RTX tile"
+   }
+  ],
+  "Apple logo": [
+   {
+    "title": "Apple logo black.svg",
+    "url": "https://commons.wikimedia.org/wiki/File:Apple_logo_black.svg",
+    "license": "Public domain (trademark)",
+    "author": "Original: Rob Janoff",
+    "use": "used in the render (assets/apple-logo.svg, inline path in common.tsx)"
+   }
+  ],
+  "NVIDIA logo": [
+   {
+    "title": "NVIDIA logo.svg",
+    "url": "https://commons.wikimedia.org/wiki/File:NVIDIA_logo.svg",
+    "license": "Apache License 2.0 (trademark of NVIDIA)",
+    "author": "Nvidia",
+    "use": "used in the render (assets/nvidia-logo-full.svg, paths inline in common.tsx)"
+   },
+   {
+    "title": "Nvidia logo.svg",
+    "url": "https://commons.wikimedia.org/wiki/File:Nvidia_logo.svg",
+    "license": "Public domain (trademark)",
+    "author": "Nvidia",
+    "use": "reference: wordmark"
+   }
+  ],
+  "Gaming laptop interior": [
+   {
+    "title": "Laptop Heatsink.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Laptop_Heatsink.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Saud",
+    "use": "reference: laptop heat pipes, copper cold plates, fin stack"
+   },
+   {
+    "title": "ThinkPad X220 CPU cooling system (fan and heatsink assembly)",
+    "url": "https://commons.wikimedia.org/w/index.php?curid=178324803",
+    "license": "CC BY-SA 4.0 (Openverse metadata)",
+    "author": "Siarhei Besarab",
+    "use": "reference: blower fan + heat pipe assembly in a laptop"
+   },
+   {
+    "title": "A790GXH-128M-Motherboard.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:A790GXH-128M-Motherboard.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "Evan-Amos",
+    "use": "reference: solder mask, traces, passives, silkscreen"
+   }
+  ],
+  "Laptop fans and heat pipes": [
+   {
+    "title": "Centrifugal Cooling Fan.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Centrifugal_Cooling_Fan.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Saud",
+    "use": "reference: blower blades and hub"
+   },
+   {
+    "title": "Laptop Heatsink.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Laptop_Heatsink.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Saud",
+    "use": "reference: three flattened copper pipes"
+   }
+  ],
+  "Processor (bare die on the laptop board)": [
+   {
+    "title": "Das Innenleben eines Gaming-PCs aus 2021 20211126 HOF08240 RAW-Export 20220714004132.png",
+    "url": "https://commons.wikimedia.org/wiki/File:Das_Innenleben_eines_Gaming-PCs_aus_2021_20211126_HOF08240_RAW-Export_20220714004132.png",
+    "license": "CC BY 4.0",
+    "author": "PantheraLeo1359531",
+    "use": "reference: where the processor sits relative to RAM and graphics"
+   },
+   {
+    "title": "Intel Core i9-13900K Labelled Die Shot.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Intel_Core_i9-13900K_Labelled_Die_Shot.jpg",
+    "license": "CC0",
+    "author": "JmsDoug and Fritzchens Fritz",
+    "use": "reference: the die's look"
+   }
+  ],
+  "Graphics chip and its GDDR memory": [
+   {
+    "title": "RTX 3060 12GB GDDR6 with GA104.png",
+    "url": "https://commons.wikimedia.org/wiki/File:RTX_3060_12GB_GDDR6_with_GA104.png",
+    "license": "CC0",
+    "author": "Inobump",
+    "use": "reference: GDDR packages placed tight round the GPU die"
+   },
+   {
+    "title": "MSI GeForce RTX 3070 VENTUS 3X OC.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:MSI_GeForce_RTX_3070_VENTUS_3X_OC.jpg",
+    "license": "CC BY 4.0",
+    "author": "TheStriker",
+    "use": "reference: GPU board components"
+   },
+   {
+    "title": "Micron GDDR7 product page",
+    "url": "https://www.micron.com/products/memory/graphics-memory/gddr7",
+    "license": "web page, read only",
+    "author": "Micron",
+    "use": "reference: GDDR7 package look"
+   }
+  ],
+  "RAM stick (DDR5 SO-DIMM)": [
+   {
+    "title": "SK hynix 16GB DDR5-5600 UDIMM HMCG78AGBUA084N BA.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:SK_hynix_16GB_DDR5-5600_UDIMM_HMCG78AGBUA084N_BA.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "ITEagle Europe - Sebastiaan Broekhoven",
+    "use": "reference (macro): DRAM packages, PMIC, label, gold fingers, notch"
+   },
+   {
+    "title": "RAM Module (SDRAM-DDR4).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:RAM_Module_(SDRAM-DDR4).jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "ElooKoN",
+    "use": "reference: Spool's RAM prop"
+   }
+  ],
+  "PCIe lanes": [
+   {
+    "title": "Pci Express Slot.png",
+    "url": "https://commons.wikimedia.org/wiki/File:Pci_Express_Slot.png",
+    "license": "CC0",
+    "author": "Lucianolll",
+    "use": "reference: PCIe as the link to graphics"
+   },
+   {
+    "title": "A790GXH-128M-Motherboard.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:A790GXH-128M-Motherboard.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "Evan-Amos",
+    "use": "reference: parallel copper trace bundles"
+   }
+  ],
+  "M.2 SSD and battery": [
+   {
+    "title": "Laptop Heatsink.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Laptop_Heatsink.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Saud",
+    "use": "reference: laptop interior context"
+   },
+   {
+    "title": "Lenovo Legion Y7000P Eclipse Gray Laptop.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Lenovo_Legion_Y7000P_Eclipse_Gray_Laptop.jpg",
+    "license": "CC0",
+    "author": "HuangWending18072009",
+    "use": "reference: 16-inch chassis proportions"
+   }
+  ],
+  "Apple M-series package": [
+   {
+    "title": "Apple M1 Pro.png",
+    "url": "https://commons.wikimedia.org/wiki/File:Apple_M1_Pro.png",
+    "license": "CC0",
+    "author": "Henriok",
+    "use": "reference: layout of SoC + memory packages, markings; not shown in frames"
+   }
+  ],
+  "Die (core blocks)": [
+   {
+    "title": "Intel Core i9-13900K Labelled Die Shot.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Intel_Core_i9-13900K_Labelled_Die_Shot.jpg",
+    "license": "CC0",
+    "author": "JmsDoug and Fritzchens Fritz",
+    "use": "reference: how core blocks, cache and I/O sit on a die"
+   },
+   {
+    "title": "Nvidia G70 die shot - 28224557879.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Nvidia_G70_die_shot_-_28224557879.jpg",
+    "license": "Public domain",
+    "author": "Martijn Boer",
+    "use": "reference: GPU cores as repeated blocks"
+   }
+  ],
+  "BGA solder balls": [
+   {
+    "title": "Ball Grid Array (flickr)",
+    "url": "https://www.flickr.com/photos/7656600@N06/29136048780",
+    "license": "CC BY 2.0 (Openverse metadata)",
+    "author": "coniferconifer",
+    "use": "reference: ball grid under a package"
+   },
+   {
+    "title": "BGA-High-Temperature-Soldering-Tin-Ball",
+    "url": "https://commons.wikimedia.org/w/index.php?curid=164973057",
+    "license": "CC BY-SA 4.0 (Openverse metadata)",
+    "author": "Pequenosoldador",
+    "use": "reference: ball size and sheen"
+   }
+  ],
+  "Classroom desk and chalkboard": [
+   {
+    "title": "School, blackboard, wall-bars, gymnastic mat, school desk (Fortepan 75701)",
+    "url": "https://commons.wikimedia.org/w/index.php?curid=50864251",
+    "license": "CC BY-SA 3.0 (Openverse metadata)",
+    "author": "Fortepan / Adományozó",
+    "use": "reference: blackboard above a wooden school desk"
+   },
+   {
+    "title": "CCDHS Classroom, Miles City (flickr)",
+    "url": "https://www.flickr.com/photos/30512529@N00/187432802",
+    "license": "CC BY 2.0 (Openverse metadata)",
+    "author": "dave_mcmt",
+    "use": "reference: classroom desk"
+   }
+  ],
+  "Isometric 3D product view": [
+   {
+    "title": "ThinkPad X220 CPU cooling system (fan and heatsink assembly)",
+    "url": "https://commons.wikimedia.org/w/index.php?curid=178324803",
+    "license": "CC BY-SA 4.0 (Openverse metadata)",
+    "author": "Siarhei Besarab",
+    "use": "reference: a laptop board part seen from above at an angle, parts standing proud of the board"
+   },
+   {
+    "title": "Laptop Heatsink.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Laptop_Heatsink.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Saud",
+    "use": "reference: copper parts at a 3/4 angle, side faces and shadows"
+   },
+   {
+    "title": "Apple M1 Pro.png",
+    "url": "https://commons.wikimedia.org/wiki/File:Apple_M1_Pro.png",
+    "license": "CC0",
+    "author": "Henriok",
+    "use": "reference: package thickness, lid bevel, memory packages beside the SoC"
+   }
+  ],
+  "MacBook Pro logic board (inside the Mac)": [
+   {
+    "title": "Logic Board of MacBook Pro Laptop (Motherboard) (17304506139).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Logic_Board_of_MacBook_Pro_Laptop_(Motherboard)_(17304506139).jpg",
+    "license": "CC BY 2.0",
+    "author": "Tony Webster",
+    "use": "reference: a MacBook Pro logic board: dark board, the processor package in the middle, connectors along the edges"
+   },
+   {
+    "title": "Apple M1 Pro.png",
+    "url": "https://commons.wikimedia.org/wiki/File:Apple_M1_Pro.png",
+    "license": "CC0",
+    "author": "Henriok",
+    "use": "reference: the package with its memory packages beside the SoC"
+   }
+  ],
+  "Macro: DRAM package surface, BGA balls and 0402 parts": [
+   {
+    "title": "SK hynix 16GB DDR5-5600 UDIMM HMCG78AGBUA084N BA.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:SK_hynix_16GB_DDR5-5600_UDIMM_HMCG78AGBUA084N_BA.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "ITEagle Europe - Sebastiaan Broekhoven",
+    "use": "reference: laser-engraved marking on a DRAM package, its grain and pin-1 dimple"
+   },
+   {
+    "title": "Ball Grid Array (flickr)",
+    "url": "https://www.flickr.com/photos/7656600@N06/29136048780",
+    "license": "CC BY 2.0 (Openverse metadata)",
+    "author": "coniferconifer",
+    "use": "reference: the ball row under a package edge"
+   },
+   {
+    "title": "A790GXH-128M-Motherboard.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:A790GXH-128M-Motherboard.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "Evan-Amos",
+    "use": "reference: 0402 capacitors (tan) and resistors (black), silkscreen, gold pads"
+   }
+  ],
+  "Processor tower (the thinker's study)": [
+   {
+    "title": "Office building with lit windows at night, São Paulo.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Office_building_with_lit_windows_at_night,_São_Paulo.jpg",
+    "license": "CC0",
+    "author": "Wilfredo Rodríguez (Wilfredor)",
+    "use": "reference: a block of warm lit windows at night"
+   },
+   {
+    "title": "Schreibtisch mit Bankers Lamp 2015 (cropped).jpg",
+    "url": "https://commons.wikimedia.org/w/index.php?curid=142946233",
+    "license": "CC BY-SA 4.0 (Openverse metadata)",
+    "author": "VSchagow",
+    "use": "reference: warm desk-lamp light"
+   }
+  ],
+  "Part light-up (each part in its own colour)": [
+   {
+    "title": "Office building with lit windows at night, São Paulo.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Office_building_with_lit_windows_at_night,_São_Paulo.jpg",
+    "license": "CC0",
+    "author": "Wilfredo Rodríguez (Wilfredor)",
+    "use": "reference: rows of office lights, some on, some off"
+   },
+   {
+    "title": "Intel Core i9-13900K Labelled Die Shot.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Intel_Core_i9-13900K_Labelled_Die_Shot.jpg",
+    "license": "CC0",
+    "author": "JmsDoug and Fritzchens Fritz",
+    "use": "reference: the die the cells sit over"
+   }
+  ],
+  "Circuit traces on a lit die": [
+   {
+    "title": "Intel Core i9-13900K Labelled Die Shot.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Intel_Core_i9-13900K_Labelled_Die_Shot.jpg",
+    "license": "CC0",
+    "author": "JmsDoug and Fritzchens Fritz",
+    "use": "reference: block layout and fine routing on a die"
+   },
+   {
+    "title": "A790GXH-128M-Motherboard.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:A790GXH-128M-Motherboard.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "Evan-Amos",
+    "use": "reference: right-angle traces with 45-degree corners and vias"
+   }
+  ],
+  "Hand-off trace along the board": [
+   {
+    "title": "A790GXH-128M-Motherboard.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:A790GXH-128M-Motherboard.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "Evan-Amos",
+    "use": "reference: copper traces running between parts on a board"
+   }
+  ],
+  "Part callout (ring, leader line, three lines)": [
+   {
+    "title": "Bicycle diagram-en.svg",
+    "url": "https://commons.wikimedia.org/wiki/File:Bicycle_diagram-en.svg",
+    "license": "CC BY 3.0",
+    "author": "Al2",
+    "use": "reference: a labelled technical drawing, thin leader lines from parts to their names"
+   }
+  ],
+  "Desk lamp": [
+   {
+    "title": "Schreibtisch mit Bankers Lamp 2015 (cropped).jpg",
+    "url": "https://commons.wikimedia.org/w/index.php?curid=142946233",
+    "license": "CC BY-SA 4.0 (Openverse metadata)",
+    "author": "VSchagow",
+    "use": "reference: desk lamp light pool on a desk"
+   }
+  ],
+  "Processor chip on the desk": [
+   {
+    "title": "Apple M1 Pro.png",
+    "url": "https://commons.wikimedia.org/wiki/File:Apple_M1_Pro.png",
+    "license": "CC0",
+    "author": "Henriok",
+    "use": "reference: metal lid on a green substrate, printed text"
+   },
+   {
+    "title": "Intel Core i9-13900K Labelled Die Shot.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Intel_Core_i9-13900K_Labelled_Die_Shot.jpg",
+    "license": "CC0",
+    "author": "JmsDoug and Fritzchens Fritz",
+    "use": "reference: CPU silicon under the lid"
+   }
+  ],
+  "Locker": [
+   {
+    "title": "School lockers, National University of Singapore.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:School_lockers,_National_University_of_Singapore.jpg",
+    "license": "Public domain",
+    "author": "David",
+    "use": "reference: steel locker doors, vents, handles"
+   },
+   {
+    "title": "Custer County District High School, Miles City (flickr)",
+    "url": "https://www.flickr.com/photos/30512529@N00/187427874",
+    "license": "CC BY 2.0 (Openverse metadata)",
+    "author": "dave_mcmt",
+    "use": "reference: a row of school lockers"
+   }
+  ],
+  "Library bookshelves": [
+   {
+    "title": "Binhai library bookshelves",
+    "url": "https://commons.wikimedia.org/w/index.php?curid=65006627",
+    "license": "CC0 (Openverse metadata)",
+    "author": "Muzzleflash",
+    "use": "reference"
+   },
+   {
+    "title": "Old Library Bookshelves, Macquarie University",
+    "url": "https://commons.wikimedia.org/w/index.php?curid=10893256",
+    "license": "CC BY-SA 3.0 (Openverse metadata)",
+    "author": "Mw12310",
+    "use": "reference: wooden shelves, mixed spines"
+   }
+  ],
+  "School hallway": [
+   {
+    "title": "Custer County District High School, Miles City (flickr)",
+    "url": "https://www.flickr.com/photos/30512529@N00/187427874",
+    "license": "CC BY 2.0 (Openverse metadata)",
+    "author": "dave_mcmt",
+    "use": "reference: corridor lined with lockers"
+   },
+   {
+    "title": "Halls (flickr)",
+    "url": "https://www.flickr.com/photos/83760546@N05/9276872075",
+    "license": "CC BY 2.0 (Openverse metadata)",
+    "author": "Josh Meek",
+    "use": "reference: one-point perspective corridor, ceiling lights"
+   },
+   {
+    "title": "JCHS hallway with lockers (1914).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:JCHS_hallway_with_lockers_(1914).jpg",
+    "license": "Public domain",
+    "author": "Pennell",
+    "use": "reference"
+   }
+  ],
+  "Photocopy stack": [
+   {
+    "title": "Stack of Copy Paper.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Stack_of_Copy_Paper.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "Jonathan Joseph Bondhus",
+    "use": "reference: a ream-style stack, edges and slight fan"
+   }
+  ],
+  "Library reading table and banker's lamps": [
+   {
+    "title": "Bankers lamp by Rob Pongsajapan.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Bankers_lamp_by_Rob_Pongsajapan.jpg",
+    "license": "CC BY 2.0",
+    "author": "Rob Pongsajapan",
+    "use": "reference: green glass shade, brass stem"
+   },
+   {
+    "title": "Schreibtisch mit Bankers Lamp 2015 (cropped).jpg",
+    "url": "https://commons.wikimedia.org/w/index.php?curid=142946233",
+    "license": "CC BY-SA 4.0 (Openverse metadata)",
+    "author": "VSchagow",
+    "use": "reference: lamp on a wooden table"
+   }
+  ],
+  "Open book": [
+   {
+    "title": "Yay for reading! (flickr)",
+    "url": "https://www.flickr.com/photos/60206297@N00/2814356978",
+    "license": "CC BY 2.0 (Openverse metadata)",
+    "author": "tachyondecay",
+    "use": "reference: open book pages, gutter"
+   }
+  ],
+  "Stopwatch": [
+   {
+    "title": "A mechanical stopwatch.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:A_mechanical_stopwatch.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Stephanie cheks",
+    "use": "reference: Spool's stopwatch prop"
+   },
+   {
+    "title": "Ca 1970 mechanical stopwatch by Herwins Switzerland.jpg",
+    "url": "https://commons.wikimedia.org/w/index.php?curid=184934616",
+    "license": "CC BY 4.0 (Openverse metadata)",
+    "author": "R. Henrik Nilsson",
+    "use": "reference: crown and dial"
+   }
+  ],
+  "Phone (Unspool CTA)": [
+   {
+    "title": "Samsung Galaxy Trend 2 Lite - Front.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_Trend_2_Lite_-_Front.jpg",
+    "license": "CC BY 4.0",
+    "author": "Beamish4",
+    "use": "reference: phone front, bezel"
+   },
+   {
+    "title": "Sony Xperia E3 (Black) - Front.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Sony_Xperia_E3_(Black)_-_Front.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Beamish4",
+    "use": "reference: black glass front"
+   }
+  ],
+  "Spool (house mascot)": [
+   {
+    "title": "Spool, our own character (remotion/lib/Mascot.tsx)",
+    "url": "remotion/lib/Mascot.tsx",
+    "license": "original house art",
+    "author": "Unspool",
+    "use": "no outside image; its props use the RAM, stopwatch, photocopy and chip references above"
+   }
+  ]
+ }
+}

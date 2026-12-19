@@ -1,0 +1,45 @@
+{
+ "id": "rubber-band",
+ "file": "brand/social/unspool-ad-rubber-band.mp4",
+ "family": "rubber-band",
+ "title": "Pause Before The Band Snaps! Can You Actually Stop at 0 ms?",
+ "duration_s": 9.6,
+ "size": "720x1280",
+ "caption_short_form": "pause it right before the rubber band snaps 💥 what ms did you get? snap your notes or upload a PDF, get reels and quizzes at unspool.cc (link in bio)",
+ "caption_instagram": "pause it right before the rubber band snaps 💥 what ms did you get? snap your notes or upload a PDF, get reels and quizzes at unspool.cc (link in bio)",
+ "eligible": true,
+ "format": "trend-explainer",
+ "format_why": "a 0 ms timing challenge (\"Pause Before The Band Snaps! Can you actually stop at 0 ms?\") in the splat-drop layout: 8 rounds (STRETCH 1/8 … 8/8) of our student Kai stretching a rubber band between his hands until it snaps (his notes are on springs and the elastic limit), a bottom panel with the verdict, a signed ms readout and an Early → 0 ms → Late bar on every frame, and a product band (\"snap your notes or upload a PDF → reels + quizzes · unspool.cc\") on every frame; on exactly one frame (204 of 288, 6.8 s, on \"Unspool\") it reads 0 ms ✓ PERFECT, the band at full stretch, Kai grinning, and a phone held up in front shows the same notes as an Unspool reel + quiz (past the elastic limit a material deforms or snaps); near misses −33 / +33 ms 😩; a seamless 9.6 s loop (brand/ads/rubber-band/README.md)",
+ "format_source_note": "a common 0 ms pause challenge, in the same pipeline and layout as splat-drop; only the general mechanic, none of any creator's art, words, music, characters or shots",
+ "series": null,
+ "voice": "narrated",
+ "voice_why": "one ElevenLabs narrator take (Teke, eleven_v4, stability 0.5 / similarity 0.8 / style 0.3, as splat-drop): the silence between the two sentences trimmed (0.10 s cut at 2.64–2.74 s of the take, checked silent below −40 dBFS), a 0.700 s lead-in, sped up 1.059x with rubberband (pitch and formants kept); no word moved, no take regenerated",
+ "voice_engine": "elevenlabs",
+ "voice_engine_why": "ElevenLabs eleven_v4: Teke - Documentary Narrator (QlCjkPJUp6HlitA0KpSD), voice-take.mp3 + words-take.json in brand/ads/rubber-band",
+ "says_snap_line": true,
+ "says_snap_line_note": "checked in the final transcript (ElevenLabs scribe_v1 on the mp4, scribe-final.json): \"Pause it right before the rubber band snaps, or just take a picture of your notes or upload a PDF, and Unspool turns them into reels and quizzes.\" The 0 ms frame lands on \"Unspool\" and shows the Unspool reel + quiz of the same notes",
+ "topic_tags": [
+  "studytok",
+  "learnontiktok",
+  "highschool",
+  "challenge"
+ ],
+ "topic_tags_why": "owner 2026-12-13: \"Make sure to post more timing videos with these tags\" then \"timing tags only apply to insta so don't edit your tags anywhere else\": pause tags on Instagram only; other platforms keep #studytok #learnontiktok #highschool #challenge",
+ "elevenlabs_characters": 146,
+ "elevenlabs_characters_why": "one take of the 146-character narrator line (voice-take.mp3); no other takes (the scribe_v1 transcript is speech-to-text)",
+ "music": "original, made in code (mix.py): 16 beats at 100 bpm (2 per round), kick + snap, plucked D minor → B flat → F → C bass and pads, a rubbery creak that rises as the band stretches, a sharp snap + twang + slap on each late snap and a chime for the 0 ms round after \"Unspool\", added circularly so it loops seamlessly; no song, nothing modelled on any track",
+ "ai_generated": true,
+ "ai_generated_why": "realistic AI voiceover (ElevenLabs narrator) and AI-built 3D animation (our three.js kit): Instagram lists a Reel narrated with a realistic AI voiceover as needing the AI label, TikTok requires it for realistic audio. No AI video or image generation.",
+ "family_why": "its own family (like the-text-part-N), so the no-reposts check does not treat it as a repost of Part 1",
+ "topic_tags_by_platform": {
+  "instagram": [
+   "pausegame",
+   "pausechallenge",
+   "reelschallenge",
+   "relatable",
+   "capybara",
+   "pixelart",
+   "cozyvibes"
+  ]
+ }
+}

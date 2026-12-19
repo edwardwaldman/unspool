@@ -1,0 +1,990 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "main",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke",
+ "model": "eleven_v4",
+ "characters": 912,
+ "made_at": "2026-12-10T15:06:29+00:00",
+ "text": "So you post her texts in the group chat. But Lexi just laughs, and posts her side of the chat. Her texts aren't there. She unsent every one. And everyone believes her. Even Bree. Then Lexi removes you from the group chat. Seven years of friendship. Gone. Bree posts: \"some people are just jealous.\" Three hundred likes. By Monday, the whole school calls you \"the faker.\" Then Se\u00f1ora Ruiz pairs you with Lexi for the Spanish final project. And Lexi doesn't write a single slide. So every night, you take a picture of your notes, and Unspool turns them into reels and quizzes. Friday, you present it alone. Ninety-seven. But Lexi tells Se\u00f1ora she wrote half of it. And Se\u00f1ora believes her. Ninety-seven, for both of you. Even Bree comments: \"my smart bestie.\" Then Lexi texts you: \"thanks for the A. and the ticket.\" Do you show Se\u00f1ora Ruiz your notes... or make Lexi present it, in Spanish, in front of the class?",
+ "words": [
+  {
+   "text": "So",
+   "start": 0.0,
+   "end": 0.24,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 0.48,
+   "end": 0.56,
+   "type": "word"
+  },
+  {
+   "text": "post",
+   "start": 0.64,
+   "end": 0.88,
+   "type": "word"
+  },
+  {
+   "text": "her",
+   "start": 0.96,
+   "end": 1.04,
+   "type": "word"
+  },
+  {
+   "text": "texts",
+   "start": 1.12,
+   "end": 1.52,
+   "type": "word"
+  },
+  {
+   "text": "in",
+   "start": 1.56,
+   "end": 1.6,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 1.68,
+   "end": 1.72,
+   "type": "word"
+  },
+  {
+   "text": "group",
+   "start": 1.76,
+   "end": 1.92,
+   "type": "word"
+  },
+  {
+   "text": "chat.",
+   "start": 2.0,
+   "end": 2.48,
+   "type": "word"
+  },
+  {
+   "text": "But",
+   "start": 2.64,
+   "end": 2.72,
+   "type": "word"
+  },
+  {
+   "text": "Lexi",
+   "start": 2.8,
+   "end": 3.12,
+   "type": "word"
+  },
+  {
+   "text": "just",
+   "start": 3.24,
+   "end": 3.36,
+   "type": "word"
+  },
+  {
+   "text": "laughs,",
+   "start": 3.44,
+   "end": 4.0,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 4.04,
+   "end": 4.08,
+   "type": "word"
+  },
+  {
+   "text": "posts",
+   "start": 4.16,
+   "end": 4.48,
+   "type": "word"
+  },
+  {
+   "text": "her",
+   "start": 4.56,
+   "end": 4.72,
+   "type": "word"
+  },
+  {
+   "text": "side",
+   "start": 4.8,
+   "end": 4.96,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 5.04,
+   "end": 5.08,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 5.12,
+   "end": 5.16,
+   "type": "word"
+  },
+  {
+   "text": "chat.",
+   "start": 5.2,
+   "end": 5.6,
+   "type": "word"
+  },
+  {
+   "text": "Her",
+   "start": 5.92,
+   "end": 6.0,
+   "type": "word"
+  },
+  {
+   "text": "texts",
+   "start": 6.08,
+   "end": 6.4,
+   "type": "word"
+  },
+  {
+   "text": "aren't",
+   "start": 6.48,
+   "end": 6.64,
+   "type": "word"
+  },
+  {
+   "text": "there.",
+   "start": 6.8,
+   "end": 7.04,
+   "type": "word"
+  },
+  {
+   "text": "She",
+   "start": 7.28,
+   "end": 7.36,
+   "type": "word"
+  },
+  {
+   "text": "unsent",
+   "start": 7.44,
+   "end": 7.92,
+   "type": "word"
+  },
+  {
+   "text": "every",
+   "start": 8.08,
+   "end": 8.24,
+   "type": "word"
+  },
+  {
+   "text": "one.",
+   "start": 8.32,
+   "end": 8.56,
+   "type": "word"
+  },
+  {
+   "text": "And",
+   "start": 8.88,
+   "end": 9.12,
+   "type": "word"
+  },
+  {
+   "text": "everyone",
+   "start": 9.28,
+   "end": 9.76,
+   "type": "word"
+  },
+  {
+   "text": "believes",
+   "start": 9.84,
+   "end": 10.16,
+   "type": "word"
+  },
+  {
+   "text": "her.",
+   "start": 10.28,
+   "end": 10.56,
+   "type": "word"
+  },
+  {
+   "text": "Even",
+   "start": 10.72,
+   "end": 10.96,
+   "type": "word"
+  },
+  {
+   "text": "Bree.",
+   "start": 11.04,
+   "end": 11.44,
+   "type": "word"
+  },
+  {
+   "text": "Then",
+   "start": 11.84,
+   "end": 12.08,
+   "type": "word"
+  },
+  {
+   "text": "Lexi",
+   "start": 12.32,
+   "end": 12.64,
+   "type": "word"
+  },
+  {
+   "text": "removes",
+   "start": 12.72,
+   "end": 13.2,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 13.24,
+   "end": 13.28,
+   "type": "word"
+  },
+  {
+   "text": "from",
+   "start": 13.36,
+   "end": 13.44,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 13.52,
+   "end": 13.56,
+   "type": "word"
+  },
+  {
+   "text": "group",
+   "start": 13.6,
+   "end": 13.84,
+   "type": "word"
+  },
+  {
+   "text": "chat.",
+   "start": 14.0,
+   "end": 14.4,
+   "type": "word"
+  },
+  {
+   "text": "Seven",
+   "start": 14.64,
+   "end": 14.96,
+   "type": "word"
+  },
+  {
+   "text": "years",
+   "start": 15.04,
+   "end": 15.28,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 15.32,
+   "end": 15.36,
+   "type": "word"
+  },
+  {
+   "text": "friendship.",
+   "start": 15.44,
+   "end": 16.0,
+   "type": "word"
+  },
+  {
+   "text": "Gone.",
+   "start": 16.4,
+   "end": 16.8,
+   "type": "word"
+  },
+  {
+   "text": "Bree",
+   "start": 17.2,
+   "end": 17.44,
+   "type": "word"
+  },
+  {
+   "text": "posts:",
+   "start": 17.68,
+   "end": 18.0,
+   "type": "word"
+  },
+  {
+   "text": "\"some",
+   "start": 18.32,
+   "end": 18.48,
+   "type": "word"
+  },
+  {
+   "text": "people",
+   "start": 18.56,
+   "end": 18.8,
+   "type": "word"
+  },
+  {
+   "text": "are",
+   "start": 18.88,
+   "end": 18.96,
+   "type": "word"
+  },
+  {
+   "text": "just",
+   "start": 19.04,
+   "end": 19.2,
+   "type": "word"
+  },
+  {
+   "text": "jealous.\"",
+   "start": 19.28,
+   "end": 19.84,
+   "type": "word"
+  },
+  {
+   "text": "Three",
+   "start": 20.24,
+   "end": 20.48,
+   "type": "word"
+  },
+  {
+   "text": "hundred",
+   "start": 20.64,
+   "end": 20.96,
+   "type": "word"
+  },
+  {
+   "text": "likes.",
+   "start": 21.12,
+   "end": 21.68,
+   "type": "word"
+  },
+  {
+   "text": "By",
+   "start": 21.84,
+   "end": 21.92,
+   "type": "word"
+  },
+  {
+   "text": "Monday,",
+   "start": 22.0,
+   "end": 22.56,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 22.6,
+   "end": 22.64,
+   "type": "word"
+  },
+  {
+   "text": "whole",
+   "start": 22.8,
+   "end": 23.04,
+   "type": "word"
+  },
+  {
+   "text": "school",
+   "start": 23.12,
+   "end": 23.44,
+   "type": "word"
+  },
+  {
+   "text": "calls",
+   "start": 23.52,
+   "end": 23.76,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 23.84,
+   "end": 24.0,
+   "type": "word"
+  },
+  {
+   "text": "\"the",
+   "start": 24.08,
+   "end": 24.16,
+   "type": "word"
+  },
+  {
+   "text": "faker.\"",
+   "start": 24.32,
+   "end": 25.12,
+   "type": "word"
+  },
+  {
+   "text": "Then",
+   "start": 25.2,
+   "end": 25.44,
+   "type": "word"
+  },
+  {
+   "text": "Se\u00f1ora",
+   "start": 25.6,
+   "end": 25.92,
+   "type": "word"
+  },
+  {
+   "text": "Ruiz",
+   "start": 26.0,
+   "end": 26.4,
+   "type": "word"
+  },
+  {
+   "text": "pairs",
+   "start": 26.56,
+   "end": 26.72,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 26.76,
+   "end": 26.8,
+   "type": "word"
+  },
+  {
+   "text": "with",
+   "start": 26.88,
+   "end": 26.96,
+   "type": "word"
+  },
+  {
+   "text": "Lexi",
+   "start": 27.04,
+   "end": 27.44,
+   "type": "word"
+  },
+  {
+   "text": "for",
+   "start": 27.48,
+   "end": 27.52,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 27.6,
+   "end": 27.64,
+   "type": "word"
+  },
+  {
+   "text": "Spanish",
+   "start": 27.68,
+   "end": 28.0,
+   "type": "word"
+  },
+  {
+   "text": "final",
+   "start": 28.08,
+   "end": 28.32,
+   "type": "word"
+  },
+  {
+   "text": "project.",
+   "start": 28.4,
+   "end": 29.0,
+   "type": "word"
+  },
+  {
+   "text": "And",
+   "start": 29.12,
+   "end": 29.2,
+   "type": "word"
+  },
+  {
+   "text": "Lexi",
+   "start": 29.28,
+   "end": 29.6,
+   "type": "word"
+  },
+  {
+   "text": "doesn't",
+   "start": 29.72,
+   "end": 29.92,
+   "type": "word"
+  },
+  {
+   "text": "write",
+   "start": 30.04,
+   "end": 30.16,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 30.2,
+   "end": 30.24,
+   "type": "word"
+  },
+  {
+   "text": "single",
+   "start": 30.4,
+   "end": 30.72,
+   "type": "word"
+  },
+  {
+   "text": "slide.",
+   "start": 30.8,
+   "end": 31.44,
+   "type": "word"
+  },
+  {
+   "text": "So",
+   "start": 31.6,
+   "end": 31.76,
+   "type": "word"
+  },
+  {
+   "text": "every",
+   "start": 31.88,
+   "end": 32.0,
+   "type": "word"
+  },
+  {
+   "text": "night,",
+   "start": 32.08,
+   "end": 32.36,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 32.4,
+   "end": 32.48,
+   "type": "word"
+  },
+  {
+   "text": "take",
+   "start": 32.56,
+   "end": 32.64,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 32.68,
+   "end": 32.72,
+   "type": "word"
+  },
+  {
+   "text": "picture",
+   "start": 32.8,
+   "end": 33.04,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 33.08,
+   "end": 33.12,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 33.2,
+   "end": 33.28,
+   "type": "word"
+  },
+  {
+   "text": "notes,",
+   "start": 33.36,
+   "end": 33.76,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 33.8,
+   "end": 33.84,
+   "type": "word"
+  },
+  {
+   "text": "Unspool",
+   "start": 33.92,
+   "end": 34.56,
+   "type": "word"
+  },
+  {
+   "text": "turns",
+   "start": 34.64,
+   "end": 34.84,
+   "type": "word"
+  },
+  {
+   "text": "them",
+   "start": 34.88,
+   "end": 34.96,
+   "type": "word"
+  },
+  {
+   "text": "into",
+   "start": 35.08,
+   "end": 35.2,
+   "type": "word"
+  },
+  {
+   "text": "reels",
+   "start": 35.28,
+   "end": 35.6,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 35.68,
+   "end": 35.76,
+   "type": "word"
+  },
+  {
+   "text": "quizzes.",
+   "start": 35.84,
+   "end": 36.48,
+   "type": "word"
+  },
+  {
+   "text": "Friday,",
+   "start": 36.64,
+   "end": 37.2,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 37.24,
+   "end": 37.28,
+   "type": "word"
+  },
+  {
+   "text": "present",
+   "start": 37.36,
+   "end": 37.68,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 37.72,
+   "end": 37.76,
+   "type": "word"
+  },
+  {
+   "text": "alone.",
+   "start": 37.84,
+   "end": 38.24,
+   "type": "word"
+  },
+  {
+   "text": "Ninety-seven.",
+   "start": 38.56,
+   "end": 39.44,
+   "type": "word"
+  },
+  {
+   "text": "But",
+   "start": 39.76,
+   "end": 39.84,
+   "type": "word"
+  },
+  {
+   "text": "Lexi",
+   "start": 39.92,
+   "end": 40.24,
+   "type": "word"
+  },
+  {
+   "text": "tells",
+   "start": 40.28,
+   "end": 40.4,
+   "type": "word"
+  },
+  {
+   "text": "Se\u00f1ora",
+   "start": 40.48,
+   "end": 40.96,
+   "type": "word"
+  },
+  {
+   "text": "she",
+   "start": 41.04,
+   "end": 41.2,
+   "type": "word"
+  },
+  {
+   "text": "wrote",
+   "start": 41.253,
+   "end": 41.36,
+   "type": "word"
+  },
+  {
+   "text": "half",
+   "start": 41.44,
+   "end": 41.6,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 41.68,
+   "end": 41.76,
+   "type": "word"
+  },
+  {
+   "text": "it.",
+   "start": 41.84,
+   "end": 42.16,
+   "type": "word"
+  },
+  {
+   "text": "And",
+   "start": 42.24,
+   "end": 42.32,
+   "type": "word"
+  },
+  {
+   "text": "Se\u00f1ora",
+   "start": 42.4,
+   "end": 42.8,
+   "type": "word"
+  },
+  {
+   "text": "believes",
+   "start": 42.92,
+   "end": 43.2,
+   "type": "word"
+  },
+  {
+   "text": "her.",
+   "start": 43.28,
+   "end": 43.76,
+   "type": "word"
+  },
+  {
+   "text": "Ninety-seven,",
+   "start": 43.84,
+   "end": 44.56,
+   "type": "word"
+  },
+  {
+   "text": "for",
+   "start": 44.64,
+   "end": 44.72,
+   "type": "word"
+  },
+  {
+   "text": "both",
+   "start": 44.88,
+   "end": 45.04,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 45.12,
+   "end": 45.2,
+   "type": "word"
+  },
+  {
+   "text": "you.",
+   "start": 45.28,
+   "end": 45.76,
+   "type": "word"
+  },
+  {
+   "text": "Even",
+   "start": 45.88,
+   "end": 46.0,
+   "type": "word"
+  },
+  {
+   "text": "Bree",
+   "start": 46.08,
+   "end": 46.4,
+   "type": "word"
+  },
+  {
+   "text": "comments:",
+   "start": 46.64,
+   "end": 47.12,
+   "type": "word"
+  },
+  {
+   "text": "\"my",
+   "start": 47.2,
+   "end": 47.36,
+   "type": "word"
+  },
+  {
+   "text": "smart",
+   "start": 47.56,
+   "end": 47.76,
+   "type": "word"
+  },
+  {
+   "text": "bestie.\"",
+   "start": 47.84,
+   "end": 48.64,
+   "type": "word"
+  },
+  {
+   "text": "Then",
+   "start": 48.76,
+   "end": 48.88,
+   "type": "word"
+  },
+  {
+   "text": "Lexi",
+   "start": 48.96,
+   "end": 49.28,
+   "type": "word"
+  },
+  {
+   "text": "texts",
+   "start": 49.44,
+   "end": 49.6,
+   "type": "word"
+  },
+  {
+   "text": "you:",
+   "start": 49.68,
+   "end": 50.16,
+   "type": "word"
+  },
+  {
+   "text": "\"thanks",
+   "start": 50.213,
+   "end": 50.32,
+   "type": "word"
+  },
+  {
+   "text": "for",
+   "start": 50.4,
+   "end": 50.48,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 50.52,
+   "end": 50.56,
+   "type": "word"
+  },
+  {
+   "text": "A.",
+   "start": 50.64,
+   "end": 51.2,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 51.28,
+   "end": 51.36,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 51.4,
+   "end": 51.44,
+   "type": "word"
+  },
+  {
+   "text": "ticket.\"",
+   "start": 51.52,
+   "end": 52.24,
+   "type": "word"
+  },
+  {
+   "text": "Do",
+   "start": 52.28,
+   "end": 52.32,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 52.4,
+   "end": 52.56,
+   "type": "word"
+  },
+  {
+   "text": "show",
+   "start": 52.68,
+   "end": 52.8,
+   "type": "word"
+  },
+  {
+   "text": "Se\u00f1ora",
+   "start": 52.88,
+   "end": 53.2,
+   "type": "word"
+  },
+  {
+   "text": "Ruiz",
+   "start": 53.28,
+   "end": 53.6,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 53.68,
+   "end": 53.76,
+   "type": "word"
+  },
+  {
+   "text": "notes...",
+   "start": 53.84,
+   "end": 54.48,
+   "type": "word"
+  },
+  {
+   "text": "or",
+   "start": 54.52,
+   "end": 54.56,
+   "type": "word"
+  },
+  {
+   "text": "make",
+   "start": 54.64,
+   "end": 54.8,
+   "type": "word"
+  },
+  {
+   "text": "Lexi",
+   "start": 54.88,
+   "end": 55.2,
+   "type": "word"
+  },
+  {
+   "text": "present",
+   "start": 55.4,
+   "end": 55.6,
+   "type": "word"
+  },
+  {
+   "text": "it,",
+   "start": 55.64,
+   "end": 55.92,
+   "type": "word"
+  },
+  {
+   "text": "in",
+   "start": 56.0,
+   "end": 56.08,
+   "type": "word"
+  },
+  {
+   "text": "Spanish,",
+   "start": 56.16,
+   "end": 56.8,
+   "type": "word"
+  },
+  {
+   "text": "in",
+   "start": 56.84,
+   "end": 56.88,
+   "type": "word"
+  },
+  {
+   "text": "front",
+   "start": 56.96,
+   "end": 57.12,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 57.16,
+   "end": 57.2,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 57.24,
+   "end": 57.28,
+   "type": "word"
+  },
+  {
+   "text": "class?",
+   "start": 57.36,
+   "end": 58.08,
+   "type": "word"
+  }
+ ]
+}

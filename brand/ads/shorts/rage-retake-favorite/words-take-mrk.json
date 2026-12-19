@@ -1,0 +1,32 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "mrk",
+ "voice_id": "bIHbv24MWmeRgasZH58o",
+ "voice_name": "Will",
+ "model": "eleven_v4",
+ "characters": 24,
+ "made_at": "2026-12-10T04:23:18+00:00",
+ "text": "No exceptions. Sit down.",
+ "words": [
+  {
+   "text": "No",
+   "start": 0.0,
+   "end": 0.24
+  },
+  {
+   "text": "exceptions.",
+   "start": 0.32,
+   "end": 1.28
+  },
+  {
+   "text": "Sit",
+   "start": 1.52,
+   "end": 1.68
+  },
+  {
+   "text": "down.",
+   "start": 1.76,
+   "end": 2.4
+  }
+ ]
+}

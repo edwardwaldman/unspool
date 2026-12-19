@@ -1,0 +1,906 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "main",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke",
+ "model": "eleven_v4",
+ "characters": 813,
+ "made_at": "2026-12-11T07:07:10+00:00",
+ "text": "So you show Ms. Ruiz the real chat. But she calls in the only witness. Bri. Your best friend since third grade. The one who sent you that chat. And Bri looks right at you. Ms. Ruiz sighs: \"Faking proof, Zoe? You're off the trip.\" And your seat goes to Bri. That night, Kayla posts them together: \"Madrid besties.\" Five hundred likes. Even your mom grounds you for lying. But Ms. Ruiz allows one appeal: pass the oral exam Monday, and you're back. So all weekend, you take a picture of your notes, and Unspool turns them into reels and quizzes. Monday, you nail every question. Ms. Ruiz nods: \"Fine. You're back on the trip.\" But she makes Kayla and Bri roommates. And Kayla, trip captain. Then Kayla texts you: \"Bri's my best friend now.\" Do you show everyone Bri's real texts... or get Kayla kicked off the trip?",
+ "words": [
+  {
+   "text": "So",
+   "start": 0.0,
+   "end": 0.18,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 0.24,
+   "end": 0.587,
+   "type": "word"
+  },
+  {
+   "text": "show",
+   "start": 0.64,
+   "end": 0.78,
+   "type": "word"
+  },
+  {
+   "text": "Ms.",
+   "start": 0.8,
+   "end": 1.04,
+   "type": "word"
+  },
+  {
+   "text": "Ruiz",
+   "start": 1.147,
+   "end": 1.44,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 1.48,
+   "end": 1.52,
+   "type": "word"
+  },
+  {
+   "text": "real",
+   "start": 1.68,
+   "end": 1.92,
+   "type": "word"
+  },
+  {
+   "text": "chat.",
+   "start": 2.0,
+   "end": 2.48,
+   "type": "word"
+  },
+  {
+   "text": "But",
+   "start": 2.64,
+   "end": 2.72,
+   "type": "word"
+  },
+  {
+   "text": "she",
+   "start": 2.8,
+   "end": 2.88,
+   "type": "word"
+  },
+  {
+   "text": "calls",
+   "start": 2.96,
+   "end": 3.2,
+   "type": "word"
+  },
+  {
+   "text": "in",
+   "start": 3.28,
+   "end": 3.36,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 3.48,
+   "end": 3.6,
+   "type": "word"
+  },
+  {
+   "text": "only",
+   "start": 3.68,
+   "end": 3.92,
+   "type": "word"
+  },
+  {
+   "text": "witness.",
+   "start": 4.0,
+   "end": 4.64,
+   "type": "word"
+  },
+  {
+   "text": "Bri.",
+   "start": 4.8,
+   "end": 5.44,
+   "type": "word"
+  },
+  {
+   "text": "Your",
+   "start": 5.52,
+   "end": 5.68,
+   "type": "word"
+  },
+  {
+   "text": "best",
+   "start": 5.8,
+   "end": 5.92,
+   "type": "word"
+  },
+  {
+   "text": "friend",
+   "start": 6.0,
+   "end": 6.24,
+   "type": "word"
+  },
+  {
+   "text": "since",
+   "start": 6.32,
+   "end": 6.56,
+   "type": "word"
+  },
+  {
+   "text": "third",
+   "start": 6.64,
+   "end": 6.8,
+   "type": "word"
+  },
+  {
+   "text": "grade.",
+   "start": 6.96,
+   "end": 7.52,
+   "type": "word"
+  },
+  {
+   "text": "The",
+   "start": 7.56,
+   "end": 7.6,
+   "type": "word"
+  },
+  {
+   "text": "one",
+   "start": 7.68,
+   "end": 7.76,
+   "type": "word"
+  },
+  {
+   "text": "who",
+   "start": 7.84,
+   "end": 7.92,
+   "type": "word"
+  },
+  {
+   "text": "sent",
+   "start": 8.0,
+   "end": 8.16,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 8.24,
+   "end": 8.32,
+   "type": "word"
+  },
+  {
+   "text": "that",
+   "start": 8.4,
+   "end": 8.48,
+   "type": "word"
+  },
+  {
+   "text": "chat.",
+   "start": 8.56,
+   "end": 9.2,
+   "type": "word"
+  },
+  {
+   "text": "And",
+   "start": 9.28,
+   "end": 9.36,
+   "type": "word"
+  },
+  {
+   "text": "Bri",
+   "start": 9.44,
+   "end": 9.68,
+   "type": "word"
+  },
+  {
+   "text": "looks",
+   "start": 9.76,
+   "end": 10.0,
+   "type": "word"
+  },
+  {
+   "text": "right",
+   "start": 10.16,
+   "end": 10.32,
+   "type": "word"
+  },
+  {
+   "text": "at",
+   "start": 10.4,
+   "end": 10.48,
+   "type": "word"
+  },
+  {
+   "text": "you.",
+   "start": 10.56,
+   "end": 11.04,
+   "type": "word"
+  },
+  {
+   "text": "Ms.",
+   "start": 11.12,
+   "end": 11.253,
+   "type": "word"
+  },
+  {
+   "text": "Ruiz",
+   "start": 11.307,
+   "end": 11.6,
+   "type": "word"
+  },
+  {
+   "text": "sighs:",
+   "start": 11.64,
+   "end": 12.28,
+   "type": "word"
+  },
+  {
+   "text": "\"Faking",
+   "start": 12.48,
+   "end": 12.88,
+   "type": "word"
+  },
+  {
+   "text": "proof,",
+   "start": 13.04,
+   "end": 13.4,
+   "type": "word"
+  },
+  {
+   "text": "Zoe?",
+   "start": 13.44,
+   "end": 14.08,
+   "type": "word"
+  },
+  {
+   "text": "You're",
+   "start": 14.12,
+   "end": 14.32,
+   "type": "word"
+  },
+  {
+   "text": "off",
+   "start": 14.4,
+   "end": 14.56,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 14.6,
+   "end": 14.64,
+   "type": "word"
+  },
+  {
+   "text": "trip.\"",
+   "start": 14.72,
+   "end": 15.28,
+   "type": "word"
+  },
+  {
+   "text": "And",
+   "start": 15.36,
+   "end": 15.44,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 15.52,
+   "end": 15.68,
+   "type": "word"
+  },
+  {
+   "text": "seat",
+   "start": 15.76,
+   "end": 16.0,
+   "type": "word"
+  },
+  {
+   "text": "goes",
+   "start": 16.08,
+   "end": 16.32,
+   "type": "word"
+  },
+  {
+   "text": "to",
+   "start": 16.36,
+   "end": 16.4,
+   "type": "word"
+  },
+  {
+   "text": "Bri.",
+   "start": 16.48,
+   "end": 17.2,
+   "type": "word"
+  },
+  {
+   "text": "That",
+   "start": 17.28,
+   "end": 17.36,
+   "type": "word"
+  },
+  {
+   "text": "night,",
+   "start": 17.44,
+   "end": 17.84,
+   "type": "word"
+  },
+  {
+   "text": "Kayla",
+   "start": 17.92,
+   "end": 18.16,
+   "type": "word"
+  },
+  {
+   "text": "posts",
+   "start": 18.24,
+   "end": 18.48,
+   "type": "word"
+  },
+  {
+   "text": "them",
+   "start": 18.56,
+   "end": 18.64,
+   "type": "word"
+  },
+  {
+   "text": "together:",
+   "start": 18.72,
+   "end": 19.36,
+   "type": "word"
+  },
+  {
+   "text": "\"Madrid",
+   "start": 19.44,
+   "end": 19.76,
+   "type": "word"
+  },
+  {
+   "text": "besties.\"",
+   "start": 19.84,
+   "end": 20.8,
+   "type": "word"
+  },
+  {
+   "text": "Five",
+   "start": 20.88,
+   "end": 21.04,
+   "type": "word"
+  },
+  {
+   "text": "hundred",
+   "start": 21.12,
+   "end": 21.36,
+   "type": "word"
+  },
+  {
+   "text": "likes.",
+   "start": 21.52,
+   "end": 22.16,
+   "type": "word"
+  },
+  {
+   "text": "Even",
+   "start": 22.28,
+   "end": 22.4,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 22.52,
+   "end": 22.64,
+   "type": "word"
+  },
+  {
+   "text": "mom",
+   "start": 22.76,
+   "end": 22.88,
+   "type": "word"
+  },
+  {
+   "text": "grounds",
+   "start": 22.96,
+   "end": 23.2,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 23.28,
+   "end": 23.36,
+   "type": "word"
+  },
+  {
+   "text": "for",
+   "start": 23.44,
+   "end": 23.52,
+   "type": "word"
+  },
+  {
+   "text": "lying.",
+   "start": 23.72,
+   "end": 24.16,
+   "type": "word"
+  },
+  {
+   "text": "But",
+   "start": 24.24,
+   "end": 24.32,
+   "type": "word"
+  },
+  {
+   "text": "Ms.",
+   "start": 24.36,
+   "end": 24.48,
+   "type": "word"
+  },
+  {
+   "text": "Ruiz",
+   "start": 24.56,
+   "end": 24.88,
+   "type": "word"
+  },
+  {
+   "text": "allows",
+   "start": 25.08,
+   "end": 25.28,
+   "type": "word"
+  },
+  {
+   "text": "one",
+   "start": 25.36,
+   "end": 25.44,
+   "type": "word"
+  },
+  {
+   "text": "appeal:",
+   "start": 25.52,
+   "end": 26.24,
+   "type": "word"
+  },
+  {
+   "text": "pass",
+   "start": 26.36,
+   "end": 26.48,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 26.56,
+   "end": 26.64,
+   "type": "word"
+  },
+  {
+   "text": "oral",
+   "start": 26.76,
+   "end": 26.88,
+   "type": "word"
+  },
+  {
+   "text": "exam",
+   "start": 27.04,
+   "end": 27.2,
+   "type": "word"
+  },
+  {
+   "text": "Monday,",
+   "start": 27.4,
+   "end": 27.68,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 27.76,
+   "end": 27.84,
+   "type": "word"
+  },
+  {
+   "text": "you're",
+   "start": 27.893,
+   "end": 28.0,
+   "type": "word"
+  },
+  {
+   "text": "back.",
+   "start": 28.16,
+   "end": 28.64,
+   "type": "word"
+  },
+  {
+   "text": "So",
+   "start": 28.76,
+   "end": 28.88,
+   "type": "word"
+  },
+  {
+   "text": "all",
+   "start": 28.96,
+   "end": 29.04,
+   "type": "word"
+  },
+  {
+   "text": "weekend,",
+   "start": 29.12,
+   "end": 29.573,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 29.627,
+   "end": 29.68,
+   "type": "word"
+  },
+  {
+   "text": "take",
+   "start": 29.76,
+   "end": 29.84,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 29.88,
+   "end": 29.92,
+   "type": "word"
+  },
+  {
+   "text": "picture",
+   "start": 30.08,
+   "end": 30.24,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 30.28,
+   "end": 30.32,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 30.4,
+   "end": 30.48,
+   "type": "word"
+  },
+  {
+   "text": "notes,",
+   "start": 30.56,
+   "end": 30.96,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 31.04,
+   "end": 31.12,
+   "type": "word"
+  },
+  {
+   "text": "Unspool",
+   "start": 31.2,
+   "end": 31.68,
+   "type": "word"
+  },
+  {
+   "text": "turns",
+   "start": 31.76,
+   "end": 31.92,
+   "type": "word"
+  },
+  {
+   "text": "them",
+   "start": 32.0,
+   "end": 32.08,
+   "type": "word"
+  },
+  {
+   "text": "into",
+   "start": 32.2,
+   "end": 32.32,
+   "type": "word"
+  },
+  {
+   "text": "reels",
+   "start": 32.4,
+   "end": 32.72,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 32.8,
+   "end": 32.88,
+   "type": "word"
+  },
+  {
+   "text": "quizzes.",
+   "start": 32.96,
+   "end": 33.76,
+   "type": "word"
+  },
+  {
+   "text": "Monday,",
+   "start": 33.84,
+   "end": 34.32,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 34.4,
+   "end": 34.48,
+   "type": "word"
+  },
+  {
+   "text": "nail",
+   "start": 34.587,
+   "end": 34.8,
+   "type": "word"
+  },
+  {
+   "text": "every",
+   "start": 34.96,
+   "end": 35.12,
+   "type": "word"
+  },
+  {
+   "text": "question.",
+   "start": 35.2,
+   "end": 35.92,
+   "type": "word"
+  },
+  {
+   "text": "Ms.",
+   "start": 36.0,
+   "end": 36.12,
+   "type": "word"
+  },
+  {
+   "text": "Ruiz",
+   "start": 36.16,
+   "end": 36.48,
+   "type": "word"
+  },
+  {
+   "text": "nods:",
+   "start": 36.56,
+   "end": 37.28,
+   "type": "word"
+  },
+  {
+   "text": "\"Fine.",
+   "start": 37.387,
+   "end": 37.84,
+   "type": "word"
+  },
+  {
+   "text": "You're",
+   "start": 37.893,
+   "end": 38.0,
+   "type": "word"
+  },
+  {
+   "text": "back",
+   "start": 38.08,
+   "end": 38.16,
+   "type": "word"
+  },
+  {
+   "text": "on",
+   "start": 38.24,
+   "end": 38.28,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 38.32,
+   "end": 38.4,
+   "type": "word"
+  },
+  {
+   "text": "trip.\"",
+   "start": 38.52,
+   "end": 38.96,
+   "type": "word"
+  },
+  {
+   "text": "But",
+   "start": 39.04,
+   "end": 39.12,
+   "type": "word"
+  },
+  {
+   "text": "she",
+   "start": 39.2,
+   "end": 39.28,
+   "type": "word"
+  },
+  {
+   "text": "makes",
+   "start": 39.4,
+   "end": 39.52,
+   "type": "word"
+  },
+  {
+   "text": "Kayla",
+   "start": 39.6,
+   "end": 39.92,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 40.0,
+   "end": 40.08,
+   "type": "word"
+  },
+  {
+   "text": "Bri",
+   "start": 40.16,
+   "end": 40.4,
+   "type": "word"
+  },
+  {
+   "text": "roommates.",
+   "start": 40.48,
+   "end": 41.2,
+   "type": "word"
+  },
+  {
+   "text": "And",
+   "start": 41.28,
+   "end": 41.36,
+   "type": "word"
+  },
+  {
+   "text": "Kayla,",
+   "start": 41.44,
+   "end": 42.0,
+   "type": "word"
+  },
+  {
+   "text": "trip",
+   "start": 42.12,
+   "end": 42.24,
+   "type": "word"
+  },
+  {
+   "text": "captain.",
+   "start": 42.32,
+   "end": 43.04,
+   "type": "word"
+  },
+  {
+   "text": "Then",
+   "start": 43.12,
+   "end": 43.2,
+   "type": "word"
+  },
+  {
+   "text": "Kayla",
+   "start": 43.28,
+   "end": 43.52,
+   "type": "word"
+  },
+  {
+   "text": "texts",
+   "start": 43.6,
+   "end": 43.92,
+   "type": "word"
+  },
+  {
+   "text": "you:",
+   "start": 44.0,
+   "end": 44.4,
+   "type": "word"
+  },
+  {
+   "text": "\"Bri's",
+   "start": 44.44,
+   "end": 44.64,
+   "type": "word"
+  },
+  {
+   "text": "my",
+   "start": 44.76,
+   "end": 44.88,
+   "type": "word"
+  },
+  {
+   "text": "best",
+   "start": 45.0,
+   "end": 45.12,
+   "type": "word"
+  },
+  {
+   "text": "friend",
+   "start": 45.24,
+   "end": 45.36,
+   "type": "word"
+  },
+  {
+   "text": "now.\"",
+   "start": 45.48,
+   "end": 46.0,
+   "type": "word"
+  },
+  {
+   "text": "Do",
+   "start": 46.04,
+   "end": 46.08,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 46.16,
+   "end": 46.24,
+   "type": "word"
+  },
+  {
+   "text": "show",
+   "start": 46.36,
+   "end": 46.48,
+   "type": "word"
+  },
+  {
+   "text": "everyone",
+   "start": 46.68,
+   "end": 46.88,
+   "type": "word"
+  },
+  {
+   "text": "Bri's",
+   "start": 46.96,
+   "end": 47.28,
+   "type": "word"
+  },
+  {
+   "text": "real",
+   "start": 47.4,
+   "end": 47.52,
+   "type": "word"
+  },
+  {
+   "text": "texts...",
+   "start": 47.6,
+   "end": 48.4,
+   "type": "word"
+  },
+  {
+   "text": "or",
+   "start": 48.44,
+   "end": 48.48,
+   "type": "word"
+  },
+  {
+   "text": "get",
+   "start": 48.56,
+   "end": 48.72,
+   "type": "word"
+  },
+  {
+   "text": "Kayla",
+   "start": 48.8,
+   "end": 49.12,
+   "type": "word"
+  },
+  {
+   "text": "kicked",
+   "start": 49.16,
+   "end": 49.36,
+   "type": "word"
+  },
+  {
+   "text": "off",
+   "start": 49.44,
+   "end": 49.52,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 49.6,
+   "end": 49.68,
+   "type": "word"
+  },
+  {
+   "text": "trip?",
+   "start": 49.84,
+   "end": 50.24,
+   "type": "word"
+  }
+ ]
+}

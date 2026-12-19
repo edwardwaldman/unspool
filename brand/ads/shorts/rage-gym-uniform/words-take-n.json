@@ -1,0 +1,257 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "n",
+ "voice_id": "cgSgspJ2msm6clMCkdW9",
+ "voice_name": "Jessica",
+ "model": "eleven_v4",
+ "characters": 289,
+ "made_at": "2026-12-10T04:43:22+00:00",
+ "text": "You guys chose: change early.\n\nKira's gym uniform vanished from her locker. On test day.\n\nBrynn laughed the whole class.\n\nKira studied for her other finals: she took a picture of her notes. Unspool turned them into reels and quizzes.\n\nThen Brynn's bag tipped over. Kira's uniform fell out.",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "text": "guys",
+   "start": 0.24,
+   "end": 0.48
+  },
+  {
+   "text": "chose:",
+   "start": 0.56,
+   "end": 1.12
+  },
+  {
+   "text": "change",
+   "start": 1.52,
+   "end": 1.92
+  },
+  {
+   "text": "early.",
+   "start": 2.08,
+   "end": 2.56
+  },
+  {
+   "text": "Kira's",
+   "start": 3.04,
+   "end": 3.44
+  },
+  {
+   "text": "gym",
+   "start": 3.52,
+   "end": 3.68
+  },
+  {
+   "text": "uniform",
+   "start": 3.76,
+   "end": 4.24
+  },
+  {
+   "text": "vanished",
+   "start": 4.4,
+   "end": 4.88
+  },
+  {
+   "text": "from",
+   "start": 4.96,
+   "end": 5.04
+  },
+  {
+   "text": "her",
+   "start": 5.12,
+   "end": 5.2
+  },
+  {
+   "text": "locker.",
+   "start": 5.44,
+   "end": 5.76
+  },
+  {
+   "text": "On",
+   "start": 6.16,
+   "end": 6.32
+  },
+  {
+   "text": "test",
+   "start": 6.4,
+   "end": 6.64
+  },
+  {
+   "text": "day.",
+   "start": 6.72,
+   "end": 7.16
+  },
+  {
+   "text": "Brynn",
+   "start": 7.36,
+   "end": 7.68
+  },
+  {
+   "text": "laughed",
+   "start": 7.76,
+   "end": 8.16
+  },
+  {
+   "text": "the",
+   "start": 8.24,
+   "end": 8.32
+  },
+  {
+   "text": "whole",
+   "start": 8.48,
+   "end": 8.72
+  },
+  {
+   "text": "class.",
+   "start": 8.8,
+   "end": 9.36
+  },
+  {
+   "text": "Kira",
+   "start": 9.76,
+   "end": 10.08
+  },
+  {
+   "text": "studied",
+   "start": 10.16,
+   "end": 10.48
+  },
+  {
+   "text": "for",
+   "start": 10.56,
+   "end": 10.64
+  },
+  {
+   "text": "her",
+   "start": 10.76,
+   "end": 10.88
+  },
+  {
+   "text": "other",
+   "start": 11.0,
+   "end": 11.12
+  },
+  {
+   "text": "finals:",
+   "start": 11.2,
+   "end": 12.08
+  },
+  {
+   "text": "she",
+   "start": 12.16,
+   "end": 12.24
+  },
+  {
+   "text": "took",
+   "start": 12.32,
+   "end": 12.4
+  },
+  {
+   "text": "a",
+   "start": 12.44,
+   "end": 12.48
+  },
+  {
+   "text": "picture",
+   "start": 12.56,
+   "end": 12.88
+  },
+  {
+   "text": "of",
+   "start": 12.92,
+   "end": 12.96
+  },
+  {
+   "text": "her",
+   "start": 13.04,
+   "end": 13.12
+  },
+  {
+   "text": "notes.",
+   "start": 13.2,
+   "end": 13.88
+  },
+  {
+   "text": "Unspool",
+   "start": 14.08,
+   "end": 14.72
+  },
+  {
+   "text": "turned",
+   "start": 14.8,
+   "end": 15.04
+  },
+  {
+   "text": "them",
+   "start": 15.08,
+   "end": 15.12
+  },
+  {
+   "text": "into",
+   "start": 15.2,
+   "end": 15.44
+  },
+  {
+   "text": "reels",
+   "start": 15.52,
+   "end": 15.92
+  },
+  {
+   "text": "and",
+   "start": 16.0,
+   "end": 16.08
+  },
+  {
+   "text": "quizzes.",
+   "start": 16.16,
+   "end": 16.8
+  },
+  {
+   "text": "Then",
+   "start": 17.2,
+   "end": 17.52
+  },
+  {
+   "text": "Brynn's",
+   "start": 17.76,
+   "end": 18.08
+  },
+  {
+   "text": "bag",
+   "start": 18.16,
+   "end": 18.4
+  },
+  {
+   "text": "tipped",
+   "start": 18.48,
+   "end": 18.64
+  },
+  {
+   "text": "over.",
+   "start": 18.72,
+   "end": 19.12
+  },
+  {
+   "text": "Kira's",
+   "start": 19.44,
+   "end": 19.84
+  },
+  {
+   "text": "uniform",
+   "start": 20.08,
+   "end": 20.32
+  },
+  {
+   "text": "fell",
+   "start": 20.4,
+   "end": 20.56
+  },
+  {
+   "text": "out.",
+   "start": 20.64,
+   "end": 21.2
+  }
+ ]
+}

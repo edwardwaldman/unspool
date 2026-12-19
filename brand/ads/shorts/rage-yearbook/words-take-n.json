@@ -1,0 +1,287 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "n",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke",
+ "model": "eleven_v4",
+ "characters": 317,
+ "made_at": "2026-12-10T01:35:13+00:00",
+ "text": "You guys chose: let Paige edit.\n\nThe class voted you most likely to succeed.\n\nThen the yearbook came out.\n\nPaige, the editor, put herself there instead.\n\nYou earned it, too: you took a picture of your notes, and Unspool turned them into reels and quizzes.\n\nPaige says it's a typo. Five hundred copies already printed.",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "text": "guys",
+   "start": 0.24,
+   "end": 0.48
+  },
+  {
+   "text": "chose:",
+   "start": 0.56,
+   "end": 1.04
+  },
+  {
+   "text": "let",
+   "start": 1.36,
+   "end": 1.6
+  },
+  {
+   "text": "Paige",
+   "start": 1.68,
+   "end": 2.0
+  },
+  {
+   "text": "edit.",
+   "start": 2.08,
+   "end": 2.72
+  },
+  {
+   "text": "The",
+   "start": 2.96,
+   "end": 3.04
+  },
+  {
+   "text": "class",
+   "start": 3.2,
+   "end": 3.36
+  },
+  {
+   "text": "voted",
+   "start": 3.4,
+   "end": 3.68
+  },
+  {
+   "text": "you",
+   "start": 3.84,
+   "end": 4.08
+  },
+  {
+   "text": "most",
+   "start": 4.2,
+   "end": 4.32
+  },
+  {
+   "text": "likely",
+   "start": 4.4,
+   "end": 4.64
+  },
+  {
+   "text": "to",
+   "start": 4.72,
+   "end": 4.8
+  },
+  {
+   "text": "succeed.",
+   "start": 4.88,
+   "end": 5.76
+  },
+  {
+   "text": "Then",
+   "start": 5.84,
+   "end": 5.92
+  },
+  {
+   "text": "the",
+   "start": 5.96,
+   "end": 6.0
+  },
+  {
+   "text": "yearbook",
+   "start": 6.08,
+   "end": 6.4
+  },
+  {
+   "text": "came",
+   "start": 6.48,
+   "end": 6.64
+  },
+  {
+   "text": "out.",
+   "start": 6.72,
+   "end": 7.2
+  },
+  {
+   "text": "Paige,",
+   "start": 7.32,
+   "end": 7.76
+  },
+  {
+   "text": "the",
+   "start": 7.84,
+   "end": 7.92
+  },
+  {
+   "text": "editor,",
+   "start": 8.0,
+   "end": 8.56
+  },
+  {
+   "text": "put",
+   "start": 8.64,
+   "end": 8.72
+  },
+  {
+   "text": "herself",
+   "start": 8.8,
+   "end": 9.2
+  },
+  {
+   "text": "there",
+   "start": 9.28,
+   "end": 9.36
+  },
+  {
+   "text": "instead.",
+   "start": 9.64,
+   "end": 10.32
+  },
+  {
+   "text": "You",
+   "start": 10.4,
+   "end": 10.56
+  },
+  {
+   "text": "earned",
+   "start": 10.64,
+   "end": 10.72
+  },
+  {
+   "text": "it,",
+   "start": 10.8,
+   "end": 10.92
+  },
+  {
+   "text": "too:",
+   "start": 10.96,
+   "end": 11.6
+  },
+  {
+   "text": "you",
+   "start": 11.68,
+   "end": 11.76
+  },
+  {
+   "text": "took",
+   "start": 11.8,
+   "end": 11.84
+  },
+  {
+   "text": "a",
+   "start": 11.92,
+   "end": 12.0
+  },
+  {
+   "text": "picture",
+   "start": 12.12,
+   "end": 12.24
+  },
+  {
+   "text": "of",
+   "start": 12.32,
+   "end": 12.4
+  },
+  {
+   "text": "your",
+   "start": 12.48,
+   "end": 12.56
+  },
+  {
+   "text": "notes,",
+   "start": 12.76,
+   "end": 13.04
+  },
+  {
+   "text": "and",
+   "start": 13.12,
+   "end": 13.2
+  },
+  {
+   "text": "Unspool",
+   "start": 13.28,
+   "end": 13.76
+  },
+  {
+   "text": "turned",
+   "start": 13.88,
+   "end": 14.0
+  },
+  {
+   "text": "them",
+   "start": 14.04,
+   "end": 14.08
+  },
+  {
+   "text": "into",
+   "start": 14.16,
+   "end": 14.4
+  },
+  {
+   "text": "reels",
+   "start": 14.48,
+   "end": 14.8
+  },
+  {
+   "text": "and",
+   "start": 14.88,
+   "end": 14.96
+  },
+  {
+   "text": "quizzes.",
+   "start": 15.04,
+   "end": 15.92
+  },
+  {
+   "text": "Paige",
+   "start": 16.0,
+   "end": 16.24
+  },
+  {
+   "text": "says",
+   "start": 16.32,
+   "end": 16.4
+  },
+  {
+   "text": "it's",
+   "start": 16.48,
+   "end": 16.6
+  },
+  {
+   "text": "a",
+   "start": 16.64,
+   "end": 16.72
+  },
+  {
+   "text": "typo.",
+   "start": 16.84,
+   "end": 17.52
+  },
+  {
+   "text": "Five",
+   "start": 17.64,
+   "end": 17.76
+  },
+  {
+   "text": "hundred",
+   "start": 17.84,
+   "end": 18.08
+  },
+  {
+   "text": "copies",
+   "start": 18.16,
+   "end": 18.56
+  },
+  {
+   "text": "already",
+   "start": 18.64,
+   "end": 19.04
+  },
+  {
+   "text": "printed.",
+   "start": 19.28,
+   "end": 19.76
+  }
+ ]
+}

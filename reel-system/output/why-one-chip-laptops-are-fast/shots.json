@@ -1,0 +1,10271 @@
+{
+ "fps": 30,
+ "style": "rules/style-studio-black.json",
+ "hook_payload_index": 3,
+ "caption_keys": [
+  3,
+  7,
+  14,
+  21,
+  26,
+  32,
+  35,
+  38,
+  44,
+  47,
+  49,
+  58,
+  60,
+  68,
+  74,
+  78,
+  84,
+  90,
+  97
+ ],
+ "caption_colors": {
+  "14": "#C8F23C",
+  "21": "#A874FF",
+  "26": "#7BDC4E",
+  "32": "#7BDC4E",
+  "35": "#FFB238",
+  "38": "#FFB238",
+  "60": "#C8F23C",
+  "68": "#C8F23C",
+  "84": "#7BDC4E"
+ },
+ "shots": [
+  {
+   "id": "s1",
+   "type": "studio",
+   "word_index": 0,
+   "key": true,
+   "camera": "punch",
+   "line": "Why ... one?",
+   "source": "Not a benchmark",
+   "props": {
+    "setup": "journey",
+    "journey": {
+     "keys": [
+      {
+       "t": 0,
+       "fx": -10,
+       "fy": 800,
+       "s": 0.47,
+       "rx": 60,
+       "rz": 10,
+       "drift": 0.015,
+       "spin": 0.4
+      },
+      {
+       "t": 4.076,
+       "fx": -560,
+       "fy": 880,
+       "s": 0.95,
+       "rx": 55,
+       "rz": 6,
+       "spin": 0.3,
+       "dur": 0.9
+      },
+      {
+       "t": 4.876,
+       "fx": -560,
+       "fy": 780,
+       "s": 6,
+       "rx": 48,
+       "rz": -8,
+       "dur": 0.8
+      },
+      {
+       "t": 5.571,
+       "fx": -609.3,
+       "fy": 782,
+       "s": 20,
+       "rx": 40,
+       "rz": -4,
+       "spin": 0.3,
+       "dur": 0.6
+      },
+      {
+       "t": 7.45,
+       "hop": 4,
+       "fx": 540,
+       "fy": 905,
+       "s": 1,
+       "rx": 50,
+       "rz": -14,
+       "dur": 1.15
+      },
+      {
+       "t": 8.91,
+       "fx": 420,
+       "fy": 724,
+       "s": 7,
+       "rx": 50,
+       "rz": -24,
+       "dur": 1
+      },
+      {
+       "t": 9.884,
+       "fx": 422,
+       "fy": 716,
+       "s": 7.6,
+       "rx": 44,
+       "rz": -34,
+       "dur": 0.8
+      },
+      {
+       "t": 11.206,
+       "fx": 640,
+       "fy": 740,
+       "s": 6,
+       "rx": 48,
+       "rz": -18,
+       "dur": 0.9
+      },
+      {
+       "t": 12.876,
+       "fx": 660,
+       "fy": 720,
+       "s": 4.4,
+       "rx": 42,
+       "rz": 6,
+       "dur": 0.9
+      },
+      {
+       "t": 14.197,
+       "fx": 875,
+       "fy": 900,
+       "s": 4.2,
+       "rx": 50,
+       "rz": -10,
+       "dur": 1
+      },
+      {
+       "t": 15.171,
+       "fx": 875,
+       "fy": 896,
+       "s": 3.8,
+       "rx": 42,
+       "rz": 14,
+       "dur": 0.8
+      },
+      {
+       "t": 16.841,
+       "fx": 640,
+       "fy": 800,
+       "s": 1.9,
+       "rx": 52,
+       "rz": -16,
+       "dur": 0.9
+      },
+      {
+       "t": 18.858,
+       "fx": 470,
+       "fy": 838,
+       "s": 5.2,
+       "rx": 76,
+       "rz": -90,
+       "reach": 230,
+       "spin": 0,
+       "drift": 0.01,
+       "dur": 1.1
+      },
+      {
+       "t": 20.945,
+       "fx": 600,
+       "fy": 838,
+       "s": 5.6,
+       "rx": 76,
+       "rz": -90,
+       "reach": 230,
+       "spin": 0,
+       "drift": 0.01,
+       "dur": 1.2
+      },
+      {
+       "t": 21.989,
+       "fx": 850.2,
+       "fy": 886.3,
+       "s": 21,
+       "rx": 38,
+       "rz": -10,
+       "spin": 0.3,
+       "dur": 1
+      },
+      {
+       "t": 24.702,
+       "hop": 6,
+       "fx": -560,
+       "fy": 780,
+       "s": 6.3,
+       "rx": 50,
+       "rz": 12,
+       "spin": -0.4,
+       "dur": 1.2
+      },
+      {
+       "t": 26.719,
+       "fx": -560,
+       "fy": 780,
+       "s": 7.2,
+       "rx": 14,
+       "rz": 0,
+       "spin": 0.5,
+       "dur": 0.9
+      },
+      {
+       "t": 28.006,
+       "fx": -560,
+       "fy": 780,
+       "s": 8.4,
+       "rx": 18,
+       "rz": 6,
+       "spin": 0.5,
+       "dur": 0.7
+      },
+      {
+       "t": 30.406,
+       "fx": -10,
+       "fy": 800,
+       "s": 0.5,
+       "rx": 60,
+       "rz": 10,
+       "spin": 0.3,
+       "dur": 1
+      },
+      {
+       "t": 31.145,
+       "fx": 70,
+       "fy": 805,
+       "s": 0.52,
+       "rx": 60,
+       "rz": 13,
+       "spin": 0.3,
+       "dur": 0.7
+      },
+      {
+       "t": 31.847,
+       "fx": 90,
+       "fy": 815,
+       "s": 0.535,
+       "rx": 58,
+       "rz": 16,
+       "spin": 0.3,
+       "dur": 0.7
+      }
+     ],
+     "ev": [
+      {
+       "t": 3.693,
+       "name": "macLidOff",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 3.843,
+       "name": "macDeck",
+       "to": 1,
+       "dur": 0.8
+      },
+      {
+       "t": 5.154,
+       "name": "shared",
+       "to": 1,
+       "dur": 0.4
+      },
+      {
+       "t": 5.371,
+       "name": "pmacro",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 6.267,
+       "name": "pmacro",
+       "to": 0,
+       "dur": 0.4
+      },
+      {
+       "t": 6.267,
+       "name": "ring",
+       "to": 0,
+       "dur": 0.1
+      },
+      {
+       "t": 6.963,
+       "name": "pcLidOff",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 7.163,
+       "name": "pcDeck",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 7.6,
+       "name": "hoCpu",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 8.284,
+       "name": "tower",
+       "to": 1,
+       "dur": 0.8
+      },
+      {
+       "t": 8.91,
+       "name": "hoCpu",
+       "to": 2,
+       "dur": 0.5
+      },
+      {
+       "t": 8.91,
+       "name": "cpu",
+       "to": 1,
+       "dur": 0.2
+      },
+      {
+       "t": 8.91,
+       "name": "cpuLit",
+       "to": 1,
+       "dur": 0.45
+      },
+      {
+       "t": 10.269,
+       "name": "hoGpu",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 10.719,
+       "name": "cpu",
+       "to": 0.3,
+       "dur": 0.5
+      },
+      {
+       "t": 10.719,
+       "name": "gpuRise",
+       "to": 1,
+       "dur": 0.7
+      },
+      {
+       "t": 11.206,
+       "name": "gpu",
+       "to": 1,
+       "dur": 0.2
+      },
+      {
+       "t": 11.206,
+       "name": "gpuLit",
+       "to": 1,
+       "dur": 0.45
+      },
+      {
+       "t": 11.306,
+       "name": "hoGpu",
+       "to": 2,
+       "dur": 0.5
+      },
+      {
+       "t": 12.528,
+       "name": "lockers",
+       "to": 1,
+       "dur": 0.8
+      },
+      {
+       "t": 13.071,
+       "name": "hoRam",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 13.571,
+       "name": "gpu",
+       "to": 0.3,
+       "dur": 0.5
+      },
+      {
+       "t": 13.571,
+       "name": "ramRise",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 14.197,
+       "name": "ram",
+       "to": 1,
+       "dur": 0.2
+      },
+      {
+       "t": 14.197,
+       "name": "ramLit",
+       "to": 1,
+       "dur": 0.45
+      },
+      {
+       "t": 14.297,
+       "name": "hoRam",
+       "to": 2,
+       "dur": 0.5
+      },
+      {
+       "t": 14.893,
+       "name": "shelves",
+       "to": 1,
+       "dur": 0.8
+      },
+      {
+       "t": 16.284,
+       "name": "cpu",
+       "to": 0.6,
+       "dur": 0.4
+      },
+      {
+       "t": 16.284,
+       "name": "gpu",
+       "to": 0.6,
+       "dur": 0.4
+      },
+      {
+       "t": 16.284,
+       "name": "ram",
+       "to": 0.6,
+       "dur": 0.4
+      },
+      {
+       "t": 17.432,
+       "name": "copy",
+       "to": 1,
+       "dur": 0.3
+      },
+      {
+       "t": 18.093,
+       "name": "copy",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 18.093,
+       "name": "hall",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 18.093,
+       "name": "travel",
+       "to": 1,
+       "dur": 3.2
+      },
+      {
+       "t": 18.51,
+       "name": "narrow",
+       "to": 1,
+       "dur": 0.4
+      },
+      {
+       "t": 21.536,
+       "name": "shelves",
+       "to": 0,
+       "dur": 0.7
+      },
+      {
+       "t": 21.536,
+       "name": "ramRise",
+       "to": 0,
+       "dur": 0.7
+      },
+      {
+       "t": 21.536,
+       "name": "macro",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 22.476,
+       "name": "heat",
+       "to": 1,
+       "dur": 0.5
+      },
+      {
+       "t": 24.145,
+       "name": "cpu",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "gpu",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "ram",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "cpuLit",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "gpuLit",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "ramLit",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "gpuRise",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.493,
+       "name": "die",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 25.05,
+       "name": "hiCpu",
+       "to": 1,
+       "dur": 0.1
+      },
+      {
+       "t": 25.363,
+       "name": "hiCpu",
+       "to": 0,
+       "dur": 0.05
+      },
+      {
+       "t": 25.363,
+       "name": "hiGpu",
+       "to": 1,
+       "dur": 0.1
+      },
+      {
+       "t": 25.641,
+       "name": "hiGpu",
+       "to": 0,
+       "dur": 0.05
+      },
+      {
+       "t": 25.641,
+       "name": "hiMem",
+       "to": 1,
+       "dur": 0.1
+      },
+      {
+       "t": 26.128,
+       "name": "hiMem",
+       "to": 0,
+       "dur": 0.2
+      },
+      {
+       "t": 26.128,
+       "name": "table",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 26.371,
+       "name": "ring",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 27.658,
+       "name": "read",
+       "to": 1,
+       "dur": 0.4
+      },
+      {
+       "t": 28.736,
+       "name": "gone",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 29.641,
+       "name": "macDeck",
+       "to": 0,
+       "dur": 0.8
+      },
+      {
+       "t": 29.641,
+       "name": "pcDeck",
+       "to": 0,
+       "dur": 0.8
+      },
+      {
+       "t": 29.884,
+       "name": "macLidOff",
+       "to": 0,
+       "dur": 0.6
+      },
+      {
+       "t": 29.884,
+       "name": "pcLidOff",
+       "to": 0,
+       "dur": 0.6
+      }
+     ],
+     "labels": [
+      {
+       "t0": 4.976,
+       "t1": 5.271,
+       "name": "APPLE M5",
+       "model": "10-core CPU · 10-core GPU",
+       "role": "one shared pool",
+       "at": [
+        -634,
+        746,
+        4
+       ],
+       "side": -1,
+       "tm": 5.226,
+       "tr": 5.154,
+       "col": "#C8F23C"
+      },
+      {
+       "t0": 5.671,
+       "t1": 6.2,
+       "name": "LPDDR5X",
+       "model": "16 GB unified memory",
+       "role": "the shared pool",
+       "at": [
+        -627.3,
+        756,
+        6
+       ],
+       "side": -1,
+       "tm": 5.921,
+       "tr": 6.267,
+       "col": "#C8F23C"
+      },
+      {
+       "t0": 8.91,
+       "t1": 10.256,
+       "name": "PROCESSOR",
+       "model": "Core Ultra 7 255HX",
+       "role": "the thinker",
+       "at": [
+        400,
+        724,
+        60
+       ],
+       "side": -1,
+       "tm": 9.26,
+       "tr": 9.884,
+       "col": "#A874FF"
+      },
+      {
+       "t0": 11.206,
+       "t1": 13.147,
+       "name": "GRAPHICS CARD",
+       "model": "RTX 5060 Laptop GPU",
+       "role": "its own small locker",
+       "at": [
+        612,
+        712,
+        46
+       ],
+       "side": -1,
+       "tm": 11.623,
+       "tr": 12.876,
+       "col": "#7BDC4E"
+      },
+      {
+       "t0": 14.197,
+       "t1": 15.891,
+       "name": "RAM",
+       "model": "DDR5 SO-DIMM · 32 GB",
+       "role": "the main library",
+       "at": [
+        790,
+        866,
+        30
+       ],
+       "side": -1,
+       "tm": 14.547,
+       "tr": 15.171,
+       "col": "#FFB238"
+      },
+      {
+       "t0": 18.858,
+       "t1": 21.236,
+       "name": "PCIe 5.0 x16",
+       "model": "64 GB/s each way",
+       "role": "the hallway",
+       "at": [
+        520,
+        812,
+        50
+       ],
+       "side": -1,
+       "tm": 19.158,
+       "tr": 19.408
+      },
+      {
+       "t0": 21.989,
+       "t1": 23.289,
+       "name": "DDR5 DRAM",
+       "model": "16 Gb die · BGA balls",
+       "role": "every copy burns energy",
+       "at": [
+        829,
+        862,
+        9
+       ],
+       "side": -1,
+       "tm": 22.289,
+       "tr": 22.476,
+       "col": "#FFB238"
+      },
+      {
+       "t0": 24.702,
+       "t1": 25.928,
+       "name": "APPLE M5",
+       "model": "CPU · GPU · memory",
+       "role": "side by side",
+       "at": [
+        -634,
+        746,
+        4
+       ],
+       "side": -1,
+       "tm": 25.052,
+       "tr": 25.05,
+       "col": "#C8F23C"
+      }
+     ],
+     "laptops": {
+      "go": 0.278,
+      "barsAt": 29.884,
+      "mac": {
+       "kind": "mac",
+       "fx": -430,
+       "fy": 0,
+       "rz": 12,
+       "bx": 265,
+       "label": "16 GB",
+       "finish": 44,
+       "win": true,
+       "chip": "Apple M5",
+       "chipSub": "one chip · 16 GB shared",
+       "chipLogo": "apple",
+       "chipColor": "#C8F23C"
+      },
+      "pc": {
+       "kind": "pc",
+       "fx": 450,
+       "fy": -40,
+       "rz": 12,
+       "bx": 790,
+       "label": "32 GB",
+       "finish": 123,
+       "win": false,
+       "chip": "RTX 5060 Laptop",
+       "chipSub": "graphics card · own 8 GB",
+       "chipLogo": "nvidia",
+       "chipColor": "#7BDC4E"
+      },
+      "macBars": {
+       "kind": "mac",
+       "fx": -430,
+       "fy": 0,
+       "rz": 12,
+       "bx": 265,
+       "label": "16 GB",
+       "finish": 44,
+       "win": false,
+       "chip": "Apple M5",
+       "chipSub": "one chip · 16 GB shared",
+       "chipLogo": "apple",
+       "chipColor": "#C8F23C",
+       "value": 153,
+       "max": 400,
+       "screenSub": "Apple M5 · shared memory",
+       "barLabel": "shared pool"
+      },
+      "pcBars": {
+       "kind": "pc",
+       "fx": 450,
+       "fy": -40,
+       "rz": 12,
+       "bx": 790,
+       "label": "32 GB",
+       "finish": 123,
+       "win": true,
+       "chip": "RTX 5060 Laptop",
+       "chipSub": "graphics card · own 8 GB",
+       "chipLogo": "nvidia",
+       "chipColor": "#7BDC4E",
+       "value": 384,
+       "max": 400,
+       "screenSub": "RTX 5060 Laptop · own memory",
+       "barLabel": "own locker"
+      }
+     }
+    },
+    "cy": 900
+   },
+   "beats": [
+    {
+     "word_index": 1,
+     "word": "can",
+     "action": "go",
+     "frame": 8,
+     "time": 0.278
+    },
+    {
+     "word_index": 3,
+     "word": "16-gig",
+     "action": "land",
+     "frame": 17,
+     "time": 0.557
+    },
+    {
+     "word_index": 5,
+     "word": "beat",
+     "action": "win",
+     "sfx": "pop",
+     "frame": 52,
+     "time": 1.739
+    },
+    {
+     "word_index": 7,
+     "word": "32-gig",
+     "action": "land",
+     "frame": 62,
+     "time": 2.052
+    }
+   ],
+   "refs": [
+    "MacBook Pro 14 (Apple M5 laptop)",
+    "Gaming laptop (RTX 5060 Laptop)",
+    "Laptop screen app UI",
+    "Chip badge tile",
+    "Apple logo",
+    "NVIDIA logo"
+   ],
+   "word": "Why",
+   "frame": 0,
+   "time": 0
+  },
+  {
+   "id": "s2",
+   "type": "studio",
+   "word_index": 9,
+   "camera": "join",
+   "line": "The one-chip laptop? One shared 16-gig pool.",
+   "source": "Apple M5 specs",
+   "props": {
+    "setup": "journey",
+    "journey": {
+     "keys": [
+      {
+       "t": 0,
+       "fx": -10,
+       "fy": 800,
+       "s": 0.47,
+       "rx": 60,
+       "rz": 10,
+       "drift": 0.015,
+       "spin": 0.4
+      },
+      {
+       "t": 4.076,
+       "fx": -560,
+       "fy": 880,
+       "s": 0.95,
+       "rx": 55,
+       "rz": 6,
+       "spin": 0.3,
+       "dur": 0.9
+      },
+      {
+       "t": 4.876,
+       "fx": -560,
+       "fy": 780,
+       "s": 6,
+       "rx": 48,
+       "rz": -8,
+       "dur": 0.8
+      },
+      {
+       "t": 5.571,
+       "fx": -609.3,
+       "fy": 782,
+       "s": 20,
+       "rx": 40,
+       "rz": -4,
+       "spin": 0.3,
+       "dur": 0.6
+      },
+      {
+       "t": 7.45,
+       "hop": 4,
+       "fx": 540,
+       "fy": 905,
+       "s": 1,
+       "rx": 50,
+       "rz": -14,
+       "dur": 1.15
+      },
+      {
+       "t": 8.91,
+       "fx": 420,
+       "fy": 724,
+       "s": 7,
+       "rx": 50,
+       "rz": -24,
+       "dur": 1
+      },
+      {
+       "t": 9.884,
+       "fx": 422,
+       "fy": 716,
+       "s": 7.6,
+       "rx": 44,
+       "rz": -34,
+       "dur": 0.8
+      },
+      {
+       "t": 11.206,
+       "fx": 640,
+       "fy": 740,
+       "s": 6,
+       "rx": 48,
+       "rz": -18,
+       "dur": 0.9
+      },
+      {
+       "t": 12.876,
+       "fx": 660,
+       "fy": 720,
+       "s": 4.4,
+       "rx": 42,
+       "rz": 6,
+       "dur": 0.9
+      },
+      {
+       "t": 14.197,
+       "fx": 875,
+       "fy": 900,
+       "s": 4.2,
+       "rx": 50,
+       "rz": -10,
+       "dur": 1
+      },
+      {
+       "t": 15.171,
+       "fx": 875,
+       "fy": 896,
+       "s": 3.8,
+       "rx": 42,
+       "rz": 14,
+       "dur": 0.8
+      },
+      {
+       "t": 16.841,
+       "fx": 640,
+       "fy": 800,
+       "s": 1.9,
+       "rx": 52,
+       "rz": -16,
+       "dur": 0.9
+      },
+      {
+       "t": 18.858,
+       "fx": 470,
+       "fy": 838,
+       "s": 5.2,
+       "rx": 76,
+       "rz": -90,
+       "reach": 230,
+       "spin": 0,
+       "drift": 0.01,
+       "dur": 1.1
+      },
+      {
+       "t": 20.945,
+       "fx": 600,
+       "fy": 838,
+       "s": 5.6,
+       "rx": 76,
+       "rz": -90,
+       "reach": 230,
+       "spin": 0,
+       "drift": 0.01,
+       "dur": 1.2
+      },
+      {
+       "t": 21.989,
+       "fx": 850.2,
+       "fy": 886.3,
+       "s": 21,
+       "rx": 38,
+       "rz": -10,
+       "spin": 0.3,
+       "dur": 1
+      },
+      {
+       "t": 24.702,
+       "hop": 6,
+       "fx": -560,
+       "fy": 780,
+       "s": 6.3,
+       "rx": 50,
+       "rz": 12,
+       "spin": -0.4,
+       "dur": 1.2
+      },
+      {
+       "t": 26.719,
+       "fx": -560,
+       "fy": 780,
+       "s": 7.2,
+       "rx": 14,
+       "rz": 0,
+       "spin": 0.5,
+       "dur": 0.9
+      },
+      {
+       "t": 28.006,
+       "fx": -560,
+       "fy": 780,
+       "s": 8.4,
+       "rx": 18,
+       "rz": 6,
+       "spin": 0.5,
+       "dur": 0.7
+      },
+      {
+       "t": 30.406,
+       "fx": -10,
+       "fy": 800,
+       "s": 0.5,
+       "rx": 60,
+       "rz": 10,
+       "spin": 0.3,
+       "dur": 1
+      },
+      {
+       "t": 31.145,
+       "fx": 70,
+       "fy": 805,
+       "s": 0.52,
+       "rx": 60,
+       "rz": 13,
+       "spin": 0.3,
+       "dur": 0.7
+      },
+      {
+       "t": 31.847,
+       "fx": 90,
+       "fy": 815,
+       "s": 0.535,
+       "rx": 58,
+       "rz": 16,
+       "spin": 0.3,
+       "dur": 0.7
+      }
+     ],
+     "ev": [
+      {
+       "t": 3.693,
+       "name": "macLidOff",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 3.843,
+       "name": "macDeck",
+       "to": 1,
+       "dur": 0.8
+      },
+      {
+       "t": 5.154,
+       "name": "shared",
+       "to": 1,
+       "dur": 0.4
+      },
+      {
+       "t": 5.371,
+       "name": "pmacro",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 6.267,
+       "name": "pmacro",
+       "to": 0,
+       "dur": 0.4
+      },
+      {
+       "t": 6.267,
+       "name": "ring",
+       "to": 0,
+       "dur": 0.1
+      },
+      {
+       "t": 6.963,
+       "name": "pcLidOff",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 7.163,
+       "name": "pcDeck",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 7.6,
+       "name": "hoCpu",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 8.284,
+       "name": "tower",
+       "to": 1,
+       "dur": 0.8
+      },
+      {
+       "t": 8.91,
+       "name": "hoCpu",
+       "to": 2,
+       "dur": 0.5
+      },
+      {
+       "t": 8.91,
+       "name": "cpu",
+       "to": 1,
+       "dur": 0.2
+      },
+      {
+       "t": 8.91,
+       "name": "cpuLit",
+       "to": 1,
+       "dur": 0.45
+      },
+      {
+       "t": 10.269,
+       "name": "hoGpu",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 10.719,
+       "name": "cpu",
+       "to": 0.3,
+       "dur": 0.5
+      },
+      {
+       "t": 10.719,
+       "name": "gpuRise",
+       "to": 1,
+       "dur": 0.7
+      },
+      {
+       "t": 11.206,
+       "name": "gpu",
+       "to": 1,
+       "dur": 0.2
+      },
+      {
+       "t": 11.206,
+       "name": "gpuLit",
+       "to": 1,
+       "dur": 0.45
+      },
+      {
+       "t": 11.306,
+       "name": "hoGpu",
+       "to": 2,
+       "dur": 0.5
+      },
+      {
+       "t": 12.528,
+       "name": "lockers",
+       "to": 1,
+       "dur": 0.8
+      },
+      {
+       "t": 13.071,
+       "name": "hoRam",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 13.571,
+       "name": "gpu",
+       "to": 0.3,
+       "dur": 0.5
+      },
+      {
+       "t": 13.571,
+       "name": "ramRise",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 14.197,
+       "name": "ram",
+       "to": 1,
+       "dur": 0.2
+      },
+      {
+       "t": 14.197,
+       "name": "ramLit",
+       "to": 1,
+       "dur": 0.45
+      },
+      {
+       "t": 14.297,
+       "name": "hoRam",
+       "to": 2,
+       "dur": 0.5
+      },
+      {
+       "t": 14.893,
+       "name": "shelves",
+       "to": 1,
+       "dur": 0.8
+      },
+      {
+       "t": 16.284,
+       "name": "cpu",
+       "to": 0.6,
+       "dur": 0.4
+      },
+      {
+       "t": 16.284,
+       "name": "gpu",
+       "to": 0.6,
+       "dur": 0.4
+      },
+      {
+       "t": 16.284,
+       "name": "ram",
+       "to": 0.6,
+       "dur": 0.4
+      },
+      {
+       "t": 17.432,
+       "name": "copy",
+       "to": 1,
+       "dur": 0.3
+      },
+      {
+       "t": 18.093,
+       "name": "copy",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 18.093,
+       "name": "hall",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 18.093,
+       "name": "travel",
+       "to": 1,
+       "dur": 3.2
+      },
+      {
+       "t": 18.51,
+       "name": "narrow",
+       "to": 1,
+       "dur": 0.4
+      },
+      {
+       "t": 21.536,
+       "name": "shelves",
+       "to": 0,
+       "dur": 0.7
+      },
+      {
+       "t": 21.536,
+       "name": "ramRise",
+       "to": 0,
+       "dur": 0.7
+      },
+      {
+       "t": 21.536,
+       "name": "macro",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 22.476,
+       "name": "heat",
+       "to": 1,
+       "dur": 0.5
+      },
+      {
+       "t": 24.145,
+       "name": "cpu",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "gpu",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "ram",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "cpuLit",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "gpuLit",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "ramLit",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "gpuRise",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.493,
+       "name": "die",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 25.05,
+       "name": "hiCpu",
+       "to": 1,
+       "dur": 0.1
+      },
+      {
+       "t": 25.363,
+       "name": "hiCpu",
+       "to": 0,
+       "dur": 0.05
+      },
+      {
+       "t": 25.363,
+       "name": "hiGpu",
+       "to": 1,
+       "dur": 0.1
+      },
+      {
+       "t": 25.641,
+       "name": "hiGpu",
+       "to": 0,
+       "dur": 0.05
+      },
+      {
+       "t": 25.641,
+       "name": "hiMem",
+       "to": 1,
+       "dur": 0.1
+      },
+      {
+       "t": 26.128,
+       "name": "hiMem",
+       "to": 0,
+       "dur": 0.2
+      },
+      {
+       "t": 26.128,
+       "name": "table",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 26.371,
+       "name": "ring",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 27.658,
+       "name": "read",
+       "to": 1,
+       "dur": 0.4
+      },
+      {
+       "t": 28.736,
+       "name": "gone",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 29.641,
+       "name": "macDeck",
+       "to": 0,
+       "dur": 0.8
+      },
+      {
+       "t": 29.641,
+       "name": "pcDeck",
+       "to": 0,
+       "dur": 0.8
+      },
+      {
+       "t": 29.884,
+       "name": "macLidOff",
+       "to": 0,
+       "dur": 0.6
+      },
+      {
+       "t": 29.884,
+       "name": "pcLidOff",
+       "to": 0,
+       "dur": 0.6
+      }
+     ],
+     "labels": [
+      {
+       "t0": 4.976,
+       "t1": 5.271,
+       "name": "APPLE M5",
+       "model": "10-core CPU · 10-core GPU",
+       "role": "one shared pool",
+       "at": [
+        -634,
+        746,
+        4
+       ],
+       "side": -1,
+       "tm": 5.226,
+       "tr": 5.154,
+       "col": "#C8F23C"
+      },
+      {
+       "t0": 5.671,
+       "t1": 6.2,
+       "name": "LPDDR5X",
+       "model": "16 GB unified memory",
+       "role": "the shared pool",
+       "at": [
+        -627.3,
+        756,
+        6
+       ],
+       "side": -1,
+       "tm": 5.921,
+       "tr": 6.267,
+       "col": "#C8F23C"
+      },
+      {
+       "t0": 8.91,
+       "t1": 10.256,
+       "name": "PROCESSOR",
+       "model": "Core Ultra 7 255HX",
+       "role": "the thinker",
+       "at": [
+        400,
+        724,
+        60
+       ],
+       "side": -1,
+       "tm": 9.26,
+       "tr": 9.884,
+       "col": "#A874FF"
+      },
+      {
+       "t0": 11.206,
+       "t1": 13.147,
+       "name": "GRAPHICS CARD",
+       "model": "RTX 5060 Laptop GPU",
+       "role": "its own small locker",
+       "at": [
+        612,
+        712,
+        46
+       ],
+       "side": -1,
+       "tm": 11.623,
+       "tr": 12.876,
+       "col": "#7BDC4E"
+      },
+      {
+       "t0": 14.197,
+       "t1": 15.891,
+       "name": "RAM",
+       "model": "DDR5 SO-DIMM · 32 GB",
+       "role": "the main library",
+       "at": [
+        790,
+        866,
+        30
+       ],
+       "side": -1,
+       "tm": 14.547,
+       "tr": 15.171,
+       "col": "#FFB238"
+      },
+      {
+       "t0": 18.858,
+       "t1": 21.236,
+       "name": "PCIe 5.0 x16",
+       "model": "64 GB/s each way",
+       "role": "the hallway",
+       "at": [
+        520,
+        812,
+        50
+       ],
+       "side": -1,
+       "tm": 19.158,
+       "tr": 19.408
+      },
+      {
+       "t0": 21.989,
+       "t1": 23.289,
+       "name": "DDR5 DRAM",
+       "model": "16 Gb die · BGA balls",
+       "role": "every copy burns energy",
+       "at": [
+        829,
+        862,
+        9
+       ],
+       "side": -1,
+       "tm": 22.289,
+       "tr": 22.476,
+       "col": "#FFB238"
+      },
+      {
+       "t0": 24.702,
+       "t1": 25.928,
+       "name": "APPLE M5",
+       "model": "CPU · GPU · memory",
+       "role": "side by side",
+       "at": [
+        -634,
+        746,
+        4
+       ],
+       "side": -1,
+       "tm": 25.052,
+       "tr": 25.05,
+       "col": "#C8F23C"
+      }
+     ],
+     "laptops": {
+      "go": 0.278,
+      "barsAt": 29.884,
+      "mac": {
+       "kind": "mac",
+       "fx": -430,
+       "fy": 0,
+       "rz": 12,
+       "bx": 265,
+       "label": "16 GB",
+       "finish": 44,
+       "win": true,
+       "chip": "Apple M5",
+       "chipSub": "one chip · 16 GB shared",
+       "chipLogo": "apple",
+       "chipColor": "#C8F23C"
+      },
+      "pc": {
+       "kind": "pc",
+       "fx": 450,
+       "fy": -40,
+       "rz": 12,
+       "bx": 790,
+       "label": "32 GB",
+       "finish": 123,
+       "win": false,
+       "chip": "RTX 5060 Laptop",
+       "chipSub": "graphics card · own 8 GB",
+       "chipLogo": "nvidia",
+       "chipColor": "#7BDC4E"
+      },
+      "macBars": {
+       "kind": "mac",
+       "fx": -430,
+       "fy": 0,
+       "rz": 12,
+       "bx": 265,
+       "label": "16 GB",
+       "finish": 44,
+       "win": false,
+       "chip": "Apple M5",
+       "chipSub": "one chip · 16 GB shared",
+       "chipLogo": "apple",
+       "chipColor": "#C8F23C",
+       "value": 153,
+       "max": 400,
+       "screenSub": "Apple M5 · shared memory",
+       "barLabel": "shared pool"
+      },
+      "pcBars": {
+       "kind": "pc",
+       "fx": 450,
+       "fy": -40,
+       "rz": 12,
+       "bx": 790,
+       "label": "32 GB",
+       "finish": 123,
+       "win": true,
+       "chip": "RTX 5060 Laptop",
+       "chipSub": "graphics card · own 8 GB",
+       "chipLogo": "nvidia",
+       "chipColor": "#7BDC4E",
+       "value": 384,
+       "max": 400,
+       "screenSub": "RTX 5060 Laptop · own memory",
+       "barLabel": "own locker"
+      }
+     }
+    },
+    "cy": 900
+   },
+   "overlays": [
+    {
+     "type": "spec",
+     "value": "16",
+     "unit": "GB",
+     "sub": "> one shared pool (M5)",
+     "x": 110,
+     "y": 1180,
+     "count": false,
+     "fixed": true
+    }
+   ],
+   "beats": [
+    {
+     "word_index": 11,
+     "word": "laptop?",
+     "action": "land",
+     "frame": 122,
+     "time": 4.076
+    },
+    {
+     "word_index": 12,
+     "word": "One",
+     "action": "land",
+     "frame": 146,
+     "time": 4.876
+    },
+    {
+     "word_index": 14,
+     "word": "16-gig",
+     "action": "show:0",
+     "sfx": "pop",
+     "frame": 167,
+     "time": 5.571
+    },
+    {
+     "word_index": 15,
+     "word": "pool.",
+     "action": "land",
+     "frame": 188,
+     "time": 6.267
+    }
+   ],
+   "refs": [
+    "MacBook Pro 14 (Apple M5 laptop)",
+    "MacBook Pro logic board (inside the Mac)",
+    "Apple M-series package",
+    "Isometric 3D product view",
+    "BGA solder balls",
+    "Apple logo",
+    "Macro: DRAM package surface, BGA balls and 0402 parts"
+   ],
+   "word": "The",
+   "frame": 107,
+   "time": 3.554
+  },
+  {
+   "id": "s3",
+   "type": "studio",
+   "word_index": 16,
+   "camera": "join",
+   "sfx": "whoosh",
+   "line": "Inside the PC: one, the processor,",
+   "props": {
+    "setup": "journey",
+    "journey": {
+     "keys": [
+      {
+       "t": 0,
+       "fx": -10,
+       "fy": 800,
+       "s": 0.47,
+       "rx": 60,
+       "rz": 10,
+       "drift": 0.015,
+       "spin": 0.4
+      },
+      {
+       "t": 4.076,
+       "fx": -560,
+       "fy": 880,
+       "s": 0.95,
+       "rx": 55,
+       "rz": 6,
+       "spin": 0.3,
+       "dur": 0.9
+      },
+      {
+       "t": 4.876,
+       "fx": -560,
+       "fy": 780,
+       "s": 6,
+       "rx": 48,
+       "rz": -8,
+       "dur": 0.8
+      },
+      {
+       "t": 5.571,
+       "fx": -609.3,
+       "fy": 782,
+       "s": 20,
+       "rx": 40,
+       "rz": -4,
+       "spin": 0.3,
+       "dur": 0.6
+      },
+      {
+       "t": 7.45,
+       "hop": 4,
+       "fx": 540,
+       "fy": 905,
+       "s": 1,
+       "rx": 50,
+       "rz": -14,
+       "dur": 1.15
+      },
+      {
+       "t": 8.91,
+       "fx": 420,
+       "fy": 724,
+       "s": 7,
+       "rx": 50,
+       "rz": -24,
+       "dur": 1
+      },
+      {
+       "t": 9.884,
+       "fx": 422,
+       "fy": 716,
+       "s": 7.6,
+       "rx": 44,
+       "rz": -34,
+       "dur": 0.8
+      },
+      {
+       "t": 11.206,
+       "fx": 640,
+       "fy": 740,
+       "s": 6,
+       "rx": 48,
+       "rz": -18,
+       "dur": 0.9
+      },
+      {
+       "t": 12.876,
+       "fx": 660,
+       "fy": 720,
+       "s": 4.4,
+       "rx": 42,
+       "rz": 6,
+       "dur": 0.9
+      },
+      {
+       "t": 14.197,
+       "fx": 875,
+       "fy": 900,
+       "s": 4.2,
+       "rx": 50,
+       "rz": -10,
+       "dur": 1
+      },
+      {
+       "t": 15.171,
+       "fx": 875,
+       "fy": 896,
+       "s": 3.8,
+       "rx": 42,
+       "rz": 14,
+       "dur": 0.8
+      },
+      {
+       "t": 16.841,
+       "fx": 640,
+       "fy": 800,
+       "s": 1.9,
+       "rx": 52,
+       "rz": -16,
+       "dur": 0.9
+      },
+      {
+       "t": 18.858,
+       "fx": 470,
+       "fy": 838,
+       "s": 5.2,
+       "rx": 76,
+       "rz": -90,
+       "reach": 230,
+       "spin": 0,
+       "drift": 0.01,
+       "dur": 1.1
+      },
+      {
+       "t": 20.945,
+       "fx": 600,
+       "fy": 838,
+       "s": 5.6,
+       "rx": 76,
+       "rz": -90,
+       "reach": 230,
+       "spin": 0,
+       "drift": 0.01,
+       "dur": 1.2
+      },
+      {
+       "t": 21.989,
+       "fx": 850.2,
+       "fy": 886.3,
+       "s": 21,
+       "rx": 38,
+       "rz": -10,
+       "spin": 0.3,
+       "dur": 1
+      },
+      {
+       "t": 24.702,
+       "hop": 6,
+       "fx": -560,
+       "fy": 780,
+       "s": 6.3,
+       "rx": 50,
+       "rz": 12,
+       "spin": -0.4,
+       "dur": 1.2
+      },
+      {
+       "t": 26.719,
+       "fx": -560,
+       "fy": 780,
+       "s": 7.2,
+       "rx": 14,
+       "rz": 0,
+       "spin": 0.5,
+       "dur": 0.9
+      },
+      {
+       "t": 28.006,
+       "fx": -560,
+       "fy": 780,
+       "s": 8.4,
+       "rx": 18,
+       "rz": 6,
+       "spin": 0.5,
+       "dur": 0.7
+      },
+      {
+       "t": 30.406,
+       "fx": -10,
+       "fy": 800,
+       "s": 0.5,
+       "rx": 60,
+       "rz": 10,
+       "spin": 0.3,
+       "dur": 1
+      },
+      {
+       "t": 31.145,
+       "fx": 70,
+       "fy": 805,
+       "s": 0.52,
+       "rx": 60,
+       "rz": 13,
+       "spin": 0.3,
+       "dur": 0.7
+      },
+      {
+       "t": 31.847,
+       "fx": 90,
+       "fy": 815,
+       "s": 0.535,
+       "rx": 58,
+       "rz": 16,
+       "spin": 0.3,
+       "dur": 0.7
+      }
+     ],
+     "ev": [
+      {
+       "t": 3.693,
+       "name": "macLidOff",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 3.843,
+       "name": "macDeck",
+       "to": 1,
+       "dur": 0.8
+      },
+      {
+       "t": 5.154,
+       "name": "shared",
+       "to": 1,
+       "dur": 0.4
+      },
+      {
+       "t": 5.371,
+       "name": "pmacro",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 6.267,
+       "name": "pmacro",
+       "to": 0,
+       "dur": 0.4
+      },
+      {
+       "t": 6.267,
+       "name": "ring",
+       "to": 0,
+       "dur": 0.1
+      },
+      {
+       "t": 6.963,
+       "name": "pcLidOff",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 7.163,
+       "name": "pcDeck",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 7.6,
+       "name": "hoCpu",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 8.284,
+       "name": "tower",
+       "to": 1,
+       "dur": 0.8
+      },
+      {
+       "t": 8.91,
+       "name": "hoCpu",
+       "to": 2,
+       "dur": 0.5
+      },
+      {
+       "t": 8.91,
+       "name": "cpu",
+       "to": 1,
+       "dur": 0.2
+      },
+      {
+       "t": 8.91,
+       "name": "cpuLit",
+       "to": 1,
+       "dur": 0.45
+      },
+      {
+       "t": 10.269,
+       "name": "hoGpu",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 10.719,
+       "name": "cpu",
+       "to": 0.3,
+       "dur": 0.5
+      },
+      {
+       "t": 10.719,
+       "name": "gpuRise",
+       "to": 1,
+       "dur": 0.7
+      },
+      {
+       "t": 11.206,
+       "name": "gpu",
+       "to": 1,
+       "dur": 0.2
+      },
+      {
+       "t": 11.206,
+       "name": "gpuLit",
+       "to": 1,
+       "dur": 0.45
+      },
+      {
+       "t": 11.306,
+       "name": "hoGpu",
+       "to": 2,
+       "dur": 0.5
+      },
+      {
+       "t": 12.528,
+       "name": "lockers",
+       "to": 1,
+       "dur": 0.8
+      },
+      {
+       "t": 13.071,
+       "name": "hoRam",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 13.571,
+       "name": "gpu",
+       "to": 0.3,
+       "dur": 0.5
+      },
+      {
+       "t": 13.571,
+       "name": "ramRise",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 14.197,
+       "name": "ram",
+       "to": 1,
+       "dur": 0.2
+      },
+      {
+       "t": 14.197,
+       "name": "ramLit",
+       "to": 1,
+       "dur": 0.45
+      },
+      {
+       "t": 14.297,
+       "name": "hoRam",
+       "to": 2,
+       "dur": 0.5
+      },
+      {
+       "t": 14.893,
+       "name": "shelves",
+       "to": 1,
+       "dur": 0.8
+      },
+      {
+       "t": 16.284,
+       "name": "cpu",
+       "to": 0.6,
+       "dur": 0.4
+      },
+      {
+       "t": 16.284,
+       "name": "gpu",
+       "to": 0.6,
+       "dur": 0.4
+      },
+      {
+       "t": 16.284,
+       "name": "ram",
+       "to": 0.6,
+       "dur": 0.4
+      },
+      {
+       "t": 17.432,
+       "name": "copy",
+       "to": 1,
+       "dur": 0.3
+      },
+      {
+       "t": 18.093,
+       "name": "copy",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 18.093,
+       "name": "hall",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 18.093,
+       "name": "travel",
+       "to": 1,
+       "dur": 3.2
+      },
+      {
+       "t": 18.51,
+       "name": "narrow",
+       "to": 1,
+       "dur": 0.4
+      },
+      {
+       "t": 21.536,
+       "name": "shelves",
+       "to": 0,
+       "dur": 0.7
+      },
+      {
+       "t": 21.536,
+       "name": "ramRise",
+       "to": 0,
+       "dur": 0.7
+      },
+      {
+       "t": 21.536,
+       "name": "macro",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 22.476,
+       "name": "heat",
+       "to": 1,
+       "dur": 0.5
+      },
+      {
+       "t": 24.145,
+       "name": "cpu",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "gpu",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "ram",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "cpuLit",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "gpuLit",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "ramLit",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "gpuRise",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.493,
+       "name": "die",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 25.05,
+       "name": "hiCpu",
+       "to": 1,
+       "dur": 0.1
+      },
+      {
+       "t": 25.363,
+       "name": "hiCpu",
+       "to": 0,
+       "dur": 0.05
+      },
+      {
+       "t": 25.363,
+       "name": "hiGpu",
+       "to": 1,
+       "dur": 0.1
+      },
+      {
+       "t": 25.641,
+       "name": "hiGpu",
+       "to": 0,
+       "dur": 0.05
+      },
+      {
+       "t": 25.641,
+       "name": "hiMem",
+       "to": 1,
+       "dur": 0.1
+      },
+      {
+       "t": 26.128,
+       "name": "hiMem",
+       "to": 0,
+       "dur": 0.2
+      },
+      {
+       "t": 26.128,
+       "name": "table",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 26.371,
+       "name": "ring",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 27.658,
+       "name": "read",
+       "to": 1,
+       "dur": 0.4
+      },
+      {
+       "t": 28.736,
+       "name": "gone",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 29.641,
+       "name": "macDeck",
+       "to": 0,
+       "dur": 0.8
+      },
+      {
+       "t": 29.641,
+       "name": "pcDeck",
+       "to": 0,
+       "dur": 0.8
+      },
+      {
+       "t": 29.884,
+       "name": "macLidOff",
+       "to": 0,
+       "dur": 0.6
+      },
+      {
+       "t": 29.884,
+       "name": "pcLidOff",
+       "to": 0,
+       "dur": 0.6
+      }
+     ],
+     "labels": [
+      {
+       "t0": 4.976,
+       "t1": 5.271,
+       "name": "APPLE M5",
+       "model": "10-core CPU · 10-core GPU",
+       "role": "one shared pool",
+       "at": [
+        -634,
+        746,
+        4
+       ],
+       "side": -1,
+       "tm": 5.226,
+       "tr": 5.154,
+       "col": "#C8F23C"
+      },
+      {
+       "t0": 5.671,
+       "t1": 6.2,
+       "name": "LPDDR5X",
+       "model": "16 GB unified memory",
+       "role": "the shared pool",
+       "at": [
+        -627.3,
+        756,
+        6
+       ],
+       "side": -1,
+       "tm": 5.921,
+       "tr": 6.267,
+       "col": "#C8F23C"
+      },
+      {
+       "t0": 8.91,
+       "t1": 10.256,
+       "name": "PROCESSOR",
+       "model": "Core Ultra 7 255HX",
+       "role": "the thinker",
+       "at": [
+        400,
+        724,
+        60
+       ],
+       "side": -1,
+       "tm": 9.26,
+       "tr": 9.884,
+       "col": "#A874FF"
+      },
+      {
+       "t0": 11.206,
+       "t1": 13.147,
+       "name": "GRAPHICS CARD",
+       "model": "RTX 5060 Laptop GPU",
+       "role": "its own small locker",
+       "at": [
+        612,
+        712,
+        46
+       ],
+       "side": -1,
+       "tm": 11.623,
+       "tr": 12.876,
+       "col": "#7BDC4E"
+      },
+      {
+       "t0": 14.197,
+       "t1": 15.891,
+       "name": "RAM",
+       "model": "DDR5 SO-DIMM · 32 GB",
+       "role": "the main library",
+       "at": [
+        790,
+        866,
+        30
+       ],
+       "side": -1,
+       "tm": 14.547,
+       "tr": 15.171,
+       "col": "#FFB238"
+      },
+      {
+       "t0": 18.858,
+       "t1": 21.236,
+       "name": "PCIe 5.0 x16",
+       "model": "64 GB/s each way",
+       "role": "the hallway",
+       "at": [
+        520,
+        812,
+        50
+       ],
+       "side": -1,
+       "tm": 19.158,
+       "tr": 19.408
+      },
+      {
+       "t0": 21.989,
+       "t1": 23.289,
+       "name": "DDR5 DRAM",
+       "model": "16 Gb die · BGA balls",
+       "role": "every copy burns energy",
+       "at": [
+        829,
+        862,
+        9
+       ],
+       "side": -1,
+       "tm": 22.289,
+       "tr": 22.476,
+       "col": "#FFB238"
+      },
+      {
+       "t0": 24.702,
+       "t1": 25.928,
+       "name": "APPLE M5",
+       "model": "CPU · GPU · memory",
+       "role": "side by side",
+       "at": [
+        -634,
+        746,
+        4
+       ],
+       "side": -1,
+       "tm": 25.052,
+       "tr": 25.05,
+       "col": "#C8F23C"
+      }
+     ],
+     "laptops": {
+      "go": 0.278,
+      "barsAt": 29.884,
+      "mac": {
+       "kind": "mac",
+       "fx": -430,
+       "fy": 0,
+       "rz": 12,
+       "bx": 265,
+       "label": "16 GB",
+       "finish": 44,
+       "win": true,
+       "chip": "Apple M5",
+       "chipSub": "one chip · 16 GB shared",
+       "chipLogo": "apple",
+       "chipColor": "#C8F23C"
+      },
+      "pc": {
+       "kind": "pc",
+       "fx": 450,
+       "fy": -40,
+       "rz": 12,
+       "bx": 790,
+       "label": "32 GB",
+       "finish": 123,
+       "win": false,
+       "chip": "RTX 5060 Laptop",
+       "chipSub": "graphics card · own 8 GB",
+       "chipLogo": "nvidia",
+       "chipColor": "#7BDC4E"
+      },
+      "macBars": {
+       "kind": "mac",
+       "fx": -430,
+       "fy": 0,
+       "rz": 12,
+       "bx": 265,
+       "label": "16 GB",
+       "finish": 44,
+       "win": false,
+       "chip": "Apple M5",
+       "chipSub": "one chip · 16 GB shared",
+       "chipLogo": "apple",
+       "chipColor": "#C8F23C",
+       "value": 153,
+       "max": 400,
+       "screenSub": "Apple M5 · shared memory",
+       "barLabel": "shared pool"
+      },
+      "pcBars": {
+       "kind": "pc",
+       "fx": 450,
+       "fy": -40,
+       "rz": 12,
+       "bx": 790,
+       "label": "32 GB",
+       "finish": 123,
+       "win": true,
+       "chip": "RTX 5060 Laptop",
+       "chipSub": "graphics card · own 8 GB",
+       "chipLogo": "nvidia",
+       "chipColor": "#7BDC4E",
+       "value": 384,
+       "max": 400,
+       "screenSub": "RTX 5060 Laptop · own memory",
+       "barLabel": "own locker"
+      }
+     }
+    },
+    "cy": 900
+   },
+   "beats": [],
+   "refs": [
+    "Gaming laptop (RTX 5060 Laptop)",
+    "Gaming laptop interior",
+    "Laptop fans and heat pipes",
+    "Processor (bare die on the laptop board)",
+    "Graphics chip and its GDDR memory",
+    "RAM stick (DDR5 SO-DIMM)",
+    "PCIe lanes",
+    "M.2 SSD and battery",
+    "Isometric 3D product view"
+   ],
+   "word": "Inside",
+   "frame": 209,
+   "time": 6.963
+  },
+  {
+   "id": "s4",
+   "type": "studio",
+   "word_index": 22,
+   "camera": "join",
+   "line": "the thinker.",
+   "props": {
+    "setup": "journey",
+    "journey": {
+     "keys": [
+      {
+       "t": 0,
+       "fx": -10,
+       "fy": 800,
+       "s": 0.47,
+       "rx": 60,
+       "rz": 10,
+       "drift": 0.015,
+       "spin": 0.4
+      },
+      {
+       "t": 4.076,
+       "fx": -560,
+       "fy": 880,
+       "s": 0.95,
+       "rx": 55,
+       "rz": 6,
+       "spin": 0.3,
+       "dur": 0.9
+      },
+      {
+       "t": 4.876,
+       "fx": -560,
+       "fy": 780,
+       "s": 6,
+       "rx": 48,
+       "rz": -8,
+       "dur": 0.8
+      },
+      {
+       "t": 5.571,
+       "fx": -609.3,
+       "fy": 782,
+       "s": 20,
+       "rx": 40,
+       "rz": -4,
+       "spin": 0.3,
+       "dur": 0.6
+      },
+      {
+       "t": 7.45,
+       "hop": 4,
+       "fx": 540,
+       "fy": 905,
+       "s": 1,
+       "rx": 50,
+       "rz": -14,
+       "dur": 1.15
+      },
+      {
+       "t": 8.91,
+       "fx": 420,
+       "fy": 724,
+       "s": 7,
+       "rx": 50,
+       "rz": -24,
+       "dur": 1
+      },
+      {
+       "t": 9.884,
+       "fx": 422,
+       "fy": 716,
+       "s": 7.6,
+       "rx": 44,
+       "rz": -34,
+       "dur": 0.8
+      },
+      {
+       "t": 11.206,
+       "fx": 640,
+       "fy": 740,
+       "s": 6,
+       "rx": 48,
+       "rz": -18,
+       "dur": 0.9
+      },
+      {
+       "t": 12.876,
+       "fx": 660,
+       "fy": 720,
+       "s": 4.4,
+       "rx": 42,
+       "rz": 6,
+       "dur": 0.9
+      },
+      {
+       "t": 14.197,
+       "fx": 875,
+       "fy": 900,
+       "s": 4.2,
+       "rx": 50,
+       "rz": -10,
+       "dur": 1
+      },
+      {
+       "t": 15.171,
+       "fx": 875,
+       "fy": 896,
+       "s": 3.8,
+       "rx": 42,
+       "rz": 14,
+       "dur": 0.8
+      },
+      {
+       "t": 16.841,
+       "fx": 640,
+       "fy": 800,
+       "s": 1.9,
+       "rx": 52,
+       "rz": -16,
+       "dur": 0.9
+      },
+      {
+       "t": 18.858,
+       "fx": 470,
+       "fy": 838,
+       "s": 5.2,
+       "rx": 76,
+       "rz": -90,
+       "reach": 230,
+       "spin": 0,
+       "drift": 0.01,
+       "dur": 1.1
+      },
+      {
+       "t": 20.945,
+       "fx": 600,
+       "fy": 838,
+       "s": 5.6,
+       "rx": 76,
+       "rz": -90,
+       "reach": 230,
+       "spin": 0,
+       "drift": 0.01,
+       "dur": 1.2
+      },
+      {
+       "t": 21.989,
+       "fx": 850.2,
+       "fy": 886.3,
+       "s": 21,
+       "rx": 38,
+       "rz": -10,
+       "spin": 0.3,
+       "dur": 1
+      },
+      {
+       "t": 24.702,
+       "hop": 6,
+       "fx": -560,
+       "fy": 780,
+       "s": 6.3,
+       "rx": 50,
+       "rz": 12,
+       "spin": -0.4,
+       "dur": 1.2
+      },
+      {
+       "t": 26.719,
+       "fx": -560,
+       "fy": 780,
+       "s": 7.2,
+       "rx": 14,
+       "rz": 0,
+       "spin": 0.5,
+       "dur": 0.9
+      },
+      {
+       "t": 28.006,
+       "fx": -560,
+       "fy": 780,
+       "s": 8.4,
+       "rx": 18,
+       "rz": 6,
+       "spin": 0.5,
+       "dur": 0.7
+      },
+      {
+       "t": 30.406,
+       "fx": -10,
+       "fy": 800,
+       "s": 0.5,
+       "rx": 60,
+       "rz": 10,
+       "spin": 0.3,
+       "dur": 1
+      },
+      {
+       "t": 31.145,
+       "fx": 70,
+       "fy": 805,
+       "s": 0.52,
+       "rx": 60,
+       "rz": 13,
+       "spin": 0.3,
+       "dur": 0.7
+      },
+      {
+       "t": 31.847,
+       "fx": 90,
+       "fy": 815,
+       "s": 0.535,
+       "rx": 58,
+       "rz": 16,
+       "spin": 0.3,
+       "dur": 0.7
+      }
+     ],
+     "ev": [
+      {
+       "t": 3.693,
+       "name": "macLidOff",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 3.843,
+       "name": "macDeck",
+       "to": 1,
+       "dur": 0.8
+      },
+      {
+       "t": 5.154,
+       "name": "shared",
+       "to": 1,
+       "dur": 0.4
+      },
+      {
+       "t": 5.371,
+       "name": "pmacro",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 6.267,
+       "name": "pmacro",
+       "to": 0,
+       "dur": 0.4
+      },
+      {
+       "t": 6.267,
+       "name": "ring",
+       "to": 0,
+       "dur": 0.1
+      },
+      {
+       "t": 6.963,
+       "name": "pcLidOff",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 7.163,
+       "name": "pcDeck",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 7.6,
+       "name": "hoCpu",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 8.284,
+       "name": "tower",
+       "to": 1,
+       "dur": 0.8
+      },
+      {
+       "t": 8.91,
+       "name": "hoCpu",
+       "to": 2,
+       "dur": 0.5
+      },
+      {
+       "t": 8.91,
+       "name": "cpu",
+       "to": 1,
+       "dur": 0.2
+      },
+      {
+       "t": 8.91,
+       "name": "cpuLit",
+       "to": 1,
+       "dur": 0.45
+      },
+      {
+       "t": 10.269,
+       "name": "hoGpu",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 10.719,
+       "name": "cpu",
+       "to": 0.3,
+       "dur": 0.5
+      },
+      {
+       "t": 10.719,
+       "name": "gpuRise",
+       "to": 1,
+       "dur": 0.7
+      },
+      {
+       "t": 11.206,
+       "name": "gpu",
+       "to": 1,
+       "dur": 0.2
+      },
+      {
+       "t": 11.206,
+       "name": "gpuLit",
+       "to": 1,
+       "dur": 0.45
+      },
+      {
+       "t": 11.306,
+       "name": "hoGpu",
+       "to": 2,
+       "dur": 0.5
+      },
+      {
+       "t": 12.528,
+       "name": "lockers",
+       "to": 1,
+       "dur": 0.8
+      },
+      {
+       "t": 13.071,
+       "name": "hoRam",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 13.571,
+       "name": "gpu",
+       "to": 0.3,
+       "dur": 0.5
+      },
+      {
+       "t": 13.571,
+       "name": "ramRise",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 14.197,
+       "name": "ram",
+       "to": 1,
+       "dur": 0.2
+      },
+      {
+       "t": 14.197,
+       "name": "ramLit",
+       "to": 1,
+       "dur": 0.45
+      },
+      {
+       "t": 14.297,
+       "name": "hoRam",
+       "to": 2,
+       "dur": 0.5
+      },
+      {
+       "t": 14.893,
+       "name": "shelves",
+       "to": 1,
+       "dur": 0.8
+      },
+      {
+       "t": 16.284,
+       "name": "cpu",
+       "to": 0.6,
+       "dur": 0.4
+      },
+      {
+       "t": 16.284,
+       "name": "gpu",
+       "to": 0.6,
+       "dur": 0.4
+      },
+      {
+       "t": 16.284,
+       "name": "ram",
+       "to": 0.6,
+       "dur": 0.4
+      },
+      {
+       "t": 17.432,
+       "name": "copy",
+       "to": 1,
+       "dur": 0.3
+      },
+      {
+       "t": 18.093,
+       "name": "copy",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 18.093,
+       "name": "hall",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 18.093,
+       "name": "travel",
+       "to": 1,
+       "dur": 3.2
+      },
+      {
+       "t": 18.51,
+       "name": "narrow",
+       "to": 1,
+       "dur": 0.4
+      },
+      {
+       "t": 21.536,
+       "name": "shelves",
+       "to": 0,
+       "dur": 0.7
+      },
+      {
+       "t": 21.536,
+       "name": "ramRise",
+       "to": 0,
+       "dur": 0.7
+      },
+      {
+       "t": 21.536,
+       "name": "macro",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 22.476,
+       "name": "heat",
+       "to": 1,
+       "dur": 0.5
+      },
+      {
+       "t": 24.145,
+       "name": "cpu",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "gpu",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "ram",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "cpuLit",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "gpuLit",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "ramLit",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "gpuRise",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.493,
+       "name": "die",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 25.05,
+       "name": "hiCpu",
+       "to": 1,
+       "dur": 0.1
+      },
+      {
+       "t": 25.363,
+       "name": "hiCpu",
+       "to": 0,
+       "dur": 0.05
+      },
+      {
+       "t": 25.363,
+       "name": "hiGpu",
+       "to": 1,
+       "dur": 0.1
+      },
+      {
+       "t": 25.641,
+       "name": "hiGpu",
+       "to": 0,
+       "dur": 0.05
+      },
+      {
+       "t": 25.641,
+       "name": "hiMem",
+       "to": 1,
+       "dur": 0.1
+      },
+      {
+       "t": 26.128,
+       "name": "hiMem",
+       "to": 0,
+       "dur": 0.2
+      },
+      {
+       "t": 26.128,
+       "name": "table",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 26.371,
+       "name": "ring",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 27.658,
+       "name": "read",
+       "to": 1,
+       "dur": 0.4
+      },
+      {
+       "t": 28.736,
+       "name": "gone",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 29.641,
+       "name": "macDeck",
+       "to": 0,
+       "dur": 0.8
+      },
+      {
+       "t": 29.641,
+       "name": "pcDeck",
+       "to": 0,
+       "dur": 0.8
+      },
+      {
+       "t": 29.884,
+       "name": "macLidOff",
+       "to": 0,
+       "dur": 0.6
+      },
+      {
+       "t": 29.884,
+       "name": "pcLidOff",
+       "to": 0,
+       "dur": 0.6
+      }
+     ],
+     "labels": [
+      {
+       "t0": 4.976,
+       "t1": 5.271,
+       "name": "APPLE M5",
+       "model": "10-core CPU · 10-core GPU",
+       "role": "one shared pool",
+       "at": [
+        -634,
+        746,
+        4
+       ],
+       "side": -1,
+       "tm": 5.226,
+       "tr": 5.154,
+       "col": "#C8F23C"
+      },
+      {
+       "t0": 5.671,
+       "t1": 6.2,
+       "name": "LPDDR5X",
+       "model": "16 GB unified memory",
+       "role": "the shared pool",
+       "at": [
+        -627.3,
+        756,
+        6
+       ],
+       "side": -1,
+       "tm": 5.921,
+       "tr": 6.267,
+       "col": "#C8F23C"
+      },
+      {
+       "t0": 8.91,
+       "t1": 10.256,
+       "name": "PROCESSOR",
+       "model": "Core Ultra 7 255HX",
+       "role": "the thinker",
+       "at": [
+        400,
+        724,
+        60
+       ],
+       "side": -1,
+       "tm": 9.26,
+       "tr": 9.884,
+       "col": "#A874FF"
+      },
+      {
+       "t0": 11.206,
+       "t1": 13.147,
+       "name": "GRAPHICS CARD",
+       "model": "RTX 5060 Laptop GPU",
+       "role": "its own small locker",
+       "at": [
+        612,
+        712,
+        46
+       ],
+       "side": -1,
+       "tm": 11.623,
+       "tr": 12.876,
+       "col": "#7BDC4E"
+      },
+      {
+       "t0": 14.197,
+       "t1": 15.891,
+       "name": "RAM",
+       "model": "DDR5 SO-DIMM · 32 GB",
+       "role": "the main library",
+       "at": [
+        790,
+        866,
+        30
+       ],
+       "side": -1,
+       "tm": 14.547,
+       "tr": 15.171,
+       "col": "#FFB238"
+      },
+      {
+       "t0": 18.858,
+       "t1": 21.236,
+       "name": "PCIe 5.0 x16",
+       "model": "64 GB/s each way",
+       "role": "the hallway",
+       "at": [
+        520,
+        812,
+        50
+       ],
+       "side": -1,
+       "tm": 19.158,
+       "tr": 19.408
+      },
+      {
+       "t0": 21.989,
+       "t1": 23.289,
+       "name": "DDR5 DRAM",
+       "model": "16 Gb die · BGA balls",
+       "role": "every copy burns energy",
+       "at": [
+        829,
+        862,
+        9
+       ],
+       "side": -1,
+       "tm": 22.289,
+       "tr": 22.476,
+       "col": "#FFB238"
+      },
+      {
+       "t0": 24.702,
+       "t1": 25.928,
+       "name": "APPLE M5",
+       "model": "CPU · GPU · memory",
+       "role": "side by side",
+       "at": [
+        -634,
+        746,
+        4
+       ],
+       "side": -1,
+       "tm": 25.052,
+       "tr": 25.05,
+       "col": "#C8F23C"
+      }
+     ],
+     "laptops": {
+      "go": 0.278,
+      "barsAt": 29.884,
+      "mac": {
+       "kind": "mac",
+       "fx": -430,
+       "fy": 0,
+       "rz": 12,
+       "bx": 265,
+       "label": "16 GB",
+       "finish": 44,
+       "win": true,
+       "chip": "Apple M5",
+       "chipSub": "one chip · 16 GB shared",
+       "chipLogo": "apple",
+       "chipColor": "#C8F23C"
+      },
+      "pc": {
+       "kind": "pc",
+       "fx": 450,
+       "fy": -40,
+       "rz": 12,
+       "bx": 790,
+       "label": "32 GB",
+       "finish": 123,
+       "win": false,
+       "chip": "RTX 5060 Laptop",
+       "chipSub": "graphics card · own 8 GB",
+       "chipLogo": "nvidia",
+       "chipColor": "#7BDC4E"
+      },
+      "macBars": {
+       "kind": "mac",
+       "fx": -430,
+       "fy": 0,
+       "rz": 12,
+       "bx": 265,
+       "label": "16 GB",
+       "finish": 44,
+       "win": false,
+       "chip": "Apple M5",
+       "chipSub": "one chip · 16 GB shared",
+       "chipLogo": "apple",
+       "chipColor": "#C8F23C",
+       "value": 153,
+       "max": 400,
+       "screenSub": "Apple M5 · shared memory",
+       "barLabel": "shared pool"
+      },
+      "pcBars": {
+       "kind": "pc",
+       "fx": 450,
+       "fy": -40,
+       "rz": 12,
+       "bx": 790,
+       "label": "32 GB",
+       "finish": 123,
+       "win": true,
+       "chip": "RTX 5060 Laptop",
+       "chipSub": "graphics card · own 8 GB",
+       "chipLogo": "nvidia",
+       "chipColor": "#7BDC4E",
+       "value": 384,
+       "max": 400,
+       "screenSub": "RTX 5060 Laptop · own memory",
+       "barLabel": "own locker"
+      }
+     }
+    },
+    "cy": 900
+   },
+   "beats": [],
+   "refs": [
+    "Gaming laptop interior",
+    "Laptop fans and heat pipes",
+    "Processor (bare die on the laptop board)",
+    "Processor tower (the thinker's study)",
+    "Desk lamp"
+   ],
+   "word": "the",
+   "frame": 291,
+   "time": 9.71
+  },
+  {
+   "id": "s5",
+   "type": "studio",
+   "word_index": 24,
+   "camera": "join",
+   "line": "Two, the graphics card, with its own small locker.",
+   "source": "NVIDIA specs",
+   "props": {
+    "setup": "journey",
+    "journey": {
+     "keys": [
+      {
+       "t": 0,
+       "fx": -10,
+       "fy": 800,
+       "s": 0.47,
+       "rx": 60,
+       "rz": 10,
+       "drift": 0.015,
+       "spin": 0.4
+      },
+      {
+       "t": 4.076,
+       "fx": -560,
+       "fy": 880,
+       "s": 0.95,
+       "rx": 55,
+       "rz": 6,
+       "spin": 0.3,
+       "dur": 0.9
+      },
+      {
+       "t": 4.876,
+       "fx": -560,
+       "fy": 780,
+       "s": 6,
+       "rx": 48,
+       "rz": -8,
+       "dur": 0.8
+      },
+      {
+       "t": 5.571,
+       "fx": -609.3,
+       "fy": 782,
+       "s": 20,
+       "rx": 40,
+       "rz": -4,
+       "spin": 0.3,
+       "dur": 0.6
+      },
+      {
+       "t": 7.45,
+       "hop": 4,
+       "fx": 540,
+       "fy": 905,
+       "s": 1,
+       "rx": 50,
+       "rz": -14,
+       "dur": 1.15
+      },
+      {
+       "t": 8.91,
+       "fx": 420,
+       "fy": 724,
+       "s": 7,
+       "rx": 50,
+       "rz": -24,
+       "dur": 1
+      },
+      {
+       "t": 9.884,
+       "fx": 422,
+       "fy": 716,
+       "s": 7.6,
+       "rx": 44,
+       "rz": -34,
+       "dur": 0.8
+      },
+      {
+       "t": 11.206,
+       "fx": 640,
+       "fy": 740,
+       "s": 6,
+       "rx": 48,
+       "rz": -18,
+       "dur": 0.9
+      },
+      {
+       "t": 12.876,
+       "fx": 660,
+       "fy": 720,
+       "s": 4.4,
+       "rx": 42,
+       "rz": 6,
+       "dur": 0.9
+      },
+      {
+       "t": 14.197,
+       "fx": 875,
+       "fy": 900,
+       "s": 4.2,
+       "rx": 50,
+       "rz": -10,
+       "dur": 1
+      },
+      {
+       "t": 15.171,
+       "fx": 875,
+       "fy": 896,
+       "s": 3.8,
+       "rx": 42,
+       "rz": 14,
+       "dur": 0.8
+      },
+      {
+       "t": 16.841,
+       "fx": 640,
+       "fy": 800,
+       "s": 1.9,
+       "rx": 52,
+       "rz": -16,
+       "dur": 0.9
+      },
+      {
+       "t": 18.858,
+       "fx": 470,
+       "fy": 838,
+       "s": 5.2,
+       "rx": 76,
+       "rz": -90,
+       "reach": 230,
+       "spin": 0,
+       "drift": 0.01,
+       "dur": 1.1
+      },
+      {
+       "t": 20.945,
+       "fx": 600,
+       "fy": 838,
+       "s": 5.6,
+       "rx": 76,
+       "rz": -90,
+       "reach": 230,
+       "spin": 0,
+       "drift": 0.01,
+       "dur": 1.2
+      },
+      {
+       "t": 21.989,
+       "fx": 850.2,
+       "fy": 886.3,
+       "s": 21,
+       "rx": 38,
+       "rz": -10,
+       "spin": 0.3,
+       "dur": 1
+      },
+      {
+       "t": 24.702,
+       "hop": 6,
+       "fx": -560,
+       "fy": 780,
+       "s": 6.3,
+       "rx": 50,
+       "rz": 12,
+       "spin": -0.4,
+       "dur": 1.2
+      },
+      {
+       "t": 26.719,
+       "fx": -560,
+       "fy": 780,
+       "s": 7.2,
+       "rx": 14,
+       "rz": 0,
+       "spin": 0.5,
+       "dur": 0.9
+      },
+      {
+       "t": 28.006,
+       "fx": -560,
+       "fy": 780,
+       "s": 8.4,
+       "rx": 18,
+       "rz": 6,
+       "spin": 0.5,
+       "dur": 0.7
+      },
+      {
+       "t": 30.406,
+       "fx": -10,
+       "fy": 800,
+       "s": 0.5,
+       "rx": 60,
+       "rz": 10,
+       "spin": 0.3,
+       "dur": 1
+      },
+      {
+       "t": 31.145,
+       "fx": 70,
+       "fy": 805,
+       "s": 0.52,
+       "rx": 60,
+       "rz": 13,
+       "spin": 0.3,
+       "dur": 0.7
+      },
+      {
+       "t": 31.847,
+       "fx": 90,
+       "fy": 815,
+       "s": 0.535,
+       "rx": 58,
+       "rz": 16,
+       "spin": 0.3,
+       "dur": 0.7
+      }
+     ],
+     "ev": [
+      {
+       "t": 3.693,
+       "name": "macLidOff",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 3.843,
+       "name": "macDeck",
+       "to": 1,
+       "dur": 0.8
+      },
+      {
+       "t": 5.154,
+       "name": "shared",
+       "to": 1,
+       "dur": 0.4
+      },
+      {
+       "t": 5.371,
+       "name": "pmacro",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 6.267,
+       "name": "pmacro",
+       "to": 0,
+       "dur": 0.4
+      },
+      {
+       "t": 6.267,
+       "name": "ring",
+       "to": 0,
+       "dur": 0.1
+      },
+      {
+       "t": 6.963,
+       "name": "pcLidOff",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 7.163,
+       "name": "pcDeck",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 7.6,
+       "name": "hoCpu",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 8.284,
+       "name": "tower",
+       "to": 1,
+       "dur": 0.8
+      },
+      {
+       "t": 8.91,
+       "name": "hoCpu",
+       "to": 2,
+       "dur": 0.5
+      },
+      {
+       "t": 8.91,
+       "name": "cpu",
+       "to": 1,
+       "dur": 0.2
+      },
+      {
+       "t": 8.91,
+       "name": "cpuLit",
+       "to": 1,
+       "dur": 0.45
+      },
+      {
+       "t": 10.269,
+       "name": "hoGpu",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 10.719,
+       "name": "cpu",
+       "to": 0.3,
+       "dur": 0.5
+      },
+      {
+       "t": 10.719,
+       "name": "gpuRise",
+       "to": 1,
+       "dur": 0.7
+      },
+      {
+       "t": 11.206,
+       "name": "gpu",
+       "to": 1,
+       "dur": 0.2
+      },
+      {
+       "t": 11.206,
+       "name": "gpuLit",
+       "to": 1,
+       "dur": 0.45
+      },
+      {
+       "t": 11.306,
+       "name": "hoGpu",
+       "to": 2,
+       "dur": 0.5
+      },
+      {
+       "t": 12.528,
+       "name": "lockers",
+       "to": 1,
+       "dur": 0.8
+      },
+      {
+       "t": 13.071,
+       "name": "hoRam",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 13.571,
+       "name": "gpu",
+       "to": 0.3,
+       "dur": 0.5
+      },
+      {
+       "t": 13.571,
+       "name": "ramRise",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 14.197,
+       "name": "ram",
+       "to": 1,
+       "dur": 0.2
+      },
+      {
+       "t": 14.197,
+       "name": "ramLit",
+       "to": 1,
+       "dur": 0.45
+      },
+      {
+       "t": 14.297,
+       "name": "hoRam",
+       "to": 2,
+       "dur": 0.5
+      },
+      {
+       "t": 14.893,
+       "name": "shelves",
+       "to": 1,
+       "dur": 0.8
+      },
+      {
+       "t": 16.284,
+       "name": "cpu",
+       "to": 0.6,
+       "dur": 0.4
+      },
+      {
+       "t": 16.284,
+       "name": "gpu",
+       "to": 0.6,
+       "dur": 0.4
+      },
+      {
+       "t": 16.284,
+       "name": "ram",
+       "to": 0.6,
+       "dur": 0.4
+      },
+      {
+       "t": 17.432,
+       "name": "copy",
+       "to": 1,
+       "dur": 0.3
+      },
+      {
+       "t": 18.093,
+       "name": "copy",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 18.093,
+       "name": "hall",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 18.093,
+       "name": "travel",
+       "to": 1,
+       "dur": 3.2
+      },
+      {
+       "t": 18.51,
+       "name": "narrow",
+       "to": 1,
+       "dur": 0.4
+      },
+      {
+       "t": 21.536,
+       "name": "shelves",
+       "to": 0,
+       "dur": 0.7
+      },
+      {
+       "t": 21.536,
+       "name": "ramRise",
+       "to": 0,
+       "dur": 0.7
+      },
+      {
+       "t": 21.536,
+       "name": "macro",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 22.476,
+       "name": "heat",
+       "to": 1,
+       "dur": 0.5
+      },
+      {
+       "t": 24.145,
+       "name": "cpu",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "gpu",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "ram",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "cpuLit",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "gpuLit",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "ramLit",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "gpuRise",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.493,
+       "name": "die",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 25.05,
+       "name": "hiCpu",
+       "to": 1,
+       "dur": 0.1
+      },
+      {
+       "t": 25.363,
+       "name": "hiCpu",
+       "to": 0,
+       "dur": 0.05
+      },
+      {
+       "t": 25.363,
+       "name": "hiGpu",
+       "to": 1,
+       "dur": 0.1
+      },
+      {
+       "t": 25.641,
+       "name": "hiGpu",
+       "to": 0,
+       "dur": 0.05
+      },
+      {
+       "t": 25.641,
+       "name": "hiMem",
+       "to": 1,
+       "dur": 0.1
+      },
+      {
+       "t": 26.128,
+       "name": "hiMem",
+       "to": 0,
+       "dur": 0.2
+      },
+      {
+       "t": 26.128,
+       "name": "table",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 26.371,
+       "name": "ring",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 27.658,
+       "name": "read",
+       "to": 1,
+       "dur": 0.4
+      },
+      {
+       "t": 28.736,
+       "name": "gone",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 29.641,
+       "name": "macDeck",
+       "to": 0,
+       "dur": 0.8
+      },
+      {
+       "t": 29.641,
+       "name": "pcDeck",
+       "to": 0,
+       "dur": 0.8
+      },
+      {
+       "t": 29.884,
+       "name": "macLidOff",
+       "to": 0,
+       "dur": 0.6
+      },
+      {
+       "t": 29.884,
+       "name": "pcLidOff",
+       "to": 0,
+       "dur": 0.6
+      }
+     ],
+     "labels": [
+      {
+       "t0": 4.976,
+       "t1": 5.271,
+       "name": "APPLE M5",
+       "model": "10-core CPU · 10-core GPU",
+       "role": "one shared pool",
+       "at": [
+        -634,
+        746,
+        4
+       ],
+       "side": -1,
+       "tm": 5.226,
+       "tr": 5.154,
+       "col": "#C8F23C"
+      },
+      {
+       "t0": 5.671,
+       "t1": 6.2,
+       "name": "LPDDR5X",
+       "model": "16 GB unified memory",
+       "role": "the shared pool",
+       "at": [
+        -627.3,
+        756,
+        6
+       ],
+       "side": -1,
+       "tm": 5.921,
+       "tr": 6.267,
+       "col": "#C8F23C"
+      },
+      {
+       "t0": 8.91,
+       "t1": 10.256,
+       "name": "PROCESSOR",
+       "model": "Core Ultra 7 255HX",
+       "role": "the thinker",
+       "at": [
+        400,
+        724,
+        60
+       ],
+       "side": -1,
+       "tm": 9.26,
+       "tr": 9.884,
+       "col": "#A874FF"
+      },
+      {
+       "t0": 11.206,
+       "t1": 13.147,
+       "name": "GRAPHICS CARD",
+       "model": "RTX 5060 Laptop GPU",
+       "role": "its own small locker",
+       "at": [
+        612,
+        712,
+        46
+       ],
+       "side": -1,
+       "tm": 11.623,
+       "tr": 12.876,
+       "col": "#7BDC4E"
+      },
+      {
+       "t0": 14.197,
+       "t1": 15.891,
+       "name": "RAM",
+       "model": "DDR5 SO-DIMM · 32 GB",
+       "role": "the main library",
+       "at": [
+        790,
+        866,
+        30
+       ],
+       "side": -1,
+       "tm": 14.547,
+       "tr": 15.171,
+       "col": "#FFB238"
+      },
+      {
+       "t0": 18.858,
+       "t1": 21.236,
+       "name": "PCIe 5.0 x16",
+       "model": "64 GB/s each way",
+       "role": "the hallway",
+       "at": [
+        520,
+        812,
+        50
+       ],
+       "side": -1,
+       "tm": 19.158,
+       "tr": 19.408
+      },
+      {
+       "t0": 21.989,
+       "t1": 23.289,
+       "name": "DDR5 DRAM",
+       "model": "16 Gb die · BGA balls",
+       "role": "every copy burns energy",
+       "at": [
+        829,
+        862,
+        9
+       ],
+       "side": -1,
+       "tm": 22.289,
+       "tr": 22.476,
+       "col": "#FFB238"
+      },
+      {
+       "t0": 24.702,
+       "t1": 25.928,
+       "name": "APPLE M5",
+       "model": "CPU · GPU · memory",
+       "role": "side by side",
+       "at": [
+        -634,
+        746,
+        4
+       ],
+       "side": -1,
+       "tm": 25.052,
+       "tr": 25.05,
+       "col": "#C8F23C"
+      }
+     ],
+     "laptops": {
+      "go": 0.278,
+      "barsAt": 29.884,
+      "mac": {
+       "kind": "mac",
+       "fx": -430,
+       "fy": 0,
+       "rz": 12,
+       "bx": 265,
+       "label": "16 GB",
+       "finish": 44,
+       "win": true,
+       "chip": "Apple M5",
+       "chipSub": "one chip · 16 GB shared",
+       "chipLogo": "apple",
+       "chipColor": "#C8F23C"
+      },
+      "pc": {
+       "kind": "pc",
+       "fx": 450,
+       "fy": -40,
+       "rz": 12,
+       "bx": 790,
+       "label": "32 GB",
+       "finish": 123,
+       "win": false,
+       "chip": "RTX 5060 Laptop",
+       "chipSub": "graphics card · own 8 GB",
+       "chipLogo": "nvidia",
+       "chipColor": "#7BDC4E"
+      },
+      "macBars": {
+       "kind": "mac",
+       "fx": -430,
+       "fy": 0,
+       "rz": 12,
+       "bx": 265,
+       "label": "16 GB",
+       "finish": 44,
+       "win": false,
+       "chip": "Apple M5",
+       "chipSub": "one chip · 16 GB shared",
+       "chipLogo": "apple",
+       "chipColor": "#C8F23C",
+       "value": 153,
+       "max": 400,
+       "screenSub": "Apple M5 · shared memory",
+       "barLabel": "shared pool"
+      },
+      "pcBars": {
+       "kind": "pc",
+       "fx": 450,
+       "fy": -40,
+       "rz": 12,
+       "bx": 790,
+       "label": "32 GB",
+       "finish": 123,
+       "win": true,
+       "chip": "RTX 5060 Laptop",
+       "chipSub": "graphics card · own 8 GB",
+       "chipLogo": "nvidia",
+       "chipColor": "#7BDC4E",
+       "value": 384,
+       "max": 400,
+       "screenSub": "RTX 5060 Laptop · own memory",
+       "barLabel": "own locker"
+      }
+     }
+    },
+    "cy": 900
+   },
+   "overlays": [
+    {
+     "type": "spec",
+     "value": "8",
+     "unit": "GB",
+     "sub": "> its own memory: a locker",
+     "x": 110,
+     "y": 1180,
+     "count": false,
+     "fixed": true
+    }
+   ],
+   "beats": [
+    {
+     "word_index": 32,
+     "word": "locker.",
+     "action": "show:0",
+     "sfx": "pop",
+     "frame": 386,
+     "time": 12.876
+    }
+   ],
+   "refs": [
+    "Gaming laptop interior",
+    "Laptop fans and heat pipes",
+    "Processor (bare die on the laptop board)",
+    "Graphics chip and its GDDR memory",
+    "RAM stick (DDR5 SO-DIMM)",
+    "PCIe lanes",
+    "M.2 SSD and battery",
+    "Locker",
+    "Processor tower (the thinker's study)"
+   ],
+   "word": "Two,",
+   "frame": 322,
+   "time": 10.719
+  },
+  {
+   "id": "s6",
+   "type": "studio",
+   "word_index": 33,
+   "camera": "join",
+   "line": "Three, the RAM, the main library.",
+   "props": {
+    "setup": "journey",
+    "journey": {
+     "keys": [
+      {
+       "t": 0,
+       "fx": -10,
+       "fy": 800,
+       "s": 0.47,
+       "rx": 60,
+       "rz": 10,
+       "drift": 0.015,
+       "spin": 0.4
+      },
+      {
+       "t": 4.076,
+       "fx": -560,
+       "fy": 880,
+       "s": 0.95,
+       "rx": 55,
+       "rz": 6,
+       "spin": 0.3,
+       "dur": 0.9
+      },
+      {
+       "t": 4.876,
+       "fx": -560,
+       "fy": 780,
+       "s": 6,
+       "rx": 48,
+       "rz": -8,
+       "dur": 0.8
+      },
+      {
+       "t": 5.571,
+       "fx": -609.3,
+       "fy": 782,
+       "s": 20,
+       "rx": 40,
+       "rz": -4,
+       "spin": 0.3,
+       "dur": 0.6
+      },
+      {
+       "t": 7.45,
+       "hop": 4,
+       "fx": 540,
+       "fy": 905,
+       "s": 1,
+       "rx": 50,
+       "rz": -14,
+       "dur": 1.15
+      },
+      {
+       "t": 8.91,
+       "fx": 420,
+       "fy": 724,
+       "s": 7,
+       "rx": 50,
+       "rz": -24,
+       "dur": 1
+      },
+      {
+       "t": 9.884,
+       "fx": 422,
+       "fy": 716,
+       "s": 7.6,
+       "rx": 44,
+       "rz": -34,
+       "dur": 0.8
+      },
+      {
+       "t": 11.206,
+       "fx": 640,
+       "fy": 740,
+       "s": 6,
+       "rx": 48,
+       "rz": -18,
+       "dur": 0.9
+      },
+      {
+       "t": 12.876,
+       "fx": 660,
+       "fy": 720,
+       "s": 4.4,
+       "rx": 42,
+       "rz": 6,
+       "dur": 0.9
+      },
+      {
+       "t": 14.197,
+       "fx": 875,
+       "fy": 900,
+       "s": 4.2,
+       "rx": 50,
+       "rz": -10,
+       "dur": 1
+      },
+      {
+       "t": 15.171,
+       "fx": 875,
+       "fy": 896,
+       "s": 3.8,
+       "rx": 42,
+       "rz": 14,
+       "dur": 0.8
+      },
+      {
+       "t": 16.841,
+       "fx": 640,
+       "fy": 800,
+       "s": 1.9,
+       "rx": 52,
+       "rz": -16,
+       "dur": 0.9
+      },
+      {
+       "t": 18.858,
+       "fx": 470,
+       "fy": 838,
+       "s": 5.2,
+       "rx": 76,
+       "rz": -90,
+       "reach": 230,
+       "spin": 0,
+       "drift": 0.01,
+       "dur": 1.1
+      },
+      {
+       "t": 20.945,
+       "fx": 600,
+       "fy": 838,
+       "s": 5.6,
+       "rx": 76,
+       "rz": -90,
+       "reach": 230,
+       "spin": 0,
+       "drift": 0.01,
+       "dur": 1.2
+      },
+      {
+       "t": 21.989,
+       "fx": 850.2,
+       "fy": 886.3,
+       "s": 21,
+       "rx": 38,
+       "rz": -10,
+       "spin": 0.3,
+       "dur": 1
+      },
+      {
+       "t": 24.702,
+       "hop": 6,
+       "fx": -560,
+       "fy": 780,
+       "s": 6.3,
+       "rx": 50,
+       "rz": 12,
+       "spin": -0.4,
+       "dur": 1.2
+      },
+      {
+       "t": 26.719,
+       "fx": -560,
+       "fy": 780,
+       "s": 7.2,
+       "rx": 14,
+       "rz": 0,
+       "spin": 0.5,
+       "dur": 0.9
+      },
+      {
+       "t": 28.006,
+       "fx": -560,
+       "fy": 780,
+       "s": 8.4,
+       "rx": 18,
+       "rz": 6,
+       "spin": 0.5,
+       "dur": 0.7
+      },
+      {
+       "t": 30.406,
+       "fx": -10,
+       "fy": 800,
+       "s": 0.5,
+       "rx": 60,
+       "rz": 10,
+       "spin": 0.3,
+       "dur": 1
+      },
+      {
+       "t": 31.145,
+       "fx": 70,
+       "fy": 805,
+       "s": 0.52,
+       "rx": 60,
+       "rz": 13,
+       "spin": 0.3,
+       "dur": 0.7
+      },
+      {
+       "t": 31.847,
+       "fx": 90,
+       "fy": 815,
+       "s": 0.535,
+       "rx": 58,
+       "rz": 16,
+       "spin": 0.3,
+       "dur": 0.7
+      }
+     ],
+     "ev": [
+      {
+       "t": 3.693,
+       "name": "macLidOff",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 3.843,
+       "name": "macDeck",
+       "to": 1,
+       "dur": 0.8
+      },
+      {
+       "t": 5.154,
+       "name": "shared",
+       "to": 1,
+       "dur": 0.4
+      },
+      {
+       "t": 5.371,
+       "name": "pmacro",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 6.267,
+       "name": "pmacro",
+       "to": 0,
+       "dur": 0.4
+      },
+      {
+       "t": 6.267,
+       "name": "ring",
+       "to": 0,
+       "dur": 0.1
+      },
+      {
+       "t": 6.963,
+       "name": "pcLidOff",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 7.163,
+       "name": "pcDeck",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 7.6,
+       "name": "hoCpu",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 8.284,
+       "name": "tower",
+       "to": 1,
+       "dur": 0.8
+      },
+      {
+       "t": 8.91,
+       "name": "hoCpu",
+       "to": 2,
+       "dur": 0.5
+      },
+      {
+       "t": 8.91,
+       "name": "cpu",
+       "to": 1,
+       "dur": 0.2
+      },
+      {
+       "t": 8.91,
+       "name": "cpuLit",
+       "to": 1,
+       "dur": 0.45
+      },
+      {
+       "t": 10.269,
+       "name": "hoGpu",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 10.719,
+       "name": "cpu",
+       "to": 0.3,
+       "dur": 0.5
+      },
+      {
+       "t": 10.719,
+       "name": "gpuRise",
+       "to": 1,
+       "dur": 0.7
+      },
+      {
+       "t": 11.206,
+       "name": "gpu",
+       "to": 1,
+       "dur": 0.2
+      },
+      {
+       "t": 11.206,
+       "name": "gpuLit",
+       "to": 1,
+       "dur": 0.45
+      },
+      {
+       "t": 11.306,
+       "name": "hoGpu",
+       "to": 2,
+       "dur": 0.5
+      },
+      {
+       "t": 12.528,
+       "name": "lockers",
+       "to": 1,
+       "dur": 0.8
+      },
+      {
+       "t": 13.071,
+       "name": "hoRam",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 13.571,
+       "name": "gpu",
+       "to": 0.3,
+       "dur": 0.5
+      },
+      {
+       "t": 13.571,
+       "name": "ramRise",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 14.197,
+       "name": "ram",
+       "to": 1,
+       "dur": 0.2
+      },
+      {
+       "t": 14.197,
+       "name": "ramLit",
+       "to": 1,
+       "dur": 0.45
+      },
+      {
+       "t": 14.297,
+       "name": "hoRam",
+       "to": 2,
+       "dur": 0.5
+      },
+      {
+       "t": 14.893,
+       "name": "shelves",
+       "to": 1,
+       "dur": 0.8
+      },
+      {
+       "t": 16.284,
+       "name": "cpu",
+       "to": 0.6,
+       "dur": 0.4
+      },
+      {
+       "t": 16.284,
+       "name": "gpu",
+       "to": 0.6,
+       "dur": 0.4
+      },
+      {
+       "t": 16.284,
+       "name": "ram",
+       "to": 0.6,
+       "dur": 0.4
+      },
+      {
+       "t": 17.432,
+       "name": "copy",
+       "to": 1,
+       "dur": 0.3
+      },
+      {
+       "t": 18.093,
+       "name": "copy",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 18.093,
+       "name": "hall",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 18.093,
+       "name": "travel",
+       "to": 1,
+       "dur": 3.2
+      },
+      {
+       "t": 18.51,
+       "name": "narrow",
+       "to": 1,
+       "dur": 0.4
+      },
+      {
+       "t": 21.536,
+       "name": "shelves",
+       "to": 0,
+       "dur": 0.7
+      },
+      {
+       "t": 21.536,
+       "name": "ramRise",
+       "to": 0,
+       "dur": 0.7
+      },
+      {
+       "t": 21.536,
+       "name": "macro",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 22.476,
+       "name": "heat",
+       "to": 1,
+       "dur": 0.5
+      },
+      {
+       "t": 24.145,
+       "name": "cpu",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "gpu",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "ram",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "cpuLit",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "gpuLit",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "ramLit",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "gpuRise",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.493,
+       "name": "die",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 25.05,
+       "name": "hiCpu",
+       "to": 1,
+       "dur": 0.1
+      },
+      {
+       "t": 25.363,
+       "name": "hiCpu",
+       "to": 0,
+       "dur": 0.05
+      },
+      {
+       "t": 25.363,
+       "name": "hiGpu",
+       "to": 1,
+       "dur": 0.1
+      },
+      {
+       "t": 25.641,
+       "name": "hiGpu",
+       "to": 0,
+       "dur": 0.05
+      },
+      {
+       "t": 25.641,
+       "name": "hiMem",
+       "to": 1,
+       "dur": 0.1
+      },
+      {
+       "t": 26.128,
+       "name": "hiMem",
+       "to": 0,
+       "dur": 0.2
+      },
+      {
+       "t": 26.128,
+       "name": "table",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 26.371,
+       "name": "ring",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 27.658,
+       "name": "read",
+       "to": 1,
+       "dur": 0.4
+      },
+      {
+       "t": 28.736,
+       "name": "gone",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 29.641,
+       "name": "macDeck",
+       "to": 0,
+       "dur": 0.8
+      },
+      {
+       "t": 29.641,
+       "name": "pcDeck",
+       "to": 0,
+       "dur": 0.8
+      },
+      {
+       "t": 29.884,
+       "name": "macLidOff",
+       "to": 0,
+       "dur": 0.6
+      },
+      {
+       "t": 29.884,
+       "name": "pcLidOff",
+       "to": 0,
+       "dur": 0.6
+      }
+     ],
+     "labels": [
+      {
+       "t0": 4.976,
+       "t1": 5.271,
+       "name": "APPLE M5",
+       "model": "10-core CPU · 10-core GPU",
+       "role": "one shared pool",
+       "at": [
+        -634,
+        746,
+        4
+       ],
+       "side": -1,
+       "tm": 5.226,
+       "tr": 5.154,
+       "col": "#C8F23C"
+      },
+      {
+       "t0": 5.671,
+       "t1": 6.2,
+       "name": "LPDDR5X",
+       "model": "16 GB unified memory",
+       "role": "the shared pool",
+       "at": [
+        -627.3,
+        756,
+        6
+       ],
+       "side": -1,
+       "tm": 5.921,
+       "tr": 6.267,
+       "col": "#C8F23C"
+      },
+      {
+       "t0": 8.91,
+       "t1": 10.256,
+       "name": "PROCESSOR",
+       "model": "Core Ultra 7 255HX",
+       "role": "the thinker",
+       "at": [
+        400,
+        724,
+        60
+       ],
+       "side": -1,
+       "tm": 9.26,
+       "tr": 9.884,
+       "col": "#A874FF"
+      },
+      {
+       "t0": 11.206,
+       "t1": 13.147,
+       "name": "GRAPHICS CARD",
+       "model": "RTX 5060 Laptop GPU",
+       "role": "its own small locker",
+       "at": [
+        612,
+        712,
+        46
+       ],
+       "side": -1,
+       "tm": 11.623,
+       "tr": 12.876,
+       "col": "#7BDC4E"
+      },
+      {
+       "t0": 14.197,
+       "t1": 15.891,
+       "name": "RAM",
+       "model": "DDR5 SO-DIMM · 32 GB",
+       "role": "the main library",
+       "at": [
+        790,
+        866,
+        30
+       ],
+       "side": -1,
+       "tm": 14.547,
+       "tr": 15.171,
+       "col": "#FFB238"
+      },
+      {
+       "t0": 18.858,
+       "t1": 21.236,
+       "name": "PCIe 5.0 x16",
+       "model": "64 GB/s each way",
+       "role": "the hallway",
+       "at": [
+        520,
+        812,
+        50
+       ],
+       "side": -1,
+       "tm": 19.158,
+       "tr": 19.408
+      },
+      {
+       "t0": 21.989,
+       "t1": 23.289,
+       "name": "DDR5 DRAM",
+       "model": "16 Gb die · BGA balls",
+       "role": "every copy burns energy",
+       "at": [
+        829,
+        862,
+        9
+       ],
+       "side": -1,
+       "tm": 22.289,
+       "tr": 22.476,
+       "col": "#FFB238"
+      },
+      {
+       "t0": 24.702,
+       "t1": 25.928,
+       "name": "APPLE M5",
+       "model": "CPU · GPU · memory",
+       "role": "side by side",
+       "at": [
+        -634,
+        746,
+        4
+       ],
+       "side": -1,
+       "tm": 25.052,
+       "tr": 25.05,
+       "col": "#C8F23C"
+      }
+     ],
+     "laptops": {
+      "go": 0.278,
+      "barsAt": 29.884,
+      "mac": {
+       "kind": "mac",
+       "fx": -430,
+       "fy": 0,
+       "rz": 12,
+       "bx": 265,
+       "label": "16 GB",
+       "finish": 44,
+       "win": true,
+       "chip": "Apple M5",
+       "chipSub": "one chip · 16 GB shared",
+       "chipLogo": "apple",
+       "chipColor": "#C8F23C"
+      },
+      "pc": {
+       "kind": "pc",
+       "fx": 450,
+       "fy": -40,
+       "rz": 12,
+       "bx": 790,
+       "label": "32 GB",
+       "finish": 123,
+       "win": false,
+       "chip": "RTX 5060 Laptop",
+       "chipSub": "graphics card · own 8 GB",
+       "chipLogo": "nvidia",
+       "chipColor": "#7BDC4E"
+      },
+      "macBars": {
+       "kind": "mac",
+       "fx": -430,
+       "fy": 0,
+       "rz": 12,
+       "bx": 265,
+       "label": "16 GB",
+       "finish": 44,
+       "win": false,
+       "chip": "Apple M5",
+       "chipSub": "one chip · 16 GB shared",
+       "chipLogo": "apple",
+       "chipColor": "#C8F23C",
+       "value": 153,
+       "max": 400,
+       "screenSub": "Apple M5 · shared memory",
+       "barLabel": "shared pool"
+      },
+      "pcBars": {
+       "kind": "pc",
+       "fx": 450,
+       "fy": -40,
+       "rz": 12,
+       "bx": 790,
+       "label": "32 GB",
+       "finish": 123,
+       "win": true,
+       "chip": "RTX 5060 Laptop",
+       "chipSub": "graphics card · own 8 GB",
+       "chipLogo": "nvidia",
+       "chipColor": "#7BDC4E",
+       "value": 384,
+       "max": 400,
+       "screenSub": "RTX 5060 Laptop · own memory",
+       "barLabel": "own locker"
+      }
+     }
+    },
+    "cy": 900
+   },
+   "beats": [],
+   "refs": [
+    "Gaming laptop interior",
+    "Laptop fans and heat pipes",
+    "Processor (bare die on the laptop board)",
+    "Graphics chip and its GDDR memory",
+    "RAM stick (DDR5 SO-DIMM)",
+    "PCIe lanes",
+    "M.2 SSD and battery",
+    "Library bookshelves",
+    "Locker",
+    "Processor tower (the thinker's study)",
+    "Spool (house mascot)"
+   ],
+   "word": "Three,",
+   "frame": 407,
+   "time": 13.571
+  },
+  {
+   "id": "s7",
+   "type": "studio",
+   "word_index": 39,
+   "camera": "join",
+   "line": "To work together, data gets photocopied",
+   "props": {
+    "setup": "journey",
+    "journey": {
+     "keys": [
+      {
+       "t": 0,
+       "fx": -10,
+       "fy": 800,
+       "s": 0.47,
+       "rx": 60,
+       "rz": 10,
+       "drift": 0.015,
+       "spin": 0.4
+      },
+      {
+       "t": 4.076,
+       "fx": -560,
+       "fy": 880,
+       "s": 0.95,
+       "rx": 55,
+       "rz": 6,
+       "spin": 0.3,
+       "dur": 0.9
+      },
+      {
+       "t": 4.876,
+       "fx": -560,
+       "fy": 780,
+       "s": 6,
+       "rx": 48,
+       "rz": -8,
+       "dur": 0.8
+      },
+      {
+       "t": 5.571,
+       "fx": -609.3,
+       "fy": 782,
+       "s": 20,
+       "rx": 40,
+       "rz": -4,
+       "spin": 0.3,
+       "dur": 0.6
+      },
+      {
+       "t": 7.45,
+       "hop": 4,
+       "fx": 540,
+       "fy": 905,
+       "s": 1,
+       "rx": 50,
+       "rz": -14,
+       "dur": 1.15
+      },
+      {
+       "t": 8.91,
+       "fx": 420,
+       "fy": 724,
+       "s": 7,
+       "rx": 50,
+       "rz": -24,
+       "dur": 1
+      },
+      {
+       "t": 9.884,
+       "fx": 422,
+       "fy": 716,
+       "s": 7.6,
+       "rx": 44,
+       "rz": -34,
+       "dur": 0.8
+      },
+      {
+       "t": 11.206,
+       "fx": 640,
+       "fy": 740,
+       "s": 6,
+       "rx": 48,
+       "rz": -18,
+       "dur": 0.9
+      },
+      {
+       "t": 12.876,
+       "fx": 660,
+       "fy": 720,
+       "s": 4.4,
+       "rx": 42,
+       "rz": 6,
+       "dur": 0.9
+      },
+      {
+       "t": 14.197,
+       "fx": 875,
+       "fy": 900,
+       "s": 4.2,
+       "rx": 50,
+       "rz": -10,
+       "dur": 1
+      },
+      {
+       "t": 15.171,
+       "fx": 875,
+       "fy": 896,
+       "s": 3.8,
+       "rx": 42,
+       "rz": 14,
+       "dur": 0.8
+      },
+      {
+       "t": 16.841,
+       "fx": 640,
+       "fy": 800,
+       "s": 1.9,
+       "rx": 52,
+       "rz": -16,
+       "dur": 0.9
+      },
+      {
+       "t": 18.858,
+       "fx": 470,
+       "fy": 838,
+       "s": 5.2,
+       "rx": 76,
+       "rz": -90,
+       "reach": 230,
+       "spin": 0,
+       "drift": 0.01,
+       "dur": 1.1
+      },
+      {
+       "t": 20.945,
+       "fx": 600,
+       "fy": 838,
+       "s": 5.6,
+       "rx": 76,
+       "rz": -90,
+       "reach": 230,
+       "spin": 0,
+       "drift": 0.01,
+       "dur": 1.2
+      },
+      {
+       "t": 21.989,
+       "fx": 850.2,
+       "fy": 886.3,
+       "s": 21,
+       "rx": 38,
+       "rz": -10,
+       "spin": 0.3,
+       "dur": 1
+      },
+      {
+       "t": 24.702,
+       "hop": 6,
+       "fx": -560,
+       "fy": 780,
+       "s": 6.3,
+       "rx": 50,
+       "rz": 12,
+       "spin": -0.4,
+       "dur": 1.2
+      },
+      {
+       "t": 26.719,
+       "fx": -560,
+       "fy": 780,
+       "s": 7.2,
+       "rx": 14,
+       "rz": 0,
+       "spin": 0.5,
+       "dur": 0.9
+      },
+      {
+       "t": 28.006,
+       "fx": -560,
+       "fy": 780,
+       "s": 8.4,
+       "rx": 18,
+       "rz": 6,
+       "spin": 0.5,
+       "dur": 0.7
+      },
+      {
+       "t": 30.406,
+       "fx": -10,
+       "fy": 800,
+       "s": 0.5,
+       "rx": 60,
+       "rz": 10,
+       "spin": 0.3,
+       "dur": 1
+      },
+      {
+       "t": 31.145,
+       "fx": 70,
+       "fy": 805,
+       "s": 0.52,
+       "rx": 60,
+       "rz": 13,
+       "spin": 0.3,
+       "dur": 0.7
+      },
+      {
+       "t": 31.847,
+       "fx": 90,
+       "fy": 815,
+       "s": 0.535,
+       "rx": 58,
+       "rz": 16,
+       "spin": 0.3,
+       "dur": 0.7
+      }
+     ],
+     "ev": [
+      {
+       "t": 3.693,
+       "name": "macLidOff",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 3.843,
+       "name": "macDeck",
+       "to": 1,
+       "dur": 0.8
+      },
+      {
+       "t": 5.154,
+       "name": "shared",
+       "to": 1,
+       "dur": 0.4
+      },
+      {
+       "t": 5.371,
+       "name": "pmacro",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 6.267,
+       "name": "pmacro",
+       "to": 0,
+       "dur": 0.4
+      },
+      {
+       "t": 6.267,
+       "name": "ring",
+       "to": 0,
+       "dur": 0.1
+      },
+      {
+       "t": 6.963,
+       "name": "pcLidOff",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 7.163,
+       "name": "pcDeck",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 7.6,
+       "name": "hoCpu",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 8.284,
+       "name": "tower",
+       "to": 1,
+       "dur": 0.8
+      },
+      {
+       "t": 8.91,
+       "name": "hoCpu",
+       "to": 2,
+       "dur": 0.5
+      },
+      {
+       "t": 8.91,
+       "name": "cpu",
+       "to": 1,
+       "dur": 0.2
+      },
+      {
+       "t": 8.91,
+       "name": "cpuLit",
+       "to": 1,
+       "dur": 0.45
+      },
+      {
+       "t": 10.269,
+       "name": "hoGpu",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 10.719,
+       "name": "cpu",
+       "to": 0.3,
+       "dur": 0.5
+      },
+      {
+       "t": 10.719,
+       "name": "gpuRise",
+       "to": 1,
+       "dur": 0.7
+      },
+      {
+       "t": 11.206,
+       "name": "gpu",
+       "to": 1,
+       "dur": 0.2
+      },
+      {
+       "t": 11.206,
+       "name": "gpuLit",
+       "to": 1,
+       "dur": 0.45
+      },
+      {
+       "t": 11.306,
+       "name": "hoGpu",
+       "to": 2,
+       "dur": 0.5
+      },
+      {
+       "t": 12.528,
+       "name": "lockers",
+       "to": 1,
+       "dur": 0.8
+      },
+      {
+       "t": 13.071,
+       "name": "hoRam",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 13.571,
+       "name": "gpu",
+       "to": 0.3,
+       "dur": 0.5
+      },
+      {
+       "t": 13.571,
+       "name": "ramRise",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 14.197,
+       "name": "ram",
+       "to": 1,
+       "dur": 0.2
+      },
+      {
+       "t": 14.197,
+       "name": "ramLit",
+       "to": 1,
+       "dur": 0.45
+      },
+      {
+       "t": 14.297,
+       "name": "hoRam",
+       "to": 2,
+       "dur": 0.5
+      },
+      {
+       "t": 14.893,
+       "name": "shelves",
+       "to": 1,
+       "dur": 0.8
+      },
+      {
+       "t": 16.284,
+       "name": "cpu",
+       "to": 0.6,
+       "dur": 0.4
+      },
+      {
+       "t": 16.284,
+       "name": "gpu",
+       "to": 0.6,
+       "dur": 0.4
+      },
+      {
+       "t": 16.284,
+       "name": "ram",
+       "to": 0.6,
+       "dur": 0.4
+      },
+      {
+       "t": 17.432,
+       "name": "copy",
+       "to": 1,
+       "dur": 0.3
+      },
+      {
+       "t": 18.093,
+       "name": "copy",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 18.093,
+       "name": "hall",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 18.093,
+       "name": "travel",
+       "to": 1,
+       "dur": 3.2
+      },
+      {
+       "t": 18.51,
+       "name": "narrow",
+       "to": 1,
+       "dur": 0.4
+      },
+      {
+       "t": 21.536,
+       "name": "shelves",
+       "to": 0,
+       "dur": 0.7
+      },
+      {
+       "t": 21.536,
+       "name": "ramRise",
+       "to": 0,
+       "dur": 0.7
+      },
+      {
+       "t": 21.536,
+       "name": "macro",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 22.476,
+       "name": "heat",
+       "to": 1,
+       "dur": 0.5
+      },
+      {
+       "t": 24.145,
+       "name": "cpu",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "gpu",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "ram",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "cpuLit",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "gpuLit",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "ramLit",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "gpuRise",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.493,
+       "name": "die",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 25.05,
+       "name": "hiCpu",
+       "to": 1,
+       "dur": 0.1
+      },
+      {
+       "t": 25.363,
+       "name": "hiCpu",
+       "to": 0,
+       "dur": 0.05
+      },
+      {
+       "t": 25.363,
+       "name": "hiGpu",
+       "to": 1,
+       "dur": 0.1
+      },
+      {
+       "t": 25.641,
+       "name": "hiGpu",
+       "to": 0,
+       "dur": 0.05
+      },
+      {
+       "t": 25.641,
+       "name": "hiMem",
+       "to": 1,
+       "dur": 0.1
+      },
+      {
+       "t": 26.128,
+       "name": "hiMem",
+       "to": 0,
+       "dur": 0.2
+      },
+      {
+       "t": 26.128,
+       "name": "table",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 26.371,
+       "name": "ring",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 27.658,
+       "name": "read",
+       "to": 1,
+       "dur": 0.4
+      },
+      {
+       "t": 28.736,
+       "name": "gone",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 29.641,
+       "name": "macDeck",
+       "to": 0,
+       "dur": 0.8
+      },
+      {
+       "t": 29.641,
+       "name": "pcDeck",
+       "to": 0,
+       "dur": 0.8
+      },
+      {
+       "t": 29.884,
+       "name": "macLidOff",
+       "to": 0,
+       "dur": 0.6
+      },
+      {
+       "t": 29.884,
+       "name": "pcLidOff",
+       "to": 0,
+       "dur": 0.6
+      }
+     ],
+     "labels": [
+      {
+       "t0": 4.976,
+       "t1": 5.271,
+       "name": "APPLE M5",
+       "model": "10-core CPU · 10-core GPU",
+       "role": "one shared pool",
+       "at": [
+        -634,
+        746,
+        4
+       ],
+       "side": -1,
+       "tm": 5.226,
+       "tr": 5.154,
+       "col": "#C8F23C"
+      },
+      {
+       "t0": 5.671,
+       "t1": 6.2,
+       "name": "LPDDR5X",
+       "model": "16 GB unified memory",
+       "role": "the shared pool",
+       "at": [
+        -627.3,
+        756,
+        6
+       ],
+       "side": -1,
+       "tm": 5.921,
+       "tr": 6.267,
+       "col": "#C8F23C"
+      },
+      {
+       "t0": 8.91,
+       "t1": 10.256,
+       "name": "PROCESSOR",
+       "model": "Core Ultra 7 255HX",
+       "role": "the thinker",
+       "at": [
+        400,
+        724,
+        60
+       ],
+       "side": -1,
+       "tm": 9.26,
+       "tr": 9.884,
+       "col": "#A874FF"
+      },
+      {
+       "t0": 11.206,
+       "t1": 13.147,
+       "name": "GRAPHICS CARD",
+       "model": "RTX 5060 Laptop GPU",
+       "role": "its own small locker",
+       "at": [
+        612,
+        712,
+        46
+       ],
+       "side": -1,
+       "tm": 11.623,
+       "tr": 12.876,
+       "col": "#7BDC4E"
+      },
+      {
+       "t0": 14.197,
+       "t1": 15.891,
+       "name": "RAM",
+       "model": "DDR5 SO-DIMM · 32 GB",
+       "role": "the main library",
+       "at": [
+        790,
+        866,
+        30
+       ],
+       "side": -1,
+       "tm": 14.547,
+       "tr": 15.171,
+       "col": "#FFB238"
+      },
+      {
+       "t0": 18.858,
+       "t1": 21.236,
+       "name": "PCIe 5.0 x16",
+       "model": "64 GB/s each way",
+       "role": "the hallway",
+       "at": [
+        520,
+        812,
+        50
+       ],
+       "side": -1,
+       "tm": 19.158,
+       "tr": 19.408
+      },
+      {
+       "t0": 21.989,
+       "t1": 23.289,
+       "name": "DDR5 DRAM",
+       "model": "16 Gb die · BGA balls",
+       "role": "every copy burns energy",
+       "at": [
+        829,
+        862,
+        9
+       ],
+       "side": -1,
+       "tm": 22.289,
+       "tr": 22.476,
+       "col": "#FFB238"
+      },
+      {
+       "t0": 24.702,
+       "t1": 25.928,
+       "name": "APPLE M5",
+       "model": "CPU · GPU · memory",
+       "role": "side by side",
+       "at": [
+        -634,
+        746,
+        4
+       ],
+       "side": -1,
+       "tm": 25.052,
+       "tr": 25.05,
+       "col": "#C8F23C"
+      }
+     ],
+     "laptops": {
+      "go": 0.278,
+      "barsAt": 29.884,
+      "mac": {
+       "kind": "mac",
+       "fx": -430,
+       "fy": 0,
+       "rz": 12,
+       "bx": 265,
+       "label": "16 GB",
+       "finish": 44,
+       "win": true,
+       "chip": "Apple M5",
+       "chipSub": "one chip · 16 GB shared",
+       "chipLogo": "apple",
+       "chipColor": "#C8F23C"
+      },
+      "pc": {
+       "kind": "pc",
+       "fx": 450,
+       "fy": -40,
+       "rz": 12,
+       "bx": 790,
+       "label": "32 GB",
+       "finish": 123,
+       "win": false,
+       "chip": "RTX 5060 Laptop",
+       "chipSub": "graphics card · own 8 GB",
+       "chipLogo": "nvidia",
+       "chipColor": "#7BDC4E"
+      },
+      "macBars": {
+       "kind": "mac",
+       "fx": -430,
+       "fy": 0,
+       "rz": 12,
+       "bx": 265,
+       "label": "16 GB",
+       "finish": 44,
+       "win": false,
+       "chip": "Apple M5",
+       "chipSub": "one chip · 16 GB shared",
+       "chipLogo": "apple",
+       "chipColor": "#C8F23C",
+       "value": 153,
+       "max": 400,
+       "screenSub": "Apple M5 · shared memory",
+       "barLabel": "shared pool"
+      },
+      "pcBars": {
+       "kind": "pc",
+       "fx": 450,
+       "fy": -40,
+       "rz": 12,
+       "bx": 790,
+       "label": "32 GB",
+       "finish": 123,
+       "win": true,
+       "chip": "RTX 5060 Laptop",
+       "chipSub": "graphics card · own 8 GB",
+       "chipLogo": "nvidia",
+       "chipColor": "#7BDC4E",
+       "value": 384,
+       "max": 400,
+       "screenSub": "RTX 5060 Laptop · own memory",
+       "barLabel": "own locker"
+      }
+     }
+    },
+    "cy": 900
+   },
+   "beats": [],
+   "refs": [
+    "Gaming laptop interior",
+    "Laptop fans and heat pipes",
+    "Processor (bare die on the laptop board)",
+    "Graphics chip and its GDDR memory",
+    "RAM stick (DDR5 SO-DIMM)",
+    "PCIe lanes",
+    "M.2 SSD and battery",
+    "Photocopy stack",
+    "Library bookshelves",
+    "Locker",
+    "Processor tower (the thinker's study)"
+   ],
+   "word": "To",
+   "frame": 479,
+   "time": 15.971
+  },
+  {
+   "id": "s8",
+   "type": "studio",
+   "word_index": 45,
+   "camera": "join",
+   "sfx": "whoosh",
+   "line": "down one narrow hallway. 64 gigs a second, tops.",
+   "sources": [
+    {
+     "word_index": 49,
+     "source": "PCI-SIG"
+    }
+   ],
+   "props": {
+    "setup": "journey",
+    "journey": {
+     "keys": [
+      {
+       "t": 0,
+       "fx": -10,
+       "fy": 800,
+       "s": 0.47,
+       "rx": 60,
+       "rz": 10,
+       "drift": 0.015,
+       "spin": 0.4
+      },
+      {
+       "t": 4.076,
+       "fx": -560,
+       "fy": 880,
+       "s": 0.95,
+       "rx": 55,
+       "rz": 6,
+       "spin": 0.3,
+       "dur": 0.9
+      },
+      {
+       "t": 4.876,
+       "fx": -560,
+       "fy": 780,
+       "s": 6,
+       "rx": 48,
+       "rz": -8,
+       "dur": 0.8
+      },
+      {
+       "t": 5.571,
+       "fx": -609.3,
+       "fy": 782,
+       "s": 20,
+       "rx": 40,
+       "rz": -4,
+       "spin": 0.3,
+       "dur": 0.6
+      },
+      {
+       "t": 7.45,
+       "hop": 4,
+       "fx": 540,
+       "fy": 905,
+       "s": 1,
+       "rx": 50,
+       "rz": -14,
+       "dur": 1.15
+      },
+      {
+       "t": 8.91,
+       "fx": 420,
+       "fy": 724,
+       "s": 7,
+       "rx": 50,
+       "rz": -24,
+       "dur": 1
+      },
+      {
+       "t": 9.884,
+       "fx": 422,
+       "fy": 716,
+       "s": 7.6,
+       "rx": 44,
+       "rz": -34,
+       "dur": 0.8
+      },
+      {
+       "t": 11.206,
+       "fx": 640,
+       "fy": 740,
+       "s": 6,
+       "rx": 48,
+       "rz": -18,
+       "dur": 0.9
+      },
+      {
+       "t": 12.876,
+       "fx": 660,
+       "fy": 720,
+       "s": 4.4,
+       "rx": 42,
+       "rz": 6,
+       "dur": 0.9
+      },
+      {
+       "t": 14.197,
+       "fx": 875,
+       "fy": 900,
+       "s": 4.2,
+       "rx": 50,
+       "rz": -10,
+       "dur": 1
+      },
+      {
+       "t": 15.171,
+       "fx": 875,
+       "fy": 896,
+       "s": 3.8,
+       "rx": 42,
+       "rz": 14,
+       "dur": 0.8
+      },
+      {
+       "t": 16.841,
+       "fx": 640,
+       "fy": 800,
+       "s": 1.9,
+       "rx": 52,
+       "rz": -16,
+       "dur": 0.9
+      },
+      {
+       "t": 18.858,
+       "fx": 470,
+       "fy": 838,
+       "s": 5.2,
+       "rx": 76,
+       "rz": -90,
+       "reach": 230,
+       "spin": 0,
+       "drift": 0.01,
+       "dur": 1.1
+      },
+      {
+       "t": 20.945,
+       "fx": 600,
+       "fy": 838,
+       "s": 5.6,
+       "rx": 76,
+       "rz": -90,
+       "reach": 230,
+       "spin": 0,
+       "drift": 0.01,
+       "dur": 1.2
+      },
+      {
+       "t": 21.989,
+       "fx": 850.2,
+       "fy": 886.3,
+       "s": 21,
+       "rx": 38,
+       "rz": -10,
+       "spin": 0.3,
+       "dur": 1
+      },
+      {
+       "t": 24.702,
+       "hop": 6,
+       "fx": -560,
+       "fy": 780,
+       "s": 6.3,
+       "rx": 50,
+       "rz": 12,
+       "spin": -0.4,
+       "dur": 1.2
+      },
+      {
+       "t": 26.719,
+       "fx": -560,
+       "fy": 780,
+       "s": 7.2,
+       "rx": 14,
+       "rz": 0,
+       "spin": 0.5,
+       "dur": 0.9
+      },
+      {
+       "t": 28.006,
+       "fx": -560,
+       "fy": 780,
+       "s": 8.4,
+       "rx": 18,
+       "rz": 6,
+       "spin": 0.5,
+       "dur": 0.7
+      },
+      {
+       "t": 30.406,
+       "fx": -10,
+       "fy": 800,
+       "s": 0.5,
+       "rx": 60,
+       "rz": 10,
+       "spin": 0.3,
+       "dur": 1
+      },
+      {
+       "t": 31.145,
+       "fx": 70,
+       "fy": 805,
+       "s": 0.52,
+       "rx": 60,
+       "rz": 13,
+       "spin": 0.3,
+       "dur": 0.7
+      },
+      {
+       "t": 31.847,
+       "fx": 90,
+       "fy": 815,
+       "s": 0.535,
+       "rx": 58,
+       "rz": 16,
+       "spin": 0.3,
+       "dur": 0.7
+      }
+     ],
+     "ev": [
+      {
+       "t": 3.693,
+       "name": "macLidOff",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 3.843,
+       "name": "macDeck",
+       "to": 1,
+       "dur": 0.8
+      },
+      {
+       "t": 5.154,
+       "name": "shared",
+       "to": 1,
+       "dur": 0.4
+      },
+      {
+       "t": 5.371,
+       "name": "pmacro",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 6.267,
+       "name": "pmacro",
+       "to": 0,
+       "dur": 0.4
+      },
+      {
+       "t": 6.267,
+       "name": "ring",
+       "to": 0,
+       "dur": 0.1
+      },
+      {
+       "t": 6.963,
+       "name": "pcLidOff",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 7.163,
+       "name": "pcDeck",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 7.6,
+       "name": "hoCpu",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 8.284,
+       "name": "tower",
+       "to": 1,
+       "dur": 0.8
+      },
+      {
+       "t": 8.91,
+       "name": "hoCpu",
+       "to": 2,
+       "dur": 0.5
+      },
+      {
+       "t": 8.91,
+       "name": "cpu",
+       "to": 1,
+       "dur": 0.2
+      },
+      {
+       "t": 8.91,
+       "name": "cpuLit",
+       "to": 1,
+       "dur": 0.45
+      },
+      {
+       "t": 10.269,
+       "name": "hoGpu",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 10.719,
+       "name": "cpu",
+       "to": 0.3,
+       "dur": 0.5
+      },
+      {
+       "t": 10.719,
+       "name": "gpuRise",
+       "to": 1,
+       "dur": 0.7
+      },
+      {
+       "t": 11.206,
+       "name": "gpu",
+       "to": 1,
+       "dur": 0.2
+      },
+      {
+       "t": 11.206,
+       "name": "gpuLit",
+       "to": 1,
+       "dur": 0.45
+      },
+      {
+       "t": 11.306,
+       "name": "hoGpu",
+       "to": 2,
+       "dur": 0.5
+      },
+      {
+       "t": 12.528,
+       "name": "lockers",
+       "to": 1,
+       "dur": 0.8
+      },
+      {
+       "t": 13.071,
+       "name": "hoRam",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 13.571,
+       "name": "gpu",
+       "to": 0.3,
+       "dur": 0.5
+      },
+      {
+       "t": 13.571,
+       "name": "ramRise",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 14.197,
+       "name": "ram",
+       "to": 1,
+       "dur": 0.2
+      },
+      {
+       "t": 14.197,
+       "name": "ramLit",
+       "to": 1,
+       "dur": 0.45
+      },
+      {
+       "t": 14.297,
+       "name": "hoRam",
+       "to": 2,
+       "dur": 0.5
+      },
+      {
+       "t": 14.893,
+       "name": "shelves",
+       "to": 1,
+       "dur": 0.8
+      },
+      {
+       "t": 16.284,
+       "name": "cpu",
+       "to": 0.6,
+       "dur": 0.4
+      },
+      {
+       "t": 16.284,
+       "name": "gpu",
+       "to": 0.6,
+       "dur": 0.4
+      },
+      {
+       "t": 16.284,
+       "name": "ram",
+       "to": 0.6,
+       "dur": 0.4
+      },
+      {
+       "t": 17.432,
+       "name": "copy",
+       "to": 1,
+       "dur": 0.3
+      },
+      {
+       "t": 18.093,
+       "name": "copy",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 18.093,
+       "name": "hall",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 18.093,
+       "name": "travel",
+       "to": 1,
+       "dur": 3.2
+      },
+      {
+       "t": 18.51,
+       "name": "narrow",
+       "to": 1,
+       "dur": 0.4
+      },
+      {
+       "t": 21.536,
+       "name": "shelves",
+       "to": 0,
+       "dur": 0.7
+      },
+      {
+       "t": 21.536,
+       "name": "ramRise",
+       "to": 0,
+       "dur": 0.7
+      },
+      {
+       "t": 21.536,
+       "name": "macro",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 22.476,
+       "name": "heat",
+       "to": 1,
+       "dur": 0.5
+      },
+      {
+       "t": 24.145,
+       "name": "cpu",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "gpu",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "ram",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "cpuLit",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "gpuLit",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "ramLit",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "gpuRise",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.493,
+       "name": "die",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 25.05,
+       "name": "hiCpu",
+       "to": 1,
+       "dur": 0.1
+      },
+      {
+       "t": 25.363,
+       "name": "hiCpu",
+       "to": 0,
+       "dur": 0.05
+      },
+      {
+       "t": 25.363,
+       "name": "hiGpu",
+       "to": 1,
+       "dur": 0.1
+      },
+      {
+       "t": 25.641,
+       "name": "hiGpu",
+       "to": 0,
+       "dur": 0.05
+      },
+      {
+       "t": 25.641,
+       "name": "hiMem",
+       "to": 1,
+       "dur": 0.1
+      },
+      {
+       "t": 26.128,
+       "name": "hiMem",
+       "to": 0,
+       "dur": 0.2
+      },
+      {
+       "t": 26.128,
+       "name": "table",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 26.371,
+       "name": "ring",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 27.658,
+       "name": "read",
+       "to": 1,
+       "dur": 0.4
+      },
+      {
+       "t": 28.736,
+       "name": "gone",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 29.641,
+       "name": "macDeck",
+       "to": 0,
+       "dur": 0.8
+      },
+      {
+       "t": 29.641,
+       "name": "pcDeck",
+       "to": 0,
+       "dur": 0.8
+      },
+      {
+       "t": 29.884,
+       "name": "macLidOff",
+       "to": 0,
+       "dur": 0.6
+      },
+      {
+       "t": 29.884,
+       "name": "pcLidOff",
+       "to": 0,
+       "dur": 0.6
+      }
+     ],
+     "labels": [
+      {
+       "t0": 4.976,
+       "t1": 5.271,
+       "name": "APPLE M5",
+       "model": "10-core CPU · 10-core GPU",
+       "role": "one shared pool",
+       "at": [
+        -634,
+        746,
+        4
+       ],
+       "side": -1,
+       "tm": 5.226,
+       "tr": 5.154,
+       "col": "#C8F23C"
+      },
+      {
+       "t0": 5.671,
+       "t1": 6.2,
+       "name": "LPDDR5X",
+       "model": "16 GB unified memory",
+       "role": "the shared pool",
+       "at": [
+        -627.3,
+        756,
+        6
+       ],
+       "side": -1,
+       "tm": 5.921,
+       "tr": 6.267,
+       "col": "#C8F23C"
+      },
+      {
+       "t0": 8.91,
+       "t1": 10.256,
+       "name": "PROCESSOR",
+       "model": "Core Ultra 7 255HX",
+       "role": "the thinker",
+       "at": [
+        400,
+        724,
+        60
+       ],
+       "side": -1,
+       "tm": 9.26,
+       "tr": 9.884,
+       "col": "#A874FF"
+      },
+      {
+       "t0": 11.206,
+       "t1": 13.147,
+       "name": "GRAPHICS CARD",
+       "model": "RTX 5060 Laptop GPU",
+       "role": "its own small locker",
+       "at": [
+        612,
+        712,
+        46
+       ],
+       "side": -1,
+       "tm": 11.623,
+       "tr": 12.876,
+       "col": "#7BDC4E"
+      },
+      {
+       "t0": 14.197,
+       "t1": 15.891,
+       "name": "RAM",
+       "model": "DDR5 SO-DIMM · 32 GB",
+       "role": "the main library",
+       "at": [
+        790,
+        866,
+        30
+       ],
+       "side": -1,
+       "tm": 14.547,
+       "tr": 15.171,
+       "col": "#FFB238"
+      },
+      {
+       "t0": 18.858,
+       "t1": 21.236,
+       "name": "PCIe 5.0 x16",
+       "model": "64 GB/s each way",
+       "role": "the hallway",
+       "at": [
+        520,
+        812,
+        50
+       ],
+       "side": -1,
+       "tm": 19.158,
+       "tr": 19.408
+      },
+      {
+       "t0": 21.989,
+       "t1": 23.289,
+       "name": "DDR5 DRAM",
+       "model": "16 Gb die · BGA balls",
+       "role": "every copy burns energy",
+       "at": [
+        829,
+        862,
+        9
+       ],
+       "side": -1,
+       "tm": 22.289,
+       "tr": 22.476,
+       "col": "#FFB238"
+      },
+      {
+       "t0": 24.702,
+       "t1": 25.928,
+       "name": "APPLE M5",
+       "model": "CPU · GPU · memory",
+       "role": "side by side",
+       "at": [
+        -634,
+        746,
+        4
+       ],
+       "side": -1,
+       "tm": 25.052,
+       "tr": 25.05,
+       "col": "#C8F23C"
+      }
+     ],
+     "laptops": {
+      "go": 0.278,
+      "barsAt": 29.884,
+      "mac": {
+       "kind": "mac",
+       "fx": -430,
+       "fy": 0,
+       "rz": 12,
+       "bx": 265,
+       "label": "16 GB",
+       "finish": 44,
+       "win": true,
+       "chip": "Apple M5",
+       "chipSub": "one chip · 16 GB shared",
+       "chipLogo": "apple",
+       "chipColor": "#C8F23C"
+      },
+      "pc": {
+       "kind": "pc",
+       "fx": 450,
+       "fy": -40,
+       "rz": 12,
+       "bx": 790,
+       "label": "32 GB",
+       "finish": 123,
+       "win": false,
+       "chip": "RTX 5060 Laptop",
+       "chipSub": "graphics card · own 8 GB",
+       "chipLogo": "nvidia",
+       "chipColor": "#7BDC4E"
+      },
+      "macBars": {
+       "kind": "mac",
+       "fx": -430,
+       "fy": 0,
+       "rz": 12,
+       "bx": 265,
+       "label": "16 GB",
+       "finish": 44,
+       "win": false,
+       "chip": "Apple M5",
+       "chipSub": "one chip · 16 GB shared",
+       "chipLogo": "apple",
+       "chipColor": "#C8F23C",
+       "value": 153,
+       "max": 400,
+       "screenSub": "Apple M5 · shared memory",
+       "barLabel": "shared pool"
+      },
+      "pcBars": {
+       "kind": "pc",
+       "fx": 450,
+       "fy": -40,
+       "rz": 12,
+       "bx": 790,
+       "label": "32 GB",
+       "finish": 123,
+       "win": true,
+       "chip": "RTX 5060 Laptop",
+       "chipSub": "graphics card · own 8 GB",
+       "chipLogo": "nvidia",
+       "chipColor": "#7BDC4E",
+       "value": 384,
+       "max": 400,
+       "screenSub": "RTX 5060 Laptop · own memory",
+       "barLabel": "own locker"
+      }
+     }
+    },
+    "cy": 900
+   },
+   "overlays": [
+    {
+     "type": "spec",
+     "value": "64",
+     "unit": "GB/s",
+     "sub": "> PCIe 5.0 x16, each way, at best",
+     "x": 110,
+     "y": 1180,
+     "count": false,
+     "fixed": true
+    }
+   ],
+   "beats": [
+    {
+     "word_index": 47,
+     "word": "narrow",
+     "action": "land",
+     "frame": 555,
+     "time": 18.51
+    },
+    {
+     "word_index": 48,
+     "word": "hallway.",
+     "action": "land",
+     "frame": 566,
+     "time": 18.858
+    },
+    {
+     "word_index": 49,
+     "word": "64",
+     "action": "show:0",
+     "sfx": "pop",
+     "frame": 588,
+     "time": 19.589
+    },
+    {
+     "word_index": 52,
+     "word": "second,",
+     "action": "land",
+     "frame": 610,
+     "time": 20.319
+    },
+    {
+     "word_index": 53,
+     "word": "tops.",
+     "action": "land",
+     "frame": 628,
+     "time": 20.945
+    }
+   ],
+   "refs": [
+    "Gaming laptop interior",
+    "Laptop fans and heat pipes",
+    "Processor (bare die on the laptop board)",
+    "Graphics chip and its GDDR memory",
+    "RAM stick (DDR5 SO-DIMM)",
+    "PCIe lanes",
+    "M.2 SSD and battery",
+    "School hallway",
+    "Locker",
+    "Photocopy stack",
+    "Stopwatch",
+    "Library bookshelves",
+    "Processor tower (the thinker's study)"
+   ],
+   "word": "down",
+   "frame": 543,
+   "time": 18.093
+  },
+  {
+   "id": "s9",
+   "type": "studio",
+   "word_index": 54,
+   "camera": "join",
+   "line": "And every copy burns energy.",
+   "source": "Horowitz, 2014",
+   "props": {
+    "setup": "journey",
+    "journey": {
+     "keys": [
+      {
+       "t": 0,
+       "fx": -10,
+       "fy": 800,
+       "s": 0.47,
+       "rx": 60,
+       "rz": 10,
+       "drift": 0.015,
+       "spin": 0.4
+      },
+      {
+       "t": 4.076,
+       "fx": -560,
+       "fy": 880,
+       "s": 0.95,
+       "rx": 55,
+       "rz": 6,
+       "spin": 0.3,
+       "dur": 0.9
+      },
+      {
+       "t": 4.876,
+       "fx": -560,
+       "fy": 780,
+       "s": 6,
+       "rx": 48,
+       "rz": -8,
+       "dur": 0.8
+      },
+      {
+       "t": 5.571,
+       "fx": -609.3,
+       "fy": 782,
+       "s": 20,
+       "rx": 40,
+       "rz": -4,
+       "spin": 0.3,
+       "dur": 0.6
+      },
+      {
+       "t": 7.45,
+       "hop": 4,
+       "fx": 540,
+       "fy": 905,
+       "s": 1,
+       "rx": 50,
+       "rz": -14,
+       "dur": 1.15
+      },
+      {
+       "t": 8.91,
+       "fx": 420,
+       "fy": 724,
+       "s": 7,
+       "rx": 50,
+       "rz": -24,
+       "dur": 1
+      },
+      {
+       "t": 9.884,
+       "fx": 422,
+       "fy": 716,
+       "s": 7.6,
+       "rx": 44,
+       "rz": -34,
+       "dur": 0.8
+      },
+      {
+       "t": 11.206,
+       "fx": 640,
+       "fy": 740,
+       "s": 6,
+       "rx": 48,
+       "rz": -18,
+       "dur": 0.9
+      },
+      {
+       "t": 12.876,
+       "fx": 660,
+       "fy": 720,
+       "s": 4.4,
+       "rx": 42,
+       "rz": 6,
+       "dur": 0.9
+      },
+      {
+       "t": 14.197,
+       "fx": 875,
+       "fy": 900,
+       "s": 4.2,
+       "rx": 50,
+       "rz": -10,
+       "dur": 1
+      },
+      {
+       "t": 15.171,
+       "fx": 875,
+       "fy": 896,
+       "s": 3.8,
+       "rx": 42,
+       "rz": 14,
+       "dur": 0.8
+      },
+      {
+       "t": 16.841,
+       "fx": 640,
+       "fy": 800,
+       "s": 1.9,
+       "rx": 52,
+       "rz": -16,
+       "dur": 0.9
+      },
+      {
+       "t": 18.858,
+       "fx": 470,
+       "fy": 838,
+       "s": 5.2,
+       "rx": 76,
+       "rz": -90,
+       "reach": 230,
+       "spin": 0,
+       "drift": 0.01,
+       "dur": 1.1
+      },
+      {
+       "t": 20.945,
+       "fx": 600,
+       "fy": 838,
+       "s": 5.6,
+       "rx": 76,
+       "rz": -90,
+       "reach": 230,
+       "spin": 0,
+       "drift": 0.01,
+       "dur": 1.2
+      },
+      {
+       "t": 21.989,
+       "fx": 850.2,
+       "fy": 886.3,
+       "s": 21,
+       "rx": 38,
+       "rz": -10,
+       "spin": 0.3,
+       "dur": 1
+      },
+      {
+       "t": 24.702,
+       "hop": 6,
+       "fx": -560,
+       "fy": 780,
+       "s": 6.3,
+       "rx": 50,
+       "rz": 12,
+       "spin": -0.4,
+       "dur": 1.2
+      },
+      {
+       "t": 26.719,
+       "fx": -560,
+       "fy": 780,
+       "s": 7.2,
+       "rx": 14,
+       "rz": 0,
+       "spin": 0.5,
+       "dur": 0.9
+      },
+      {
+       "t": 28.006,
+       "fx": -560,
+       "fy": 780,
+       "s": 8.4,
+       "rx": 18,
+       "rz": 6,
+       "spin": 0.5,
+       "dur": 0.7
+      },
+      {
+       "t": 30.406,
+       "fx": -10,
+       "fy": 800,
+       "s": 0.5,
+       "rx": 60,
+       "rz": 10,
+       "spin": 0.3,
+       "dur": 1
+      },
+      {
+       "t": 31.145,
+       "fx": 70,
+       "fy": 805,
+       "s": 0.52,
+       "rx": 60,
+       "rz": 13,
+       "spin": 0.3,
+       "dur": 0.7
+      },
+      {
+       "t": 31.847,
+       "fx": 90,
+       "fy": 815,
+       "s": 0.535,
+       "rx": 58,
+       "rz": 16,
+       "spin": 0.3,
+       "dur": 0.7
+      }
+     ],
+     "ev": [
+      {
+       "t": 3.693,
+       "name": "macLidOff",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 3.843,
+       "name": "macDeck",
+       "to": 1,
+       "dur": 0.8
+      },
+      {
+       "t": 5.154,
+       "name": "shared",
+       "to": 1,
+       "dur": 0.4
+      },
+      {
+       "t": 5.371,
+       "name": "pmacro",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 6.267,
+       "name": "pmacro",
+       "to": 0,
+       "dur": 0.4
+      },
+      {
+       "t": 6.267,
+       "name": "ring",
+       "to": 0,
+       "dur": 0.1
+      },
+      {
+       "t": 6.963,
+       "name": "pcLidOff",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 7.163,
+       "name": "pcDeck",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 7.6,
+       "name": "hoCpu",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 8.284,
+       "name": "tower",
+       "to": 1,
+       "dur": 0.8
+      },
+      {
+       "t": 8.91,
+       "name": "hoCpu",
+       "to": 2,
+       "dur": 0.5
+      },
+      {
+       "t": 8.91,
+       "name": "cpu",
+       "to": 1,
+       "dur": 0.2
+      },
+      {
+       "t": 8.91,
+       "name": "cpuLit",
+       "to": 1,
+       "dur": 0.45
+      },
+      {
+       "t": 10.269,
+       "name": "hoGpu",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 10.719,
+       "name": "cpu",
+       "to": 0.3,
+       "dur": 0.5
+      },
+      {
+       "t": 10.719,
+       "name": "gpuRise",
+       "to": 1,
+       "dur": 0.7
+      },
+      {
+       "t": 11.206,
+       "name": "gpu",
+       "to": 1,
+       "dur": 0.2
+      },
+      {
+       "t": 11.206,
+       "name": "gpuLit",
+       "to": 1,
+       "dur": 0.45
+      },
+      {
+       "t": 11.306,
+       "name": "hoGpu",
+       "to": 2,
+       "dur": 0.5
+      },
+      {
+       "t": 12.528,
+       "name": "lockers",
+       "to": 1,
+       "dur": 0.8
+      },
+      {
+       "t": 13.071,
+       "name": "hoRam",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 13.571,
+       "name": "gpu",
+       "to": 0.3,
+       "dur": 0.5
+      },
+      {
+       "t": 13.571,
+       "name": "ramRise",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 14.197,
+       "name": "ram",
+       "to": 1,
+       "dur": 0.2
+      },
+      {
+       "t": 14.197,
+       "name": "ramLit",
+       "to": 1,
+       "dur": 0.45
+      },
+      {
+       "t": 14.297,
+       "name": "hoRam",
+       "to": 2,
+       "dur": 0.5
+      },
+      {
+       "t": 14.893,
+       "name": "shelves",
+       "to": 1,
+       "dur": 0.8
+      },
+      {
+       "t": 16.284,
+       "name": "cpu",
+       "to": 0.6,
+       "dur": 0.4
+      },
+      {
+       "t": 16.284,
+       "name": "gpu",
+       "to": 0.6,
+       "dur": 0.4
+      },
+      {
+       "t": 16.284,
+       "name": "ram",
+       "to": 0.6,
+       "dur": 0.4
+      },
+      {
+       "t": 17.432,
+       "name": "copy",
+       "to": 1,
+       "dur": 0.3
+      },
+      {
+       "t": 18.093,
+       "name": "copy",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 18.093,
+       "name": "hall",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 18.093,
+       "name": "travel",
+       "to": 1,
+       "dur": 3.2
+      },
+      {
+       "t": 18.51,
+       "name": "narrow",
+       "to": 1,
+       "dur": 0.4
+      },
+      {
+       "t": 21.536,
+       "name": "shelves",
+       "to": 0,
+       "dur": 0.7
+      },
+      {
+       "t": 21.536,
+       "name": "ramRise",
+       "to": 0,
+       "dur": 0.7
+      },
+      {
+       "t": 21.536,
+       "name": "macro",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 22.476,
+       "name": "heat",
+       "to": 1,
+       "dur": 0.5
+      },
+      {
+       "t": 24.145,
+       "name": "cpu",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "gpu",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "ram",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "cpuLit",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "gpuLit",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "ramLit",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "gpuRise",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.493,
+       "name": "die",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 25.05,
+       "name": "hiCpu",
+       "to": 1,
+       "dur": 0.1
+      },
+      {
+       "t": 25.363,
+       "name": "hiCpu",
+       "to": 0,
+       "dur": 0.05
+      },
+      {
+       "t": 25.363,
+       "name": "hiGpu",
+       "to": 1,
+       "dur": 0.1
+      },
+      {
+       "t": 25.641,
+       "name": "hiGpu",
+       "to": 0,
+       "dur": 0.05
+      },
+      {
+       "t": 25.641,
+       "name": "hiMem",
+       "to": 1,
+       "dur": 0.1
+      },
+      {
+       "t": 26.128,
+       "name": "hiMem",
+       "to": 0,
+       "dur": 0.2
+      },
+      {
+       "t": 26.128,
+       "name": "table",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 26.371,
+       "name": "ring",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 27.658,
+       "name": "read",
+       "to": 1,
+       "dur": 0.4
+      },
+      {
+       "t": 28.736,
+       "name": "gone",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 29.641,
+       "name": "macDeck",
+       "to": 0,
+       "dur": 0.8
+      },
+      {
+       "t": 29.641,
+       "name": "pcDeck",
+       "to": 0,
+       "dur": 0.8
+      },
+      {
+       "t": 29.884,
+       "name": "macLidOff",
+       "to": 0,
+       "dur": 0.6
+      },
+      {
+       "t": 29.884,
+       "name": "pcLidOff",
+       "to": 0,
+       "dur": 0.6
+      }
+     ],
+     "labels": [
+      {
+       "t0": 4.976,
+       "t1": 5.271,
+       "name": "APPLE M5",
+       "model": "10-core CPU · 10-core GPU",
+       "role": "one shared pool",
+       "at": [
+        -634,
+        746,
+        4
+       ],
+       "side": -1,
+       "tm": 5.226,
+       "tr": 5.154,
+       "col": "#C8F23C"
+      },
+      {
+       "t0": 5.671,
+       "t1": 6.2,
+       "name": "LPDDR5X",
+       "model": "16 GB unified memory",
+       "role": "the shared pool",
+       "at": [
+        -627.3,
+        756,
+        6
+       ],
+       "side": -1,
+       "tm": 5.921,
+       "tr": 6.267,
+       "col": "#C8F23C"
+      },
+      {
+       "t0": 8.91,
+       "t1": 10.256,
+       "name": "PROCESSOR",
+       "model": "Core Ultra 7 255HX",
+       "role": "the thinker",
+       "at": [
+        400,
+        724,
+        60
+       ],
+       "side": -1,
+       "tm": 9.26,
+       "tr": 9.884,
+       "col": "#A874FF"
+      },
+      {
+       "t0": 11.206,
+       "t1": 13.147,
+       "name": "GRAPHICS CARD",
+       "model": "RTX 5060 Laptop GPU",
+       "role": "its own small locker",
+       "at": [
+        612,
+        712,
+        46
+       ],
+       "side": -1,
+       "tm": 11.623,
+       "tr": 12.876,
+       "col": "#7BDC4E"
+      },
+      {
+       "t0": 14.197,
+       "t1": 15.891,
+       "name": "RAM",
+       "model": "DDR5 SO-DIMM · 32 GB",
+       "role": "the main library",
+       "at": [
+        790,
+        866,
+        30
+       ],
+       "side": -1,
+       "tm": 14.547,
+       "tr": 15.171,
+       "col": "#FFB238"
+      },
+      {
+       "t0": 18.858,
+       "t1": 21.236,
+       "name": "PCIe 5.0 x16",
+       "model": "64 GB/s each way",
+       "role": "the hallway",
+       "at": [
+        520,
+        812,
+        50
+       ],
+       "side": -1,
+       "tm": 19.158,
+       "tr": 19.408
+      },
+      {
+       "t0": 21.989,
+       "t1": 23.289,
+       "name": "DDR5 DRAM",
+       "model": "16 Gb die · BGA balls",
+       "role": "every copy burns energy",
+       "at": [
+        829,
+        862,
+        9
+       ],
+       "side": -1,
+       "tm": 22.289,
+       "tr": 22.476,
+       "col": "#FFB238"
+      },
+      {
+       "t0": 24.702,
+       "t1": 25.928,
+       "name": "APPLE M5",
+       "model": "CPU · GPU · memory",
+       "role": "side by side",
+       "at": [
+        -634,
+        746,
+        4
+       ],
+       "side": -1,
+       "tm": 25.052,
+       "tr": 25.05,
+       "col": "#C8F23C"
+      }
+     ],
+     "laptops": {
+      "go": 0.278,
+      "barsAt": 29.884,
+      "mac": {
+       "kind": "mac",
+       "fx": -430,
+       "fy": 0,
+       "rz": 12,
+       "bx": 265,
+       "label": "16 GB",
+       "finish": 44,
+       "win": true,
+       "chip": "Apple M5",
+       "chipSub": "one chip · 16 GB shared",
+       "chipLogo": "apple",
+       "chipColor": "#C8F23C"
+      },
+      "pc": {
+       "kind": "pc",
+       "fx": 450,
+       "fy": -40,
+       "rz": 12,
+       "bx": 790,
+       "label": "32 GB",
+       "finish": 123,
+       "win": false,
+       "chip": "RTX 5060 Laptop",
+       "chipSub": "graphics card · own 8 GB",
+       "chipLogo": "nvidia",
+       "chipColor": "#7BDC4E"
+      },
+      "macBars": {
+       "kind": "mac",
+       "fx": -430,
+       "fy": 0,
+       "rz": 12,
+       "bx": 265,
+       "label": "16 GB",
+       "finish": 44,
+       "win": false,
+       "chip": "Apple M5",
+       "chipSub": "one chip · 16 GB shared",
+       "chipLogo": "apple",
+       "chipColor": "#C8F23C",
+       "value": 153,
+       "max": 400,
+       "screenSub": "Apple M5 · shared memory",
+       "barLabel": "shared pool"
+      },
+      "pcBars": {
+       "kind": "pc",
+       "fx": 450,
+       "fy": -40,
+       "rz": 12,
+       "bx": 790,
+       "label": "32 GB",
+       "finish": 123,
+       "win": true,
+       "chip": "RTX 5060 Laptop",
+       "chipSub": "graphics card · own 8 GB",
+       "chipLogo": "nvidia",
+       "chipColor": "#7BDC4E",
+       "value": 384,
+       "max": 400,
+       "screenSub": "RTX 5060 Laptop · own memory",
+       "barLabel": "own locker"
+      }
+     }
+    },
+    "cy": 900
+   },
+   "overlays": [
+    {
+     "type": "spec",
+     "value": "640",
+     "unit": "pJ",
+     "sub": "> fetch 32 bits; a multiply: 3.7",
+     "x": 110,
+     "y": 1180,
+     "count": false,
+     "color": "loss",
+     "fixed": true
+    }
+   ],
+   "beats": [
+    {
+     "word_index": 57,
+     "word": "burns",
+     "action": "show:0",
+     "frame": 674,
+     "time": 22.476
+    }
+   ],
+   "refs": [
+    "RAM stick (DDR5 SO-DIMM)",
+    "Macro: DRAM package surface, BGA balls and 0402 parts",
+    "Isometric 3D product view",
+    "Library bookshelves"
+   ],
+   "word": "And",
+   "frame": 646,
+   "time": 21.536
+  },
+  {
+   "id": "s10",
+   "type": "studio",
+   "word_index": 59,
+   "camera": "join",
+   "sfx": "whoosh",
+   "line": "One chip packs all three side by side.",
+   "props": {
+    "setup": "journey",
+    "journey": {
+     "keys": [
+      {
+       "t": 0,
+       "fx": -10,
+       "fy": 800,
+       "s": 0.47,
+       "rx": 60,
+       "rz": 10,
+       "drift": 0.015,
+       "spin": 0.4
+      },
+      {
+       "t": 4.076,
+       "fx": -560,
+       "fy": 880,
+       "s": 0.95,
+       "rx": 55,
+       "rz": 6,
+       "spin": 0.3,
+       "dur": 0.9
+      },
+      {
+       "t": 4.876,
+       "fx": -560,
+       "fy": 780,
+       "s": 6,
+       "rx": 48,
+       "rz": -8,
+       "dur": 0.8
+      },
+      {
+       "t": 5.571,
+       "fx": -609.3,
+       "fy": 782,
+       "s": 20,
+       "rx": 40,
+       "rz": -4,
+       "spin": 0.3,
+       "dur": 0.6
+      },
+      {
+       "t": 7.45,
+       "hop": 4,
+       "fx": 540,
+       "fy": 905,
+       "s": 1,
+       "rx": 50,
+       "rz": -14,
+       "dur": 1.15
+      },
+      {
+       "t": 8.91,
+       "fx": 420,
+       "fy": 724,
+       "s": 7,
+       "rx": 50,
+       "rz": -24,
+       "dur": 1
+      },
+      {
+       "t": 9.884,
+       "fx": 422,
+       "fy": 716,
+       "s": 7.6,
+       "rx": 44,
+       "rz": -34,
+       "dur": 0.8
+      },
+      {
+       "t": 11.206,
+       "fx": 640,
+       "fy": 740,
+       "s": 6,
+       "rx": 48,
+       "rz": -18,
+       "dur": 0.9
+      },
+      {
+       "t": 12.876,
+       "fx": 660,
+       "fy": 720,
+       "s": 4.4,
+       "rx": 42,
+       "rz": 6,
+       "dur": 0.9
+      },
+      {
+       "t": 14.197,
+       "fx": 875,
+       "fy": 900,
+       "s": 4.2,
+       "rx": 50,
+       "rz": -10,
+       "dur": 1
+      },
+      {
+       "t": 15.171,
+       "fx": 875,
+       "fy": 896,
+       "s": 3.8,
+       "rx": 42,
+       "rz": 14,
+       "dur": 0.8
+      },
+      {
+       "t": 16.841,
+       "fx": 640,
+       "fy": 800,
+       "s": 1.9,
+       "rx": 52,
+       "rz": -16,
+       "dur": 0.9
+      },
+      {
+       "t": 18.858,
+       "fx": 470,
+       "fy": 838,
+       "s": 5.2,
+       "rx": 76,
+       "rz": -90,
+       "reach": 230,
+       "spin": 0,
+       "drift": 0.01,
+       "dur": 1.1
+      },
+      {
+       "t": 20.945,
+       "fx": 600,
+       "fy": 838,
+       "s": 5.6,
+       "rx": 76,
+       "rz": -90,
+       "reach": 230,
+       "spin": 0,
+       "drift": 0.01,
+       "dur": 1.2
+      },
+      {
+       "t": 21.989,
+       "fx": 850.2,
+       "fy": 886.3,
+       "s": 21,
+       "rx": 38,
+       "rz": -10,
+       "spin": 0.3,
+       "dur": 1
+      },
+      {
+       "t": 24.702,
+       "hop": 6,
+       "fx": -560,
+       "fy": 780,
+       "s": 6.3,
+       "rx": 50,
+       "rz": 12,
+       "spin": -0.4,
+       "dur": 1.2
+      },
+      {
+       "t": 26.719,
+       "fx": -560,
+       "fy": 780,
+       "s": 7.2,
+       "rx": 14,
+       "rz": 0,
+       "spin": 0.5,
+       "dur": 0.9
+      },
+      {
+       "t": 28.006,
+       "fx": -560,
+       "fy": 780,
+       "s": 8.4,
+       "rx": 18,
+       "rz": 6,
+       "spin": 0.5,
+       "dur": 0.7
+      },
+      {
+       "t": 30.406,
+       "fx": -10,
+       "fy": 800,
+       "s": 0.5,
+       "rx": 60,
+       "rz": 10,
+       "spin": 0.3,
+       "dur": 1
+      },
+      {
+       "t": 31.145,
+       "fx": 70,
+       "fy": 805,
+       "s": 0.52,
+       "rx": 60,
+       "rz": 13,
+       "spin": 0.3,
+       "dur": 0.7
+      },
+      {
+       "t": 31.847,
+       "fx": 90,
+       "fy": 815,
+       "s": 0.535,
+       "rx": 58,
+       "rz": 16,
+       "spin": 0.3,
+       "dur": 0.7
+      }
+     ],
+     "ev": [
+      {
+       "t": 3.693,
+       "name": "macLidOff",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 3.843,
+       "name": "macDeck",
+       "to": 1,
+       "dur": 0.8
+      },
+      {
+       "t": 5.154,
+       "name": "shared",
+       "to": 1,
+       "dur": 0.4
+      },
+      {
+       "t": 5.371,
+       "name": "pmacro",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 6.267,
+       "name": "pmacro",
+       "to": 0,
+       "dur": 0.4
+      },
+      {
+       "t": 6.267,
+       "name": "ring",
+       "to": 0,
+       "dur": 0.1
+      },
+      {
+       "t": 6.963,
+       "name": "pcLidOff",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 7.163,
+       "name": "pcDeck",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 7.6,
+       "name": "hoCpu",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 8.284,
+       "name": "tower",
+       "to": 1,
+       "dur": 0.8
+      },
+      {
+       "t": 8.91,
+       "name": "hoCpu",
+       "to": 2,
+       "dur": 0.5
+      },
+      {
+       "t": 8.91,
+       "name": "cpu",
+       "to": 1,
+       "dur": 0.2
+      },
+      {
+       "t": 8.91,
+       "name": "cpuLit",
+       "to": 1,
+       "dur": 0.45
+      },
+      {
+       "t": 10.269,
+       "name": "hoGpu",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 10.719,
+       "name": "cpu",
+       "to": 0.3,
+       "dur": 0.5
+      },
+      {
+       "t": 10.719,
+       "name": "gpuRise",
+       "to": 1,
+       "dur": 0.7
+      },
+      {
+       "t": 11.206,
+       "name": "gpu",
+       "to": 1,
+       "dur": 0.2
+      },
+      {
+       "t": 11.206,
+       "name": "gpuLit",
+       "to": 1,
+       "dur": 0.45
+      },
+      {
+       "t": 11.306,
+       "name": "hoGpu",
+       "to": 2,
+       "dur": 0.5
+      },
+      {
+       "t": 12.528,
+       "name": "lockers",
+       "to": 1,
+       "dur": 0.8
+      },
+      {
+       "t": 13.071,
+       "name": "hoRam",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 13.571,
+       "name": "gpu",
+       "to": 0.3,
+       "dur": 0.5
+      },
+      {
+       "t": 13.571,
+       "name": "ramRise",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 14.197,
+       "name": "ram",
+       "to": 1,
+       "dur": 0.2
+      },
+      {
+       "t": 14.197,
+       "name": "ramLit",
+       "to": 1,
+       "dur": 0.45
+      },
+      {
+       "t": 14.297,
+       "name": "hoRam",
+       "to": 2,
+       "dur": 0.5
+      },
+      {
+       "t": 14.893,
+       "name": "shelves",
+       "to": 1,
+       "dur": 0.8
+      },
+      {
+       "t": 16.284,
+       "name": "cpu",
+       "to": 0.6,
+       "dur": 0.4
+      },
+      {
+       "t": 16.284,
+       "name": "gpu",
+       "to": 0.6,
+       "dur": 0.4
+      },
+      {
+       "t": 16.284,
+       "name": "ram",
+       "to": 0.6,
+       "dur": 0.4
+      },
+      {
+       "t": 17.432,
+       "name": "copy",
+       "to": 1,
+       "dur": 0.3
+      },
+      {
+       "t": 18.093,
+       "name": "copy",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 18.093,
+       "name": "hall",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 18.093,
+       "name": "travel",
+       "to": 1,
+       "dur": 3.2
+      },
+      {
+       "t": 18.51,
+       "name": "narrow",
+       "to": 1,
+       "dur": 0.4
+      },
+      {
+       "t": 21.536,
+       "name": "shelves",
+       "to": 0,
+       "dur": 0.7
+      },
+      {
+       "t": 21.536,
+       "name": "ramRise",
+       "to": 0,
+       "dur": 0.7
+      },
+      {
+       "t": 21.536,
+       "name": "macro",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 22.476,
+       "name": "heat",
+       "to": 1,
+       "dur": 0.5
+      },
+      {
+       "t": 24.145,
+       "name": "cpu",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "gpu",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "ram",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "cpuLit",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "gpuLit",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "ramLit",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "gpuRise",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.493,
+       "name": "die",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 25.05,
+       "name": "hiCpu",
+       "to": 1,
+       "dur": 0.1
+      },
+      {
+       "t": 25.363,
+       "name": "hiCpu",
+       "to": 0,
+       "dur": 0.05
+      },
+      {
+       "t": 25.363,
+       "name": "hiGpu",
+       "to": 1,
+       "dur": 0.1
+      },
+      {
+       "t": 25.641,
+       "name": "hiGpu",
+       "to": 0,
+       "dur": 0.05
+      },
+      {
+       "t": 25.641,
+       "name": "hiMem",
+       "to": 1,
+       "dur": 0.1
+      },
+      {
+       "t": 26.128,
+       "name": "hiMem",
+       "to": 0,
+       "dur": 0.2
+      },
+      {
+       "t": 26.128,
+       "name": "table",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 26.371,
+       "name": "ring",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 27.658,
+       "name": "read",
+       "to": 1,
+       "dur": 0.4
+      },
+      {
+       "t": 28.736,
+       "name": "gone",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 29.641,
+       "name": "macDeck",
+       "to": 0,
+       "dur": 0.8
+      },
+      {
+       "t": 29.641,
+       "name": "pcDeck",
+       "to": 0,
+       "dur": 0.8
+      },
+      {
+       "t": 29.884,
+       "name": "macLidOff",
+       "to": 0,
+       "dur": 0.6
+      },
+      {
+       "t": 29.884,
+       "name": "pcLidOff",
+       "to": 0,
+       "dur": 0.6
+      }
+     ],
+     "labels": [
+      {
+       "t0": 4.976,
+       "t1": 5.271,
+       "name": "APPLE M5",
+       "model": "10-core CPU · 10-core GPU",
+       "role": "one shared pool",
+       "at": [
+        -634,
+        746,
+        4
+       ],
+       "side": -1,
+       "tm": 5.226,
+       "tr": 5.154,
+       "col": "#C8F23C"
+      },
+      {
+       "t0": 5.671,
+       "t1": 6.2,
+       "name": "LPDDR5X",
+       "model": "16 GB unified memory",
+       "role": "the shared pool",
+       "at": [
+        -627.3,
+        756,
+        6
+       ],
+       "side": -1,
+       "tm": 5.921,
+       "tr": 6.267,
+       "col": "#C8F23C"
+      },
+      {
+       "t0": 8.91,
+       "t1": 10.256,
+       "name": "PROCESSOR",
+       "model": "Core Ultra 7 255HX",
+       "role": "the thinker",
+       "at": [
+        400,
+        724,
+        60
+       ],
+       "side": -1,
+       "tm": 9.26,
+       "tr": 9.884,
+       "col": "#A874FF"
+      },
+      {
+       "t0": 11.206,
+       "t1": 13.147,
+       "name": "GRAPHICS CARD",
+       "model": "RTX 5060 Laptop GPU",
+       "role": "its own small locker",
+       "at": [
+        612,
+        712,
+        46
+       ],
+       "side": -1,
+       "tm": 11.623,
+       "tr": 12.876,
+       "col": "#7BDC4E"
+      },
+      {
+       "t0": 14.197,
+       "t1": 15.891,
+       "name": "RAM",
+       "model": "DDR5 SO-DIMM · 32 GB",
+       "role": "the main library",
+       "at": [
+        790,
+        866,
+        30
+       ],
+       "side": -1,
+       "tm": 14.547,
+       "tr": 15.171,
+       "col": "#FFB238"
+      },
+      {
+       "t0": 18.858,
+       "t1": 21.236,
+       "name": "PCIe 5.0 x16",
+       "model": "64 GB/s each way",
+       "role": "the hallway",
+       "at": [
+        520,
+        812,
+        50
+       ],
+       "side": -1,
+       "tm": 19.158,
+       "tr": 19.408
+      },
+      {
+       "t0": 21.989,
+       "t1": 23.289,
+       "name": "DDR5 DRAM",
+       "model": "16 Gb die · BGA balls",
+       "role": "every copy burns energy",
+       "at": [
+        829,
+        862,
+        9
+       ],
+       "side": -1,
+       "tm": 22.289,
+       "tr": 22.476,
+       "col": "#FFB238"
+      },
+      {
+       "t0": 24.702,
+       "t1": 25.928,
+       "name": "APPLE M5",
+       "model": "CPU · GPU · memory",
+       "role": "side by side",
+       "at": [
+        -634,
+        746,
+        4
+       ],
+       "side": -1,
+       "tm": 25.052,
+       "tr": 25.05,
+       "col": "#C8F23C"
+      }
+     ],
+     "laptops": {
+      "go": 0.278,
+      "barsAt": 29.884,
+      "mac": {
+       "kind": "mac",
+       "fx": -430,
+       "fy": 0,
+       "rz": 12,
+       "bx": 265,
+       "label": "16 GB",
+       "finish": 44,
+       "win": true,
+       "chip": "Apple M5",
+       "chipSub": "one chip · 16 GB shared",
+       "chipLogo": "apple",
+       "chipColor": "#C8F23C"
+      },
+      "pc": {
+       "kind": "pc",
+       "fx": 450,
+       "fy": -40,
+       "rz": 12,
+       "bx": 790,
+       "label": "32 GB",
+       "finish": 123,
+       "win": false,
+       "chip": "RTX 5060 Laptop",
+       "chipSub": "graphics card · own 8 GB",
+       "chipLogo": "nvidia",
+       "chipColor": "#7BDC4E"
+      },
+      "macBars": {
+       "kind": "mac",
+       "fx": -430,
+       "fy": 0,
+       "rz": 12,
+       "bx": 265,
+       "label": "16 GB",
+       "finish": 44,
+       "win": false,
+       "chip": "Apple M5",
+       "chipSub": "one chip · 16 GB shared",
+       "chipLogo": "apple",
+       "chipColor": "#C8F23C",
+       "value": 153,
+       "max": 400,
+       "screenSub": "Apple M5 · shared memory",
+       "barLabel": "shared pool"
+      },
+      "pcBars": {
+       "kind": "pc",
+       "fx": 450,
+       "fy": -40,
+       "rz": 12,
+       "bx": 790,
+       "label": "32 GB",
+       "finish": 123,
+       "win": true,
+       "chip": "RTX 5060 Laptop",
+       "chipSub": "graphics card · own 8 GB",
+       "chipLogo": "nvidia",
+       "chipColor": "#7BDC4E",
+       "value": 384,
+       "max": 400,
+       "screenSub": "RTX 5060 Laptop · own memory",
+       "barLabel": "own locker"
+      }
+     }
+    },
+    "cy": 900
+   },
+   "beats": [],
+   "refs": [
+    "MacBook Pro 14 (Apple M5 laptop)",
+    "Gaming laptop (RTX 5060 Laptop)",
+    "MacBook Pro logic board (inside the Mac)",
+    "Apple M-series package",
+    "Isometric 3D product view",
+    "BGA solder balls",
+    "Apple logo",
+    "Gaming laptop interior",
+    "Die (core blocks)",
+    "Library bookshelves",
+    "Locker",
+    "Processor tower (the thinker's study)"
+   ],
+   "word": "One",
+   "frame": 708,
+   "time": 23.589
+  },
+  {
+   "id": "s11",
+   "type": "studio",
+   "word_index": 67,
+   "camera": "join",
+   "line": "One shared library. Both read the same page, no copies.",
+   "props": {
+    "setup": "journey",
+    "journey": {
+     "keys": [
+      {
+       "t": 0,
+       "fx": -10,
+       "fy": 800,
+       "s": 0.47,
+       "rx": 60,
+       "rz": 10,
+       "drift": 0.015,
+       "spin": 0.4
+      },
+      {
+       "t": 4.076,
+       "fx": -560,
+       "fy": 880,
+       "s": 0.95,
+       "rx": 55,
+       "rz": 6,
+       "spin": 0.3,
+       "dur": 0.9
+      },
+      {
+       "t": 4.876,
+       "fx": -560,
+       "fy": 780,
+       "s": 6,
+       "rx": 48,
+       "rz": -8,
+       "dur": 0.8
+      },
+      {
+       "t": 5.571,
+       "fx": -609.3,
+       "fy": 782,
+       "s": 20,
+       "rx": 40,
+       "rz": -4,
+       "spin": 0.3,
+       "dur": 0.6
+      },
+      {
+       "t": 7.45,
+       "hop": 4,
+       "fx": 540,
+       "fy": 905,
+       "s": 1,
+       "rx": 50,
+       "rz": -14,
+       "dur": 1.15
+      },
+      {
+       "t": 8.91,
+       "fx": 420,
+       "fy": 724,
+       "s": 7,
+       "rx": 50,
+       "rz": -24,
+       "dur": 1
+      },
+      {
+       "t": 9.884,
+       "fx": 422,
+       "fy": 716,
+       "s": 7.6,
+       "rx": 44,
+       "rz": -34,
+       "dur": 0.8
+      },
+      {
+       "t": 11.206,
+       "fx": 640,
+       "fy": 740,
+       "s": 6,
+       "rx": 48,
+       "rz": -18,
+       "dur": 0.9
+      },
+      {
+       "t": 12.876,
+       "fx": 660,
+       "fy": 720,
+       "s": 4.4,
+       "rx": 42,
+       "rz": 6,
+       "dur": 0.9
+      },
+      {
+       "t": 14.197,
+       "fx": 875,
+       "fy": 900,
+       "s": 4.2,
+       "rx": 50,
+       "rz": -10,
+       "dur": 1
+      },
+      {
+       "t": 15.171,
+       "fx": 875,
+       "fy": 896,
+       "s": 3.8,
+       "rx": 42,
+       "rz": 14,
+       "dur": 0.8
+      },
+      {
+       "t": 16.841,
+       "fx": 640,
+       "fy": 800,
+       "s": 1.9,
+       "rx": 52,
+       "rz": -16,
+       "dur": 0.9
+      },
+      {
+       "t": 18.858,
+       "fx": 470,
+       "fy": 838,
+       "s": 5.2,
+       "rx": 76,
+       "rz": -90,
+       "reach": 230,
+       "spin": 0,
+       "drift": 0.01,
+       "dur": 1.1
+      },
+      {
+       "t": 20.945,
+       "fx": 600,
+       "fy": 838,
+       "s": 5.6,
+       "rx": 76,
+       "rz": -90,
+       "reach": 230,
+       "spin": 0,
+       "drift": 0.01,
+       "dur": 1.2
+      },
+      {
+       "t": 21.989,
+       "fx": 850.2,
+       "fy": 886.3,
+       "s": 21,
+       "rx": 38,
+       "rz": -10,
+       "spin": 0.3,
+       "dur": 1
+      },
+      {
+       "t": 24.702,
+       "hop": 6,
+       "fx": -560,
+       "fy": 780,
+       "s": 6.3,
+       "rx": 50,
+       "rz": 12,
+       "spin": -0.4,
+       "dur": 1.2
+      },
+      {
+       "t": 26.719,
+       "fx": -560,
+       "fy": 780,
+       "s": 7.2,
+       "rx": 14,
+       "rz": 0,
+       "spin": 0.5,
+       "dur": 0.9
+      },
+      {
+       "t": 28.006,
+       "fx": -560,
+       "fy": 780,
+       "s": 8.4,
+       "rx": 18,
+       "rz": 6,
+       "spin": 0.5,
+       "dur": 0.7
+      },
+      {
+       "t": 30.406,
+       "fx": -10,
+       "fy": 800,
+       "s": 0.5,
+       "rx": 60,
+       "rz": 10,
+       "spin": 0.3,
+       "dur": 1
+      },
+      {
+       "t": 31.145,
+       "fx": 70,
+       "fy": 805,
+       "s": 0.52,
+       "rx": 60,
+       "rz": 13,
+       "spin": 0.3,
+       "dur": 0.7
+      },
+      {
+       "t": 31.847,
+       "fx": 90,
+       "fy": 815,
+       "s": 0.535,
+       "rx": 58,
+       "rz": 16,
+       "spin": 0.3,
+       "dur": 0.7
+      }
+     ],
+     "ev": [
+      {
+       "t": 3.693,
+       "name": "macLidOff",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 3.843,
+       "name": "macDeck",
+       "to": 1,
+       "dur": 0.8
+      },
+      {
+       "t": 5.154,
+       "name": "shared",
+       "to": 1,
+       "dur": 0.4
+      },
+      {
+       "t": 5.371,
+       "name": "pmacro",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 6.267,
+       "name": "pmacro",
+       "to": 0,
+       "dur": 0.4
+      },
+      {
+       "t": 6.267,
+       "name": "ring",
+       "to": 0,
+       "dur": 0.1
+      },
+      {
+       "t": 6.963,
+       "name": "pcLidOff",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 7.163,
+       "name": "pcDeck",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 7.6,
+       "name": "hoCpu",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 8.284,
+       "name": "tower",
+       "to": 1,
+       "dur": 0.8
+      },
+      {
+       "t": 8.91,
+       "name": "hoCpu",
+       "to": 2,
+       "dur": 0.5
+      },
+      {
+       "t": 8.91,
+       "name": "cpu",
+       "to": 1,
+       "dur": 0.2
+      },
+      {
+       "t": 8.91,
+       "name": "cpuLit",
+       "to": 1,
+       "dur": 0.45
+      },
+      {
+       "t": 10.269,
+       "name": "hoGpu",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 10.719,
+       "name": "cpu",
+       "to": 0.3,
+       "dur": 0.5
+      },
+      {
+       "t": 10.719,
+       "name": "gpuRise",
+       "to": 1,
+       "dur": 0.7
+      },
+      {
+       "t": 11.206,
+       "name": "gpu",
+       "to": 1,
+       "dur": 0.2
+      },
+      {
+       "t": 11.206,
+       "name": "gpuLit",
+       "to": 1,
+       "dur": 0.45
+      },
+      {
+       "t": 11.306,
+       "name": "hoGpu",
+       "to": 2,
+       "dur": 0.5
+      },
+      {
+       "t": 12.528,
+       "name": "lockers",
+       "to": 1,
+       "dur": 0.8
+      },
+      {
+       "t": 13.071,
+       "name": "hoRam",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 13.571,
+       "name": "gpu",
+       "to": 0.3,
+       "dur": 0.5
+      },
+      {
+       "t": 13.571,
+       "name": "ramRise",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 14.197,
+       "name": "ram",
+       "to": 1,
+       "dur": 0.2
+      },
+      {
+       "t": 14.197,
+       "name": "ramLit",
+       "to": 1,
+       "dur": 0.45
+      },
+      {
+       "t": 14.297,
+       "name": "hoRam",
+       "to": 2,
+       "dur": 0.5
+      },
+      {
+       "t": 14.893,
+       "name": "shelves",
+       "to": 1,
+       "dur": 0.8
+      },
+      {
+       "t": 16.284,
+       "name": "cpu",
+       "to": 0.6,
+       "dur": 0.4
+      },
+      {
+       "t": 16.284,
+       "name": "gpu",
+       "to": 0.6,
+       "dur": 0.4
+      },
+      {
+       "t": 16.284,
+       "name": "ram",
+       "to": 0.6,
+       "dur": 0.4
+      },
+      {
+       "t": 17.432,
+       "name": "copy",
+       "to": 1,
+       "dur": 0.3
+      },
+      {
+       "t": 18.093,
+       "name": "copy",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 18.093,
+       "name": "hall",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 18.093,
+       "name": "travel",
+       "to": 1,
+       "dur": 3.2
+      },
+      {
+       "t": 18.51,
+       "name": "narrow",
+       "to": 1,
+       "dur": 0.4
+      },
+      {
+       "t": 21.536,
+       "name": "shelves",
+       "to": 0,
+       "dur": 0.7
+      },
+      {
+       "t": 21.536,
+       "name": "ramRise",
+       "to": 0,
+       "dur": 0.7
+      },
+      {
+       "t": 21.536,
+       "name": "macro",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 22.476,
+       "name": "heat",
+       "to": 1,
+       "dur": 0.5
+      },
+      {
+       "t": 24.145,
+       "name": "cpu",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "gpu",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "ram",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "cpuLit",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "gpuLit",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "ramLit",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "gpuRise",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.493,
+       "name": "die",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 25.05,
+       "name": "hiCpu",
+       "to": 1,
+       "dur": 0.1
+      },
+      {
+       "t": 25.363,
+       "name": "hiCpu",
+       "to": 0,
+       "dur": 0.05
+      },
+      {
+       "t": 25.363,
+       "name": "hiGpu",
+       "to": 1,
+       "dur": 0.1
+      },
+      {
+       "t": 25.641,
+       "name": "hiGpu",
+       "to": 0,
+       "dur": 0.05
+      },
+      {
+       "t": 25.641,
+       "name": "hiMem",
+       "to": 1,
+       "dur": 0.1
+      },
+      {
+       "t": 26.128,
+       "name": "hiMem",
+       "to": 0,
+       "dur": 0.2
+      },
+      {
+       "t": 26.128,
+       "name": "table",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 26.371,
+       "name": "ring",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 27.658,
+       "name": "read",
+       "to": 1,
+       "dur": 0.4
+      },
+      {
+       "t": 28.736,
+       "name": "gone",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 29.641,
+       "name": "macDeck",
+       "to": 0,
+       "dur": 0.8
+      },
+      {
+       "t": 29.641,
+       "name": "pcDeck",
+       "to": 0,
+       "dur": 0.8
+      },
+      {
+       "t": 29.884,
+       "name": "macLidOff",
+       "to": 0,
+       "dur": 0.6
+      },
+      {
+       "t": 29.884,
+       "name": "pcLidOff",
+       "to": 0,
+       "dur": 0.6
+      }
+     ],
+     "labels": [
+      {
+       "t0": 4.976,
+       "t1": 5.271,
+       "name": "APPLE M5",
+       "model": "10-core CPU · 10-core GPU",
+       "role": "one shared pool",
+       "at": [
+        -634,
+        746,
+        4
+       ],
+       "side": -1,
+       "tm": 5.226,
+       "tr": 5.154,
+       "col": "#C8F23C"
+      },
+      {
+       "t0": 5.671,
+       "t1": 6.2,
+       "name": "LPDDR5X",
+       "model": "16 GB unified memory",
+       "role": "the shared pool",
+       "at": [
+        -627.3,
+        756,
+        6
+       ],
+       "side": -1,
+       "tm": 5.921,
+       "tr": 6.267,
+       "col": "#C8F23C"
+      },
+      {
+       "t0": 8.91,
+       "t1": 10.256,
+       "name": "PROCESSOR",
+       "model": "Core Ultra 7 255HX",
+       "role": "the thinker",
+       "at": [
+        400,
+        724,
+        60
+       ],
+       "side": -1,
+       "tm": 9.26,
+       "tr": 9.884,
+       "col": "#A874FF"
+      },
+      {
+       "t0": 11.206,
+       "t1": 13.147,
+       "name": "GRAPHICS CARD",
+       "model": "RTX 5060 Laptop GPU",
+       "role": "its own small locker",
+       "at": [
+        612,
+        712,
+        46
+       ],
+       "side": -1,
+       "tm": 11.623,
+       "tr": 12.876,
+       "col": "#7BDC4E"
+      },
+      {
+       "t0": 14.197,
+       "t1": 15.891,
+       "name": "RAM",
+       "model": "DDR5 SO-DIMM · 32 GB",
+       "role": "the main library",
+       "at": [
+        790,
+        866,
+        30
+       ],
+       "side": -1,
+       "tm": 14.547,
+       "tr": 15.171,
+       "col": "#FFB238"
+      },
+      {
+       "t0": 18.858,
+       "t1": 21.236,
+       "name": "PCIe 5.0 x16",
+       "model": "64 GB/s each way",
+       "role": "the hallway",
+       "at": [
+        520,
+        812,
+        50
+       ],
+       "side": -1,
+       "tm": 19.158,
+       "tr": 19.408
+      },
+      {
+       "t0": 21.989,
+       "t1": 23.289,
+       "name": "DDR5 DRAM",
+       "model": "16 Gb die · BGA balls",
+       "role": "every copy burns energy",
+       "at": [
+        829,
+        862,
+        9
+       ],
+       "side": -1,
+       "tm": 22.289,
+       "tr": 22.476,
+       "col": "#FFB238"
+      },
+      {
+       "t0": 24.702,
+       "t1": 25.928,
+       "name": "APPLE M5",
+       "model": "CPU · GPU · memory",
+       "role": "side by side",
+       "at": [
+        -634,
+        746,
+        4
+       ],
+       "side": -1,
+       "tm": 25.052,
+       "tr": 25.05,
+       "col": "#C8F23C"
+      }
+     ],
+     "laptops": {
+      "go": 0.278,
+      "barsAt": 29.884,
+      "mac": {
+       "kind": "mac",
+       "fx": -430,
+       "fy": 0,
+       "rz": 12,
+       "bx": 265,
+       "label": "16 GB",
+       "finish": 44,
+       "win": true,
+       "chip": "Apple M5",
+       "chipSub": "one chip · 16 GB shared",
+       "chipLogo": "apple",
+       "chipColor": "#C8F23C"
+      },
+      "pc": {
+       "kind": "pc",
+       "fx": 450,
+       "fy": -40,
+       "rz": 12,
+       "bx": 790,
+       "label": "32 GB",
+       "finish": 123,
+       "win": false,
+       "chip": "RTX 5060 Laptop",
+       "chipSub": "graphics card · own 8 GB",
+       "chipLogo": "nvidia",
+       "chipColor": "#7BDC4E"
+      },
+      "macBars": {
+       "kind": "mac",
+       "fx": -430,
+       "fy": 0,
+       "rz": 12,
+       "bx": 265,
+       "label": "16 GB",
+       "finish": 44,
+       "win": false,
+       "chip": "Apple M5",
+       "chipSub": "one chip · 16 GB shared",
+       "chipLogo": "apple",
+       "chipColor": "#C8F23C",
+       "value": 153,
+       "max": 400,
+       "screenSub": "Apple M5 · shared memory",
+       "barLabel": "shared pool"
+      },
+      "pcBars": {
+       "kind": "pc",
+       "fx": 450,
+       "fy": -40,
+       "rz": 12,
+       "bx": 790,
+       "label": "32 GB",
+       "finish": 123,
+       "win": true,
+       "chip": "RTX 5060 Laptop",
+       "chipSub": "graphics card · own 8 GB",
+       "chipLogo": "nvidia",
+       "chipColor": "#7BDC4E",
+       "value": 384,
+       "max": 400,
+       "screenSub": "RTX 5060 Laptop · own memory",
+       "barLabel": "own locker"
+      }
+     }
+    },
+    "cy": 900
+   },
+   "overlays": [
+    {
+     "type": "verdict",
+     "kind": "check",
+     "x": 540,
+     "y": 520,
+     "fixed": true
+    }
+   ],
+   "beats": [
+    {
+     "word_index": 75,
+     "word": "no",
+     "action": "show:0",
+     "sfx": "pop",
+     "frame": 862,
+     "time": 28.736
+    }
+   ],
+   "refs": [
+    "MacBook Pro logic board (inside the Mac)",
+    "Apple M-series package",
+    "Isometric 3D product view",
+    "BGA solder balls",
+    "Apple logo",
+    "Library reading table and banker's lamps",
+    "Photocopy stack"
+   ],
+   "word": "One",
+   "frame": 784,
+   "time": 26.128
+  },
+  {
+   "id": "s12",
+   "type": "studio",
+   "word_index": 77,
+   "key": true,
+   "camera": "join",
+   "sfx": "whoosh",
+   "line": "The catch: that graphics locker is still faster.",
+   "source": "NVIDIA, Apple",
+   "props": {
+    "setup": "journey",
+    "journey": {
+     "keys": [
+      {
+       "t": 0,
+       "fx": -10,
+       "fy": 800,
+       "s": 0.47,
+       "rx": 60,
+       "rz": 10,
+       "drift": 0.015,
+       "spin": 0.4
+      },
+      {
+       "t": 4.076,
+       "fx": -560,
+       "fy": 880,
+       "s": 0.95,
+       "rx": 55,
+       "rz": 6,
+       "spin": 0.3,
+       "dur": 0.9
+      },
+      {
+       "t": 4.876,
+       "fx": -560,
+       "fy": 780,
+       "s": 6,
+       "rx": 48,
+       "rz": -8,
+       "dur": 0.8
+      },
+      {
+       "t": 5.571,
+       "fx": -609.3,
+       "fy": 782,
+       "s": 20,
+       "rx": 40,
+       "rz": -4,
+       "spin": 0.3,
+       "dur": 0.6
+      },
+      {
+       "t": 7.45,
+       "hop": 4,
+       "fx": 540,
+       "fy": 905,
+       "s": 1,
+       "rx": 50,
+       "rz": -14,
+       "dur": 1.15
+      },
+      {
+       "t": 8.91,
+       "fx": 420,
+       "fy": 724,
+       "s": 7,
+       "rx": 50,
+       "rz": -24,
+       "dur": 1
+      },
+      {
+       "t": 9.884,
+       "fx": 422,
+       "fy": 716,
+       "s": 7.6,
+       "rx": 44,
+       "rz": -34,
+       "dur": 0.8
+      },
+      {
+       "t": 11.206,
+       "fx": 640,
+       "fy": 740,
+       "s": 6,
+       "rx": 48,
+       "rz": -18,
+       "dur": 0.9
+      },
+      {
+       "t": 12.876,
+       "fx": 660,
+       "fy": 720,
+       "s": 4.4,
+       "rx": 42,
+       "rz": 6,
+       "dur": 0.9
+      },
+      {
+       "t": 14.197,
+       "fx": 875,
+       "fy": 900,
+       "s": 4.2,
+       "rx": 50,
+       "rz": -10,
+       "dur": 1
+      },
+      {
+       "t": 15.171,
+       "fx": 875,
+       "fy": 896,
+       "s": 3.8,
+       "rx": 42,
+       "rz": 14,
+       "dur": 0.8
+      },
+      {
+       "t": 16.841,
+       "fx": 640,
+       "fy": 800,
+       "s": 1.9,
+       "rx": 52,
+       "rz": -16,
+       "dur": 0.9
+      },
+      {
+       "t": 18.858,
+       "fx": 470,
+       "fy": 838,
+       "s": 5.2,
+       "rx": 76,
+       "rz": -90,
+       "reach": 230,
+       "spin": 0,
+       "drift": 0.01,
+       "dur": 1.1
+      },
+      {
+       "t": 20.945,
+       "fx": 600,
+       "fy": 838,
+       "s": 5.6,
+       "rx": 76,
+       "rz": -90,
+       "reach": 230,
+       "spin": 0,
+       "drift": 0.01,
+       "dur": 1.2
+      },
+      {
+       "t": 21.989,
+       "fx": 850.2,
+       "fy": 886.3,
+       "s": 21,
+       "rx": 38,
+       "rz": -10,
+       "spin": 0.3,
+       "dur": 1
+      },
+      {
+       "t": 24.702,
+       "hop": 6,
+       "fx": -560,
+       "fy": 780,
+       "s": 6.3,
+       "rx": 50,
+       "rz": 12,
+       "spin": -0.4,
+       "dur": 1.2
+      },
+      {
+       "t": 26.719,
+       "fx": -560,
+       "fy": 780,
+       "s": 7.2,
+       "rx": 14,
+       "rz": 0,
+       "spin": 0.5,
+       "dur": 0.9
+      },
+      {
+       "t": 28.006,
+       "fx": -560,
+       "fy": 780,
+       "s": 8.4,
+       "rx": 18,
+       "rz": 6,
+       "spin": 0.5,
+       "dur": 0.7
+      },
+      {
+       "t": 30.406,
+       "fx": -10,
+       "fy": 800,
+       "s": 0.5,
+       "rx": 60,
+       "rz": 10,
+       "spin": 0.3,
+       "dur": 1
+      },
+      {
+       "t": 31.145,
+       "fx": 70,
+       "fy": 805,
+       "s": 0.52,
+       "rx": 60,
+       "rz": 13,
+       "spin": 0.3,
+       "dur": 0.7
+      },
+      {
+       "t": 31.847,
+       "fx": 90,
+       "fy": 815,
+       "s": 0.535,
+       "rx": 58,
+       "rz": 16,
+       "spin": 0.3,
+       "dur": 0.7
+      }
+     ],
+     "ev": [
+      {
+       "t": 3.693,
+       "name": "macLidOff",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 3.843,
+       "name": "macDeck",
+       "to": 1,
+       "dur": 0.8
+      },
+      {
+       "t": 5.154,
+       "name": "shared",
+       "to": 1,
+       "dur": 0.4
+      },
+      {
+       "t": 5.371,
+       "name": "pmacro",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 6.267,
+       "name": "pmacro",
+       "to": 0,
+       "dur": 0.4
+      },
+      {
+       "t": 6.267,
+       "name": "ring",
+       "to": 0,
+       "dur": 0.1
+      },
+      {
+       "t": 6.963,
+       "name": "pcLidOff",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 7.163,
+       "name": "pcDeck",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 7.6,
+       "name": "hoCpu",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 8.284,
+       "name": "tower",
+       "to": 1,
+       "dur": 0.8
+      },
+      {
+       "t": 8.91,
+       "name": "hoCpu",
+       "to": 2,
+       "dur": 0.5
+      },
+      {
+       "t": 8.91,
+       "name": "cpu",
+       "to": 1,
+       "dur": 0.2
+      },
+      {
+       "t": 8.91,
+       "name": "cpuLit",
+       "to": 1,
+       "dur": 0.45
+      },
+      {
+       "t": 10.269,
+       "name": "hoGpu",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 10.719,
+       "name": "cpu",
+       "to": 0.3,
+       "dur": 0.5
+      },
+      {
+       "t": 10.719,
+       "name": "gpuRise",
+       "to": 1,
+       "dur": 0.7
+      },
+      {
+       "t": 11.206,
+       "name": "gpu",
+       "to": 1,
+       "dur": 0.2
+      },
+      {
+       "t": 11.206,
+       "name": "gpuLit",
+       "to": 1,
+       "dur": 0.45
+      },
+      {
+       "t": 11.306,
+       "name": "hoGpu",
+       "to": 2,
+       "dur": 0.5
+      },
+      {
+       "t": 12.528,
+       "name": "lockers",
+       "to": 1,
+       "dur": 0.8
+      },
+      {
+       "t": 13.071,
+       "name": "hoRam",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 13.571,
+       "name": "gpu",
+       "to": 0.3,
+       "dur": 0.5
+      },
+      {
+       "t": 13.571,
+       "name": "ramRise",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 14.197,
+       "name": "ram",
+       "to": 1,
+       "dur": 0.2
+      },
+      {
+       "t": 14.197,
+       "name": "ramLit",
+       "to": 1,
+       "dur": 0.45
+      },
+      {
+       "t": 14.297,
+       "name": "hoRam",
+       "to": 2,
+       "dur": 0.5
+      },
+      {
+       "t": 14.893,
+       "name": "shelves",
+       "to": 1,
+       "dur": 0.8
+      },
+      {
+       "t": 16.284,
+       "name": "cpu",
+       "to": 0.6,
+       "dur": 0.4
+      },
+      {
+       "t": 16.284,
+       "name": "gpu",
+       "to": 0.6,
+       "dur": 0.4
+      },
+      {
+       "t": 16.284,
+       "name": "ram",
+       "to": 0.6,
+       "dur": 0.4
+      },
+      {
+       "t": 17.432,
+       "name": "copy",
+       "to": 1,
+       "dur": 0.3
+      },
+      {
+       "t": 18.093,
+       "name": "copy",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 18.093,
+       "name": "hall",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 18.093,
+       "name": "travel",
+       "to": 1,
+       "dur": 3.2
+      },
+      {
+       "t": 18.51,
+       "name": "narrow",
+       "to": 1,
+       "dur": 0.4
+      },
+      {
+       "t": 21.536,
+       "name": "shelves",
+       "to": 0,
+       "dur": 0.7
+      },
+      {
+       "t": 21.536,
+       "name": "ramRise",
+       "to": 0,
+       "dur": 0.7
+      },
+      {
+       "t": 21.536,
+       "name": "macro",
+       "to": 1,
+       "dur": 0.9
+      },
+      {
+       "t": 22.476,
+       "name": "heat",
+       "to": 1,
+       "dur": 0.5
+      },
+      {
+       "t": 24.145,
+       "name": "cpu",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "gpu",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "ram",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "cpuLit",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "gpuLit",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "ramLit",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.145,
+       "name": "gpuRise",
+       "to": 0,
+       "dur": 0.3
+      },
+      {
+       "t": 24.493,
+       "name": "die",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 25.05,
+       "name": "hiCpu",
+       "to": 1,
+       "dur": 0.1
+      },
+      {
+       "t": 25.363,
+       "name": "hiCpu",
+       "to": 0,
+       "dur": 0.05
+      },
+      {
+       "t": 25.363,
+       "name": "hiGpu",
+       "to": 1,
+       "dur": 0.1
+      },
+      {
+       "t": 25.641,
+       "name": "hiGpu",
+       "to": 0,
+       "dur": 0.05
+      },
+      {
+       "t": 25.641,
+       "name": "hiMem",
+       "to": 1,
+       "dur": 0.1
+      },
+      {
+       "t": 26.128,
+       "name": "hiMem",
+       "to": 0,
+       "dur": 0.2
+      },
+      {
+       "t": 26.128,
+       "name": "table",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 26.371,
+       "name": "ring",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 27.658,
+       "name": "read",
+       "to": 1,
+       "dur": 0.4
+      },
+      {
+       "t": 28.736,
+       "name": "gone",
+       "to": 1,
+       "dur": 0.6
+      },
+      {
+       "t": 29.641,
+       "name": "macDeck",
+       "to": 0,
+       "dur": 0.8
+      },
+      {
+       "t": 29.641,
+       "name": "pcDeck",
+       "to": 0,
+       "dur": 0.8
+      },
+      {
+       "t": 29.884,
+       "name": "macLidOff",
+       "to": 0,
+       "dur": 0.6
+      },
+      {
+       "t": 29.884,
+       "name": "pcLidOff",
+       "to": 0,
+       "dur": 0.6
+      }
+     ],
+     "labels": [
+      {
+       "t0": 4.976,
+       "t1": 5.271,
+       "name": "APPLE M5",
+       "model": "10-core CPU · 10-core GPU",
+       "role": "one shared pool",
+       "at": [
+        -634,
+        746,
+        4
+       ],
+       "side": -1,
+       "tm": 5.226,
+       "tr": 5.154,
+       "col": "#C8F23C"
+      },
+      {
+       "t0": 5.671,
+       "t1": 6.2,
+       "name": "LPDDR5X",
+       "model": "16 GB unified memory",
+       "role": "the shared pool",
+       "at": [
+        -627.3,
+        756,
+        6
+       ],
+       "side": -1,
+       "tm": 5.921,
+       "tr": 6.267,
+       "col": "#C8F23C"
+      },
+      {
+       "t0": 8.91,
+       "t1": 10.256,
+       "name": "PROCESSOR",
+       "model": "Core Ultra 7 255HX",
+       "role": "the thinker",
+       "at": [
+        400,
+        724,
+        60
+       ],
+       "side": -1,
+       "tm": 9.26,
+       "tr": 9.884,
+       "col": "#A874FF"
+      },
+      {
+       "t0": 11.206,
+       "t1": 13.147,
+       "name": "GRAPHICS CARD",
+       "model": "RTX 5060 Laptop GPU",
+       "role": "its own small locker",
+       "at": [
+        612,
+        712,
+        46
+       ],
+       "side": -1,
+       "tm": 11.623,
+       "tr": 12.876,
+       "col": "#7BDC4E"
+      },
+      {
+       "t0": 14.197,
+       "t1": 15.891,
+       "name": "RAM",
+       "model": "DDR5 SO-DIMM · 32 GB",
+       "role": "the main library",
+       "at": [
+        790,
+        866,
+        30
+       ],
+       "side": -1,
+       "tm": 14.547,
+       "tr": 15.171,
+       "col": "#FFB238"
+      },
+      {
+       "t0": 18.858,
+       "t1": 21.236,
+       "name": "PCIe 5.0 x16",
+       "model": "64 GB/s each way",
+       "role": "the hallway",
+       "at": [
+        520,
+        812,
+        50
+       ],
+       "side": -1,
+       "tm": 19.158,
+       "tr": 19.408
+      },
+      {
+       "t0": 21.989,
+       "t1": 23.289,
+       "name": "DDR5 DRAM",
+       "model": "16 Gb die · BGA balls",
+       "role": "every copy burns energy",
+       "at": [
+        829,
+        862,
+        9
+       ],
+       "side": -1,
+       "tm": 22.289,
+       "tr": 22.476,
+       "col": "#FFB238"
+      },
+      {
+       "t0": 24.702,
+       "t1": 25.928,
+       "name": "APPLE M5",
+       "model": "CPU · GPU · memory",
+       "role": "side by side",
+       "at": [
+        -634,
+        746,
+        4
+       ],
+       "side": -1,
+       "tm": 25.052,
+       "tr": 25.05,
+       "col": "#C8F23C"
+      }
+     ],
+     "laptops": {
+      "go": 0.278,
+      "barsAt": 29.884,
+      "mac": {
+       "kind": "mac",
+       "fx": -430,
+       "fy": 0,
+       "rz": 12,
+       "bx": 265,
+       "label": "16 GB",
+       "finish": 44,
+       "win": true,
+       "chip": "Apple M5",
+       "chipSub": "one chip · 16 GB shared",
+       "chipLogo": "apple",
+       "chipColor": "#C8F23C"
+      },
+      "pc": {
+       "kind": "pc",
+       "fx": 450,
+       "fy": -40,
+       "rz": 12,
+       "bx": 790,
+       "label": "32 GB",
+       "finish": 123,
+       "win": false,
+       "chip": "RTX 5060 Laptop",
+       "chipSub": "graphics card · own 8 GB",
+       "chipLogo": "nvidia",
+       "chipColor": "#7BDC4E"
+      },
+      "macBars": {
+       "kind": "mac",
+       "fx": -430,
+       "fy": 0,
+       "rz": 12,
+       "bx": 265,
+       "label": "16 GB",
+       "finish": 44,
+       "win": false,
+       "chip": "Apple M5",
+       "chipSub": "one chip · 16 GB shared",
+       "chipLogo": "apple",
+       "chipColor": "#C8F23C",
+       "value": 153,
+       "max": 400,
+       "screenSub": "Apple M5 · shared memory",
+       "barLabel": "shared pool"
+      },
+      "pcBars": {
+       "kind": "pc",
+       "fx": 450,
+       "fy": -40,
+       "rz": 12,
+       "bx": 790,
+       "label": "32 GB",
+       "finish": 123,
+       "win": true,
+       "chip": "RTX 5060 Laptop",
+       "chipSub": "graphics card · own 8 GB",
+       "chipLogo": "nvidia",
+       "chipColor": "#7BDC4E",
+       "value": 384,
+       "max": 400,
+       "screenSub": "RTX 5060 Laptop · own memory",
+       "barLabel": "own locker"
+      }
+     }
+    },
+    "cy": 900
+   },
+   "beats": [
+    {
+     "word_index": 78,
+     "word": "catch:",
+     "action": "land",
+     "frame": 897,
+     "time": 29.884
+    },
+    {
+     "word_index": 79,
+     "word": "that",
+     "action": "land",
+     "frame": 912,
+     "time": 30.406
+    },
+    {
+     "word_index": 82,
+     "word": "is",
+     "action": "land",
+     "frame": 939,
+     "time": 31.31
+    },
+    {
+     "word_index": 84,
+     "word": "faster.",
+     "action": "land",
+     "frame": 954,
+     "time": 31.797
+    }
+   ],
+   "refs": [
+    "MacBook Pro 14 (Apple M5 laptop)",
+    "Gaming laptop (RTX 5060 Laptop)",
+    "Laptop screen app UI",
+    "Chip badge tile",
+    "Apple logo",
+    "NVIDIA logo",
+    "MacBook Pro logic board (inside the Mac)",
+    "Apple M-series package",
+    "Gaming laptop interior"
+   ],
+   "word": "The",
+   "frame": 889,
+   "time": 29.641
+  },
+  {
+   "id": "s13",
+   "type": "unspool",
+   "word_index": 85,
+   "camera": "slide-up",
+   "sfx": "whoosh",
+   "line": "Unspool turns your notes into reels, then quizzes.",
+   "mascot_ok": true,
+   "props": {
+    "x": 540,
+    "y": 1010,
+    "scale": 1.2,
+    "phone": {
+     "w": 400,
+     "h": 820,
+     "app": "Unspool",
+     "subtitle": "Computer science · Ch. 3",
+     "notes": [
+      "SoC = one chip",
+      "GPU: own 8 GB",
+      "PCIe 5.0 x16: 64 GB/s"
+     ],
+     "reel": {
+      "label": "REEL · 0:38",
+      "caption": "One chip, no copies",
+      "bars": [
+       {
+        "label": "PCIe",
+        "value": "64",
+        "h": 90,
+        "code": "low"
+       },
+       {
+        "label": "POOL",
+        "value": "153",
+        "h": 170,
+        "code": "high"
+       }
+      ],
+      "art": "board"
+     },
+     "quizLabel": "QUIZ · 1 OF 5",
+     "quiz": {
+      "lines": [
+       "Why can a one-chip",
+       "laptop skip the copies?"
+      ],
+      "options": [
+       "Bigger RAM sticks",
+       "One shared memory",
+       "A faster PCIe slot"
+      ],
+      "correct": 1
+     }
+    }
+   },
+   "beats": [
+    {
+     "word_index": 85,
+     "word": "Unspool",
+     "action": "ui:1",
+     "frame": 975,
+     "time": 32.493
+    },
+    {
+     "word_index": 87,
+     "word": "your",
+     "action": "ui:2",
+     "frame": 1000,
+     "time": 33.328
+    },
+    {
+     "word_index": 91,
+     "word": "then",
+     "action": "ui:3",
+     "frame": 1041,
+     "time": 34.684
+    },
+    {
+     "word_index": 92,
+     "word": "quizzes.",
+     "action": "ui:4",
+     "at": 0.7,
+     "frame": 1059,
+     "time": 34.823
+    }
+   ],
+   "word": "Unspool",
+   "refs": [
+    "Phone (Unspool CTA)",
+    "Spool (house mascot)"
+   ],
+   "frame": 975,
+   "time": 32.493
+  },
+  {
+   "id": "s14",
+   "type": "studio",
+   "word_index": 93,
+   "camera": "dolly-out",
+   "sfx": "whoosh",
+   "line": "So, back to that PC...",
+   "source": "Not a benchmark",
+   "props": {
+    "setup": "race3d",
+    "rx": 62,
+    "rz": 0,
+    "spin": -0.03,
+    "cy": 1010,
+    "persp": 2600,
+    "badgeY": 560,
+    "mode": "idle",
+    "laptops": [
+     {
+      "kind": "mac",
+      "fx": -430,
+      "fy": 0,
+      "rz": 12,
+      "bx": 265,
+      "label": "16 GB",
+      "finish": 44,
+      "win": true,
+      "chip": "Apple M5",
+      "chipSub": "one chip · 16 GB shared",
+      "chipLogo": "apple",
+      "chipColor": "#C8F23C"
+     },
+     {
+      "kind": "pc",
+      "fx": 450,
+      "fy": -40,
+      "rz": 12,
+      "bx": 790,
+      "label": "32 GB",
+      "finish": 123,
+      "win": false,
+      "chip": "RTX 5060 Laptop",
+      "chipSub": "graphics card · own 8 GB",
+      "chipLogo": "nvidia",
+      "chipColor": "#7BDC4E"
+     }
+    ],
+    "view": [
+     60,
+     -175,
+     0.6
+    ],
+    "push": 0
+   },
+   "refs": [
+    "MacBook Pro 14 (Apple M5 laptop)",
+    "Gaming laptop (RTX 5060 Laptop)",
+    "Laptop screen app UI",
+    "Chip badge tile",
+    "Apple logo",
+    "NVIDIA logo"
+   ],
+   "beats": [
+    {
+     "word_index": 94,
+     "word": "back",
+     "action": "cam:30,-172,0.58",
+     "frame": 1081,
+     "time": 36.041
+    },
+    {
+     "word_index": 96,
+     "word": "that",
+     "action": "cam:10,-170,0.56",
+     "frame": 1088,
+     "time": 36.25
+    }
+   ],
+   "word": "So,",
+   "frame": 1069,
+   "time": 35.623
+  }
+ ],
+ "mascot": [
+  {
+   "word_index": 0,
+   "word": "Why",
+   "pose": "off",
+   "frame": 0,
+   "time": 0
+  },
+  {
+   "word_index": 9,
+   "word": "The",
+   "pose": "open-palm",
+   "frame": 107,
+   "time": 3.554
+  },
+  {
+   "word_index": 13,
+   "word": "shared",
+   "pose": "arms-wide",
+   "frame": 155,
+   "time": 5.154
+  },
+  {
+   "word_index": 16,
+   "word": "Inside",
+   "pose": "point",
+   "frame": 209,
+   "time": 6.963
+  },
+  {
+   "word_index": 19,
+   "word": "one,",
+   "pose": "count-1",
+   "frame": 249,
+   "time": 8.284
+  },
+  {
+   "word_index": 21,
+   "word": "processor,",
+   "pose": "point-up",
+   "frame": 267,
+   "time": 8.91
+  },
+  {
+   "word_index": 23,
+   "word": "thinker.",
+   "pose": "think",
+   "frame": 297,
+   "time": 9.884
+  },
+  {
+   "word_index": 24,
+   "word": "Two,",
+   "pose": "count-2",
+   "frame": 322,
+   "time": 10.719
+  },
+  {
+   "word_index": 26,
+   "word": "graphics",
+   "pose": "point",
+   "frame": 336,
+   "time": 11.206
+  },
+  {
+   "word_index": 31,
+   "word": "small",
+   "pose": "point-up",
+   "frame": 376,
+   "time": 12.528
+  },
+  {
+   "word_index": 33,
+   "word": "Three,",
+   "pose": "count-3",
+   "frame": 407,
+   "time": 13.571
+  },
+  {
+   "word_index": 35,
+   "word": "RAM,",
+   "pose": "hold",
+   "prop": "ram",
+   "frame": 426,
+   "time": 14.197
+  },
+  {
+   "word_index": 38,
+   "word": "library.",
+   "pose": "open-palm",
+   "frame": 455,
+   "time": 15.171
+  },
+  {
+   "word_index": 40,
+   "word": "work",
+   "pose": "hands-together",
+   "frame": 482,
+   "time": 16.076
+  },
+  {
+   "word_index": 44,
+   "word": "photocopied",
+   "pose": "hold",
+   "prop": "papers",
+   "frame": 523,
+   "time": 17.432
+  },
+  {
+   "word_index": 47,
+   "word": "narrow",
+   "pose": "stop",
+   "frame": 555,
+   "time": 18.51
+  },
+  {
+   "word_index": 49,
+   "word": "64",
+   "pose": "hold",
+   "prop": "stopwatch",
+   "frame": 588,
+   "time": 19.589
+  },
+  {
+   "word_index": 57,
+   "word": "burns",
+   "pose": "facepalm",
+   "frame": 674,
+   "time": 22.476
+  },
+  {
+   "word_index": 59,
+   "word": "One",
+   "pose": "point-up",
+   "frame": 708,
+   "time": 23.589
+  },
+  {
+   "word_index": 62,
+   "word": "all",
+   "pose": "count-3",
+   "frame": 735,
+   "time": 24.493
+  },
+  {
+   "word_index": 64,
+   "word": "side",
+   "pose": "hands-together",
+   "frame": 752,
+   "time": 25.05
+  },
+  {
+   "word_index": 67,
+   "word": "One",
+   "pose": "arms-wide",
+   "frame": 784,
+   "time": 26.128
+  },
+  {
+   "word_index": 70,
+   "word": "Both",
+   "pose": "point",
+   "frame": 824,
+   "time": 27.45
+  },
+  {
+   "word_index": 75,
+   "word": "no",
+   "pose": "stop",
+   "frame": 862,
+   "time": 28.736
+  },
+  {
+   "word_index": 77,
+   "word": "The",
+   "pose": "open-palm",
+   "frame": 889,
+   "time": 29.641
+  },
+  {
+   "word_index": 80,
+   "word": "graphics",
+   "pose": "lean",
+   "frame": 916,
+   "time": 30.545
+  },
+  {
+   "word_index": 85,
+   "word": "Unspool",
+   "pose": "wave",
+   "frame": 975,
+   "time": 32.493
+  },
+  {
+   "word_index": 93,
+   "word": "So,",
+   "pose": "point",
+   "frame": 1069,
+   "time": 35.623
+  },
+  {
+   "word_index": 97,
+   "word": "PC...",
+   "pose": "off",
+   "frame": 1094,
+   "time": 36.458
+  }
+ ],
+ "duration_frames": 1119
+}

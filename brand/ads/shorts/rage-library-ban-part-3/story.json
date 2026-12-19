@@ -1,0 +1,425 @@
+{
+ "id": "rage-library-ban-part-3",
+ "title": "The Library Ban · Part 3",
+ "hook": "part 3: I got the camera footage AND retook the test in front of everyone... then THIS 😡",
+ "tags": [
+  "school",
+  "library",
+  "history",
+  "storytime"
+ ],
+ "tags_why": "the series' library ban, Chloe and the torn-out answer key, the librarian, your history test",
+ "narrator": "Teke",
+ "char_voice": "Laura",
+ "tempo": 1.15,
+ "set": "library",
+ "subject": "history",
+ "snapper": "ava",
+ "key": [
+  "footage",
+  "deleted",
+  "password",
+  "librarian",
+  "everyone",
+  "hundred",
+  "zero",
+  "Maya",
+  "thief"
+ ],
+ "boards": {
+  "library": [
+   "LIBRARY",
+   "QUIET PLEASE"
+  ]
+ },
+ "cast": {
+  "ava": {
+   "name": "Ava",
+   "skin": "h",
+   "hair": "#151515",
+   "style": "curly",
+   "shirt": "#f0b429",
+   "glasses": true,
+   "tagcol": "#c08a10"
+  },
+  "chloe": {
+   "name": "Chloe",
+   "skin": "a",
+   "hair": "#8a3a1e",
+   "style": "ponytail",
+   "shirt": "#7fb2a0",
+   "outfit": "cardigan",
+   "inner": "#ffffff",
+   "tagcol": "#3a8a6a"
+  },
+  "lib": {
+   "name": "Librarian",
+   "skin": "d",
+   "hair": "#dcdcdc",
+   "style": "bun",
+   "shirt": "#8a4a6a",
+   "outfit": "cardigan",
+   "glasses": true,
+   "tagcol": "#6a2a4a"
+  },
+  "maya": {
+   "name": "Maya",
+   "skin": "c",
+   "hair": "#5a3a1e",
+   "style": "long",
+   "shirt": "#e84a7a",
+   "tagcol": "#e84a7a"
+  },
+  "teacher": {
+   "name": "History teacher",
+   "skin": "e",
+   "hair": "#3a2a1a",
+   "style": "bun",
+   "shirt": "#24345c",
+   "outfit": "blazer",
+   "tagcol": "#24345c"
+  }
+ },
+ "prev": {
+  "title": "THE LIBRARY BAN · PART 2",
+  "q": [
+   "WHAT DO",
+   "YOU DO?"
+  ],
+  "a": "Get the library's camera footage",
+  "b": "Retake the test in front of everyone",
+  "pick": "both"
+ },
+ "opener_line": "You guys chose: do both.",
+ "lines": [
+  {
+   "who": "n",
+   "opener": true,
+   "text": "You guys chose: do both."
+  },
+  {
+   "who": "n",
+   "gap": 0.12,
+   "text": "So you ask for the library's camera footage. The afternoon the key went missing.",
+   "shots": [
+    {
+     "w": 0,
+     "type": "two",
+     "who": [
+      "chloe",
+      "lib"
+     ],
+     "face": {
+      "chloe": "smug",
+      "lib": "smug"
+     },
+     "pose": {
+      "chloe": "holdup"
+     },
+     "prop": {
+      "chloe": "medal"
+     },
+     "crowd": "neutral",
+     "names": {
+      "chloe": "CHLOE",
+      "lib": "LIBRARIAN"
+     }
+    },
+    {
+     "w": 6,
+     "type": "cu",
+     "who": [
+      "ava"
+     ],
+     "face": {
+      "ava": "determined"
+     },
+     "pose": {
+      "ava": "phone"
+     },
+     "prop": {
+      "ava": "phone"
+     },
+     "crowd": "none",
+     "names": {
+      "ava": "YOU"
+     }
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "gap": 0.1,
+   "text": "But that hour is gone. Deleted.",
+   "shots": [
+    {
+     "w": 0,
+     "type": "phone",
+     "who": [
+      "ava"
+     ],
+     "screen": {
+      "kind": "video",
+      "emoji": "📹",
+      "title": "LIBRARY CAM 2 · 3:00 to 4:00 PM",
+      "views": "❌ FOOTAGE DELETED",
+      "c1": "#1a1a1a",
+      "c2": "#3a1a1a"
+     },
+     "face": {
+      "ava": "shock"
+     },
+     "red": true,
+     "hit": true
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "gap": 0.1,
+   "text": "And only one person has the password: the librarian.",
+   "shots": [
+    {
+     "w": 0,
+     "type": "low",
+     "who": [
+      "lib"
+     ],
+     "face": {
+      "lib": "smug"
+     },
+     "pose": {
+      "lib": "cross"
+     },
+     "crowd": "none",
+     "hit": true
+    }
+   ]
+  },
+  {
+   "who": "chloe",
+   "gap": 0.12,
+   "text": "Oops. Guess the camera blinked.",
+   "shots": [
+    {
+     "w": 0,
+     "type": "cu",
+     "who": [
+      "chloe"
+     ],
+     "face": {
+      "chloe": "grin"
+     },
+     "pose": {
+      "chloe": "shrug"
+     },
+     "crowd": "laugh"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "gap": 0.0,
+   "text": "So you ask to retake the test. In the library, in front of everyone.",
+   "shots": [
+    {
+     "w": 0,
+     "type": "two",
+     "who": [
+      "ava",
+      "teacher"
+     ],
+     "face": {
+      "ava": "determined",
+      "teacher": "neutral"
+     },
+     "pose": {
+      "ava": "point"
+     },
+     "crowd": "stare",
+     "names": {
+      "teacher": "HISTORY TEACHER"
+     }
+    },
+    {
+     "w": 7,
+     "type": "board",
+     "who": [],
+     "board": [
+      "HISTORY RETAKE",
+      "IN FRONT OF EVERYONE"
+     ],
+     "crowd": "none"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "gap": 0.1,
+   "snap": true,
+   "text": "So every night, you take a picture of your notes, and Unspool turns them into reels and quizzes."
+  },
+  {
+   "who": "n",
+   "gap": 0.16,
+   "text": "Retake day: a hundred. Every answer, out loud.",
+   "shots": [
+    {
+     "w": 0,
+     "type": "phone",
+     "who": [
+      "ava"
+     ],
+     "screen": {
+      "kind": "grade",
+      "title": "HISTORY RETAKE",
+      "name": "Ava",
+      "grade": "100",
+      "note": "EVERY ANSWER OUT LOUD"
+     },
+     "face": {
+      "ava": "happy"
+     },
+     "flash": true
+    },
+    {
+     "w": 4,
+     "type": "wide",
+     "who": [
+      "ava"
+     ],
+     "face": {
+      "ava": "happy"
+     },
+     "pose": {
+      "ava": "cheer"
+     },
+     "crowd": "shock"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "gap": 0.1,
+   "text": "But your teacher says: \"Anyone can memorize a stolen key.\" The zero stays.",
+   "shots": [
+    {
+     "w": 0,
+     "type": "two",
+     "who": [
+      "teacher",
+      "ava"
+     ],
+     "face": {
+      "teacher": "angry",
+      "ava": "shock"
+     },
+     "pose": {
+      "teacher": "point"
+     },
+     "prop": {
+      "teacher": "paper:ZERO"
+     },
+     "crowd": "whisper",
+     "red": true,
+     "hit": true
+    },
+    {
+     "w": 10,
+     "type": "cu",
+     "who": [
+      "ava"
+     ],
+     "face": {
+      "ava": "cry"
+     },
+     "crowd": "none",
+     "zoom": true
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "gap": 0.1,
+   "text": "Then Maya posts a photo with Chloe: \"new study buddy.\"",
+   "shots": [
+    {
+     "w": 0,
+     "type": "two",
+     "who": [
+      "maya",
+      "chloe"
+     ],
+     "face": {
+      "maya": "happy",
+      "chloe": "smug"
+     },
+     "pose": {
+      "maya": "phone"
+     },
+     "prop": {
+      "maya": "phone"
+     },
+     "crowd": "laugh",
+     "names": {
+      "maya": "MAYA · YOUR BEST FRIEND"
+     },
+     "red": true,
+     "hit": true
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "gap": 0.1,
+   "text": "And Chloe texts you: \"nice try, thief.\"",
+   "shots": [
+    {
+     "w": 0,
+     "type": "phone",
+     "who": [
+      "ava"
+     ],
+     "screen": {
+      "kind": "text",
+      "time": "8:47",
+      "app": "MESSAGES",
+      "from": "Chloe",
+      "msg": "nice try, thief 😘📚"
+     },
+     "face": {
+      "ava": "angry"
+     },
+     "red": true,
+     "hit": true
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "gap": 0.1,
+   "text": "Do you prove the librarian deleted the footage... or get Chloe's award taken back?",
+   "shots": [
+    {
+     "w": 0,
+     "type": "cu",
+     "who": [
+      "ava"
+     ],
+     "face": {
+      "ava": "determined"
+     },
+     "crowd": "none"
+    }
+   ]
+  }
+ ],
+ "poll": {
+  "q": [
+   "WHAT DO",
+   "YOU DO?"
+  ],
+  "a": "Prove the librarian deleted the footage",
+  "b": "Get Chloe's award taken back"
+ }
+}

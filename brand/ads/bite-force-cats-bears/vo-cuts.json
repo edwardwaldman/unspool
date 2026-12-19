@@ -1,0 +1,84 @@
+{
+ "blackbear": {
+  "first_sound": 0.09,
+  "cuts": [
+   [
+    2.63,
+    0.21
+   ]
+  ]
+ },
+ "brown": {
+  "first_sound": 0.04,
+  "cuts": [
+   [
+    0.59,
+    0.24
+   ]
+  ]
+ },
+ "cat": {
+  "first_sound": 0.07,
+  "cuts": []
+ },
+ "clouded": {
+  "first_sound": 0.08,
+  "cuts": []
+ },
+ "cta": {
+  "first_sound": 0.0,
+  "cuts": []
+ },
+ "hook": {
+  "first_sound": 0.06,
+  "cuts": [
+   [
+    1.2,
+    0.07
+   ],
+   [
+    3.6,
+    0.13
+   ]
+  ]
+ },
+ "jaguar": {
+  "first_sound": 0.05,
+  "cuts": []
+ },
+ "leopard": {
+  "first_sound": 0.1,
+  "cuts": [
+   [
+    0.75,
+    0.05
+   ]
+  ]
+ },
+ "lion": {
+  "first_sound": 0.03,
+  "cuts": [
+   [
+    0.72,
+    0.13
+   ],
+   [
+    5.27,
+    0.2
+   ]
+  ]
+ },
+ "snap": {
+  "first_sound": 0.06,
+  "cuts": [
+   [
+    1.29,
+    0.05
+   ]
+  ]
+ },
+ "tiger": {
+  "first_sound": 0.09,
+  "cuts": []
+ }
+}

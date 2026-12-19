@@ -1,0 +1,1032 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "main",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke",
+ "model": "eleven_v4",
+ "characters": 912,
+ "made_at": "2026-12-11T07:07:03+00:00",
+ "text": "So you pack one bag and walk out, past Max. But Dad blocks the door: \"Leave, and you're cut off.\" Mom says nothing. At Grandma's, you finally sleep. Then Max posts a new car: \"upgrade, thanks dad.\" Dad bought him another one, the same week he cut you off. Then the scholarship office calls. Dad told them you ran away, and they froze your full ride. So you and Grandma bring them proof: the bank app, Dad's name on the withdrawal, Max's posts. They give you a retest, Friday. So every night, you take a picture of your notes, and Unspool turns them into reels and quizzes. Friday, you score even higher. Your full ride, back. But that night, Dad shows up at Grandma's with a lawyer. He wants your check. \"You're a minor. That money is mine.\" And Mom signs the papers. She won't even look at you. Then Max texts you: \"enjoy grandma's couch lol.\" Do you report Dad to the bank... or expose Max at Christmas dinner?",
+ "words": [
+  {
+   "text": "So",
+   "start": 0.0,
+   "end": 0.16,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 0.24,
+   "end": 0.32,
+   "type": "word"
+  },
+  {
+   "text": "pack",
+   "start": 0.44,
+   "end": 0.56,
+   "type": "word"
+  },
+  {
+   "text": "one",
+   "start": 0.64,
+   "end": 0.8,
+   "type": "word"
+  },
+  {
+   "text": "bag",
+   "start": 0.88,
+   "end": 1.2,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 1.28,
+   "end": 1.36,
+   "type": "word"
+  },
+  {
+   "text": "walk",
+   "start": 1.48,
+   "end": 1.6,
+   "type": "word"
+  },
+  {
+   "text": "out,",
+   "start": 1.68,
+   "end": 2.16,
+   "type": "word"
+  },
+  {
+   "text": "past",
+   "start": 2.32,
+   "end": 2.48,
+   "type": "word"
+  },
+  {
+   "text": "Max.",
+   "start": 2.56,
+   "end": 3.12,
+   "type": "word"
+  },
+  {
+   "text": "But",
+   "start": 3.28,
+   "end": 3.36,
+   "type": "word"
+  },
+  {
+   "text": "Dad",
+   "start": 3.52,
+   "end": 3.76,
+   "type": "word"
+  },
+  {
+   "text": "blocks",
+   "start": 3.84,
+   "end": 4.08,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 4.16,
+   "end": 4.24,
+   "type": "word"
+  },
+  {
+   "text": "door:",
+   "start": 4.36,
+   "end": 4.88,
+   "type": "word"
+  },
+  {
+   "text": "\"Leave,",
+   "start": 4.96,
+   "end": 5.36,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 5.44,
+   "end": 5.52,
+   "type": "word"
+  },
+  {
+   "text": "you're",
+   "start": 5.56,
+   "end": 5.76,
+   "type": "word"
+  },
+  {
+   "text": "cut",
+   "start": 5.84,
+   "end": 5.92,
+   "type": "word"
+  },
+  {
+   "text": "off.\"",
+   "start": 6.0,
+   "end": 6.64,
+   "type": "word"
+  },
+  {
+   "text": "Mom",
+   "start": 6.72,
+   "end": 6.96,
+   "type": "word"
+  },
+  {
+   "text": "says",
+   "start": 7.04,
+   "end": 7.28,
+   "type": "word"
+  },
+  {
+   "text": "nothing.",
+   "start": 7.36,
+   "end": 8.08,
+   "type": "word"
+  },
+  {
+   "text": "At",
+   "start": 8.16,
+   "end": 8.24,
+   "type": "word"
+  },
+  {
+   "text": "Grandma's,",
+   "start": 8.32,
+   "end": 9.04,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 9.16,
+   "end": 9.28,
+   "type": "word"
+  },
+  {
+   "text": "finally",
+   "start": 9.36,
+   "end": 9.76,
+   "type": "word"
+  },
+  {
+   "text": "sleep.",
+   "start": 9.84,
+   "end": 10.56,
+   "type": "word"
+  },
+  {
+   "text": "Then",
+   "start": 10.72,
+   "end": 10.88,
+   "type": "word"
+  },
+  {
+   "text": "Max",
+   "start": 11.04,
+   "end": 11.28,
+   "type": "word"
+  },
+  {
+   "text": "posts",
+   "start": 11.36,
+   "end": 11.68,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 11.733,
+   "end": 11.787,
+   "type": "word"
+  },
+  {
+   "text": "new",
+   "start": 11.84,
+   "end": 11.92,
+   "type": "word"
+  },
+  {
+   "text": "car:",
+   "start": 12.0,
+   "end": 12.64,
+   "type": "word"
+  },
+  {
+   "text": "\"upgrade,",
+   "start": 12.8,
+   "end": 13.36,
+   "type": "word"
+  },
+  {
+   "text": "thanks",
+   "start": 13.52,
+   "end": 13.68,
+   "type": "word"
+  },
+  {
+   "text": "dad.\"",
+   "start": 13.8,
+   "end": 14.32,
+   "type": "word"
+  },
+  {
+   "text": "Dad",
+   "start": 14.36,
+   "end": 14.56,
+   "type": "word"
+  },
+  {
+   "text": "bought",
+   "start": 14.64,
+   "end": 14.8,
+   "type": "word"
+  },
+  {
+   "text": "him",
+   "start": 14.88,
+   "end": 14.96,
+   "type": "word"
+  },
+  {
+   "text": "another",
+   "start": 15.16,
+   "end": 15.36,
+   "type": "word"
+  },
+  {
+   "text": "one,",
+   "start": 15.44,
+   "end": 15.84,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 15.92,
+   "end": 16.0,
+   "type": "word"
+  },
+  {
+   "text": "same",
+   "start": 16.08,
+   "end": 16.32,
+   "type": "word"
+  },
+  {
+   "text": "week",
+   "start": 16.4,
+   "end": 16.56,
+   "type": "word"
+  },
+  {
+   "text": "he",
+   "start": 16.64,
+   "end": 16.72,
+   "type": "word"
+  },
+  {
+   "text": "cut",
+   "start": 16.8,
+   "end": 16.96,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 17.0,
+   "end": 17.04,
+   "type": "word"
+  },
+  {
+   "text": "off.",
+   "start": 17.12,
+   "end": 17.76,
+   "type": "word"
+  },
+  {
+   "text": "Then",
+   "start": 17.88,
+   "end": 18.0,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 18.08,
+   "end": 18.12,
+   "type": "word"
+  },
+  {
+   "text": "scholarship",
+   "start": 18.16,
+   "end": 18.64,
+   "type": "word"
+  },
+  {
+   "text": "office",
+   "start": 18.72,
+   "end": 18.96,
+   "type": "word"
+  },
+  {
+   "text": "calls.",
+   "start": 19.04,
+   "end": 19.68,
+   "type": "word"
+  },
+  {
+   "text": "Dad",
+   "start": 19.76,
+   "end": 19.92,
+   "type": "word"
+  },
+  {
+   "text": "told",
+   "start": 20.0,
+   "end": 20.16,
+   "type": "word"
+  },
+  {
+   "text": "them",
+   "start": 20.24,
+   "end": 20.32,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 20.4,
+   "end": 20.48,
+   "type": "word"
+  },
+  {
+   "text": "ran",
+   "start": 20.56,
+   "end": 20.64,
+   "type": "word"
+  },
+  {
+   "text": "away,",
+   "start": 20.84,
+   "end": 21.12,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 21.16,
+   "end": 21.2,
+   "type": "word"
+  },
+  {
+   "text": "they",
+   "start": 21.28,
+   "end": 21.44,
+   "type": "word"
+  },
+  {
+   "text": "froze",
+   "start": 21.52,
+   "end": 21.76,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 21.84,
+   "end": 22.0,
+   "type": "word"
+  },
+  {
+   "text": "full",
+   "start": 22.08,
+   "end": 22.16,
+   "type": "word"
+  },
+  {
+   "text": "ride.",
+   "start": 22.24,
+   "end": 22.88,
+   "type": "word"
+  },
+  {
+   "text": "So",
+   "start": 22.96,
+   "end": 23.12,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 23.2,
+   "end": 23.28,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 23.36,
+   "end": 23.44,
+   "type": "word"
+  },
+  {
+   "text": "Grandma",
+   "start": 23.56,
+   "end": 23.84,
+   "type": "word"
+  },
+  {
+   "text": "bring",
+   "start": 23.92,
+   "end": 24.08,
+   "type": "word"
+  },
+  {
+   "text": "them",
+   "start": 24.16,
+   "end": 24.24,
+   "type": "word"
+  },
+  {
+   "text": "proof:",
+   "start": 24.44,
+   "end": 24.88,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 24.96,
+   "end": 25.04,
+   "type": "word"
+  },
+  {
+   "text": "bank",
+   "start": 25.16,
+   "end": 25.28,
+   "type": "word"
+  },
+  {
+   "text": "app,",
+   "start": 25.36,
+   "end": 25.76,
+   "type": "word"
+  },
+  {
+   "text": "Dad's",
+   "start": 25.8,
+   "end": 26.08,
+   "type": "word"
+  },
+  {
+   "text": "name",
+   "start": 26.2,
+   "end": 26.32,
+   "type": "word"
+  },
+  {
+   "text": "on",
+   "start": 26.36,
+   "end": 26.4,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 26.44,
+   "end": 26.48,
+   "type": "word"
+  },
+  {
+   "text": "withdrawal,",
+   "start": 26.68,
+   "end": 27.28,
+   "type": "word"
+  },
+  {
+   "text": "Max's",
+   "start": 27.36,
+   "end": 27.76,
+   "type": "word"
+  },
+  {
+   "text": "posts.",
+   "start": 28.0,
+   "end": 28.56,
+   "type": "word"
+  },
+  {
+   "text": "They",
+   "start": 28.64,
+   "end": 28.72,
+   "type": "word"
+  },
+  {
+   "text": "give",
+   "start": 28.8,
+   "end": 28.88,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 28.96,
+   "end": 29.04,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 29.08,
+   "end": 29.12,
+   "type": "word"
+  },
+  {
+   "text": "retest,",
+   "start": 29.2,
+   "end": 29.92,
+   "type": "word"
+  },
+  {
+   "text": "Friday.",
+   "start": 30.0,
+   "end": 30.72,
+   "type": "word"
+  },
+  {
+   "text": "So",
+   "start": 30.84,
+   "end": 30.96,
+   "type": "word"
+  },
+  {
+   "text": "every",
+   "start": 31.04,
+   "end": 31.2,
+   "type": "word"
+  },
+  {
+   "text": "night,",
+   "start": 31.28,
+   "end": 31.56,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 31.6,
+   "end": 31.68,
+   "type": "word"
+  },
+  {
+   "text": "take",
+   "start": 31.76,
+   "end": 31.84,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 31.88,
+   "end": 31.92,
+   "type": "word"
+  },
+  {
+   "text": "picture",
+   "start": 32.0,
+   "end": 32.24,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 32.32,
+   "end": 32.4,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 32.48,
+   "end": 32.56,
+   "type": "word"
+  },
+  {
+   "text": "notes,",
+   "start": 32.76,
+   "end": 33.04,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 33.12,
+   "end": 33.2,
+   "type": "word"
+  },
+  {
+   "text": "Unspool",
+   "start": 33.32,
+   "end": 33.76,
+   "type": "word"
+  },
+  {
+   "text": "turns",
+   "start": 33.84,
+   "end": 34.0,
+   "type": "word"
+  },
+  {
+   "text": "them",
+   "start": 34.08,
+   "end": 34.16,
+   "type": "word"
+  },
+  {
+   "text": "into",
+   "start": 34.28,
+   "end": 34.4,
+   "type": "word"
+  },
+  {
+   "text": "reels",
+   "start": 34.48,
+   "end": 34.8,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 34.88,
+   "end": 34.96,
+   "type": "word"
+  },
+  {
+   "text": "quizzes.",
+   "start": 35.04,
+   "end": 35.76,
+   "type": "word"
+  },
+  {
+   "text": "Friday,",
+   "start": 35.84,
+   "end": 36.4,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 36.44,
+   "end": 36.48,
+   "type": "word"
+  },
+  {
+   "text": "score",
+   "start": 36.56,
+   "end": 36.8,
+   "type": "word"
+  },
+  {
+   "text": "even",
+   "start": 36.96,
+   "end": 37.2,
+   "type": "word"
+  },
+  {
+   "text": "higher.",
+   "start": 37.36,
+   "end": 37.92,
+   "type": "word"
+  },
+  {
+   "text": "Your",
+   "start": 38.04,
+   "end": 38.16,
+   "type": "word"
+  },
+  {
+   "text": "full",
+   "start": 38.24,
+   "end": 38.32,
+   "type": "word"
+  },
+  {
+   "text": "ride,",
+   "start": 38.4,
+   "end": 38.96,
+   "type": "word"
+  },
+  {
+   "text": "back.",
+   "start": 39.16,
+   "end": 39.56,
+   "type": "word"
+  },
+  {
+   "text": "But",
+   "start": 39.76,
+   "end": 39.84,
+   "type": "word"
+  },
+  {
+   "text": "that",
+   "start": 39.92,
+   "end": 40.08,
+   "type": "word"
+  },
+  {
+   "text": "night,",
+   "start": 40.16,
+   "end": 40.56,
+   "type": "word"
+  },
+  {
+   "text": "Dad",
+   "start": 40.6,
+   "end": 40.8,
+   "type": "word"
+  },
+  {
+   "text": "shows",
+   "start": 40.92,
+   "end": 41.04,
+   "type": "word"
+  },
+  {
+   "text": "up",
+   "start": 41.12,
+   "end": 41.2,
+   "type": "word"
+  },
+  {
+   "text": "at",
+   "start": 41.24,
+   "end": 41.28,
+   "type": "word"
+  },
+  {
+   "text": "Grandma's",
+   "start": 41.36,
+   "end": 41.76,
+   "type": "word"
+  },
+  {
+   "text": "with",
+   "start": 41.84,
+   "end": 41.92,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 42.0,
+   "end": 42.04,
+   "type": "word"
+  },
+  {
+   "text": "lawyer.",
+   "start": 42.08,
+   "end": 42.72,
+   "type": "word"
+  },
+  {
+   "text": "He",
+   "start": 42.8,
+   "end": 42.88,
+   "type": "word"
+  },
+  {
+   "text": "wants",
+   "start": 42.96,
+   "end": 43.12,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 43.2,
+   "end": 43.28,
+   "type": "word"
+  },
+  {
+   "text": "check.",
+   "start": 43.44,
+   "end": 43.92,
+   "type": "word"
+  },
+  {
+   "text": "\"You're",
+   "start": 43.96,
+   "end": 44.08,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 44.16,
+   "end": 44.24,
+   "type": "word"
+  },
+  {
+   "text": "minor.",
+   "start": 44.32,
+   "end": 44.88,
+   "type": "word"
+  },
+  {
+   "text": "That",
+   "start": 44.96,
+   "end": 45.04,
+   "type": "word"
+  },
+  {
+   "text": "money",
+   "start": 45.12,
+   "end": 45.36,
+   "type": "word"
+  },
+  {
+   "text": "is",
+   "start": 45.48,
+   "end": 45.6,
+   "type": "word"
+  },
+  {
+   "text": "mine.\"",
+   "start": 45.68,
+   "end": 46.32,
+   "type": "word"
+  },
+  {
+   "text": "And",
+   "start": 46.4,
+   "end": 46.48,
+   "type": "word"
+  },
+  {
+   "text": "Mom",
+   "start": 46.56,
+   "end": 46.8,
+   "type": "word"
+  },
+  {
+   "text": "signs",
+   "start": 46.88,
+   "end": 47.16,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 47.2,
+   "end": 47.28,
+   "type": "word"
+  },
+  {
+   "text": "papers.",
+   "start": 47.52,
+   "end": 48.0,
+   "type": "word"
+  },
+  {
+   "text": "She",
+   "start": 48.08,
+   "end": 48.16,
+   "type": "word"
+  },
+  {
+   "text": "won't",
+   "start": 48.2,
+   "end": 48.32,
+   "type": "word"
+  },
+  {
+   "text": "even",
+   "start": 48.44,
+   "end": 48.56,
+   "type": "word"
+  },
+  {
+   "text": "look",
+   "start": 48.64,
+   "end": 48.8,
+   "type": "word"
+  },
+  {
+   "text": "at",
+   "start": 48.84,
+   "end": 48.88,
+   "type": "word"
+  },
+  {
+   "text": "you.",
+   "start": 48.96,
+   "end": 49.52,
+   "type": "word"
+  },
+  {
+   "text": "Then",
+   "start": 49.6,
+   "end": 49.68,
+   "type": "word"
+  },
+  {
+   "text": "Max",
+   "start": 49.76,
+   "end": 50.0,
+   "type": "word"
+  },
+  {
+   "text": "texts",
+   "start": 50.08,
+   "end": 50.4,
+   "type": "word"
+  },
+  {
+   "text": "you:",
+   "start": 50.48,
+   "end": 50.88,
+   "type": "word"
+  },
+  {
+   "text": "\"enjoy",
+   "start": 50.96,
+   "end": 51.28,
+   "type": "word"
+  },
+  {
+   "text": "grandma's",
+   "start": 51.36,
+   "end": 51.84,
+   "type": "word"
+  },
+  {
+   "text": "couch",
+   "start": 51.88,
+   "end": 52.24,
+   "type": "word"
+  },
+  {
+   "text": "lol.\"",
+   "start": 52.4,
+   "end": 53.08,
+   "type": "word"
+  },
+  {
+   "text": "Do",
+   "start": 53.28,
+   "end": 53.36,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 53.4,
+   "end": 53.44,
+   "type": "word"
+  },
+  {
+   "text": "report",
+   "start": 53.52,
+   "end": 53.92,
+   "type": "word"
+  },
+  {
+   "text": "Dad",
+   "start": 54.0,
+   "end": 54.16,
+   "type": "word"
+  },
+  {
+   "text": "to",
+   "start": 54.24,
+   "end": 54.32,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 54.36,
+   "end": 54.4,
+   "type": "word"
+  },
+  {
+   "text": "bank...",
+   "start": 54.48,
+   "end": 55.2,
+   "type": "word"
+  },
+  {
+   "text": "or",
+   "start": 55.24,
+   "end": 55.28,
+   "type": "word"
+  },
+  {
+   "text": "expose",
+   "start": 55.36,
+   "end": 55.84,
+   "type": "word"
+  },
+  {
+   "text": "Max",
+   "start": 55.92,
+   "end": 56.24,
+   "type": "word"
+  },
+  {
+   "text": "at",
+   "start": 56.28,
+   "end": 56.32,
+   "type": "word"
+  },
+  {
+   "text": "Christmas",
+   "start": 56.4,
+   "end": 56.72,
+   "type": "word"
+  },
+  {
+   "text": "dinner?",
+   "start": 56.8,
+   "end": 57.36,
+   "type": "word"
+  }
+ ]
+}

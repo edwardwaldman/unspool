@@ -1,0 +1,42 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "open",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke",
+ "model": "eleven_v4",
+ "characters": 33,
+ "made_at": "2026-12-10T01:39:43+00:00",
+ "text": "You guys chose: help your cousin.",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "text": "guys",
+   "start": 0.24,
+   "end": 0.48
+  },
+  {
+   "text": "chose:",
+   "start": 0.56,
+   "end": 1.24
+  },
+  {
+   "text": "help",
+   "start": 1.44,
+   "end": 1.68
+  },
+  {
+   "text": "your",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "text": "cousin.",
+   "start": 1.92,
+   "end": 2.56
+  }
+ ]
+}

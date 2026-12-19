@@ -1,0 +1,492 @@
+[
+ {
+  "word": "Why",
+  "start": 0.0,
+  "end": 0.209
+ },
+ {
+  "word": "can",
+  "start": 0.278,
+  "end": 0.348
+ },
+ {
+  "word": "a",
+  "start": 0.417,
+  "end": 0.487
+ },
+ {
+  "word": "16-gig",
+  "start": 0.557,
+  "end": 1.113
+ },
+ {
+  "word": "laptop",
+  "start": 1.183,
+  "end": 1.67
+ },
+ {
+  "word": "beat",
+  "start": 1.739,
+  "end": 1.878
+ },
+ {
+  "word": "a",
+  "start": 1.948,
+  "end": 2.017
+ },
+ {
+  "word": "32-gig",
+  "start": 2.052,
+  "end": 2.713
+ },
+ {
+  "word": "one?",
+  "start": 2.817,
+  "end": 3.13
+ },
+ {
+  "word": "The",
+  "start": 3.554,
+  "end": 3.623
+ },
+ {
+  "word": "one-chip",
+  "start": 3.693,
+  "end": 4.041
+ },
+ {
+  "word": "laptop?",
+  "start": 4.076,
+  "end": 4.528
+ },
+ {
+  "word": "One",
+  "start": 4.876,
+  "end": 5.084
+ },
+ {
+  "word": "shared",
+  "start": 5.154,
+  "end": 5.432
+ },
+ {
+  "word": "16-gig",
+  "start": 5.571,
+  "end": 6.197
+ },
+ {
+  "word": "pool.",
+  "start": 6.267,
+  "end": 6.615
+ },
+ {
+  "word": "Inside",
+  "start": 6.963,
+  "end": 7.31
+ },
+ {
+  "word": "the",
+  "start": 7.38,
+  "end": 7.415
+ },
+ {
+  "word": "PC:",
+  "start": 7.45,
+  "end": 8.215
+ },
+ {
+  "word": "one,",
+  "start": 8.284,
+  "end": 8.771
+ },
+ {
+  "word": "the",
+  "start": 8.806,
+  "end": 8.841
+ },
+ {
+  "word": "processor,",
+  "start": 8.91,
+  "end": 9.676
+ },
+ {
+  "word": "the",
+  "start": 9.71,
+  "end": 9.745
+ },
+ {
+  "word": "thinker.",
+  "start": 9.884,
+  "end": 10.58
+ },
+ {
+  "word": "Two,",
+  "start": 10.719,
+  "end": 10.997
+ },
+ {
+  "word": "the",
+  "start": 11.136,
+  "end": 11.171
+ },
+ {
+  "word": "graphics",
+  "start": 11.206,
+  "end": 11.554
+ },
+ {
+  "word": "card,",
+  "start": 11.623,
+  "end": 11.971
+ },
+ {
+  "word": "with",
+  "start": 12.006,
+  "end": 12.041
+ },
+ {
+  "word": "its",
+  "start": 12.11,
+  "end": 12.25
+ },
+ {
+  "word": "own",
+  "start": 12.319,
+  "end": 12.458
+ },
+ {
+  "word": "small",
+  "start": 12.528,
+  "end": 12.806
+ },
+ {
+  "word": "locker.",
+  "start": 12.876,
+  "end": 13.502
+ },
+ {
+  "word": "Three,",
+  "start": 13.571,
+  "end": 14.058
+ },
+ {
+  "word": "the",
+  "start": 14.128,
+  "end": 14.163
+ },
+ {
+  "word": "RAM,",
+  "start": 14.197,
+  "end": 14.754
+ },
+ {
+  "word": "the",
+  "start": 14.789,
+  "end": 14.823
+ },
+ {
+  "word": "main",
+  "start": 14.893,
+  "end": 15.102
+ },
+ {
+  "word": "library.",
+  "start": 15.171,
+  "end": 15.936
+ },
+ {
+  "word": "To",
+  "start": 15.971,
+  "end": 16.006
+ },
+ {
+  "word": "work",
+  "start": 16.076,
+  "end": 16.215
+ },
+ {
+  "word": "together,",
+  "start": 16.284,
+  "end": 16.771
+ },
+ {
+  "word": "data",
+  "start": 16.841,
+  "end": 17.119
+ },
+ {
+  "word": "gets",
+  "start": 17.223,
+  "end": 17.328
+ },
+ {
+  "word": "photocopied",
+  "start": 17.432,
+  "end": 17.954
+ },
+ {
+  "word": "down",
+  "start": 18.093,
+  "end": 18.232
+ },
+ {
+  "word": "one",
+  "start": 18.302,
+  "end": 18.441
+ },
+ {
+  "word": "narrow",
+  "start": 18.51,
+  "end": 18.789
+ },
+ {
+  "word": "hallway.",
+  "start": 18.858,
+  "end": 19.484
+ },
+ {
+  "word": "64",
+  "start": 19.589,
+  "end": 19.902
+ },
+ {
+  "word": "gigs",
+  "start": 19.971,
+  "end": 20.18
+ },
+ {
+  "word": "a",
+  "start": 20.215,
+  "end": 20.25
+ },
+ {
+  "word": "second,",
+  "start": 20.319,
+  "end": 20.806
+ },
+ {
+  "word": "tops.",
+  "start": 20.945,
+  "end": 21.432
+ },
+ {
+  "word": "And",
+  "start": 21.536,
+  "end": 21.641
+ },
+ {
+  "word": "every",
+  "start": 21.71,
+  "end": 21.919
+ },
+ {
+  "word": "copy",
+  "start": 21.989,
+  "end": 22.336
+ },
+ {
+  "word": "burns",
+  "start": 22.476,
+  "end": 22.754
+ },
+ {
+  "word": "energy.",
+  "start": 22.928,
+  "end": 23.519
+ },
+ {
+  "word": "One",
+  "start": 23.589,
+  "end": 23.728
+ },
+ {
+  "word": "chip",
+  "start": 23.797,
+  "end": 24.076
+ },
+ {
+  "word": "packs",
+  "start": 24.145,
+  "end": 24.423
+ },
+ {
+  "word": "all",
+  "start": 24.493,
+  "end": 24.632
+ },
+ {
+  "word": "three",
+  "start": 24.702,
+  "end": 24.91
+ },
+ {
+  "word": "side",
+  "start": 25.05,
+  "end": 25.258
+ },
+ {
+  "word": "by",
+  "start": 25.363,
+  "end": 25.467
+ },
+ {
+  "word": "side.",
+  "start": 25.641,
+  "end": 26.023
+ },
+ {
+  "word": "One",
+  "start": 26.128,
+  "end": 26.232
+ },
+ {
+  "word": "shared",
+  "start": 26.371,
+  "end": 26.65
+ },
+ {
+  "word": "library.",
+  "start": 26.719,
+  "end": 27.345
+ },
+ {
+  "word": "Both",
+  "start": 27.45,
+  "end": 27.554
+ },
+ {
+  "word": "read",
+  "start": 27.658,
+  "end": 27.763
+ },
+ {
+  "word": "the",
+  "start": 27.832,
+  "end": 27.902
+ },
+ {
+  "word": "same",
+  "start": 28.006,
+  "end": 28.11
+ },
+ {
+  "word": "page,",
+  "start": 28.18,
+  "end": 28.667
+ },
+ {
+  "word": "no",
+  "start": 28.736,
+  "end": 28.876
+ },
+ {
+  "word": "copies.",
+  "start": 28.945,
+  "end": 29.571
+ },
+ {
+  "word": "The",
+  "start": 29.641,
+  "end": 29.71
+ },
+ {
+  "word": "catch:",
+  "start": 29.884,
+  "end": 30.336
+ },
+ {
+  "word": "that",
+  "start": 30.406,
+  "end": 30.476
+ },
+ {
+  "word": "graphics",
+  "start": 30.545,
+  "end": 30.893
+ },
+ {
+  "word": "locker",
+  "start": 30.963,
+  "end": 31.241
+ },
+ {
+  "word": "is",
+  "start": 31.31,
+  "end": 31.38
+ },
+ {
+  "word": "still",
+  "start": 31.45,
+  "end": 31.728
+ },
+ {
+  "word": "faster.",
+  "start": 31.797,
+  "end": 32.423
+ },
+ {
+  "word": "Unspool",
+  "start": 32.493,
+  "end": 33.05
+ },
+ {
+  "word": "turns",
+  "start": 33.154,
+  "end": 33.293
+ },
+ {
+  "word": "your",
+  "start": 33.328,
+  "end": 33.467
+ },
+ {
+  "word": "notes",
+  "start": 33.606,
+  "end": 33.745
+ },
+ {
+  "word": "into",
+  "start": 33.85,
+  "end": 33.954
+ },
+ {
+  "word": "reels,",
+  "start": 34.023,
+  "end": 34.58
+ },
+ {
+  "word": "then",
+  "start": 34.684,
+  "end": 34.789
+ },
+ {
+  "word": "quizzes.",
+  "start": 34.823,
+  "end": 35.484
+ },
+ {
+  "word": "So,",
+  "start": 35.623,
+  "end": 35.971
+ },
+ {
+  "word": "back",
+  "start": 36.041,
+  "end": 36.11
+ },
+ {
+  "word": "to",
+  "start": 36.145,
+  "end": 36.18
+ },
+ {
+  "word": "that",
+  "start": 36.25,
+  "end": 36.389
+ },
+ {
+  "word": "PC...",
+  "start": 36.458,
+  "end": 37.084
+ }
+]

@@ -1,0 +1,150 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "main",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke - Documentary Narrator",
+ "model": "eleven_v4",
+ "characters": 120,
+ "made_at": "2026-12-10T21:58:14+00:00",
+ "text": "Pause it on the one frame you're locked in. Take a picture of your notes, and Unspool turns them into reels and quizzes.",
+ "words": [
+  {
+   "text": "Pause",
+   "start": 0.0,
+   "end": 0.32,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 0.36,
+   "end": 0.4,
+   "type": "word"
+  },
+  {
+   "text": "on",
+   "start": 0.48,
+   "end": 0.56,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 0.64,
+   "end": 0.72,
+   "type": "word"
+  },
+  {
+   "text": "one",
+   "start": 0.8,
+   "end": 0.96,
+   "type": "word"
+  },
+  {
+   "text": "frame",
+   "start": 1.04,
+   "end": 1.28,
+   "type": "word"
+  },
+  {
+   "text": "you're",
+   "start": 1.32,
+   "end": 1.44,
+   "type": "word"
+  },
+  {
+   "text": "locked",
+   "start": 1.6,
+   "end": 1.76,
+   "type": "word"
+  },
+  {
+   "text": "in.",
+   "start": 1.88,
+   "end": 2.32,
+   "type": "word"
+  },
+  {
+   "text": "Take",
+   "start": 2.4,
+   "end": 2.48,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 2.56,
+   "end": 2.6,
+   "type": "word"
+  },
+  {
+   "text": "picture",
+   "start": 2.64,
+   "end": 2.88,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 2.96,
+   "end": 3.04,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 3.08,
+   "end": 3.12,
+   "type": "word"
+  },
+  {
+   "text": "notes,",
+   "start": 3.2,
+   "end": 3.68,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 3.8,
+   "end": 3.92,
+   "type": "word"
+  },
+  {
+   "text": "Unspool",
+   "start": 4.08,
+   "end": 4.64,
+   "type": "word"
+  },
+  {
+   "text": "turns",
+   "start": 4.72,
+   "end": 4.96,
+   "type": "word"
+  },
+  {
+   "text": "them",
+   "start": 5.04,
+   "end": 5.12,
+   "type": "word"
+  },
+  {
+   "text": "into",
+   "start": 5.24,
+   "end": 5.36,
+   "type": "word"
+  },
+  {
+   "text": "reels",
+   "start": 5.44,
+   "end": 5.84,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 5.92,
+   "end": 6.0,
+   "type": "word"
+  },
+  {
+   "text": "quizzes.",
+   "start": 6.08,
+   "end": 6.8,
+   "type": "word"
+  }
+ ]
+}

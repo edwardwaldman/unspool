@@ -1,0 +1,28 @@
+{
+  "engine": "ElevenLabs text-to-speech with-timestamps",
+  "voice_id": "QlCjkPJUp6HlitA0KpSD",
+  "voice_name": "Teke - Documentary Narrator",
+  "model": "eleven_v4",
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.8,
+    "style": 0.3
+  },
+  "text": "Most people yawn just watching a yawn. It's five moves, in one order. One, your jaw drops as you breathe in. Two, your throat widens, up to 4 times. Three, your ear tubes can click open. Four, peak stretch. Eyes squeeze shut. Five, breathe out. About 6 seconds, total. Why? A leading theory: brain cooling. Warm blood out, cooler blood in. Cold pack on the forehead? Contagious yawns fell from 41% to 9%. Unspool turns your notes into reels, then quizzes. Now watch Spool yawn.",
+  "characters": 477,
+  "words": 85,
+  "take_wps": 2.32,
+  "stretch": 1.15,
+  "final_wps": 2.67,
+  "duration_s": 33.643,
+  "made_at": "2026-12-13T02:46:53.207Z",
+  "edits": [
+    {
+      "what": "held pause",
+      "after_word": "quizzes.",
+      "at_s": 30.52,
+      "inserted_s": 1.8,
+      "why": "timing.md 13 (owner 2026-12-13: let the Unspool shot linger): silence inserted between sentences, no new take; words after the cut shifted by 1.8 s"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+# id | action (the narrator says "You guys chose: <action>.") | the other option | question line 1 | line 2
+rage-science-fair | partner with Tyler | work alone | WHAT SHOULD | YOU DO?
+rage-prom-queen | vote for her | run against her | WHAT SHOULD | YOU DO?
+rage-wrong-kid | stay quiet | warn Eli | WHAT SHOULD | YOU DO?
+rage-college-fund | check the account | ask your parents | WHAT SHOULD | YOU DO?
+rage-fake-screenshot | ignore Kayla | confront Kayla | WHAT SHOULD | ZOE DO?
+rage-stolen-painting | show him first | post it yourself | WHAT SHOULD | YOU DO?
+rage-library-ban | lend Chloe the book | keep the book | WHAT SHOULD | AVA DO?
+rage-mvp | take the shot | pass to Derek | WHAT SHOULD | YOU DO?
+rage-stolen-pitch | share the idea | wait for the meeting | WHAT SHOULD | YOU DO?
+rage-wedding-speech | write the speech | skip the speech | WHAT SHOULD | YOU DO?
+rage-planted-phone | sit by Mason | switch seats | WHAT SHOULD | YOU DO?
+rage-dance-solo | show the captain | keep it secret | WHAT SHOULD | YOU DO?
+rage-thanksgiving-essay | help your cousin | say no | WHAT SHOULD | YOU DO?
+rage-chess-cheat | play Viktor | forfeit the final | WHAT SHOULD | YOU DO?
+rage-bake-sale | bake them all | skip the bake sale | WHAT SHOULD | NIA DO?
+rage-concert-ticket | trust her | keep both tickets | WHAT SHOULD | YOU DO?
+rage-fundraiser-cash | count the cash | let Logan count | WHAT SHOULD | YOU DO?
+rage-stepsister-room | go to camp | stay home | WHAT SHOULD | YOU DO?
+rage-tutor-lie | help Jordan | say you're busy | WHAT SHOULD | YOU DO?

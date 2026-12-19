@@ -1,0 +1,348 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Arc; src: url(Archivo-ExtraBold.ttf); }
+html, body { margin: 0; width: 720px; height: 1280px; overflow: hidden; background: #14121c; }
+canvas { position: absolute; left: 0; top: 0; }
+</style></head>
+<body><canvas id="gl" width="720" height="1280"></canvas><canvas id="ui" width="720" height="1280"></canvas>
+<script src="tl.js"></script>
+<script type="module">
+// "Bus Doors" (bus-doors): a timing challenge ("pause it right when the bus doors open, can you stop at 0 ms?"), our own words,
+// look and models, in the splat-drop / popcorn-pop / ruler-twang / door-close pipeline. Eight rounds ("DOORS 1/8" ... "DOORS 8/8"),
+// 36 frames each: on a sidewalk outside school in the morning, our student (Imani, teal sweatshirt, glasses, hair in a bun,
+// invented) waits at the bus stop with her notes open on the bench. A yellow school bus rolls in, brakes, blinks its amber
+// lights, and on frame 24 of the round its two front doors swing open with a PSSHH of air: the red lights flash and she jumps,
+// hands up. Her physics notes on the bench (pressure, compressed air: all correct). The bottom panel (verdict, signed ms
+// readout, Early -> 0 ms -> Late bar) follows the time to the doors opening on every frame. Each round's opening falls between
+// two frames (so no frame reads 0 ms) except round 6, whose opening is exactly ONE frame (WIN, on the word "Unspool"):
+// "0 ms ✓ PERFECT", the doors just parting, and a phone held up in front shows her notes as an Unspool reel + quiz. The product
+// band ("snap your notes or upload a PDF → reels + quizzes · unspool.cc") stays on screen the whole time. Rounds cut hard into
+// each other and round 8 runs straight into round 1, so the loop is seamless. Everything is drawn here: no outside art.
+import * as THREE from "./three/three.module.js";
+const TITLE = "Pause When The Bus Doors Open!", LABEL = "DOORS";
+const LATE = ["PSSHH! 🚌", "she wasn't ready 😭", "you blinked", "bus: 1, Imani: 0", "the driver did not wait", "unspool has a copy tho", "missed it. again.", "too late, they're open 💀"];
+const FPS = 30, LOOP = window.TL.loop, NF = Math.round(LOOP * FPS), ROUNDS = 8, RL = NF / ROUNDS, FALL = 24, FT = 16;   // FT: frames of bending to the twang
+const WIN_ROUND = 5;                                   // "TWANG 6/8"
+const WIN = WIN_ROUND * RL + FALL;                     // the one 0 ms frame
+window.DUR = LOOP; window.WIN = WIN;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+await document.fonts.load("40px Arc");
+// each round's twang, in (fractional) frames after the round starts: off the frame grid except the win round
+const OFF = [0.45, -0.4, 0.35, -0.5, 0.4, 0, -0.45, 0.5];
+const EARLY = ["too early", "early", "hold it…", "almost…"];
+const PLAN = [];
+for (let f = 0; f < NF; f++) {
+  const r = Math.floor(f / RL), a = f - r * RL, imp = FALL + OFF[r];
+  const ms = Math.round((a - imp) * 1000 / FPS);
+  const P = { f, r, a, imp, ms, st: f === WIN ? "win" : a < imp ? "fall" : "late" };
+  P.p = ms === 0 ? 0.5 : 0.5 + Math.sign(ms) * (0.02 + 0.45 * Math.min(1, Math.abs(ms) / 600));
+  if (P.st === "fall") P.txt = `−${Math.abs(ms)} ms · ` + (Math.abs(ms) > 400 ? EARLY[0] : Math.abs(ms) > 150 ? EARLY[1] : Math.abs(ms) > 50 ? EARLY[2] : EARLY[3]);
+  if (P.st === "late") { P.txt = `+${ms} ms · ` + LATE[r]; P.cap = LATE[r]; }
+  if (f === WIN - 1) P.txt = "−33 ms";
+  if (f === WIN + 1) P.txt = "+33 ms 😩";
+  if (f === WIN) P.txt = "0 ms ✓ PERFECT";
+  PLAN.push(P);
+}
+if (PLAN.filter((x) => x.ms === 0).length !== 1 || PLAN[WIN].ms !== 0 || PLAN[WIN - 1].ms !== -33 || PLAN[WIN + 1].ms !== 33 || PLAN[WIN + 1].st !== "late") throw new Error("plan: not exactly one 0 ms frame");
+window.PLAN = PLAN.map(({ f, r, ms, st, p, txt }) => ({ f, r, ms, st, p, txt }));
+window.EVENTS = OFF.map((o, r) => ({ r, t: (r * RL + FALL + o) / FPS, release: (r * RL + FALL + o - FT) / FPS, win: r === WIN_ROUND }));
+const CAP = { x: 360, y: 900 };   // where the late caption sticker sits (page px)
+function caption(g, P) {   // a sticker on the late frames of a round ("TWANG! 📏" ...), not on the near miss
+  if (P.st !== "late" || P.f === WIN + 1) return; const s = 0.82 + 0.18 * clamp((P.a - P.imp) / 2);
+  g.save(); g.translate(CAP.x, CAP.y); g.rotate(-0.06); g.scale(s, s); g.font = "34px Arc"; const w = g.measureText(P.cap).width + 36;
+  g.shadowColor = "rgba(0,0,0,.45)"; g.shadowBlur = 10; g.fillStyle = "rgba(255,255,255,.97)"; g.beginPath(); g.roundRect(-w / 2, -32, w, 58, 16); g.fill();
+  g.shadowBlur = 0; g.fillStyle = "#e0342a"; g.textAlign = "center"; g.fillText(P.cap, 0, 10); g.restore(); }
+
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("gl"), antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(720, 1280, false); renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.shadowMap.enabled = true;
+renderer.setScissorTest(true);
+const M = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.8, ...o });
+const box = (w, h, d, mat, x, y, z, parent) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; parent.add(m); return m; };
+const canvasTex = (w, h, draw) => { const c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d"); draw(g, w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+// ---------------- our low-poly cast (the same kit as brand/ads/the-text-part-5/web) ----------------
+const FACECACHE = {};
+const drawExpr = (g, kind, iris) => {
+  g.lineCap = "round"; g.lineJoin = "round";
+  const eye = (x, y, { r = 21, open = 1, look = 0, tear = false } = {}) => {
+    g.save(); g.beginPath(); g.ellipse(x, y, r, r * 1.18 * open, 0, 0, 7); g.fillStyle = "#fbfaf6"; g.fill(); g.clip();
+    g.fillStyle = iris; g.beginPath(); g.arc(x + look, y + 2, r * 0.62, 0, 7); g.fill(); g.fillStyle = "#120a06"; g.beginPath(); g.arc(x + look, y + 2, r * 0.32, 0, 7); g.fill();
+    g.fillStyle = "#fff"; g.beginPath(); g.arc(x + look - r * 0.25, y - r * 0.3, r * 0.2, 0, 7); g.fill(); g.restore();
+    g.strokeStyle = "#2a1a12"; g.lineWidth = 3.5; g.beginPath(); g.ellipse(x, y, r + 1, r * 1.18 * open + 1, 0, Math.PI * 1.08, Math.PI * 1.92); g.stroke();
+    if (tear) { g.fillStyle = "rgba(120,190,255,.9)"; g.beginPath(); g.moveTo(x - 4, y + r); g.quadraticCurveTo(x - 14, y + r + 34, x - 4, y + r + 52); g.quadraticCurveTo(x + 6, y + r + 34, x - 4, y + r); g.fill(); } };
+  const lid = (x, y, r = 21) => { g.strokeStyle = "#2a1a12"; g.lineWidth = 6; g.beginPath(); g.moveTo(x - r, y); g.quadraticCurveTo(x, y + 10, x + r, y); g.stroke(); };
+  const brow = (x, y, tilt, arch = 0) => { g.strokeStyle = "#3a2216"; g.lineWidth = 8; g.beginPath(); g.moveTo(x - 24, y + tilt); g.quadraticCurveTo(x, y - 8 - arch, x + 24, y - tilt); g.stroke(); };
+  const mouth = (k) => { g.strokeStyle = "#5a2a1e"; g.fillStyle = "#6a2020"; g.lineWidth = 6;
+    if (k === "smile") { g.beginPath(); g.moveTo(98, 182); g.quadraticCurveTo(128, 204, 158, 182); g.stroke(); }
+    else if (k === "grin") { g.beginPath(); g.moveTo(92, 178); g.quadraticCurveTo(128, 226, 164, 178); g.closePath(); g.fill(); g.fillStyle = "#fff"; g.fillRect(100, 179, 56, 10); }
+    else if (k === "o") { g.beginPath(); g.ellipse(128, 192, 13, 18, 0, 0, 7); g.fill(); }
+    else if (k === "sad") { g.beginPath(); g.moveTo(102, 196); g.quadraticCurveTo(128, 178, 154, 196); g.stroke(); }
+    else if (k === "cry") { g.beginPath(); g.moveTo(98, 200); g.quadraticCurveTo(128, 168, 158, 200); g.closePath(); g.fill(); }
+    else if (k === "smirk") { g.beginPath(); g.moveTo(104, 188); g.quadraticCurveTo(136, 196, 158, 176); g.stroke(); }
+    else if (k === "wavy") { g.beginPath(); g.moveTo(102, 190); g.quadraticCurveTo(115, 180, 128, 190); g.quadraticCurveTo(141, 200, 154, 190); g.stroke(); }
+    else if (k === "small") { g.beginPath(); g.ellipse(146, 190, 8, 6, 0, 0, 7); g.fill(); }
+    else { g.beginPath(); g.moveTo(108, 190); g.lineTo(148, 190); g.stroke(); } };
+  const blush = () => { g.fillStyle = "rgba(235,110,100,.22)"; g.beginPath(); g.ellipse(70, 160, 20, 11, 0, 0, 7); g.ellipse(186, 160, 20, 11, 0, 0, 7); g.fill(); };
+  const sweat = () => { g.fillStyle = "rgba(124,207,255,.95)"; g.beginPath(); g.moveTo(206, 52); g.quadraticCurveTo(192, 86, 206, 96); g.quadraticCurveTo(220, 86, 206, 52); g.fill(); };
+  if (kind.startsWith("look")) { const lk = parseFloat(kind.slice(4)); eye(90, 120, { open: 0.82, look: lk }); eye(166, 120, { open: 0.82, look: lk }); brow(90, 90, -5); brow(166, 90, 5); mouth(); return; }
+  switch (kind) {
+    case "happy": eye(90, 116); eye(166, 116); brow(90, 78, 0, 4); brow(166, 78, 0, 4); mouth("smile"); blush(); break;
+    case "grin": lid(90, 118); lid(166, 118); brow(90, 82, 0, 6); brow(166, 82, 0, 6); mouth("grin"); blush(); break;
+    case "shock": eye(90, 112, { r: 25, open: 1.1 }); eye(166, 112, { r: 25, open: 1.1 }); brow(90, 64, -2, 10); brow(166, 64, -2, 10); mouth("o"); sweat(); break;
+    case "cry": eye(90, 118, { open: 0.75, tear: true }); eye(166, 118, { open: 0.75, tear: true }); brow(90, 84, 8); brow(166, 84, -8); mouth("cry"); break;
+    case "worried": eye(90, 118); eye(166, 118); brow(90, 82, 9); brow(166, 82, -9); mouth("wavy"); sweat(); break;
+    case "angry": eye(90, 120, { open: 0.8 }); eye(166, 120, { open: 0.8 }); brow(90, 92, -10); brow(166, 92, 10); mouth("sad"); break;
+    case "determined": eye(90, 120, { open: 0.8 }); eye(166, 120, { open: 0.8 }); brow(90, 92, -6); brow(166, 92, 6); mouth(); break;
+    case "smug": eye(90, 120, { open: 0.55, look: 5 }); eye(166, 120, { open: 0.55, look: 5 }); brow(90, 90, 0); brow(166, 84, 0, 6); mouth("smirk"); break;
+    case "whisper": eye(90, 118, { look: 6 }); eye(166, 118, { look: 6 }); brow(90, 84, 4); brow(166, 84, -4); mouth("small"); break;
+    case "presneeze": lid(90, 112); lid(166, 112); brow(90, 70, -4, 12); brow(166, 70, -4, 12); mouth("o"); break;
+    case "squint": lid(90, 118); lid(166, 118); brow(90, 92, -8); brow(166, 92, 8); mouth("wavy"); break;
+    case "busted": eye(90, 112, { r: 25, open: 1.1, look: -6 }); eye(166, 112, { r: 25, open: 1.1, look: -6 }); brow(90, 64, -2, 10); brow(166, 64, -2, 10); mouth("small"); sweat(); break;
+    case "sleep": lid(90, 120); lid(166, 120); brow(90, 92, 0); brow(166, 92, 0); mouth("small"); break;
+    default: eye(90, 118); eye(166, 118); brow(90, 82, 0); brow(166, 82, 0); mouth();
+  } };
+const faceTex = (skin, kind, iris = "#4a2e1a") => { const key = skin + kind + iris; if (FACECACHE[key]) return FACECACHE[key];
+  return (FACECACHE[key] = canvasTex(1024, 512, (g) => { g.fillStyle = skin; g.fillRect(0, 0, 1024, 512); g.save(); g.translate(256 - 118, 256 - 112); g.scale(236 / 256, 236 / 256); drawExpr(g, kind, iris); g.restore(); })); };
+
+function blocky({ skin = "#f1c9a0", shirt = "#ffffff", pants = "#24345c", hair = "#5a3a22", style = "short", scale = 1, nose = true, glasses = false, shoes = "#2a2a2a", iris = "#4a2e1a" } = {}) {
+  const g = new THREE.Group(), mSkin = M(skin, { roughness: 0.6 }), mShirt = M(shirt, { roughness: 0.75 }), mPants = M(pants, { roughness: 0.8 }), mHair = M(hair, { roughness: 0.7 });
+  const mesh = (geo, mat, x, y, z, parent) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; parent.add(m); return m; };
+  const hip = new THREE.Group(); hip.position.y = 1.1; g.add(hip);
+  const legs = [-1, 1].map((s) => { const p = new THREE.Group(); p.position.set(s * 0.27, 0, 0); hip.add(p);
+    mesh(new THREE.CapsuleGeometry(0.24, 0.62, 6, 14), mPants, 0, -0.5, 0, p); const sh = mesh(new THREE.SphereGeometry(0.26, 16, 12), M(shoes, { roughness: 0.4 }), 0, -1.0, 0.1, p); sh.scale.set(1, 0.55, 1.5); return p; });
+  mesh(new THREE.CapsuleGeometry(0.34, 0.2, 6, 14), mPants, 0, 1.12, 0, g).scale.set(1.5, 0.8, 0.95);
+  const torso = mesh(new THREE.CapsuleGeometry(0.5, 0.42, 8, 18), mShirt, 0, 1.74, 0, g); torso.scale.set(1.12, 0.9, 0.68);
+  mesh(new THREE.CylinderGeometry(0.16, 0.19, 0.3, 16), mSkin, 0, 2.47, 0, g);
+  const arms = [-1, 1].map((s) => { const p = new THREE.Group(); p.position.set(s * 0.7, 2.24, 0); g.add(p);
+    mesh(new THREE.CapsuleGeometry(0.19, 0.38, 6, 12), mShirt, 0, -0.26, 0, p); mesh(new THREE.CapsuleGeometry(0.15, 0.4, 6, 12), mSkin, 0, -0.76, 0, p); mesh(new THREE.SphereGeometry(0.19, 14, 10), mSkin, 0, -1.12, 0.02, p); return p; });
+  const head = new THREE.Group(); head.position.y = 2.74; g.add(head);
+  const hd = mesh(new THREE.SphereGeometry(0.6, 48, 32), new THREE.MeshStandardMaterial({ map: faceTex(skin, "neutral", iris), roughness: 0.6 }), 0, 0.45, 0, head); hd.scale.set(0.92, 1.0, 0.95);
+  if (nose) { const n = mesh(new THREE.SphereGeometry(0.085, 14, 10), mSkin, 0, 0.36, 0.565, head); n.scale.set(1, 1.25, 1.1); }
+  for (const s of [-1, 1]) { const e = mesh(new THREE.SphereGeometry(0.12, 12, 10), mSkin, s * 0.54, 0.42, 0, head); e.scale.set(0.45, 1, 0.8); }
+  const cap = (r = 0.625, tilt = -0.3, cover = 0.4) => { const c = mesh(new THREE.SphereGeometry(r, 36, 20, 0, Math.PI * 2, 0, Math.PI * cover), mHair, 0, 0.45, 0, head); c.scale.set(0.95, 1, 0.98); c.rotation.x = tilt; return c; };
+  if (style === "short") cap();
+  if (style === "spiky") { cap(); for (let i = 0; i < 9; i++) { const c = mesh(new THREE.ConeGeometry(0.13, 0.32, 6), mHair, -0.4 + (i % 5) * 0.2, 1.0 - (i > 4 ? 0.04 : 0), (i > 4 ? -0.18 : 0.05), head); c.rotation.set(i > 4 ? -0.5 : 0.2, 0, (i % 5 - 2) * 0.22); } }
+  if (style === "curly" || style === "white") { const mh = style === "white" ? M("#eeeeee") : mHair; cap(0.62); for (let i = 0; i < 18; i++) { const a = (i / 18) * Math.PI * 2, rr = i % 2 ? 0.42 : 0.26; mesh(new THREE.SphereGeometry(0.15, 10, 8), mh, Math.cos(a) * rr, 0.98 + (i % 2 ? -0.06 : 0.04), Math.sin(a) * rr - 0.1, head); } }
+  if (style === "bun") { cap(); mesh(new THREE.SphereGeometry(0.24, 16, 12), mHair, 0, 1.0, -0.42, head); }
+  if (style === "long") { cap(0.635, -0.5, 0.5); const b = mesh(new THREE.CapsuleGeometry(0.42, 0.7, 8, 16), mHair, 0, 0.05, -0.3, head); b.scale.set(1.35, 1, 0.55);
+    for (const s of [-1, 1]) { const st = mesh(new THREE.CapsuleGeometry(0.13, 0.75, 6, 10), mHair, s * 0.5, 0.08, 0.1, head); st.rotation.z = -s * 0.08; } }
+  if (glasses) { const mg = M("#1d1d22", { roughness: 0.3 }); for (const s of [-1, 1]) { const r = mesh(new THREE.TorusGeometry(0.115, 0.018, 8, 24), mg, s * 0.2, 0.47, 0.545, head); r.rotation.y = s * 0.22; } mesh(new THREE.BoxGeometry(0.12, 0.02, 0.02), mg, 0, 0.5, 0.585, head); }
+  g.scale.setScalar(scale);
+  const P = { g, head, face: hd, arms, legs, hip, torso };
+  P.setFace = (n) => { hd.material.map = faceTex(skin, FACEALIAS[n] || n, iris); };
+  P.pose = ({ la = [0, 0.06], ra = [0, -0.06], headTilt = 0, headTurn = 0, ll = 0, rl = 0 } = {}) => {
+    arms[0].rotation.set(la[0], 0, la[1]); arms[1].rotation.set(ra[0], 0, ra[1]); legs[0].rotation.x = ll; legs[1].rotation.x = rl; head.rotation.set(head.rotation.x, headTurn, headTilt); };
+  P.pose(); return P;
+}
+const FACEALIAS = {};
+const sit = (P, on) => { P.legs.forEach((l) => (l.rotation.x = on ? -1.45 : 0)); P.g.position.y = on ? -0.42 : 0; };
+
+// ---------------- the scene: a sidewalk outside school, a bus stop, a yellow school bus pulling in ----------------
+const sc = new THREE.Scene(); sc.background = new THREE.Color("#a9d4f2");
+sc.add(new THREE.HemisphereLight("#eaf4ff", "#5a6050", 1.25));
+const sun = new THREE.DirectionalLight("#fff2d8", 2.4); sun.position.set(4, 10, 7); sun.target.position.set(0, 0, 0); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 1, far: 30 }); sc.add(sun, sun.target);
+const fill = new THREE.DirectionalLight("#b8c4ff", 0.45); fill.position.set(-5, 4, 3); sc.add(fill);
+// the road, a curb, the sidewalk (concrete slabs), a strip of grass and the school behind
+const slabs = canvasTex(1024, 1024, (g) => { g.fillStyle = "#c9c6bd"; g.fillRect(0, 0, 1024, 1024); g.fillStyle = "rgba(0,0,0,.18)"; for (let i = 0; i < 4; i++) { g.fillRect(i * 256, 0, 5, 1024); g.fillRect(0, i * 256, 1024, 5); }
+  for (let i = 0; i < 400; i++) { g.fillStyle = `rgba(0,0,0,${0.03 + (i % 5) * 0.01})`; g.fillRect((i * 337) % 1024, (i * 211) % 1024, 3, 3); } });
+slabs.wrapS = slabs.wrapT = THREE.RepeatWrapping; slabs.repeat.set(6, 1.2);
+box(40, 0.3, 5, new THREE.MeshStandardMaterial({ map: slabs, roughness: 0.9 }), 0, -0.15, 2.6, sc);                 // sidewalk, top at y = 0
+box(40, 0.3, 0.2, M("#d8d4ca", { roughness: 0.8 }), 0, -0.15, 0.05, sc);                                                // curb
+box(40, 0.2, 5.2, M("#3a3c42", { roughness: 0.95 }), 0, -0.3, -2.55, sc);                                               // road, top at y = -0.2
+for (let i = -6; i < 6; i++) box(1.4, 0.01, 0.12, M("#e8c838"), i * 3, -0.195, -4.3, sc);                              // centre line
+box(40, 0.2, 3, M("#5f9a48", { roughness: 1 }), 0, -0.25, -6.6, sc);                                                    // grass
+{ const brick = canvasTex(1024, 512, (g) => { g.fillStyle = "#a8543e"; g.fillRect(0, 0, 1024, 512); g.fillStyle = "rgba(255,255,255,.12)"; for (let y = 0; y < 512; y += 24) { g.fillRect(0, y, 1024, 2); for (let x = (y / 24) % 2 ? 0 : 30; x < 1024; x += 60) g.fillRect(x, y, 2, 24); } });
+  brick.wrapS = brick.wrapT = THREE.RepeatWrapping; brick.repeat.set(4, 1);
+  box(40, 7, 1, new THREE.MeshStandardMaterial({ map: brick, roughness: 0.9 }), 0, 3.3, -8.6, sc);
+  for (let i = -6; i <= 6; i++) for (const y of [2.2, 4.6]) { box(1.3, 1.2, 0.05, M("#cfe4f2", { roughness: 0.15, metalness: 0.3 }), i * 2.4, y, -8.08, sc); box(1.45, 0.1, 0.1, M("#efe9dc"), i * 2.4, y - 0.65, -8.05, sc); } }
+// a little tree on the grass
+for (const [x, z] of [[-4.6, -6.2], [5.6, -6.6]]) { box(0.3, 2.2, 0.3, M("#6a4a2e"), x, 0.9, z, sc);
+  for (let i = 0; i < 5; i++) { const s = new THREE.Mesh(new THREE.SphereGeometry(0.9 - i * 0.08, 14, 10), M(i % 2 ? "#4f8a3a" : "#5c9c44")); s.position.set(x + Math.cos(i * 1.3) * 0.5, 2.5 + (i % 3) * 0.35, z + Math.sin(i * 1.3) * 0.4); s.castShadow = true; sc.add(s); } }
+// the bus stop sign
+{ box(0.08, 3.0, 0.08, M("#8a9098", { metalness: 0.6, roughness: 0.4 }), -2.9, 1.5, 0.55, sc);
+  const st = canvasTex(256, 320, (g) => { g.fillStyle = "#1f6a3a"; g.fillRect(0, 0, 256, 320); g.strokeStyle = "#fff"; g.lineWidth = 8; g.strokeRect(10, 10, 236, 300); g.fillStyle = "#fff"; g.textAlign = "center";
+    g.font = "62px Arc"; g.fillText("BUS", 128, 100); g.fillText("STOP", 128, 170); g.font = "34px Arc"; g.fillText("school bus", 128, 232); g.fillText("7:40 AM", 128, 278); });
+  const s = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.78), new THREE.MeshStandardMaterial({ map: st, roughness: 0.5 })); s.position.set(-2.9, 2.62, 0.6); sc.add(s); }
+// the school bus (ours: plain yellow, no name, no logo), facing +x, its door side toward us
+const BUS = new THREE.Group(); sc.add(BUS); const BZ = -1.2;   // centre line of the bus
+const YEL = M("#f2b51c", { roughness: 0.45 }), BLK = M("#1c1c20", { roughness: 0.5 }), GLASS = new THREE.MeshStandardMaterial({ color: "#2a3e58", roughness: 0.12, metalness: 0.5 });
+box(7.0, 2.3, 2.1, YEL, -1.6, 1.55, BZ, BUS);                       // body, x from -5.1 to 1.9
+box(1.25, 1.1, 1.95, YEL, 2.5, 0.95, BZ, BUS);                      // hood
+box(0.08, 0.3, 1.7, M("#d8dadf", { metalness: 0.7, roughness: 0.3 }), 3.15, 0.55, BZ, BUS);   // bumper
+box(0.04, 0.9, 1.9, GLASS, 1.92, 2.15, BZ, BUS);                    // windshield
+for (const y of [1.15, 1.6]) box(7.0, 0.07, 0.02, BLK, -1.6, y, BZ + 1.06, BUS);   // black rub rails
+for (let i = 0; i < 6; i++) box(0.82, 0.6, 0.02, GLASS, -4.55 + i * 0.95, 2.25, BZ + 1.06, BUS);   // side windows
+box(7.02, 0.08, 2.12, BLK, -1.6, 2.72, BZ, BUS);                    // window line
+const LIGHTS = [];   // warning lights on the front corner: amber while it stops, red once the doors open
+for (const [c, x] of [["#ffb020", 1.55], ["#ff2a1a", 1.25]]) { const m = new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 0, roughness: 0.3 }); const l = new THREE.Mesh(new THREE.SphereGeometry(0.11, 14, 10), m); l.position.set(x, 2.86, BZ + 0.95); BUS.add(l); LIGHTS.push(m); }
+{ const sign = canvasTex(512, 96, (g) => { g.fillStyle = "#f2b51c"; g.fillRect(0, 0, 512, 96); g.fillStyle = "#111"; g.font = "70px Arc"; g.textAlign = "center"; g.fillText("SCHOOL BUS", 256, 76); });
+  const s = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 0.42), new THREE.MeshStandardMaterial({ map: sign, roughness: 0.5 })); s.position.set(-0.15, 2.98, BZ + 1.07); BUS.add(s);
+  const num = canvasTex(128, 96, (g) => { g.fillStyle = "#f2b51c"; g.fillRect(0, 0, 128, 96); g.fillStyle = "#111"; g.font = "72px Arc"; g.textAlign = "center"; g.fillText("12", 64, 76); });
+  const n = new THREE.Mesh(new THREE.PlaneGeometry(0.4, 0.3), new THREE.MeshStandardMaterial({ map: num })); n.position.set(-4.7, 1.38, BZ + 1.07); BUS.add(n); }
+const WHEELS = [];
+for (const x of [2.35, -3.6]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.36, 24), BLK); w.rotation.x = Math.PI / 2; w.position.set(x, 0.3, BZ + 0.92); w.castShadow = true; BUS.add(w);
+  const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.38, 6), M("#b8bcc4", { metalness: 0.7, roughness: 0.3 })); hub.rotation.x = Math.PI / 2; hub.position.copy(w.position); BUS.add(hub); WHEELS.push(hub); }
+// the doorway (dark inside, two steps) and the two glass door leaves, hinged on their outer edges, swinging out toward us
+const DX0 = 0.55, DX1 = 1.65, DY0 = 0.25, DY1 = 2.6, DZ = BZ + 1.06, LW = (DX1 - DX0) / 2;
+box(DX1 - DX0, DY1 - DY0, 0.02, M("#cfc6b0", { roughness: 0.9, emissive: "#6a6250", emissiveIntensity: 0.5 }), (DX0 + DX1) / 2, (DY0 + DY1) / 2, DZ + 0.005, BUS);
+for (const [y, z] of [[0.42, 0.18], [0.82, 0.06]]) box(DX1 - DX0 - 0.08, 0.06, 0.3, M("#2a2a30"), (DX0 + DX1) / 2, y, DZ - 0.12 + z, BUS);
+box(DX1 - DX0, 0.08, 0.02, M("#e8c838"), (DX0 + DX1) / 2, 0.47, DZ + 0.07, BUS);   // yellow step edge
+box(0.05, 0.9, 0.05, M("#c8ccd4", { metalness: 0.8 }), DX1 - 0.12, 1.5, DZ + 0.03, BUS);   // the handrail inside
+const LEAVES = [];
+for (const s of [-1, 1]) { const hinge = new THREE.Group(); hinge.position.set(s < 0 ? DX0 : DX1, 0, DZ + 0.04); BUS.add(hinge);
+  const cx = -s * LW / 2; box(LW, DY1 - DY0, 0.05, BLK, cx, (DY0 + DY1) / 2, 0, hinge);
+  for (const [y, h] of [[1.75, 1.3], [0.7, 0.6]]) { const gl = new THREE.Mesh(new THREE.PlaneGeometry(LW - 0.1, h), new THREE.MeshStandardMaterial({ color: "#3e5a74", roughness: 0.08, metalness: 0.4 })); gl.position.set(cx, y, 0.03); hinge.add(gl); }
+  LEAVES.push({ hinge, s }); }
+box(0.06, DY1 - DY0 + 0.1, 0.1, BLK, DX0 - 0.03, (DY0 + DY1) / 2, DZ + 0.02, BUS); box(0.06, DY1 - DY0 + 0.1, 0.1, BLK, DX1 + 0.03, (DY0 + DY1) / 2, DZ + 0.02, BUS);
+BUS.traverse((o) => { if (o.isMesh) o.castShadow = o.receiveShadow = true; });
+const DOORC = new THREE.Vector3((DX0 + DX1) / 2, 1.5, DZ);   // the doors' centre, in the bus's frame (it stops at x = 0)
+// the bench, her notes open on it
+const TY = 0.95;
+box(2.9, 0.1, 0.8, M("#a8743e", { roughness: 0.6 }), -1.45, TY - 0.05, 1.7, sc);
+for (const sx of [-2.7, -0.2]) box(0.12, TY - 0.1, 0.6, M("#4a4e56", { metalness: 0.5, roughness: 0.4 }), sx, (TY - 0.1) / 2, 1.7, sc);
+// her backpack on the bench
+{ const bp = box(0.62, 0.7, 0.34, M("#d8483a", { roughness: 0.7 }), -2.35, TY + 0.35, 1.55, sc); bp.rotation.y = -0.3; box(0.5, 0.3, 0.06, M("#b83a2e"), 0, -0.12, 0.2, bp); }
+// our student: Imani (invented), teal sweatshirt, glasses, hair in a bun, waiting at the stop
+const KX = -1.65;
+const KID = blocky({ skin: "#9a6440", shirt: "#2a9a8a", pants: "#2a3350", hair: "#1a120c", style: "bun", glasses: true, iris: "#3a2010" }); sc.add(KID.g);
+KID.g.position.set(KX, 0, 0.85);
+// her notebook on the bench: why bus doors go PSSHH (all correct)
+const notesTex = canvasTex(1400, 920, (g) => {
+  g.fillStyle = "#fbf8ee"; g.fillRect(0, 0, 1400, 920);
+  g.strokeStyle = "rgba(70,120,200,.28)"; g.lineWidth = 2; for (let y = 120; y < 900; y += 52) { g.beginPath(); g.moveTo(30, y); g.lineTo(670, y); g.moveTo(730, y); g.lineTo(1370, y); g.stroke(); }
+  g.fillStyle = "rgba(0,0,0,.12)"; g.fillRect(690, 0, 20, 920);
+  g.fillStyle = "#1f2a5a"; g.font = "54px Arc"; g.fillText("Why bus doors go PSSHH", 50, 100);
+  g.font = "38px Arc"; ["many bus doors run on air", "the driver flips a switch", "→ compressed air pushes", "   a piston", "→ the piston swings the doors"].forEach((s, i) => g.fillText(s, 50, 190 + i * 66));
+  g.fillStyle = "#c03030"; g.fillText("air let out fast: PSSHH!", 50, 560);
+  g.fillStyle = "#1f2a5a"; g.font = "44px Arc"; g.fillText("pressure", 760, 100); g.font = "36px Arc"; ["pressure = force ÷ area", "squeeze a gas into less", "   space → more pressure", "Boyle: P × V stays the same", "   (same temperature)"].forEach((s, i) => g.fillText(s, 760, 190 + i * 62));
+  g.fillStyle = "#c03030"; g.fillText("air at sea level:", 760, 560); g.fillText("about 101 kPa", 760, 620); });
+const NB = new THREE.Group(); sc.add(NB); NB.position.set(-1.05, TY + 0.02, 1.8); NB.rotation.set(0.5, 0.12, 0);
+box(1.7, 0.03, 1.16, M("#2a6ad8"), 0, 0.015, 0, NB);
+const pages = new THREE.Mesh(new THREE.BoxGeometry(1.64, 0.03, 1.08), [M("#f2eee2"), M("#f2eee2"), new THREE.MeshStandardMaterial({ map: notesTex, roughness: 0.9 }), M("#f2eee2"), M("#f2eee2"), M("#f2eee2")]);
+pages.position.y = 0.045; pages.receiveShadow = true; NB.add(pages);
+const REEL = { title: "Why bus doors go PSSHH", lines: ["compressed air pushes a piston", "→ the piston swings the doors open"], hl: "air let out fast = PSSHH", q: "Pressure equals…", opts: ["force × area", "force ÷ area", "mass × speed"], right: 1,
+  illus: (g) => { g.fillStyle = "#f2b51c"; g.fillRect(40, 110, 130, 96); g.fillStyle = "#16161c"; g.fillRect(70, 120, 70, 86); g.fillStyle = "#9cc8e0";
+    g.save(); g.translate(70, 120); g.transform(0.55, 0.12, 0, 1, 0, 0); g.fillRect(-60, 4, 56, 78); g.restore(); g.save(); g.translate(140, 120); g.transform(0.55, 0.12, 0, 1, 0, 0); g.fillRect(4, 4, 56, 78); g.restore();
+    g.font = "800 22px Arc"; g.fillStyle = "#b6f24a"; g.fillText("P = F ÷ A", 196, 146); g.fillStyle = "#cfe8f2"; g.fillText("→ PSSHH", 196, 176); } };
+// the phone held up in front on the one frame: the same notes as an Unspool reel + quiz
+const PH_W = 0.86, PH_H = PH_W * 740 / 360;
+const PHONE = new THREE.Group();   // held up in front of the view (attached to the camera below)
+box(PH_W + 0.08, 0.06, PH_H + 0.1, M("#16181f", { roughness: 0.35, metalness: 0.3 }), 0, 0, 0, PHONE);
+const SW = 360, SH = 740;
+const fit = (g, s, x, y, max, px) => { g.font = `800 ${px}px Arc`; const w = g.measureText(s).width; if (w > max) g.font = `800 ${Math.floor(px * max / w)}px Arc`; g.fillText(s, x, y); };
+const UNSPOOL_TEX = canvasTex(SW * 2, SH * 2, (g) => { g.scale(2, 2); g.fillStyle = "#08110e"; g.fillRect(0, 0, SW, SH); g.textAlign = "left";
+  for (let q = 0; q < 3; q++) { g.fillStyle = q === 0 ? "#b6f24a" : "rgba(255,255,255,.25)"; g.fillRect(16 + q * 112, 22, 104, 6); }
+  g.fillStyle = "#b6f24a"; g.font = "800 32px Arc"; g.fillText("unspool", 24, 74); g.fillStyle = "rgba(255,255,255,.6)"; g.font = "800 20px Arc"; g.textAlign = "right"; g.fillText("REEL · 1 of 3", 336, 72); g.textAlign = "left";
+  g.fillStyle = "rgba(255,255,255,.07)"; g.fillRect(0, 96, SW, 120); g.save(); REEL.illus(g); g.restore(); g.textAlign = "left";
+  g.fillStyle = "#cfe0d4"; fit(g, REEL.title, 24, 260, 312, 30);
+  g.fillStyle = "#f4f4ea"; fit(g, REEL.lines[0], 24, 300, 312, 22); fit(g, REEL.lines[1], 24, 332, 312, 22);
+  g.fillStyle = "#b6f24a"; fit(g, REEL.hl, 24, 370, 312, 22);
+  g.fillStyle = "rgba(255,255,255,.12)"; g.fillRect(24, 394, 312, 3);
+  g.fillStyle = "#b6f24a"; g.font = "800 24px Arc"; g.fillText("QUIZ", 24, 436); g.fillStyle = "#f4f4ea"; fit(g, REEL.q, 24, 474, 312, 25);
+  REEL.opts.forEach((o, i) => { const y = 494 + i * 62, right = i === REEL.right; g.fillStyle = right ? "#b6f24a" : "rgba(255,255,255,.1)"; g.beginPath(); g.roundRect(24, y, 312, 52, 14); g.fill();
+    g.fillStyle = right ? "#08110e" : "#f4f4ea"; fit(g, right ? o + " ✓" : o, 40, y + 34, 280, 24); });
+  g.fillStyle = "#b6f24a"; g.font = "800 28px Arc"; g.fillText("Correct!", 24, 712); g.fillStyle = "rgba(255,255,255,.7)"; g.font = "800 20px Arc"; g.textAlign = "right"; g.fillText("unspool.cc", 336, 712); });
+const scr = new THREE.Mesh(new THREE.PlaneGeometry(PH_W, PH_H), new THREE.MeshBasicMaterial({ map: UNSPOOL_TEX })); scr.rotation.x = -Math.PI / 2; scr.position.y = 0.034; PHONE.add(scr);
+const winGlow = new THREE.PointLight("#b6f24a", 0, 5, 1.4); winGlow.position.set(KX + 0.2, 2.6, 2.4); sc.add(winGlow);
+const VP = { y: 236, h: 754 };
+const cam = new THREE.PerspectiveCamera(40, 720 / VP.h, 0.1, 100); const CAMT = new THREE.Vector3(0.1, 1.5, -0.3);
+cam.position.set(0.2, 2.9, 8.9); cam.lookAt(CAMT);
+cam.add(PHONE); sc.add(cam); PHONE.position.set(-0.7, 0.42, -4); PHONE.rotation.set(Math.PI / 2 - 0.12, 0, -0.1);
+const CAM0 = cam.position.clone();
+// the bus's timing in each round: it rolls in (slowing down) until STOPF frames before the doors open, waits with its amber
+// lights blinking, then the doors swing open on the moment
+const STOPF = 8, ROLL = 13;   // ROLL: how far left it starts (units)
+window.EVENTS = OFF.map((o, r) => ({ r, t: (r * RL + FALL + o) / FPS, release: (r * RL) / FPS, stop: (r * RL + FALL + o - STOPF) / FPS, win: r === WIN_ROUND }));
+
+const LV = new THREE.Vector3(), AP = new THREE.Vector3(), TGT = new THREE.Vector3();
+const reach = (arm, target) => {   // point an arm (shoulder pivot) at a world point: returns [rotation.x, rotation.z]
+  KID.g.updateMatrixWorld(true); LV.copy(target); KID.g.worldToLocal(LV); AP.copy(arm.position); LV.sub(AP).normalize();
+  return [Math.atan2(-LV.z, -LV.y), Math.asin(clamp(LV.x, -1, 1))]; };
+function stage(P) {
+  const win = P.st === "win", late = P.st === "late", age = P.a - P.imp, stopA = P.imp - STOPF;
+  PHONE.visible = win; winGlow.intensity = win ? 3.5 : 0;
+  // the bus rolls in, slowing to a stop (a little dip of the nose as it brakes), then waits
+  const u = clamp(P.a / stopA), off = late || win ? 0 : -ROLL * (1 - u) ** 2;
+  BUS.position.x = off; const brake = P.a > stopA && !late && !win ? Math.exp(-(P.a - stopA) / 2) * Math.sin((P.a - stopA) * 1.2) : 0;
+  BUS.rotation.z = -0.012 * brake; WHEELS.forEach((w) => (w.rotation.y = off / 0.5));
+  // the doors: shut while it comes in; on the moment they swing open (fast, then easing to wide open)
+  const th = late ? 1.3 * (1 - Math.exp(-age / 1.6)) : win ? 0.1 : 0;
+  for (const { hinge, s } of LEAVES) hinge.rotation.y = s < 0 ? -th : th;
+  // the warning lights: amber blinking while it stops and waits, red blinking once the doors are open
+  const waiting = !late && !win && P.a > stopA - 4, blink = Math.floor(P.f / 3) % 2 === 0;
+  LIGHTS[0].emissiveIntensity = waiting && blink ? 2.2 : 0; LIGHTS[1].emissiveIntensity = (late && blink) || win ? 2.2 : 0;
+  // a small jolt of the view when the doors bang open
+  const sh = late ? Math.exp(-age / 1.5) : 0;
+  cam.position.set(CAM0.x + 0.03 * sh * Math.sin(age * 2.9), CAM0.y + 0.025 * sh * Math.cos(age * 3.7), CAM0.z); cam.lookAt(CAMT);
+  // she waits by the bench, watching the bus come in; when the doors open she jumps, hands up
+  KID.g.position.y = late ? 0.18 * Math.exp(-age / 2) * Math.abs(Math.sin(age * 0.8 + 0.6)) : 0; KID.g.rotation.x = 0; KID.g.updateMatrixWorld(true);
+  const look = clamp(-0.6 + 1.2 * u);   // her head follows the bus from the left to the door
+  let pose = { la: [-0.15, 0.12], ra: [-0.15, -0.12], headTurn: P.a <= 2 ? 0 : 0.6 * (2 * look - 1) * clamp((P.a - 2) / 4) + (P.a > stopA ? 0.5 * clamp((P.a - stopA) / 3) * (1 - (2 * look - 1)) : 0) };
+  pose.headTurn = clamp(pose.headTurn, -0.6, 0.6);
+  if (late) { const b = clamp(age / 3); pose = { la: [-1.05 - 1.5 * b, -0.62], ra: [-1.2 - 1.4 * b, 0.5 + 0.3 * b], headTurn: 0.45 * (1 - b) }; }
+  if (win) pose = { la: [-0.15, 0.12], ra: [-2.6, 0.3], headTurn: 0 };
+  KID.pose(pose); KID.head.rotation.x = late ? -0.15 : 0.05;
+  KID.setFace(win ? "grin" : late ? (age < 3 ? "shock" : P.r % 2 ? "busted" : "cry") : P.a <= 3 ? "happy" : P.a > stopA ? "worried" : "look6");
+}
+const V = new THREE.Vector3();
+const toScreen = (p) => { V.copy(p).project(cam); return { x: (V.x + 1) / 2 * 720, y: VP.y + (1 - V.y) / 2 * VP.h }; };
+function overlay(g, P) {   // a comic "PSSHH!" burst at the doors, puffs of air and motion lines, on the first late frames
+  if (P.st !== "late" || P.f === WIN + 1) return; const age = P.a - P.imp; if (age > 6) return;
+  BUS.updateMatrixWorld(true); const { x, y } = toScreen(V.copy(DOORC).applyMatrix4(BUS.matrixWorld)), k = clamp(age / 6), R = 62 + 50 * k;
+  g.save(); g.strokeStyle = "#ffffff"; g.lineWidth = 5; g.lineCap = "round"; g.globalAlpha = 1 - 0.6 * k;
+  for (const s of [-1, 1]) for (let i = 0; i < 4; i++) { const yy = y - 90 + i * 60, x0 = x + s * (70 + 30 * k); g.beginPath(); g.moveTo(x0, yy); g.lineTo(x0 + s * 40, yy - 8); g.stroke(); }
+  g.fillStyle = "rgba(240,244,250,.6)"; for (let i = 0; i < 7; i++) { g.beginPath(); g.arc(x - 70 + i * 24, y + 150 - 6 * Math.sin(i * 1.7) - 30 * k, 12 + 16 * k, 0, 7); g.fill(); }
+  g.globalAlpha = 1; g.translate(Math.max(R * 1.3 + 16, Math.min(x, 720 - R * 1.3 - 16)), y - 150); g.rotate(-0.06); g.fillStyle = "#ffe14a"; g.strokeStyle = "#e0342a"; g.lineWidth = 5; g.beginPath();
+  for (let i = 0; i < 24; i++) { const a = (i / 24) * Math.PI * 2, r = i % 2 ? R * 0.6 : R; g.lineTo(Math.cos(a) * r * 1.3, Math.sin(a) * r * 0.85); } g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = "#e0342a"; g.font = `${Math.round(28 + 8 * k)}px Arc`; g.textAlign = "center"; g.fillText("PSSHH!", 0, 11); g.restore(); }
+
+// ---------------- the 2D layer ----------------
+const ui = document.getElementById("ui").getContext("2d");
+const LIME = "#b6f24a", GOLD = "#ffc93c";
+function headline(g) {
+  g.save(); g.textAlign = "center"; g.shadowColor = "rgba(0,0,0,.5)"; g.shadowOffsetY = 3; g.shadowBlur = 6;
+  g.fillStyle = "#fff"; g.font = "52px Arc"; const tw = g.measureText(TITLE).width; if (tw > 670) g.font = `${Math.floor(52 * 670 / tw)}px Arc`; g.fillText(TITLE, 360, 66);
+  g.fillStyle = GOLD; g.font = "38px Arc"; g.fillText("Can you actually stop at 0 ms?", 360, 116); g.restore(); }
+function band(g, win) {   // the product band, on every frame
+  const y = 138, h = 88;
+  g.save(); g.fillStyle = win ? "#1d2a12" : "#0e0d14"; g.strokeStyle = LIME; g.lineWidth = 3; g.beginPath(); g.roundRect(18, y, 684, h, 18); g.fill(); g.stroke();
+  g.textAlign = "center"; g.fillStyle = "#fff"; g.font = "26px Arc"; g.fillText("snap your notes or upload a PDF → reels + quizzes", 360, y + 36);
+  g.font = "28px Arc"; const t = "unspool.cc", w = g.measureText(t).width + 30; g.fillStyle = LIME; g.beginPath(); g.roundRect(360 - w / 2, y + 47, w, 34, 10); g.fill();
+  g.fillStyle = "#08110e"; g.fillText(t, 360, y + 74); g.restore(); }
+function panel(g, P) {   // the bottom panel: round, verdict, ms readout, Early -> 0 ms -> Late bar
+  const x0 = 30, y0 = 1002, w0 = 660, h0 = 196;
+  g.save(); g.fillStyle = "rgba(14,13,20,.94)"; g.strokeStyle = P.st === "win" ? LIME : "rgba(255,255,255,.14)"; g.lineWidth = 3; g.beginPath(); g.roundRect(x0, y0, w0, h0, 26); g.fill(); g.stroke();
+  g.fillStyle = "rgba(255,255,255,.6)"; g.font = "22px Arc"; g.textAlign = "left"; g.fillText(`${LABEL} ${P.r + 1}/8`, x0 + 28, y0 + 38);
+  const am = Math.abs(P.ms);
+  let verdict, col;
+  if (P.st === "win") { verdict = "0 ms ✓ PERFECT"; col = LIME; }
+  else if (P.f === WIN - 1 || P.f === WIN + 1) { verdict = "SO CLOSE"; col = "#ff9a3d"; }
+  else if (P.st === "late") { verdict = "TOO LATE"; col = "#ff4b3e"; }
+  else if (am > 60) { verdict = "TOO EARLY"; col = GOLD; }
+  else { verdict = "ALMOST…"; col = "#ff9a3d"; }
+  g.fillStyle = col; g.font = (P.st === "win" ? "50px" : "54px") + " Arc"; g.fillText(verdict, x0 + 26, y0 + 96);
+  const ro = P.f === WIN + 1 ? "+33 ms 😩" : P.ms === 0 ? "0 ms" : (P.ms > 0 ? "+" : "−") + am + " ms";
+  g.textAlign = "right"; g.fillStyle = P.st === "win" ? LIME : "#fff"; g.font = "50px Arc"; if (P.st !== "win") g.fillText(ro, x0 + w0 - 26, y0 + 96);
+  // the bar
+  const bx = x0 + 28, bw = w0 - 56, by = y0 + 118, bh = 26, ZA = 0.488, ZB = 0.512;
+  const gr = g.createLinearGradient(bx, 0, bx + bw, 0); gr.addColorStop(0, GOLD); gr.addColorStop(0.44, "#ff9a3d"); gr.addColorStop(ZA, "#7ad04a"); gr.addColorStop(0.5, LIME); gr.addColorStop(ZB, "#7ad04a"); gr.addColorStop(0.56, "#ff7a3d"); gr.addColorStop(1, "#ff3b3b");
+  g.fillStyle = gr; g.beginPath(); g.roundRect(bx, by, bw, bh, 13); g.fill(); g.lineWidth = 3; g.strokeStyle = "#0b0a10"; g.stroke();
+  g.font = "19px Arc"; g.fillStyle = "rgba(255,255,255,.7)"; g.textAlign = "left"; g.fillText("Early", bx, by + bh + 24); g.textAlign = "right"; g.fillText("Late", bx + bw, by + bh + 24); g.textAlign = "center"; g.fillStyle = LIME; g.fillText("0 ms", bx + bw / 2, by + bh + 24);
+  const px = bx + bw * P.p; g.fillStyle = "#fff"; g.strokeStyle = "#0b0a10"; g.lineWidth = 3;
+  g.beginPath(); g.roundRect(px - 5, by - 8, 10, bh + 16, 5); g.fill(); g.stroke();
+  g.fillStyle = "rgba(255,255,255,.4)"; g.font = "20px Arc"; g.textAlign = "center"; g.fillText("0 ms challenge", 360, y0 + h0 + 30); g.restore(); }
+
+window.renderAt = (t) => {
+  const f = ((Math.round(t * FPS) % NF) + NF) % NF, P = PLAN[f];
+  stage(P);
+  renderer.setClearColor("#0c0b12"); renderer.setViewport(0, 0, 720, 1280); renderer.setScissor(0, 0, 720, 1280); renderer.clear();
+  renderer.setViewport(0, 1280 - VP.y - VP.h, 720, VP.h); renderer.setScissor(0, 1280 - VP.y - VP.h, 720, VP.h); renderer.render(sc, cam);
+  const g = ui; g.clearRect(0, 0, 720, 1280);
+  g.fillStyle = "#0c0b12"; g.fillRect(0, 0, 720, VP.y);
+  { const gr = g.createLinearGradient(0, VP.y + VP.h - 120, 0, VP.y + VP.h); gr.addColorStop(0, "rgba(12,11,18,0)"); gr.addColorStop(1, "rgba(12,11,18,1)"); g.fillStyle = gr; g.fillRect(0, VP.y + VP.h - 120, 720, 120); }
+  if (P.st === "win") { g.strokeStyle = LIME; g.lineWidth = 8; g.strokeRect(4, VP.y + 4, 712, VP.h - 8); g.save(); g.textAlign = "center"; g.font = "30px Arc"; g.fillStyle = LIME; g.shadowColor = "rgba(0,0,0,.8)"; g.shadowBlur = 8; g.fillText("your notes → an Unspool reel + quiz", 360, VP.y + VP.h - 26); g.restore(); }
+  overlay(g, P); caption(g, P); headline(g); band(g, P.st === "win"); panel(g, P);
+};
+window.renderAt(0); setTimeout(() => (window.ready = true), 60);
+</script></body></html>

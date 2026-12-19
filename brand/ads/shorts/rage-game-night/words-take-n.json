@@ -1,0 +1,307 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "n",
+ "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+ "voice_name": "Laura",
+ "model": "eleven_v4",
+ "characters": 331,
+ "made_at": "2026-12-10T05:16:42+00:00",
+ "text": "You guys chose: play Uncle Ray.\n\nFamily game night. Loser does dishes for a month.\n\nYou were winning. Then Uncle Ray's pile of cash doubled.\n\nGrandma said, don't be a sore loser.\n\nBetween dishes, you studied: you took a picture of your notes. Unspool turned them into reels and quizzes.\n\nThen you saw the extra money in his sleeve.",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.133
+  },
+  {
+   "text": "guys",
+   "start": 0.16,
+   "end": 0.4
+  },
+  {
+   "text": "chose:",
+   "start": 0.48,
+   "end": 1.04
+  },
+  {
+   "text": "play",
+   "start": 1.36,
+   "end": 1.68
+  },
+  {
+   "text": "Uncle",
+   "start": 1.84,
+   "end": 2.08
+  },
+  {
+   "text": "Ray.",
+   "start": 2.16,
+   "end": 2.56
+  },
+  {
+   "text": "Family",
+   "start": 3.04,
+   "end": 3.36
+  },
+  {
+   "text": "game",
+   "start": 3.44,
+   "end": 3.6
+  },
+  {
+   "text": "night.",
+   "start": 3.68,
+   "end": 4.0
+  },
+  {
+   "text": "Loser",
+   "start": 4.32,
+   "end": 4.64
+  },
+  {
+   "text": "does",
+   "start": 4.72,
+   "end": 4.96
+  },
+  {
+   "text": "dishes",
+   "start": 5.04,
+   "end": 5.44
+  },
+  {
+   "text": "for",
+   "start": 5.52,
+   "end": 5.6
+  },
+  {
+   "text": "a",
+   "start": 5.68,
+   "end": 5.76
+  },
+  {
+   "text": "month.",
+   "start": 5.84,
+   "end": 6.32
+  },
+  {
+   "text": "You",
+   "start": 6.8,
+   "end": 6.96
+  },
+  {
+   "text": "were",
+   "start": 7.04,
+   "end": 7.12
+  },
+  {
+   "text": "winning.",
+   "start": 7.28,
+   "end": 7.96
+  },
+  {
+   "text": "Then",
+   "start": 8.16,
+   "end": 8.48
+  },
+  {
+   "text": "Uncle",
+   "start": 8.72,
+   "end": 8.92
+  },
+  {
+   "text": "Ray's",
+   "start": 8.96,
+   "end": 9.28
+  },
+  {
+   "text": "pile",
+   "start": 9.4,
+   "end": 9.52
+  },
+  {
+   "text": "of",
+   "start": 9.6,
+   "end": 9.68
+  },
+  {
+   "text": "cash",
+   "start": 9.76,
+   "end": 10.08
+  },
+  {
+   "text": "doubled.",
+   "start": 10.24,
+   "end": 10.88
+  },
+  {
+   "text": "Grandma",
+   "start": 11.04,
+   "end": 11.44
+  },
+  {
+   "text": "said,",
+   "start": 11.6,
+   "end": 11.92
+  },
+  {
+   "text": "don't",
+   "start": 12.08,
+   "end": 12.24
+  },
+  {
+   "text": "be",
+   "start": 12.28,
+   "end": 12.32
+  },
+  {
+   "text": "a",
+   "start": 12.4,
+   "end": 12.48
+  },
+  {
+   "text": "sore",
+   "start": 12.56,
+   "end": 12.8
+  },
+  {
+   "text": "loser.",
+   "start": 12.88,
+   "end": 13.6
+  },
+  {
+   "text": "Between",
+   "start": 13.84,
+   "end": 14.16
+  },
+  {
+   "text": "dishes,",
+   "start": 14.24,
+   "end": 14.8
+  },
+  {
+   "text": "you",
+   "start": 14.88,
+   "end": 14.96
+  },
+  {
+   "text": "studied:",
+   "start": 15.04,
+   "end": 15.92
+  },
+  {
+   "text": "you",
+   "start": 15.96,
+   "end": 16.0
+  },
+  {
+   "text": "took",
+   "start": 16.08,
+   "end": 16.16
+  },
+  {
+   "text": "a",
+   "start": 16.24,
+   "end": 16.28
+  },
+  {
+   "text": "picture",
+   "start": 16.32,
+   "end": 16.72
+  },
+  {
+   "text": "of",
+   "start": 16.76,
+   "end": 16.8
+  },
+  {
+   "text": "your",
+   "start": 16.88,
+   "end": 16.96
+  },
+  {
+   "text": "notes.",
+   "start": 17.04,
+   "end": 17.64
+  },
+  {
+   "text": "Unspool",
+   "start": 17.84,
+   "end": 18.48
+  },
+  {
+   "text": "turned",
+   "start": 18.56,
+   "end": 18.72
+  },
+  {
+   "text": "them",
+   "start": 18.8,
+   "end": 18.88
+  },
+  {
+   "text": "into",
+   "start": 19.0,
+   "end": 19.12
+  },
+  {
+   "text": "reels",
+   "start": 19.2,
+   "end": 19.6
+  },
+  {
+   "text": "and",
+   "start": 19.68,
+   "end": 19.76
+  },
+  {
+   "text": "quizzes.",
+   "start": 19.84,
+   "end": 20.6
+  },
+  {
+   "text": "Then",
+   "start": 20.8,
+   "end": 21.12
+  },
+  {
+   "text": "you",
+   "start": 21.36,
+   "end": 21.44
+  },
+  {
+   "text": "saw",
+   "start": 21.52,
+   "end": 21.68
+  },
+  {
+   "text": "the",
+   "start": 21.72,
+   "end": 21.76
+  },
+  {
+   "text": "extra",
+   "start": 21.84,
+   "end": 22.16
+  },
+  {
+   "text": "money",
+   "start": 22.24,
+   "end": 22.48
+  },
+  {
+   "text": "in",
+   "start": 22.52,
+   "end": 22.56
+  },
+  {
+   "text": "his",
+   "start": 22.68,
+   "end": 22.8
+  },
+  {
+   "text": "sleeve.",
+   "start": 22.84,
+   "end": 23.6
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "viktor",
+ "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+ "voice_name": "Liam",
+ "model": "eleven_v4",
+ "characters": 28,
+ "made_at": "2026-12-11T15:09:42+00:00",
+ "text": "Enjoy the bench, excuse kid.",
+ "words": [
+  {
+   "text": "Enjoy",
+   "start": 0.0,
+   "end": 0.4,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 0.44,
+   "end": 0.48,
+   "type": "word"
+  },
+  {
+   "text": "bench,",
+   "start": 0.56,
+   "end": 1.28,
+   "type": "word"
+  },
+  {
+   "text": "excuse",
+   "start": 1.36,
+   "end": 1.84,
+   "type": "word"
+  },
+  {
+   "text": "kid.",
+   "start": 1.92,
+   "end": 2.48,
+   "type": "word"
+  }
+ ]
+}

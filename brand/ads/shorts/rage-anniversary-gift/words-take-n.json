@@ -1,0 +1,332 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "n",
+ "voice_id": "cgSgspJ2msm6clMCkdW9",
+ "voice_name": "Jessica",
+ "model": "eleven_v4",
+ "characters": 340,
+ "made_at": "2026-12-10T02:37:26+00:00",
+ "text": "You guys chose: make the book.\n\nI spent three months on my parents' anniversary book.\n\nMy sister signed the card. Only her name.\n\nMom cried and called her the best daughter.\n\nI made it between study sessions: I took a picture of my notes, and Unspool turned them into reels and quizzes.\n\nWhen I said I made it, Ruby said I ruined the night.",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "text": "guys",
+   "start": 0.24,
+   "end": 0.48
+  },
+  {
+   "text": "chose:",
+   "start": 0.56,
+   "end": 1.12
+  },
+  {
+   "text": "make",
+   "start": 1.52,
+   "end": 1.76
+  },
+  {
+   "text": "the",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "text": "book.",
+   "start": 2.12,
+   "end": 2.4
+  },
+  {
+   "text": "I",
+   "start": 2.96,
+   "end": 3.04
+  },
+  {
+   "text": "spent",
+   "start": 3.12,
+   "end": 3.44
+  },
+  {
+   "text": "three",
+   "start": 3.52,
+   "end": 3.84
+  },
+  {
+   "text": "months",
+   "start": 4.0,
+   "end": 4.32
+  },
+  {
+   "text": "on",
+   "start": 4.4,
+   "end": 4.48
+  },
+  {
+   "text": "my",
+   "start": 4.56,
+   "end": 4.64
+  },
+  {
+   "text": "parents'",
+   "start": 4.72,
+   "end": 5.04
+  },
+  {
+   "text": "anniversary",
+   "start": 5.12,
+   "end": 5.6
+  },
+  {
+   "text": "book.",
+   "start": 5.68,
+   "end": 6.08
+  },
+  {
+   "text": "My",
+   "start": 6.48,
+   "end": 6.56
+  },
+  {
+   "text": "sister",
+   "start": 6.64,
+   "end": 6.96
+  },
+  {
+   "text": "signed",
+   "start": 7.04,
+   "end": 7.28
+  },
+  {
+   "text": "the",
+   "start": 7.32,
+   "end": 7.36
+  },
+  {
+   "text": "card.",
+   "start": 7.44,
+   "end": 7.96
+  },
+  {
+   "text": "Only",
+   "start": 8.16,
+   "end": 8.4
+  },
+  {
+   "text": "her",
+   "start": 8.48,
+   "end": 8.56
+  },
+  {
+   "text": "name.",
+   "start": 8.64,
+   "end": 9.16
+  },
+  {
+   "text": "Mom",
+   "start": 9.36,
+   "end": 9.6
+  },
+  {
+   "text": "cried",
+   "start": 9.68,
+   "end": 10.24
+  },
+  {
+   "text": "and",
+   "start": 10.32,
+   "end": 10.4
+  },
+  {
+   "text": "called",
+   "start": 10.48,
+   "end": 10.64
+  },
+  {
+   "text": "her",
+   "start": 10.72,
+   "end": 10.88
+  },
+  {
+   "text": "the",
+   "start": 10.92,
+   "end": 10.96
+  },
+  {
+   "text": "best",
+   "start": 11.2,
+   "end": 11.52
+  },
+  {
+   "text": "daughter.",
+   "start": 11.72,
+   "end": 12.0
+  },
+  {
+   "text": "I",
+   "start": 12.56,
+   "end": 12.64
+  },
+  {
+   "text": "made",
+   "start": 12.72,
+   "end": 12.8
+  },
+  {
+   "text": "it",
+   "start": 12.84,
+   "end": 12.88
+  },
+  {
+   "text": "between",
+   "start": 12.96,
+   "end": 13.28
+  },
+  {
+   "text": "study",
+   "start": 13.36,
+   "end": 13.6
+  },
+  {
+   "text": "sessions:",
+   "start": 13.68,
+   "end": 14.64
+  },
+  {
+   "text": "I",
+   "start": 14.68,
+   "end": 14.72
+  },
+  {
+   "text": "took",
+   "start": 14.8,
+   "end": 14.88
+  },
+  {
+   "text": "a",
+   "start": 14.96,
+   "end": 15.0
+  },
+  {
+   "text": "picture",
+   "start": 15.04,
+   "end": 15.28
+  },
+  {
+   "text": "of",
+   "start": 15.32,
+   "end": 15.36
+  },
+  {
+   "text": "my",
+   "start": 15.44,
+   "end": 15.52
+  },
+  {
+   "text": "notes,",
+   "start": 15.6,
+   "end": 16.0
+  },
+  {
+   "text": "and",
+   "start": 16.12,
+   "end": 16.24
+  },
+  {
+   "text": "Unspool",
+   "start": 16.32,
+   "end": 16.88
+  },
+  {
+   "text": "turned",
+   "start": 16.96,
+   "end": 17.12
+  },
+  {
+   "text": "them",
+   "start": 17.16,
+   "end": 17.2
+  },
+  {
+   "text": "into",
+   "start": 17.28,
+   "end": 17.52
+  },
+  {
+   "text": "reels",
+   "start": 17.6,
+   "end": 17.92
+  },
+  {
+   "text": "and",
+   "start": 18.0,
+   "end": 18.08
+  },
+  {
+   "text": "quizzes.",
+   "start": 18.16,
+   "end": 18.72
+  },
+  {
+   "text": "When",
+   "start": 19.04,
+   "end": 19.2
+  },
+  {
+   "text": "I",
+   "start": 19.28,
+   "end": 19.36
+  },
+  {
+   "text": "said",
+   "start": 19.48,
+   "end": 19.6
+  },
+  {
+   "text": "I",
+   "start": 19.68,
+   "end": 19.76
+  },
+  {
+   "text": "made",
+   "start": 19.92,
+   "end": 20.16
+  },
+  {
+   "text": "it,",
+   "start": 20.28,
+   "end": 20.64
+  },
+  {
+   "text": "Ruby",
+   "start": 20.72,
+   "end": 21.04
+  },
+  {
+   "text": "said",
+   "start": 21.16,
+   "end": 21.28
+  },
+  {
+   "text": "I",
+   "start": 21.36,
+   "end": 21.44
+  },
+  {
+   "text": "ruined",
+   "start": 21.6,
+   "end": 21.92
+  },
+  {
+   "text": "the",
+   "start": 21.96,
+   "end": 22.0
+  },
+  {
+   "text": "night.",
+   "start": 22.08,
+   "end": 22.8
+  }
+ ]
+}

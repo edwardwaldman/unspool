@@ -1,0 +1,35 @@
+{
+  "id": "rage-science-fair",
+  "title": "The Science Fair",
+  "hook": "he peeled MY name off MY project... and won first place with it 😡 the judges laughed at me.",
+  "tags": ["school", "science fair", "chemistry", "storytime"],
+  "tags_why": "a school science fair, a chemistry project, a lab partner who steals the credit",
+  "narrator": "Jessica", "char_voice": "Liam",
+  "set": "stage", "subject": "chem", "snapper": "priya",
+  "key": ["tyler", "first", "my", "name", "laughed", "jealous", "froze", "trophy", "one"],
+  "boards": {"stage": ["SCIENCE FAIR", "1ST PLACE: TYLER"]},
+  "cast": {
+    "priya": {"name": "Priya", "skin": "f", "hair": "#1a120c", "style": "long", "shirt": "#2f8f6a", "pants": "#24345c", "glasses": true, "tagcol": "#2f8f6a"},
+    "tyler": {"name": "Tyler", "skin": "b", "hair": "#c89a4a", "style": "spiky", "shirt": "#1f2a44", "outfit": "blazer", "pants": "#3a3a44", "tagcol": "#c0392b"},
+    "judge": {"name": "Judge", "skin": "e", "hair": "#eeeeee", "style": "white", "shirt": "#3a3f48", "outfit": "suit", "glasses": true, "badge": true, "tagcol": "#3a3f48"}
+  },
+  "lines": [
+    {"who": "n", "text": "Tyler just won first place for my project.", "shots": [
+      {"w": 0, "type": "low", "who": ["tyler"], "face": {"tyler": "smug"}, "pose": {"tyler": "hold"}, "prop": {"tyler": "trophy"}, "crowd": "clap", "tag": "SCIENCE FAIR · FINALS", "names": {"tyler": "TYLER"}, "hit": true},
+      {"w": 5, "type": "cu", "who": ["priya"], "face": {"priya": "shock"}, "zoom": true, "crowd": "none", "names": {"priya": "ME"}, "hit": true}]},
+    {"who": "n", "text": "This morning he peeled my name off the poster.", "shots": [
+      {"w": 0, "type": "board", "who": [], "board": ["CHEMISTRY · BY:", "~~PRIYA~~ TYLER"], "crowd": "none", "tag": "THIS MORNING"},
+      {"w": 4, "type": "two", "who": ["tyler", "priya"], "face": {"tyler": "smug", "priya": "angry"}, "prop": {"tyler": "paper:PRIYA"}, "pose": {"tyler": "hold"}, "crowd": "none", "flash": true}]},
+    {"who": "n", "text": "I told the judges. They laughed.", "shots": [
+      {"w": 0, "type": "ots", "who": ["priya", "judge"], "face": {"priya": "worried", "judge": "neutral"}, "pose": {"priya": "point"}, "crowd": "none"},
+      {"w": 4, "type": "wide", "who": ["judge", "tyler"], "face": {"judge": "grin", "tyler": "grin"}, "crowd": "laugh", "hit": true}]},
+    {"who": "tyler", "text": "She's just jealous.", "shots": [
+      {"w": 0, "type": "cu", "who": ["tyler"], "face": {"tyler": "smug"}, "pose": {"tyler": "shrug"}, "crowd": "none"}]},
+    {"who": "n", "snap": true, "text": "But I took a picture of my notes, and Unspool turned them into reels and quizzes."},
+    {"who": "n", "text": "I asked him one question. He froze. They still gave him the trophy.", "shots": [
+      {"w": 0, "type": "two", "who": ["priya", "tyler"], "face": {"priya": "determined", "tyler": "worried"}, "pose": {"priya": "point"}, "crowd": "stare"},
+      {"w": 4, "type": "cu", "who": ["tyler"], "face": {"tyler": "shock"}, "zoom": true, "hit": true, "crowd": "none"},
+      {"w": 6, "type": "low", "who": ["tyler"], "face": {"tyler": "smug"}, "prop": {"tyler": "trophy"}, "pose": {"tyler": "holdup"}, "crowd": "clap", "red": true, "hit": true}]}
+  ],
+  "poll": {"q": ["WHAT SHOULD", "PRIYA DO?"], "a": "Grab the mic and expose him", "b": "Report it to the principal"}
+}

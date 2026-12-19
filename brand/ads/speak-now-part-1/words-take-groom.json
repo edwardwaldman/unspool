@@ -1,0 +1,60 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "groom",
+ "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+ "voice_name": "Liam",
+ "model": "eleven_v4",
+ "characters": 45,
+ "made_at": "2026-12-09T22:16:15+00:00",
+ "text": "Seriously, Eli? Today? Get out of my wedding.",
+ "words": [
+  {
+   "text": "Seriously,",
+   "start": 0.0,
+   "end": 0.72,
+   "type": "word"
+  },
+  {
+   "text": "Eli?",
+   "start": 0.8,
+   "end": 1.36,
+   "type": "word"
+  },
+  {
+   "text": "Today?",
+   "start": 1.52,
+   "end": 2.08,
+   "type": "word"
+  },
+  {
+   "text": "Get",
+   "start": 2.64,
+   "end": 2.8,
+   "type": "word"
+  },
+  {
+   "text": "out",
+   "start": 2.96,
+   "end": 3.04,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 3.12,
+   "end": 3.2,
+   "type": "word"
+  },
+  {
+   "text": "my",
+   "start": 3.28,
+   "end": 3.44,
+   "type": "word"
+  },
+  {
+   "text": "wedding.",
+   "start": 3.52,
+   "end": 4.24,
+   "type": "word"
+  }
+ ]
+}

@@ -1,0 +1,198 @@
+{
+ "cast": {
+  "you": {
+   "name": "You",
+   "skin": "c",
+   "hair": "#2a1a12",
+   "style": "short",
+   "shirt": "#1f5fbf",
+   "outfit": "hoodie",
+   "tagcol": "#1f5fbf"
+  },
+  "max": {
+   "name": "Max",
+   "skin": "c",
+   "hair": "#6a4628",
+   "style": "spiky",
+   "shirt": "#f2a65a",
+   "outfit": "hoodie",
+   "tagcol": "#b5651d"
+  },
+  "mom": {
+   "name": "Mom",
+   "skin": "c",
+   "hair": "#2a1a12",
+   "style": "long",
+   "shirt": "#8e44ad",
+   "outfit": "cardigan",
+   "tagcol": "#8e44ad"
+  }
+ },
+ "lines": [
+  {
+   "who": "n",
+   "opener": true,
+   "text": "You guys chose: lend Max your room."
+  },
+  {
+   "who": "n",
+   "text": "Your cousin Max stayed in your room. Your state trophy broke in half.",
+   "shots": [
+    {
+     "who": [
+      "max"
+     ],
+     "w": 0,
+     "type": "low",
+     "face": {
+      "max": "smug"
+     },
+     "pose": {
+      "max": "hold"
+     },
+     "prop": {
+      "max": "trophy"
+     },
+     "crowd": "none",
+     "tag": "FAMILY VISIT",
+     "names": {
+      "max": "MAX · YOUR COUSIN"
+     },
+     "hit": true
+    },
+    {
+     "who": [
+      "you"
+     ],
+     "w": 7,
+     "type": "cu",
+     "face": {
+      "you": "shock"
+     },
+     "zoom": true
+    }
+   ]
+  },
+  {
+   "who": "max",
+   "text": "He knocked it over himself.",
+   "shots": [
+    {
+     "who": [
+      "max"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "max": "smug"
+     },
+     "pose": {
+      "max": "shrug"
+     },
+     "crowd": "none"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "Mom believed him. You lost your phone for a week.",
+   "shots": [
+    {
+     "who": [
+      "mom",
+      "you"
+     ],
+     "w": 0,
+     "type": "two",
+     "face": {
+      "mom": "angry",
+      "you": "hurt"
+     },
+     "pose": {
+      "mom": "point"
+     },
+     "crowd": "none",
+     "names": {
+      "mom": "MOM"
+     }
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "snap": true,
+   "text": "No phone, so you studied: you took a picture of your notes. Unspool turned them into reels and quizzes."
+  },
+  {
+   "who": "n",
+   "text": "Then Max texted you a photo. The trophy, mid-fall.",
+   "shots": [
+    {
+     "who": [
+      "you"
+     ],
+     "screen": {
+      "kind": "text",
+      "time": "9:14",
+      "app": "MESSAGES",
+      "from": "Max",
+      "msg": "oops 😂 [photo]"
+     },
+     "w": 0,
+     "type": "phone",
+     "face": {
+      "you": "angry"
+     },
+     "red": true,
+     "hit": true
+    }
+   ]
+  }
+ ],
+ "tempo": "auto",
+ "id": "rage-broken-trophy",
+ "prev": {
+  "q": [
+   "WHAT SHOULD",
+   "YOU DO?"
+  ],
+  "a": "Lend Max your room",
+  "b": "Lock your door",
+  "pick": "a"
+ },
+ "opener_line": "You guys chose: lend Max your room.",
+ "title": "The Trophy",
+ "hook": "your cousin broke your state trophy... and told your mom YOU did it for attention 😡",
+ "tags": [
+  "family",
+  "cousins",
+  "sports",
+  "storytime"
+ ],
+ "narrator": "Teke",
+ "char_voice": "Liam",
+ "set": "bedroom",
+ "subject": "physics",
+ "snapper": "you",
+ "boards": {
+  "bedroom": [
+   "STATE CHAMPS",
+   "YOU · 1ST PLACE"
+  ]
+ },
+ "key": [
+  "trophy",
+  "max",
+  "phone",
+  "photo",
+  "broke"
+ ],
+ "poll": {
+  "q": [
+   "WHAT DO",
+   "YOU DO?"
+  ],
+  "a": "Show Mom the photo",
+  "b": "Make Max pay for a new one"
+ }
+}

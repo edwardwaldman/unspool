@@ -1,0 +1,218 @@
+{
+ "cast": {
+  "you": {
+   "name": "You",
+   "skin": "c",
+   "hair": "#1a120c",
+   "style": "curly",
+   "shirt": "#16a085",
+   "outfit": "hoodie",
+   "tagcol": "#16a085"
+  },
+  "mason": {
+   "name": "Mason",
+   "skin": "e",
+   "hair": "#151515",
+   "style": "spiky",
+   "shirt": "#f0b429",
+   "acc": "cap",
+   "capcol": "#2a2a2a",
+   "tagcol": "#c0392b"
+  },
+  "voss": {
+   "name": "Mr. Voss",
+   "skin": "a",
+   "hair": "#6a4628",
+   "style": "short",
+   "shirt": "#8a9aaa",
+   "outfit": "suit",
+   "tie": "#2a3a5a",
+   "glasses": "true",
+   "tagcol": "#3a4a6a"
+  }
+ },
+ "lines": [
+  {
+   "who": "n",
+   "text": "The sub just gave you detention for Mason's phone.",
+   "shots": [
+    {
+     "who": [
+      "voss",
+      "you"
+     ],
+     "w": 0,
+     "type": "two",
+     "face": {
+      "voss": "angry",
+      "you": "shock"
+     },
+     "pose": {
+      "voss": "holdup"
+     },
+     "prop": {
+      "voss": "phone"
+     },
+     "crowd": "shock",
+     "tag": "2ND PERIOD · SUBSTITUTE",
+     "names": {
+      "voss": "THE SUB"
+     },
+     "hit": true
+    },
+    {
+     "who": [
+      "mason"
+     ],
+     "w": 7,
+     "type": "low",
+     "face": {
+      "mason": "smug"
+     },
+     "crowd": "none",
+     "names": {
+      "mason": "MASON"
+     }
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "It rang in your backpack. He dropped it there.",
+   "shots": [
+    {
+     "who": [
+      "you"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "you": "shock"
+     },
+     "crowd": "none"
+    },
+    {
+     "who": [
+      "mason"
+     ],
+     "w": 5,
+     "type": "cu",
+     "face": {
+      "mason": "grin"
+     },
+     "crowd": "none"
+    }
+   ]
+  },
+  {
+   "who": "mason",
+   "text": "Not mine. Never seen it.",
+   "shots": [
+    {
+     "who": [
+      "mason"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "mason": "smug"
+     },
+     "pose": {
+      "mason": "shrug"
+     },
+     "crowd": "none"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "The whole class laughed.",
+   "shots": [
+    {
+     "who": [
+      "you"
+     ],
+     "w": 0,
+     "type": "wide",
+     "face": {
+      "you": "hurt"
+     },
+     "crowd": "laugh"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "snap": true,
+   "text": "You'd studied all night: you took a picture of your notes, and Unspool turned them into reels and quizzes."
+  },
+  {
+   "who": "n",
+   "text": "Detention is during the final. Mason's still laughing.",
+   "shots": [
+    {
+     "who": [
+      "you"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "you": "angry"
+     },
+     "zoom": true,
+     "crowd": "none"
+    },
+    {
+     "who": [
+      "mason"
+     ],
+     "w": 5,
+     "type": "low",
+     "face": {
+      "mason": "grin"
+     },
+     "crowd": "laugh",
+     "red": true,
+     "hit": true
+    }
+   ]
+  }
+ ],
+ "tempo": "auto",
+ "id": "rage-planted-phone",
+ "title": "The Phone",
+ "hook": "Mason dropped HIS phone in your backpack... and YOU got detention during the final 😡",
+ "tags": [
+  "school",
+  "teachers",
+  "detention",
+  "storytime"
+ ],
+ "narrator": "Toby",
+ "char_voice": "Liam",
+ "set": "classroom",
+ "subject": "chem",
+ "snapper": "you",
+ "boards": {
+  "classroom": [
+   "SUBSTITUTE: MR. VOSS",
+   "PHONES = DETENTION"
+  ]
+ },
+ "key": [
+  "detention",
+  "mason",
+  "phone",
+  "backpack",
+  "laughed",
+  "final"
+ ],
+ "poll": {
+  "q": [
+   "WHAT DO",
+   "YOU DO?"
+  ],
+  "a": "Call his number right there",
+  "b": "Take detention and fight it later"
+ }
+}

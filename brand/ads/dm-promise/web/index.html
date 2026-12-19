@@ -1,0 +1,195 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Arc; src: url(Archivo-ExtraBold.ttf); }
+html, body { margin: 0; width: 720px; height: 1280px; overflow: hidden; background: #14121c; }
+canvas { position: absolute; left: 0; top: 0; }
+</style></head>
+<body><canvas id="ui" width="720" height="1280"></canvas>
+<script src="tl.js"></script>
+<script type="module">
+// "DM Promise" (dm-promise): a short pixel-art promise ad (owner 2026-12-17: "I will respond to every dm you send instantly! ...
+// make it pixel art ... make it short ... quick very eye catching"). Our own words, look and character, drawn pixel by pixel here
+// (a 120 x 125 scene scaled up 6x, no smoothing), in the paper-toss pixel style. Imani (invented, pixel version) holds up a big
+// phone in her room at night; envelopes fly in on every beat and each DM is answered at once (a reply bubble, ✓✓, a lightning
+// bolt and "REPLIED!"). One DM is a photo of bio notes; on the word "Unspool" the phone turns them into an Unspool reel + quiz
+// (photosynthesis: light + water + CO2 -> glucose + oxygen; correct). The product band stays on screen the whole time.
+const FPS = 30, LOOP = window.TL.loop, NF = Math.round(LOOP * FPS), BEAT = 18;   // 100 bpm: one beat = 18 frames
+const word = (s) => window.TL.words.find((w) => w.text.startsWith(s));
+const R0 = Math.round(word("Unspool").start * FPS) - 3, R1 = Math.min(NF - 12, Math.round((window.TL.voice_end + 0.15) * FPS));   // the reel on the phone
+window.DUR = LOOP; window.WIN = R0;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+await document.fonts.load("40px Arc");
+const DMS = [["HI!", "HEY! :)"], ["U UP?", "ALWAYS!"], ["R U REAL?", "100% REAL"], ["BIO HELP?", "ON IT!"], ["TEST ME", "OK GO!"], ["HELLO??", "HI!! <3"],
+  ["PROOF?", "SEE? :)"], ["PHOTO", "MAKING IT"], ["LOL HI", "HEY!"], ["QUIZ 2MRW", "GOT U!"]];
+const EV = []; { let k = 0; for (let b = 0; b < NF / BEAT; b++) { const at = b * BEAT + 3; if (at + 3 >= R0 - 12 && at < R1) continue; if (at + 4 >= NF) continue; EV.push({ at, rep: at + 3, k: k++ }); } }
+// the photo of notes lands on "picture"/"notes", the beat before the reel
+{ const ph = EV.filter((e) => e.rep < R0).pop(); EV.forEach((e) => (e.k = e === ph ? 7 : e.k >= 7 ? e.k + 1 : e.k)); }
+EV.forEach((e, i) => { const d = DMS[e.k % DMS.length]; e.in = d[0]; e.out = d[1]; e.photo = d[0] === "PHOTO"; e.from = i % 4; });
+window.PLAN = Array.from({ length: NF }, (_, f) => ({ f, ms: null, st: f >= R0 && f < R1 ? "reel" : "chat" }));
+window.EVENTS = EV.map((e) => ({ t: e.at / FPS, reply: e.rep / FPS, photo: e.photo }));
+
+// ---------------- the pixel scene ----------------
+const PW = 120, PH = 125, S = 6, VP = { y: 236, h: PH * S };
+const pc = document.createElement("canvas"); pc.width = PW; pc.height = PH; const p = pc.getContext("2d");
+const R = (x, y, w, h, c) => { p.fillStyle = c; p.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
+const px = (x, y, c) => R(x, y, 1, 1, c);
+function line(x0, y0, x1, y1, c, t = 1) {
+  x0 = Math.round(x0); y0 = Math.round(y0); x1 = Math.round(x1); y1 = Math.round(y1);
+  const dx = Math.abs(x1 - x0), dy = -Math.abs(y1 - y0), sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1; let e = dx + dy;
+  for (;;) { R(x0 - (t >> 1), y0 - (t >> 1), t, t, c); if (x0 === x1 && y0 === y1) break; const e2 = 2 * e; if (e2 >= dy) { e += dy; x0 += sx; } if (e2 <= dx) { e += dx; y0 += sy; } } }
+const G = { A: "010101111101101", B: "110101110101110", C: "011100100100011", D: "110101101101110", E: "111100110100111", F: "111100110100100", G: "011100101101011", H: "101101111101101",
+  I: "111010010010111", J: "001001001101010", K: "101101110101101", L: "100100100100111", M: "101111111101101", N: "110101101101101", O: "010101101101010", P: "110101110100100",
+  Q: "010101101110011", R: "110101110101101", S: "011100010001110", T: "111010010010010", U: "101101101101111", V: "101101101101010", W: "101101111111101", X: "101101010101101",
+  Y: "101101010010010", Z: "111001010100111", 0: "111101101101111", 1: "010110010010111", 2: "110001010100111", 3: "110001010001110", 4: "101101111001001", 5: "111100110001110",
+  6: "011100111101111", 7: "111001010010010", 8: "111101111101111", 9: "111101111001110", ":": "000010000010000", ".": "000000000000010", "/": "001001010100100", "+": "000010111010000",
+  "-": "000000111000000", "=": "000111000111000", "!": "010010010000010", "?": "110001010000010", " ": "000000000000000", ")": "100010010010100", "(": "001010010010001",
+  "<": "001010100010001", "%": "101001010100101" };
+const tw = (s) => s.length * 4 - 1;
+function ptext(s, x, y, c, sh) { for (const ch of s) { const g = G[ch] || G[" "]; for (let i = 0; i < 15; i++) if (g[i] === "1") { if (sh) px(x + (i % 3) + 1, y + ((i / 3) | 0) + 1, sh); px(x + (i % 3), y + ((i / 3) | 0), c); } x += 4; } }
+const C = { wall: "#1d1838", wall2: "#231d44", floor: "#4b3326", plank: "#2f1f18", skin: "#8a5636", skin2: "#6f4129", hair: "#21140f", teal: "#2bb3a3", teal2: "#1f8a7e",
+  jean: "#2a3552", jean2: "#222b44", shoe: "#ecebe4", lens: "#e9edf6", gold: "#ffc93c", lime: "#b6f24a", pink: "#ff5fa2", cyan: "#4fd8ff", paper: "#f3f1e6", ink: "#6f8fd6" };
+const PH0 = { x: 15, y: 10, w: 50, h: 96 }, SCRN = { x: 18, y: 17, w: 44, h: 82 };   // the phone and its screen
+const KX = -44, KY = -48;
+function room(f) {
+  R(0, 0, PW, 90, C.wall); for (let y = 0; y < 90; y += 2) for (let x = (y / 2) % 2 ? 1 : 0; x < PW; x += 4) if (y > 40) px(x, y, C.wall2);
+  // window with the night sky and the moon
+  R(76, 12, 38, 30, "#3a2a20"); R(78, 14, 34, 26, "#0d1030"); R(94, 14, 2, 26, "#3a2a20"); R(78, 26, 34, 2, "#3a2a20");
+  for (const [x, y] of [[81, 17], [88, 21], [100, 18], [108, 31], [84, 34], [104, 36]]) px(x, y, (f >> 3) % 2 ? "#fff" : "#9aa6ff");
+  R(103, 16, 5, 5, "#f4ecc0"); R(102, 17, 7, 3, "#f4ecc0"); R(105, 16, 3, 3, "#0d1030");
+  // string lights, blinking on the beat
+  for (let x = 2; x < PW; x += 7) { const y = 3 + Math.round(2 * Math.sin(x / 9)); px(x, y - 1, "#3c3550"); const on = ((x / 7 | 0) + (f / BEAT | 0)) % 3; R(x - 1, y, 3, 3, [C.pink, C.lime, C.gold][on]); if (on === 1) for (const [dx, dy] of [[-2, 1], [3, 1], [1, 4]]) px(x + dx, y + dy, "rgba(182,242,74,.35)"); }
+  line(0, 2, PW, 2, "#3c3550");
+  R(0, 90, PW, PH - 90, C.floor); for (let y = 95; y < PH; y += 7) R(0, y, PW, 1, C.plank); for (let y = 90, k = 0; y < PH; y += 7, k++) for (let x = (k * 23) % 40; x < PW; x += 40) R(x, y, 1, 7, C.plank);
+  R(0, 89, PW, 2, "#120f22");
+}
+function envelope(x, y, c = C.paper) { x = Math.round(x) - 4; y = Math.round(y) - 3; R(x, y, 9, 6, c); R(x, y, 9, 1, "#c4c2b6"); line(x, y, x + 4, y + 3, C.ink); line(x + 8, y, x + 4, y + 3, C.ink); px(x + 4, y + 4, C.pink); }
+function bolt(x, y, c = C.gold) { const P = [[3, 0], [2, 1], [1, 2], [0, 3], [1, 3], [2, 3], [3, 3], [2, 4], [1, 5], [0, 6]]; for (const [dx, dy] of P) { R(x + dx * 2, y + dy * 2, 3, 3, "#5a1a10"); } for (const [dx, dy] of P) R(x + dx * 2, y + dy * 2, 2, 2, c); }
+function ticks(x, y) { for (const o of [0, 3]) { px(x + o, y + 1, C.cyan); px(x + o + 1, y + 2, C.cyan); px(x + o + 2, y + 1, C.cyan); px(x + o + 3, y, C.cyan); } }
+function notesPic(x, y) { R(x, y, 16, 11, C.paper); for (let i = 0; i < 4; i++) R(x + 2, y + 2 + i * 2, 9 + (i % 2) * 3, 1, C.ink); R(x + 12, y + 2, 3, 3, C.lime); }
+function chat(f) {
+  // which DMs have arrived by now, wrapping round the loop so frame 0 shows the end of the last loop
+  const msgs = [];
+  for (const e of [...EV.map((e) => ({ ...e, at: e.at - NF, rep: e.rep - NF })), ...EV]) { if (e.at <= f) msgs.push({ me: false, e, t: e.at }); if (e.rep <= f) msgs.push({ me: true, e, t: e.rep }); }
+  R(SCRN.x, SCRN.y, SCRN.w, SCRN.h, "#0f0e1a");
+  R(SCRN.x, SCRN.y, SCRN.w, 9, "#1b1a2c"); ptext("DMS", SCRN.x + 3, SCRN.y + 2, "#fff"); R(SCRN.x + 16, SCRN.y + 3, 3, 3, C.pink); ptext("ON", SCRN.x + 33, SCRN.y + 2, C.lime);
+  let y = SCRN.y + SCRN.h - 3; const last = msgs[msgs.length - 1];
+  const slide = last ? Math.max(0, 2 - (f - last.t)) * 3 : 0;   // the newest bubble pops up
+  for (let i = msgs.length - 1; i >= 0 && y > SCRN.y + 12; i--) {
+    const m = msgs[i], ph = !m.me && m.e.photo, h = ph ? 15 : 9, s = m.me ? m.e.out : m.e.in, w = ph ? 20 : tw(s) + 5;
+    const yy = y - h + (i === msgs.length - 1 ? slide : 0);
+    if (yy < SCRN.y + 10) break;
+    if (m.me) { const x = SCRN.x + SCRN.w - 3 - w; R(x, yy, w, h - 2, C.lime); ptext(s, x + 3, yy + 1, "#0b1406"); y = yy - 3; }
+    else { const x = SCRN.x + 3; R(x, yy, w, h - 2, "#3a3f5c"); if (ph) notesPic(x + 2, yy + 1); else ptext(s, x + 3, yy + 1, "#eef0ff"); y = yy - 1; }
+  }
+  R(SCRN.x, SCRN.y + SCRN.h - 1, SCRN.w, 1, "#0f0e1a");
+}
+function phone(f, reel) {
+  R(PH0.x - 1, PH0.y - 1, PH0.w + 2, PH0.h + 2, "#0b0a10"); R(PH0.x, PH0.y, PH0.w, PH0.h, "#2a2d3a"); R(PH0.x + 1, PH0.y + 1, 2, PH0.h - 2, "#3d4152");
+  R(PH0.x + 20, PH0.y + 3, 10, 2, "#0b0a10");
+  if (!reel) chat(f); else R(SCRN.x, SCRN.y, SCRN.w, SCRN.h, "#08110e");
+}
+const SH = { l: { x: 134, y: 108 }, r: { x: 150, y: 108 } };
+function kid(hand, face) {   // Imani, facing left toward the phone she holds up
+  p.save(); p.translate(KX, KY);
+  const hx = 142, hy = 92;
+  R(135, 128, 6, 26, C.jean); R(143, 128, 6, 26, C.jean); R(141, 128, 2, 18, C.jean2); R(133, 154, 9, 4, C.shoe); R(142, 154, 9, 4, C.shoe); R(133, 157, 18, 1, "#9a988e");
+  line(SH.r.x, SH.r.y, 153, 124, C.teal2, 3); R(152, 124, 3, 3, C.skin2);
+  R(133, 103, 18, 27, C.teal); R(133, 103, 3, 27, "#37c6b5"); R(147, 103, 4, 27, C.teal2); R(136, 125, 12, 2, C.teal2); R(139, 103, 6, 2, C.skin2);
+  R(hx - 6, hy - 6, 12, 12, C.skin); R(hx - 7, hy - 4, 14, 8, C.skin); R(hx + 3, hy - 6, 3, 12, C.skin2);
+  R(hx - 7, hy - 8, 14, 5, C.hair); R(hx - 8, hy - 6, 3, 6, C.hair); R(hx + 4, hy - 6, 4, 9, C.hair); R(hx - 3, hy - 14, 8, 6, C.hair); R(hx - 2, hy - 15, 6, 1, C.hair); px(hx, hy - 12, "#3a2418");
+  for (const ex of [hx - 6, hx]) { R(ex, hy - 1, 5, 4, C.lens); R(ex + 1, hy, 3, 2, C.skin); }
+  R(hx - 1, hy, 1, 1, C.lens);
+  const eye = (x, y) => R(x, y, 1, 2, "#140c0a");
+  if (face === "wow") { eye(hx - 4, hy); eye(hx + 2, hy); R(hx - 3, hy + 4, 3, 3, "#3a1410"); }
+  else if (face === "grin") { R(hx - 5, hy + 1, 3, 1, "#140c0a"); R(hx + 1, hy + 1, 3, 1, "#140c0a"); R(hx - 4, hy + 4, 6, 2, "#f2efe6"); R(hx - 4, hy + 6, 6, 1, "#3a1410"); }
+  else { eye(hx - 4, hy); eye(hx + 2, hy); R(hx - 4, hy + 4, 4, 1, "#3a1410"); px(hx, hy + 3, "#3a1410"); }
+  const el = { x: (SH.l.x + hand.x) / 2 + 1, y: (SH.l.y + hand.y) / 2 + 4 };
+  line(SH.l.x, SH.l.y, el.x, el.y, C.teal, 4); line(el.x, el.y, hand.x, hand.y, C.teal, 3); R(hand.x - 2, hand.y - 2, 4, 5, C.skin); px(hand.x - 3, hand.y - 3 + hand.tap, C.skin2);
+  p.restore();
+}
+const SPAWN = [{ x: -6, y: 30 }, { x: 40, y: -8 }, { x: -6, y: 110 }, { x: 70, y: -8 }];
+function scene(f, reel) {
+  p.clearRect(0, 0, PW, PH); room(f);
+  const sinceRep = Math.min(...EV.map((e) => ((f - e.rep) % NF + NF) % NF));
+  const shake = !reel && sinceRep < 3 ? (sinceRep % 2 ? 1 : -1) : 0;
+  p.save(); p.translate(shake, 0);
+  phone(f, reel);
+  p.restore();
+  kid({ x: PH0.x + PH0.w - 1 - KX + shake, y: 66 - KY, tap: sinceRep < 2 ? 1 : 0 }, reel ? "wow" : sinceRep < 12 ? "grin" : "focused");
+  if (reel) return;
+  // envelopes flying in (8 frames each) toward the phone
+  for (const e of EV) { const u = (f - (e.at - 8)) / 8; if (u < 0 || u > 1) continue; const s = SPAWN[e.from], tx = PH0.x + PH0.w / 2, ty = PH0.y + PH0.h * 0.6, k = u * u;
+    for (let j = 3; j >= 1; j--) { const v = Math.max(0, u - j * 0.08) ** 2; px(s.x + (tx - s.x) * v, s.y + (ty - s.y) * v, "rgba(255,255,255,.45)"); }
+    envelope(s.x + (tx - s.x) * k, s.y + (ty - s.y) * k); }
+  // the reply: a bolt, "REPLIED!" and sparks, for 9 frames
+  if (sinceRep < 9) { const k = sinceRep;
+    bolt(PH0.x + PH0.w - 6, PH0.y - 6 - (k < 2 ? 2 - k : 0));
+    const tag = sinceRep < 9 ? (EV.findIndex((e) => ((f - e.rep) % NF + NF) % NF === sinceRep) % 2 ? "INSTANT!" : "REPLIED!") : "";
+    ptext(tag, PH0.x + 6, PH0.y - 8 + (k < 2 ? 2 - k : 0), k % 2 ? C.lime : "#fff", "#0b0a10");
+    for (let i = 0; i < 8; i++) { const t = (i / 8) * Math.PI * 2, r0 = 30 + k * 2; if (k < 6) px(PH0.x + PH0.w / 2 + Math.cos(t) * r0, PH0.y + PH0.h / 2 + Math.sin(t) * r0 * 1.4, [C.lime, C.gold, C.pink, C.cyan][i % 4]); } }
+}
+
+// ---------------- full-res layers ----------------
+const ui = document.getElementById("ui").getContext("2d");
+const LIME = "#b6f24a", GOLD = "#ffc93c";
+const REEL = { title: "Photosynthesis in one line", lines: ["light + water + carbon dioxide", "→ glucose (sugar) + oxygen"], hl: "it happens in the chloroplasts", q: "Which gas do plants give off?", opts: ["carbon dioxide", "oxygen", "nitrogen"], right: 1 };
+const SW = 360, SH2 = 740;
+const fit = (g, s, x, y, max, pxs) => { g.font = `800 ${pxs}px Arc`; const w = g.measureText(s).width; if (w > max) g.font = `800 ${Math.floor(pxs * max / w)}px Arc`; g.fillText(s, x, y); };
+const SCR = document.createElement("canvas"); SCR.width = SW * 2; SCR.height = SH2 * 2;
+{ const g = SCR.getContext("2d"); g.scale(2, 2); g.fillStyle = "#08110e"; g.fillRect(0, 0, SW, SH2); g.textAlign = "left";
+  for (let q = 0; q < 3; q++) { g.fillStyle = q === 0 ? LIME : "rgba(255,255,255,.25)"; g.fillRect(16 + q * 112, 22, 104, 6); }
+  g.fillStyle = LIME; g.font = "800 32px Arc"; g.fillText("unspool", 24, 74); g.fillStyle = "rgba(255,255,255,.6)"; g.font = "800 20px Arc"; g.textAlign = "right"; g.fillText("REEL · 1 of 3", 336, 72); g.textAlign = "left";
+  g.fillStyle = "rgba(255,255,255,.07)"; g.fillRect(0, 96, SW, 120);
+  // a leaf with the sun's rays in and oxygen out
+  g.fillStyle = "#ffd23c"; g.beginPath(); g.arc(62, 140, 20, 0, 7); g.fill(); g.strokeStyle = "#ffd23c"; g.lineWidth = 3; for (let i = 0; i < 3; i++) { g.beginPath(); g.moveTo(88, 132 + i * 14); g.lineTo(150, 150 + i * 10); g.stroke(); }
+  g.fillStyle = "#5fc86a"; g.beginPath(); g.ellipse(196, 160, 46, 24, -0.3, 0, 7); g.fill(); g.strokeStyle = "#2f8a3c"; g.beginPath(); g.moveTo(156, 178); g.lineTo(236, 142); g.stroke();
+  g.fillStyle = "#cfe8f2"; for (const [x, y, r] of [[270, 130, 8], [292, 152, 6], [306, 124, 5]]) { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); } g.fillStyle = LIME; g.font = "800 18px Arc"; g.fillText("O₂", 280, 196);
+  g.fillStyle = "#cfe0d4"; fit(g, REEL.title, 24, 260, 312, 30);
+  g.fillStyle = "#f4f4ea"; fit(g, REEL.lines[0], 24, 300, 312, 22); fit(g, REEL.lines[1], 24, 332, 312, 22);
+  g.fillStyle = LIME; fit(g, REEL.hl, 24, 370, 312, 22);
+  g.fillStyle = "rgba(255,255,255,.12)"; g.fillRect(24, 394, 312, 3);
+  g.fillStyle = LIME; g.font = "800 24px Arc"; g.fillText("QUIZ", 24, 436); g.fillStyle = "#f4f4ea"; fit(g, REEL.q, 24, 474, 312, 25);
+  REEL.opts.forEach((o, i) => { const y = 494 + i * 62, right = i === REEL.right; g.fillStyle = right ? LIME : "rgba(255,255,255,.1)"; g.beginPath(); g.roundRect(24, y, 312, 52, 14); g.fill();
+    g.fillStyle = right ? "#08110e" : "#f4f4ea"; fit(g, right ? o + " ✓" : o, 40, y + 34, 280, 24); });
+  g.fillStyle = LIME; g.font = "800 28px Arc"; g.fillText("Correct!", 24, 712); g.fillStyle = "rgba(255,255,255,.7)"; g.font = "800 20px Arc"; g.textAlign = "right"; g.fillText("unspool.cc", 336, 712); }
+function reelOnPhone(g, f) {   // on the phone's own screen, sliding up as it opens
+  const sx = SCRN.x * S, sy = VP.y + SCRN.y * S, sw = SCRN.w * S, sh = SCRN.h * S, w = sh * SW / SH2, k = clamp((f - R0) / 5), ek = 1 - (1 - k) ** 3;
+  g.save(); g.beginPath(); g.rect(sx, sy, sw, sh); g.clip(); g.fillStyle = "#08110e"; g.fillRect(sx, sy, sw, sh);
+  g.imageSmoothingEnabled = true; g.drawImage(SCR, sx + (sw - w) / 2, sy + sh * (1 - ek), w, sh); g.restore(); }
+function headline(g, f) {
+  const pulse = 1 + 0.06 * Math.max(0, 1 - ((f % BEAT) / 6));
+  g.save(); g.textAlign = "center"; g.shadowColor = "rgba(0,0,0,.6)"; g.shadowOffsetY = 4; g.shadowBlur = 6;
+  g.fillStyle = "#fff"; g.font = "50px Arc"; { const s = "I'll answer EVERY DM you send", m = g.measureText(s).width; if (m > 680) g.font = `${Math.floor(50 * 680 / m)}px Arc`; g.fillText(s, 360, 56); }
+  g.translate(360, 112); g.scale(pulse, pulse); g.rotate(-0.025);
+  g.font = "62px Arc"; const t = "INSTANTLY!", w = g.measureText(t).width + 44;
+  g.shadowColor = "transparent"; g.fillStyle = "#0b0a10"; g.fillRect(-w / 2 + 6, -46, w, 66); g.fillStyle = GOLD; g.fillRect(-w / 2, -52, w, 66);
+  g.fillStyle = "#0b0a10"; g.fillText(t, 0, 2); g.restore(); }
+function band(g, hot) {
+  const y = 150, h = 80;
+  g.save(); g.fillStyle = hot ? "#1d2a12" : "#0e0d14"; g.strokeStyle = LIME; g.lineWidth = 3; g.beginPath(); g.roundRect(18, y, 684, h, 18); g.fill(); g.stroke();
+  g.textAlign = "center"; g.fillStyle = "#fff"; g.font = "26px Arc"; g.fillText("snap your notes or upload a PDF → reels + quizzes", 360, y + 33);
+  g.font = "27px Arc"; const t = "unspool.cc", w = g.measureText(t).width + 30; g.fillStyle = LIME; g.beginPath(); g.roundRect(360 - w / 2, y + 42, w, 32, 10); g.fill();
+  g.fillStyle = "#08110e"; g.fillText(t, 360, y + 67); g.restore(); }
+function panel(g, f) {
+  const x0 = 30, y0 = 1002, w0 = 660, h0 = 196, pulse = Math.max(0, 1 - ((f % BEAT) / 8));
+  g.save(); g.fillStyle = "rgba(14,13,20,.95)"; g.strokeStyle = `rgba(182,242,74,${0.45 + 0.55 * pulse})`; g.lineWidth = 4; g.beginPath(); g.roundRect(x0, y0, w0, h0, 26); g.fill(); g.stroke();
+  g.textAlign = "center"; g.fillStyle = "#fff"; g.font = "58px Arc"; g.fillText("📩 DM me anything", 360, y0 + 78);
+  g.fillStyle = LIME; g.font = "46px Arc"; g.fillText("I reply instantly ⚡", 360, y0 + 140);
+  g.fillStyle = "rgba(255,255,255,.55)"; g.font = "24px Arc"; g.fillText("every DM · every time", 360, y0 + 180);
+  g.restore(); }
+
+window.renderAt = (t) => {
+  const f = ((Math.round(t * FPS) % NF) + NF) % NF, reel = f >= R0 && f < R1;
+  scene(f, reel);
+  const g = ui; g.clearRect(0, 0, 720, 1280); g.fillStyle = "#0c0b12"; g.fillRect(0, 0, 720, 1280);
+  g.imageSmoothingEnabled = false; g.drawImage(pc, 0, VP.y, PW * S, PH * S);
+  { const gr = g.createLinearGradient(0, VP.y + VP.h - 60, 0, VP.y + VP.h); gr.addColorStop(0, "rgba(12,11,18,0)"); gr.addColorStop(1, "rgba(12,11,18,1)"); g.fillStyle = gr; g.fillRect(0, VP.y + VP.h - 60, 720, 60); }
+  const sinceRep = Math.min(...EV.map((e) => ((f - e.rep) % NF + NF) % NF));
+  if (!reel && sinceRep < 2) { g.fillStyle = `rgba(255,255,255,${sinceRep ? 0.04 : 0.09})`; g.fillRect(0, VP.y, 720, VP.h); }
+  if (reel) { reelOnPhone(g, f); g.strokeStyle = LIME; g.lineWidth = 8; g.strokeRect(4, VP.y + 4, 712, VP.h - 8);
+    g.save(); g.textAlign = "center"; g.font = "30px Arc"; g.fillStyle = LIME; g.shadowColor = "rgba(0,0,0,.9)"; g.shadowBlur = 8; g.fillText("their notes → an Unspool reel + quiz", 360, VP.y + VP.h - 22); g.restore(); }
+  headline(g, f); band(g, reel); panel(g, f);
+};
+window.renderAt(0); setTimeout(() => (window.ready = true), 60);
+</script></body></html>

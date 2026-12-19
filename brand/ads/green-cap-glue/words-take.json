@@ -1,0 +1,210 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "main",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke - Documentary Narrator",
+ "model": "eleven_v4",
+ "characters": 171,
+ "made_at": "2026-12-18T17:45:47+00:00",
+ "text": "Only one percent can cap the glue stick in the green. Almost, almost. Or just take a picture of your notes, or upload a PDF, and Unspool turns them into reels and quizzes.",
+ "words": [
+  {
+   "text": "Only",
+   "start": 0.0,
+   "end": 0.32,
+   "type": "word"
+  },
+  {
+   "text": "one",
+   "start": 0.48,
+   "end": 0.64,
+   "type": "word"
+  },
+  {
+   "text": "percent",
+   "start": 0.72,
+   "end": 1.12,
+   "type": "word"
+  },
+  {
+   "text": "can",
+   "start": 1.2,
+   "end": 1.36,
+   "type": "word"
+  },
+  {
+   "text": "cap",
+   "start": 1.48,
+   "end": 1.6,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 1.64,
+   "end": 1.68,
+   "type": "word"
+  },
+  {
+   "text": "glue",
+   "start": 1.76,
+   "end": 1.92,
+   "type": "word"
+  },
+  {
+   "text": "stick",
+   "start": 2.04,
+   "end": 2.16,
+   "type": "word"
+  },
+  {
+   "text": "in",
+   "start": 2.2,
+   "end": 2.24,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 2.32,
+   "end": 2.36,
+   "type": "word"
+  },
+  {
+   "text": "green.",
+   "start": 2.4,
+   "end": 3.0,
+   "type": "word"
+  },
+  {
+   "text": "Almost,",
+   "start": 3.2,
+   "end": 4.0,
+   "type": "word"
+  },
+  {
+   "text": "almost.",
+   "start": 4.08,
+   "end": 5.0,
+   "type": "word"
+  },
+  {
+   "text": "Or",
+   "start": 5.2,
+   "end": 5.44,
+   "type": "word"
+  },
+  {
+   "text": "just",
+   "start": 5.68,
+   "end": 5.84,
+   "type": "word"
+  },
+  {
+   "text": "take",
+   "start": 5.92,
+   "end": 6.0,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 6.08,
+   "end": 6.12,
+   "type": "word"
+  },
+  {
+   "text": "picture",
+   "start": 6.16,
+   "end": 6.4,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 6.48,
+   "end": 6.56,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 6.6,
+   "end": 6.64,
+   "type": "word"
+  },
+  {
+   "text": "notes,",
+   "start": 6.72,
+   "end": 7.2,
+   "type": "word"
+  },
+  {
+   "text": "or",
+   "start": 7.32,
+   "end": 7.44,
+   "type": "word"
+  },
+  {
+   "text": "upload",
+   "start": 7.52,
+   "end": 7.84,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 7.88,
+   "end": 7.92,
+   "type": "word"
+  },
+  {
+   "text": "PDF,",
+   "start": 8.0,
+   "end": 8.64,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 8.72,
+   "end": 8.8,
+   "type": "word"
+  },
+  {
+   "text": "Unspool",
+   "start": 8.88,
+   "end": 9.36,
+   "type": "word"
+  },
+  {
+   "text": "turns",
+   "start": 9.44,
+   "end": 9.68,
+   "type": "word"
+  },
+  {
+   "text": "them",
+   "start": 9.76,
+   "end": 9.84,
+   "type": "word"
+  },
+  {
+   "text": "into",
+   "start": 9.96,
+   "end": 10.08,
+   "type": "word"
+  },
+  {
+   "text": "reels",
+   "start": 10.16,
+   "end": 10.56,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 10.64,
+   "end": 10.72,
+   "type": "word"
+  },
+  {
+   "text": "quizzes.",
+   "start": 10.8,
+   "end": 11.52,
+   "type": "word"
+  }
+ ]
+}

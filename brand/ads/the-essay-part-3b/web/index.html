@@ -8,6 +8,7 @@ canvas { position: absolute; left: 0; top: 0; }
 .bub { position: absolute; max-width: 470px; padding: 14px 20px; border-radius: 22px; font: 800 30px/1.25 Arc; box-shadow: 0 6px 16px rgba(0,0,0,.25); }
 </style></head>
 <body><canvas id="gl" width="720" height="1280"></canvas><div id="ov"></div>
+<script src="retime.js"></script>
 <script type="module">
 import * as THREE from "./three/three.module.js";
 const DUR = 21.5; window.DUR = DUR;
@@ -297,5 +298,16 @@ window.renderAt = (t) => {
   if (name === "end") h += `<div style="position:absolute;left:0;right:0;top:190px;text-align:center;color:#fff;font:800 44px Arc;-webkit-text-stroke:7px #000;paint-order:stroke fill;opacity:${clamp((lt - 0.2) * 4)}">FOLLOW FOR PART 4</div>`;
   ov.innerHTML = h;
 };
+// Re-voiced 2026-12-06 with one clean ElevenLabs take (brand/ads/tools/retime.py writes retime.js): the scenes above
+// are timed to the old voice, so at time t the page shows what the old timeline had at W(t).
+if (window.RETIME) {
+  const A = window.RETIME.anchors, r0 = window.renderAt;
+  const W = (t) => {
+    if (t <= A[0][0]) return t - A[0][0] + A[0][1];
+    for (let k = 1; k < A.length; k++) if (t <= A[k][0]) return A[k - 1][1] + (t - A[k - 1][0]) * (A[k][1] - A[k - 1][1]) / (A[k][0] - A[k - 1][0]);
+    const z = A[A.length - 1]; return t - z[0] + z[1];
+  };
+  window.renderAt = (t) => r0(W(t)); window.DUR = window.RETIME.dur;
+}
 window.renderAt(0); setTimeout(() => (window.ready = true), 80);
 </script></body></html>

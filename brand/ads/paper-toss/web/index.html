@@ -1,0 +1,227 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Arc; src: url(Archivo-ExtraBold.ttf); }
+html, body { margin: 0; width: 720px; height: 1280px; overflow: hidden; background: #14121c; }
+canvas { position: absolute; left: 0; top: 0; }
+</style></head>
+<body><canvas id="ui" width="720" height="1280"></canvas>
+<script src="tl.js"></script>
+<script type="module">
+// "Paper Toss" (paper-toss): a timing challenge ("pause it right when the paper ball hits the bin, can you stop at 0 ms?"),
+// in 2D pixel art: our own words, look and character, drawn pixel by pixel here (a 120 x 125 scene scaled up 6x, no smoothing).
+// Eight rounds ("TOSS 1/8" ... "TOSS 8/8"), 36 frames each: in a classroom at night our student (Imani, teal sweatshirt, glasses,
+// hair in a bun, invented) crumples a page of notes, winds up and tosses it in an arc into the metal bin. The chalkboard behind
+// her has the physics (projectiles: steady sideways, speeding up downward, so the path is a parabola: all correct). The bottom
+// panel (verdict, signed ms readout, Early -> 0 ms -> Late bar) follows the time to the ball reaching the bin on every frame.
+// Each round's landing falls between two frames (so no frame reads 0 ms) except round 6, whose landing is exactly ONE frame
+// (WIN, on the word "Unspool"): "0 ms ✓ PERFECT", the ball right at the rim, and a phone shows her notes as an Unspool reel + quiz.
+// The product band stays on screen the whole time. Rounds cut hard into each other and round 8 runs straight into round 1.
+const TITLE = "Pause When The Paper Ball Hits The Bin!", LABEL = "TOSS";
+const FPS = 30, LOOP = window.TL.loop, NF = Math.round(LOOP * FPS), ROUNDS = 8, RL = NF / ROUNDS, FALL = 24, FT = 17;   // FT: frames in the air
+const WIN_ROUND = 5;                                   // "TOSS 6/8"
+const WIN = WIN_ROUND * RL + FALL;                     // the one 0 ms frame
+window.DUR = LOOP; window.WIN = WIN;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+await document.fonts.load("40px Arc");
+const OFF = [0.45, -0.4, 0.35, -0.5, 0.4, 0, -0.45, 0.5];
+const LATE = ["SWISH! 🗑️", "the bin said thanks", "you blinked", "nothing but bin", "3 points (for the bin)", "unspool has a copy tho", "tossed. again.", "too late, it's in 💀"];
+const EARLY = ["too early", "early", "hold it…", "almost…"];
+const PLAN = [];
+for (let f = 0; f < NF; f++) {
+  const r = Math.floor(f / RL), a = f - r * RL, imp = FALL + OFF[r];
+  const ms = Math.round((a - imp) * 1000 / FPS);
+  const P = { f, r, a, imp, ms, st: f === WIN ? "win" : a < imp ? "fall" : "late" };
+  P.p = ms === 0 ? 0.5 : 0.5 + Math.sign(ms) * (0.02 + 0.45 * Math.min(1, Math.abs(ms) / 600));
+  if (P.st === "fall") P.txt = `−${Math.abs(ms)} ms · ` + (Math.abs(ms) > 400 ? EARLY[0] : Math.abs(ms) > 150 ? EARLY[1] : Math.abs(ms) > 50 ? EARLY[2] : EARLY[3]);
+  if (P.st === "late") { P.txt = `+${ms} ms · ` + LATE[r]; P.cap = LATE[r]; }
+  if (f === WIN - 1) P.txt = "−33 ms";
+  if (f === WIN + 1) P.txt = "+33 ms 😩";
+  if (f === WIN) P.txt = "0 ms ✓ PERFECT";
+  PLAN.push(P);
+}
+if (PLAN.filter((x) => x.ms === 0).length !== 1 || PLAN[WIN].ms !== 0 || PLAN[WIN - 1].ms !== -33 || PLAN[WIN + 1].ms !== 33 || PLAN[WIN + 1].st !== "late") throw new Error("plan: not exactly one 0 ms frame");
+window.PLAN = PLAN.map(({ f, r, ms, st, p, txt }) => ({ f, r, ms, st, p, txt }));
+window.EVENTS = OFF.map((o, r) => ({ r, t: (r * RL + FALL + o) / FPS, release: (r * RL + FALL + o - FT) / FPS, win: r === WIN_ROUND }));
+
+// ---------------- the pixel scene ----------------
+const PW = 120, PH = 125, S = 6, VP = { y: 236, h: PH * S };
+const pc = document.createElement("canvas"); pc.width = PW; pc.height = PH; const p = pc.getContext("2d");
+const R = (x, y, w, h, c) => { p.fillStyle = c; p.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
+const px = (x, y, c) => R(x, y, 1, 1, c);
+function line(x0, y0, x1, y1, c, t = 1) {   // Bresenham, t-pixel-thick
+  x0 = Math.round(x0); y0 = Math.round(y0); x1 = Math.round(x1); y1 = Math.round(y1);
+  const dx = Math.abs(x1 - x0), dy = -Math.abs(y1 - y0), sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1; let e = dx + dy;
+  for (;;) { R(x0 - (t >> 1), y0 - (t >> 1), t, t, c); if (x0 === x1 && y0 === y1) break; const e2 = 2 * e; if (e2 >= dy) { e += dy; x0 += sx; } if (e2 <= dx) { e += dx; y0 += sy; } } }
+// a 3x5 pixel font (our own)
+const G = { A: "010101111101101", B: "110101110101110", C: "011100100100011", D: "110101101101110", E: "111100110100111", F: "111100110100100", G: "011100101101011", H: "101101111101101",
+  I: "111010010010111", J: "001001001101010", K: "101101110101101", L: "100100100100111", M: "101111111101101", N: "110101101101101", O: "010101101101010", P: "110101110100100",
+  Q: "010101101110011", R: "110101110101101", S: "011100010001110", T: "111010010010010", U: "101101101101111", V: "101101101101010", W: "101101111111101", X: "101101010101101",
+  Y: "101101010010010", Z: "111001010100111", 0: "111101101101111", 1: "010110010010111", 2: "110001010100111", 3: "110001010001110", 4: "101101111001001", 5: "111100110001110",
+  6: "011100111101111", 7: "111001010010010", 8: "111101111101111", 9: "111101111001110", ":": "000010000010000", ".": "000000000000010", "/": "001001010100100", "+": "000010111010000",
+  "-": "000000111000000", "=": "000111000111000", "!": "010010010000010", "?": "110001010000010", " ": "000000000000000" };
+function ptext(s, x, y, c, sh) { for (const ch of s) { const g = G[ch] || G[" "]; for (let i = 0; i < 15; i++) if (g[i] === "1") { if (sh) px(x + (i % 3) + 1, y + ((i / 3) | 0) + 1, sh); px(x + (i % 3), y + ((i / 3) | 0), c); } x += 4; } }
+
+const C = { wall: "#1c2040", wall2: "#181b37", brick: "#23284c", floor: "#4b3326", floor2: "#3f2a20", plank: "#2f1f18", board: "#1e3a2d", board2: "#24453a", frame: "#6e4a2c", chalk: "#d9ead9", chalk2: "#a9c9b0",
+  skin: "#8a5636", skin2: "#6f4129", hair: "#21140f", teal: "#2bb3a3", teal2: "#1f8a7e", jean: "#2a3552", jean2: "#222b44", shoe: "#ecebe4", lens: "#e9edf6", bin: "#8d96aa", bin2: "#6c7488", bin3: "#b3bccd", binIn: "#262a36",
+  paper: "#f3f1e6", paper2: "#c4c2b6", ink: "#6f8fd6", gold: "#ffc93c", red: "#e0342a", desk: "#7a5232", desk2: "#5e3e25", lamp: "#ffd66b" };
+const BIN = { x: 8, y: 80, w: 22, h: 27 }, MOUTH = { x: BIN.x + BIN.w / 2, y: BIN.y + 1 };
+const KX = -52, KY = -50;   // Imani is drawn in her own coordinates, shifted into the scene by this much
+function room() {
+  R(0, 0, PW, 90, C.wall);
+  for (let y = 3; y < 88; y += 7) for (let x = ((y / 7 | 0) % 2) * 7; x < PW; x += 14) R(x, y, 12, 1, C.brick);   // faint brick courses
+  for (let y = 30; y < 90; y++) for (let x = 80; x < PW; x++) { const d = Math.hypot(x - 116, y - 44); if (d < 34 && (x + y) % 2 === 0 && d < 34 - 14 * ((x * 7 + y * 3) % 5) / 5) px(x, y, "#2b2c4a"); }   // dithered lamp glow
+  R(0, 90, PW, PH - 90, C.floor); for (let y = 95; y < PH; y += 7) R(0, y, PW, 1, C.plank); for (let y = 90, k = 0; y < PH; y += 7, k++) for (let x = (k * 23) % 40; x < PW; x += 40) R(x, y, 1, 7, C.plank);
+  R(0, 89, PW, 2, "#120f22");
+  // chalkboard with the notes
+  R(3, 4, 70, 47, C.frame); R(5, 6, 66, 43, C.board); for (let i = 0; i < 30; i++) px(6 + ((i * 37) % 64), 7 + ((i * 53) % 41), C.board2); R(3, 50, 70, 2, "#8a6040");
+  ptext("PROJECTILES", 8, 9, C.chalk); line(8, 15, 50, 15, C.chalk2);
+  ptext("SIDEWAYS:", 8, 18, C.chalk); ptext("STEADY", 44, 18, C.chalk2); ptext("DOWN: FASTER", 8, 25, C.chalk); ptext("G = 9.8 M/S/S", 8, 32, C.chalk2); ptext("PATH:PARABOLA", 8, 41, C.gold);
+  // wall clock 11:58
+  const cx = 86, cy = 14; for (let a = 0; a < 56; a++) { const t = (a / 56) * Math.PI * 2; px(cx + Math.round(Math.cos(t) * 7), cy + Math.round(Math.sin(t) * 7), "#d8d4c8"); }
+  R(cx - 5, cy - 5, 11, 11, "#efe9da"); R(cx - 6, cy - 3, 13, 7, "#efe9da"); R(cx - 3, cy - 6, 7, 13, "#efe9da"); line(cx, cy, cx - 1, cy - 5, "#20202a"); line(cx, cy, cx - 2, cy - 3, "#20202a"); px(cx, cy, C.red);
+  // desk + lamp behind her, right edge
+  R(98, 58, 22, 5, C.desk); R(100, 63, 20, 36, C.desk2); R(102, 66, 18, 1, "#4a301c"); R(114, 46, 2, 12, "#3a3a46"); R(108, 42, 12, 5, "#3a3a46"); R(109, 47, 10, 1, C.lamp);
+  for (let i = 0; i < 6; i++) R(104 + i * 2, 48 + i, 18 - i * 3, 1, i % 2 ? "rgba(255,214,107,.18)" : "rgba(255,214,107,.28)");
+}
+function binBack(dx) { const x = BIN.x + dx; R(x - 1, BIN.y - 2, BIN.w + 2, 5, C.bin3); R(x + 1, BIN.y - 1, BIN.w - 2, 3, C.binIn); }
+function binFront(dx) { const x = BIN.x + dx, y = BIN.y + 2;
+  R(x, y, BIN.w, BIN.h, C.bin); for (let i = 2; i < BIN.w; i += 4) R(x + i, y + 2, 1, BIN.h - 4, C.bin2); R(x, y, 2, BIN.h, C.bin3); R(x + BIN.w - 2, y, 2, BIN.h, C.bin2);
+  R(x - 1, BIN.y + 1, BIN.w + 2, 2, C.bin3); R(x + 2, y + BIN.h, BIN.w - 4, 1, "#141420"); }
+function ball(x, y) { x = Math.round(x) - 2; y = Math.round(y) - 2;   // a crumpled page of notes
+  R(x + 1, y, 3, 5, C.paper); R(x, y + 1, 5, 3, C.paper); px(x + 1, y + 1, C.paper2); px(x + 3, y + 3, C.paper2); px(x + 2, y + 2, C.ink); px(x + 4, y + 2, C.paper2); px(x + 1, y + 3, C.ink); }
+const SH = { l: { x: 134, y: 108 }, r: { x: 150, y: 108 } };
+function kid(P, hand, face) {   // Imani, facing left toward the bin
+  p.save(); p.translate(KX, KY);
+  const hx = 142, hy = 92;
+  // legs + shoes
+  R(135, 128, 6, 26, C.jean); R(143, 128, 6, 26, C.jean); R(141, 128, 2, 18, C.jean2); R(133, 154, 9, 4, C.shoe); R(142, 154, 9, 4, C.shoe); R(133, 157, 18, 1, "#9a988e");
+  // far arm (right), relaxed
+  line(SH.r.x, SH.r.y, 153, 124, C.teal2, 3); R(152, 124, 3, 3, C.skin2);
+  // body
+  R(133, 103, 18, 27, C.teal); R(133, 103, 3, 27, "#37c6b5"); R(147, 103, 4, 27, C.teal2); R(136, 125, 12, 2, C.teal2); R(139, 103, 6, 2, C.skin2);
+  // head
+  R(hx - 6, hy - 6, 12, 12, C.skin); R(hx - 7, hy - 4, 14, 8, C.skin); R(hx + 3, hy - 6, 3, 12, C.skin2);
+  R(hx - 7, hy - 8, 14, 5, C.hair); R(hx - 8, hy - 6, 3, 6, C.hair); R(hx + 4, hy - 6, 4, 9, C.hair); R(hx - 3, hy - 14, 8, 6, C.hair); R(hx - 2, hy - 15, 6, 1, C.hair); px(hx, hy - 12, "#3a2418");
+  // glasses
+  for (const ex of [hx - 6, hx]) { R(ex, hy - 1, 5, 4, C.lens); R(ex + 1, hy, 3, 2, C.skin); }
+  R(hx - 1, hy, 1, 1, C.lens);
+  const eye = (x, y) => R(x, y, 1, 2, "#140c0a");
+  if (face === "shock") { eye(hx - 4, hy); eye(hx + 2, hy); R(hx - 3, hy + 4, 3, 3, "#3a1410"); }
+  else if (face === "grin") { R(hx - 5, hy + 1, 3, 1, "#140c0a"); R(hx + 1, hy + 1, 3, 1, "#140c0a"); R(hx - 4, hy + 4, 6, 2, "#f2efe6"); R(hx - 4, hy + 6, 6, 1, "#3a1410"); }
+  else if (face === "cry") { R(hx - 5, hy + 1, 3, 1, "#140c0a"); R(hx + 1, hy + 1, 3, 1, "#140c0a"); R(hx - 4, hy + 5, 5, 1, "#3a1410"); px(hx - 6, hy + 3, "#7fc4ff"); px(hx - 6, hy + 4, "#7fc4ff"); }
+  else if (face === "busted") { R(hx - 5, hy + 1, 3, 1, "#140c0a"); R(hx + 1, hy + 1, 3, 1, "#140c0a"); R(hx - 3, hy + 5, 4, 1, "#3a1410"); px(hx - 4, hy + 4, "#3a1410"); }
+  else { eye(hx - 4, hy); eye(hx + 2, hy); R(hx - 4, hy + 4, 4, 1, "#3a1410"); px(hx, hy + 3, "#3a1410"); }   // focused
+  // near arm (left): shoulder -> elbow -> hand
+  const el = { x: (SH.l.x + hand.x) / 2 + hand.ex, y: (SH.l.y + hand.y) / 2 + hand.ey };
+  line(SH.l.x, SH.l.y, el.x, el.y, C.teal, 4); line(el.x, el.y, hand.x, hand.y, C.teal, 3); R(hand.x - 1, hand.y - 1, 3, 3, C.skin);
+  p.restore();
+}
+// the throw: release point, the arc into the bin
+const REL = { x: 120 + KX, y: 92 + KY }, PEAK = 26;
+const lerp = (a, b, u) => a + (b - a) * u, ease = (u) => u * u * (3 - 2 * u);
+function scene(P) {
+  p.clearRect(0, 0, PW, PH); room();
+  const rel = P.imp - FT, a = P.a, late = a > P.imp, win = P.st === "win";
+  const age = a - P.imp;
+  const wob = late && age < 8 ? Math.round(Math.sin(age * 2.2) * (2 - age / 4)) : 0;
+  binBack(wob);
+  // hand path: rest -> wind-up (behind her head) -> snap forward at release -> follow-through, lowering
+  let hand;
+  const REST = { x: 131, y: 124, ex: -3, ey: 0 }, UP = { x: 147, y: 80, ex: 4, ey: -6 }, FWD = { x: 120, y: 92, ex: 2, ey: -4 }, LOW = { x: 124, y: 112, ex: 0, ey: 2 };
+  const mix = (A, B, u) => ({ x: lerp(A.x, B.x, u), y: lerp(A.y, B.y, u), ex: lerp(A.ex, B.ex, u), ey: lerp(A.ey, B.ey, u) });
+  if (a < rel - 2) hand = mix(REST, UP, ease(clamp(a / Math.max(1, rel - 2))));
+  else if (a < rel) hand = mix(UP, FWD, clamp((a - (rel - 2)) / 2));
+  else hand = mix(FWD, LOW, ease(clamp((a - rel) / 20)));
+  // the ball: in her hand until release, then a parabola that reaches the bin's mouth exactly at the landing, then drops in
+  let bx, by, inBin = false;
+  if (a < rel) { bx = hand.x - 1 + KX; by = hand.y - 2 + KY; }
+  else if (a <= P.imp) { const u = (a - rel) / FT; bx = lerp(REL.x - 1, MOUTH.x, u); by = lerp(REL.y - 2, MOUTH.y, u) - 4 * PEAK * u * (1 - u); }
+  else { inBin = true; bx = MOUTH.x + wob; by = MOUTH.y + Math.min(14, 2 + age * age * 0.9); }
+  if (inBin && by < BIN.y + 6) ball(bx, by);
+  if (!inBin) ball(bx, by);
+  binFront(wob);
+  // motion streaks behind the ball in the air
+  if (a >= rel && a <= P.imp) for (let k = 1; k <= 3; k++) { const u = Math.max(0, (a - k * 0.8 - rel) / FT); const sx = lerp(REL.x - 1, MOUTH.x, u), sy = lerp(REL.y - 2, MOUTH.y, u) - 4 * PEAK * u * (1 - u); if ((k + a) % 2 < 1.2) px(sx, sy, "rgba(243,241,230,.5)"); }
+  const face = win ? "grin" : late ? (age < 3 ? "shock" : P.r % 2 ? "busted" : "cry") : a < rel ? "focused" : "focused";
+  kid(P, hand, face);
+  // a pixel "SWISH!" burst over the bin on the first late frames (not on the near miss)
+  if (late && P.f !== WIN + 1 && age < 7) { const k = clamp(age / 7);
+    for (let i = 0; i < 8; i++) { const t = Math.PI + (i / 7) * Math.PI, r0 = 13 + 5 * k; line(MOUTH.x + Math.cos(t) * r0, MOUTH.y + Math.sin(t) * r0 * 0.7, MOUTH.x + Math.cos(t) * (r0 + 5), MOUTH.y + Math.sin(t) * (r0 + 5) * 0.7, C.gold); }
+    ptext("SWISH!", MOUTH.x - 8, MOUTH.y - 28 - Math.round(3 * k), C.gold, "#5a1a10"); }
+}
+
+// ---------------- full-res layers ----------------
+const ui = document.getElementById("ui").getContext("2d");
+const LIME = "#b6f24a", GOLD = "#ffc93c";
+const CAP = { x: 380, y: 930 };
+function caption(g, P) {
+  if (P.st !== "late" || P.f === WIN + 1) return; const s = 0.82 + 0.18 * clamp((P.a - P.imp) / 2);
+  g.save(); g.translate(CAP.x, CAP.y); g.rotate(-0.06); g.scale(s, s); g.font = "34px Arc"; const w = g.measureText(P.cap).width + 36;
+  g.fillStyle = "#0b0a10"; g.fillRect(-w / 2 + 6, -26, w, 58); g.fillStyle = "#fff"; g.fillRect(-w / 2, -32, w, 58); g.strokeStyle = "#0b0a10"; g.lineWidth = 4; g.strokeRect(-w / 2, -32, w, 58);
+  g.fillStyle = "#e0342a"; g.textAlign = "center"; g.fillText(P.cap, 0, 10); g.restore(); }
+const REEL = { title: "Why the paper ball curves down", lines: ["sideways: the same speed all the way", "down: gravity adds 9.8 m/s every second"], hl: "so the path is a parabola", q: "A thrown ball's path is a…", opts: ["straight line", "parabola", "circle"], right: 1 };
+const SW = 360, SH2 = 740;
+const fit = (g, s, x, y, max, pxs) => { g.font = `800 ${pxs}px Arc`; const w = g.measureText(s).width; if (w > max) g.font = `800 ${Math.floor(pxs * max / w)}px Arc`; g.fillText(s, x, y); };
+const SCR = document.createElement("canvas"); SCR.width = SW * 2; SCR.height = SH2 * 2;
+{ const g = SCR.getContext("2d"); g.scale(2, 2); g.fillStyle = "#08110e"; g.fillRect(0, 0, SW, SH2); g.textAlign = "left";
+  for (let q = 0; q < 3; q++) { g.fillStyle = q === 0 ? LIME : "rgba(255,255,255,.25)"; g.fillRect(16 + q * 112, 22, 104, 6); }
+  g.fillStyle = LIME; g.font = "800 32px Arc"; g.fillText("unspool", 24, 74); g.fillStyle = "rgba(255,255,255,.6)"; g.font = "800 20px Arc"; g.textAlign = "right"; g.fillText("REEL · 1 of 3", 336, 72); g.textAlign = "left";
+  g.fillStyle = "rgba(255,255,255,.07)"; g.fillRect(0, 96, SW, 120);
+  g.strokeStyle = "#cfe8f2"; g.lineWidth = 3; g.setLineDash([6, 6]); g.beginPath(); for (let i = 0; i <= 30; i++) { const u = i / 30, x = 60 + 200 * u, y = 190 - 150 * u * (1 - u) * 1.1 + 0 * u; i ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); g.setLineDash([]);
+  g.fillStyle = "#f3f1e6"; g.beginPath(); g.arc(60, 186, 9, 0, 7); g.fill(); g.fillStyle = "#8d96aa"; g.fillRect(248, 176, 28, 30); g.fillStyle = LIME; g.font = "800 20px Arc"; g.fillText("parabola", 130, 128);
+  g.fillStyle = "#cfe0d4"; fit(g, REEL.title, 24, 260, 312, 30);
+  g.fillStyle = "#f4f4ea"; fit(g, REEL.lines[0], 24, 300, 312, 22); fit(g, REEL.lines[1], 24, 332, 312, 22);
+  g.fillStyle = LIME; fit(g, REEL.hl, 24, 370, 312, 22);
+  g.fillStyle = "rgba(255,255,255,.12)"; g.fillRect(24, 394, 312, 3);
+  g.fillStyle = LIME; g.font = "800 24px Arc"; g.fillText("QUIZ", 24, 436); g.fillStyle = "#f4f4ea"; fit(g, REEL.q, 24, 474, 312, 25);
+  REEL.opts.forEach((o, i) => { const y = 494 + i * 62, right = i === REEL.right; g.fillStyle = right ? LIME : "rgba(255,255,255,.1)"; g.beginPath(); g.roundRect(24, y, 312, 52, 14); g.fill();
+    g.fillStyle = right ? "#08110e" : "#f4f4ea"; fit(g, right ? o + " ✓" : o, 40, y + 34, 280, 24); });
+  g.fillStyle = LIME; g.font = "800 28px Arc"; g.fillText("Correct!", 24, 712); g.fillStyle = "rgba(255,255,255,.7)"; g.font = "800 20px Arc"; g.textAlign = "right"; g.fillText("unspool.cc", 336, 712); }
+function phone(g) {   // held up in the middle of the scene on the one frame, pixel-framed
+  const w = 232, h = w * SH2 / SW, x = 246, y = 262;
+  g.save(); g.fillStyle = "#0b0a10"; g.fillRect(x - 6, y - 6, w + 24, h + 24); g.fillStyle = "#2a2d3a"; g.fillRect(x - 12, y - 12, w + 24, h + 24); g.fillStyle = "#16181f"; g.fillRect(x - 8, y - 8, w + 16, h + 16);
+  g.imageSmoothingEnabled = true; g.drawImage(SCR, x, y, w, h); g.restore(); }
+function headline(g) {
+  g.save(); g.textAlign = "center"; g.shadowColor = "rgba(0,0,0,.5)"; g.shadowOffsetY = 3; g.shadowBlur = 6;
+  g.fillStyle = "#fff"; g.font = "52px Arc"; const tw = g.measureText(TITLE).width; if (tw > 670) g.font = `${Math.floor(52 * 670 / tw)}px Arc`; g.fillText(TITLE, 360, 66);
+  g.fillStyle = GOLD; g.font = "38px Arc"; g.fillText("Can you actually stop at 0 ms?", 360, 116); g.restore(); }
+function band(g, win) {
+  const y = 138, h = 88;
+  g.save(); g.fillStyle = win ? "#1d2a12" : "#0e0d14"; g.strokeStyle = LIME; g.lineWidth = 3; g.beginPath(); g.roundRect(18, y, 684, h, 18); g.fill(); g.stroke();
+  g.textAlign = "center"; g.fillStyle = "#fff"; g.font = "26px Arc"; g.fillText("snap your notes or upload a PDF → reels + quizzes", 360, y + 36);
+  g.font = "28px Arc"; const t = "unspool.cc", w = g.measureText(t).width + 30; g.fillStyle = LIME; g.beginPath(); g.roundRect(360 - w / 2, y + 47, w, 34, 10); g.fill();
+  g.fillStyle = "#08110e"; g.fillText(t, 360, y + 74); g.restore(); }
+function panel(g, P) {
+  const x0 = 30, y0 = 1002, w0 = 660, h0 = 196;
+  g.save(); g.fillStyle = "rgba(14,13,20,.94)"; g.strokeStyle = P.st === "win" ? LIME : "rgba(255,255,255,.14)"; g.lineWidth = 3; g.beginPath(); g.roundRect(x0, y0, w0, h0, 26); g.fill(); g.stroke();
+  g.fillStyle = "rgba(255,255,255,.6)"; g.font = "22px Arc"; g.textAlign = "left"; g.fillText(`${LABEL} ${P.r + 1}/8`, x0 + 28, y0 + 38);
+  const am = Math.abs(P.ms);
+  let verdict, col;
+  if (P.st === "win") { verdict = "0 ms ✓ PERFECT"; col = LIME; }
+  else if (P.f === WIN - 1 || P.f === WIN + 1) { verdict = "SO CLOSE"; col = "#ff9a3d"; }
+  else if (P.st === "late") { verdict = "TOO LATE"; col = "#ff4b3e"; }
+  else if (am > 60) { verdict = "TOO EARLY"; col = GOLD; }
+  else { verdict = "ALMOST…"; col = "#ff9a3d"; }
+  g.fillStyle = col; g.font = (P.st === "win" ? "50px" : "54px") + " Arc"; g.fillText(verdict, x0 + 26, y0 + 96);
+  const ro = P.f === WIN + 1 ? "+33 ms 😩" : P.ms === 0 ? "0 ms" : (P.ms > 0 ? "+" : "−") + am + " ms";
+  g.textAlign = "right"; g.fillStyle = P.st === "win" ? LIME : "#fff"; g.font = "50px Arc"; if (P.st !== "win") g.fillText(ro, x0 + w0 - 26, y0 + 96);
+  const bx = x0 + 28, bw = w0 - 56, by = y0 + 118, bh = 26, ZA = 0.488, ZB = 0.512;
+  const gr = g.createLinearGradient(bx, 0, bx + bw, 0); gr.addColorStop(0, GOLD); gr.addColorStop(0.44, "#ff9a3d"); gr.addColorStop(ZA, "#7ad04a"); gr.addColorStop(0.5, LIME); gr.addColorStop(ZB, "#7ad04a"); gr.addColorStop(0.56, "#ff7a3d"); gr.addColorStop(1, "#ff3b3b");
+  g.fillStyle = gr; g.beginPath(); g.roundRect(bx, by, bw, bh, 13); g.fill(); g.lineWidth = 3; g.strokeStyle = "#0b0a10"; g.stroke();
+  g.font = "19px Arc"; g.fillStyle = "rgba(255,255,255,.7)"; g.textAlign = "left"; g.fillText("Early", bx, by + bh + 24); g.textAlign = "right"; g.fillText("Late", bx + bw, by + bh + 24); g.textAlign = "center"; g.fillStyle = LIME; g.fillText("0 ms", bx + bw / 2, by + bh + 24);
+  const pxx = bx + bw * P.p; g.fillStyle = "#fff"; g.strokeStyle = "#0b0a10"; g.lineWidth = 3;
+  g.beginPath(); g.roundRect(pxx - 5, by - 8, 10, bh + 16, 5); g.fill(); g.stroke();
+  g.fillStyle = "rgba(255,255,255,.4)"; g.font = "20px Arc"; g.textAlign = "center"; g.fillText("0 ms challenge", 360, y0 + h0 + 30); g.restore(); }
+
+window.renderAt = (t) => {
+  const f = ((Math.round(t * FPS) % NF) + NF) % NF, P = PLAN[f];
+  scene(P);
+  const g = ui; g.clearRect(0, 0, 720, 1280); g.fillStyle = "#0c0b12"; g.fillRect(0, 0, 720, 1280);
+  g.imageSmoothingEnabled = false; g.drawImage(pc, 0, VP.y, PW * S, PH * S);
+  { const gr = g.createLinearGradient(0, VP.y + VP.h - 60, 0, VP.y + VP.h); gr.addColorStop(0, "rgba(12,11,18,0)"); gr.addColorStop(1, "rgba(12,11,18,1)"); g.fillStyle = gr; g.fillRect(0, VP.y + VP.h - 60, 720, 60); }
+  if (P.st === "win") { phone(g); g.strokeStyle = LIME; g.lineWidth = 8; g.strokeRect(4, VP.y + 4, 712, VP.h - 8); g.save(); g.textAlign = "center"; g.font = "30px Arc"; g.fillStyle = LIME; g.shadowColor = "rgba(0,0,0,.8)"; g.shadowBlur = 8; g.fillText("your notes → an Unspool reel + quiz", 360, VP.y + VP.h - 22); g.restore(); }
+  caption(g, P); headline(g); band(g, P.st === "win"); panel(g, P);
+};
+window.renderAt(0); setTimeout(() => (window.ready = true), 60);
+</script></body></html>

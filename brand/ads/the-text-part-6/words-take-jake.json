@@ -1,0 +1,60 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "jake",
+ "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+ "voice_name": "Liam",
+ "model": "eleven_v4",
+ "characters": 37,
+ "made_at": "2026-12-10T12:00:29+00:00",
+ "text": "Mr. Hale, he's the one who copied me.",
+ "words": [
+  {
+   "text": "Mr.",
+   "start": 0.0,
+   "end": 0.24,
+   "type": "word"
+  },
+  {
+   "text": "Hale,",
+   "start": 0.4,
+   "end": 1.12,
+   "type": "word"
+  },
+  {
+   "text": "he's",
+   "start": 1.2,
+   "end": 1.44,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 1.52,
+   "end": 1.6,
+   "type": "word"
+  },
+  {
+   "text": "one",
+   "start": 1.68,
+   "end": 1.76,
+   "type": "word"
+  },
+  {
+   "text": "who",
+   "start": 1.84,
+   "end": 1.92,
+   "type": "word"
+  },
+  {
+   "text": "copied",
+   "start": 2.0,
+   "end": 2.4,
+   "type": "word"
+  },
+  {
+   "text": "me.",
+   "start": 2.48,
+   "end": 2.96,
+   "type": "word"
+  }
+ ]
+}

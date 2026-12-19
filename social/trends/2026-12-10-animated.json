@@ -1,0 +1,1091 @@
+{
+  "checked_on": "2026-12-10",
+  "window": "last 30 days (published after 2026-11-10)",
+  "method": "YouTube Data API v3: search.list (type=video, videoDuration=short, order=viewCount, relevanceLanguage=en, regionCode=US) for each query, then videos.list. Kept: Shorts (<=180 s) with 50K+ views that are organic (no paid-promotion declaration, not a study-app channel, no ad/promo wording or app hashtag) and in English for a US audience. Format = regex on title + first 300 characters of the description. A format is a trend with 3+ kept videos from 2+ channels. TikTok: organic videos from the tag-bank sample, classified the same way. Instagram: hashtag search unavailable while Instagram is linked with Instagram Login (Ayrshare 380/514), so no Instagram data.",
+  "rules": "Use the format, never the content: no creator's video, likeness, script or audio is copied. Sounds are not exposed by the YouTube API.",
+  "queries": [
+    {
+      "query": "animated school story",
+      "results": 50,
+      "new_videos": 50
+    },
+    {
+      "query": "3d animation school",
+      "results": 50,
+      "new_videos": 48
+    },
+    {
+      "query": "roblox school story",
+      "results": 50,
+      "new_videos": 47
+    },
+    {
+      "query": "school animation funny",
+      "results": 50,
+      "new_videos": 40
+    },
+    {
+      "query": "animated study tips",
+      "results": 50,
+      "new_videos": 50
+    },
+    {
+      "query": "study tips animation",
+      "results": 50,
+      "new_videos": 24
+    },
+    {
+      "query": "whiteboard animation study",
+      "results": 50,
+      "new_videos": 50
+    },
+    {
+      "query": "explained in 60 seconds animation",
+      "results": 50,
+      "new_videos": 50
+    },
+    {
+      "query": "learn in 60 seconds",
+      "results": 50,
+      "new_videos": 48
+    },
+    {
+      "query": "science explained animation",
+      "results": 50,
+      "new_videos": 50
+    },
+    {
+      "query": "chart explained",
+      "results": 50,
+      "new_videos": 49
+    },
+    {
+      "query": "explained shorts animation",
+      "results": 50,
+      "new_videos": 45
+    }
+  ],
+  "quota_units": 1212,
+  "kept_videos": 207,
+  "trends": [
+    {
+      "key": "animated_story",
+      "format": "Animated school story / skit (3D, Roblox-style or cartoon)",
+      "structure": "a short school story told with animated characters, usually narrated",
+      "is_trend": true,
+      "youtube_videos": 74,
+      "channels": 64,
+      "median_views": 655839,
+      "total_views": 241463154,
+      "newest": "2026-12-08",
+      "format_kind": "animated",
+      "sources": [
+        {
+          "url": "https://www.youtube.com/shorts/fMPE-tuDKLQ",
+          "title": "GTA 6 comes out but you have school tomorrow💀 #roblox #shorts #robloxanimation #usa",
+          "channel": "Mashles",
+          "views": 50559185,
+          "posted": "2026-11-18",
+          "duration_s": 47
+        },
+        {
+          "url": "https://www.youtube.com/shorts/KD93twH0Y_c",
+          "title": "Now KEVIN is LOCKED OUT 📦 PART 3 (FINAL)",
+          "channel": "SEEDPIT Official",
+          "views": 46005252,
+          "posted": "2026-11-14",
+          "duration_s": 42
+        },
+        {
+          "url": "https://www.youtube.com/shorts/AH2McObvyys",
+          "title": "Roblox Bacon late for school 🥀 #roblox #animation #fyp",
+          "channel": "FURYxEditz0",
+          "views": 18128635,
+          "posted": "2026-11-29",
+          "duration_s": 28
+        },
+        {
+          "url": "https://www.youtube.com/shorts/aI4ukjPXh2Q",
+          "title": "The Ponytail Stopped at the Gate",
+          "channel": "Fanal",
+          "views": 11643973,
+          "posted": "2026-11-30",
+          "duration_s": 71
+        },
+        {
+          "url": "https://www.youtube.com/shorts/F391HRJGCEo",
+          "title": "Giant Ninja Jumping in Sakura School Simulator 😱🥷 #shortvideo#sakuraschoolsimulator#animation#sakura",
+          "channel": "mrwaseem yt",
+          "views": 10160660,
+          "posted": "2026-12-01",
+          "duration_s": 6
+        },
+        {
+          "url": "https://www.youtube.com/shorts/I9d5ua5jnw0",
+          "title": "Roblox Bacon late for school 🥀  #roblox #animation #fyp",
+          "channel": "Atul Alexy",
+          "views": 9877968,
+          "posted": "2026-12-03",
+          "duration_s": 28
+        },
+        {
+          "url": "https://www.youtube.com/shorts/DR5lWsiVR1g",
+          "title": "In This Town, Never Tell It Your Name #roblox #robloxstory #robloxedit #funny #horrorstory  #scary",
+          "channel": "Kip Stories",
+          "views": 9697793,
+          "posted": "2026-11-29",
+          "duration_s": 165
+        },
+        {
+          "url": "https://www.youtube.com/shorts/rtXh9x3ajMM",
+          "title": "Bart likes school for the first time #funny #comedy #shorts",
+          "channel": "AuraRecap",
+          "views": 8157817,
+          "posted": "2026-11-21",
+          "duration_s": 80
+        },
+        {
+          "url": "https://www.youtube.com/shorts/6rUdEJIoPjE",
+          "title": "Childhood friend vs Popular girl #roblox #robloxanimation",
+          "channel": "YourNoobDude",
+          "views": 5823938,
+          "posted": "2026-11-18",
+          "duration_s": 16
+        },
+        {
+          "url": "https://www.youtube.com/shorts/FK7o132Tyq0",
+          "title": "From Fight to Love ❤️ | Cute Husband & Wife Cartoon Story #Shorts #lovestory",
+          "channel": "Carefree Canvas",
+          "views": 5819920,
+          "posted": "2026-11-22",
+          "duration_s": 31
+        },
+        {
+          "url": "https://www.youtube.com/shorts/92exwiGXeUc",
+          "title": "POV: the kind popular girl makes everyone's school day better 💗",
+          "channel": "Art Journal Comics",
+          "views": 5282223,
+          "posted": "2026-11-16",
+          "duration_s": 66
+        },
+        {
+          "url": "https://www.youtube.com/shorts/AGFUDvNgLB0",
+          "title": "Why does school feel so much like prison? 🏫 #school #animation #explained #relatable #students",
+          "channel": "NTreze Animates",
+          "views": 4289360,
+          "posted": "2026-12-02",
+          "duration_s": 64
+        }
+      ],
+      "tiktok_sources": [],
+      "format_kind_why": "same format as on 2026-12-06..09, classified then from its source frames (trend-sheets.py); carried over, sources not re-viewed tonight",
+      "format_kind_checked": "2026-12-10",
+      "use": "may become a new ad (animated format)"
+    },
+    {
+      "key": "animated_explainer",
+      "format": "Animated explainer (learn it fast)",
+      "structure": "one question answered fast over motion graphics, usually narrated",
+      "is_trend": true,
+      "youtube_videos": 60,
+      "channels": 50,
+      "median_views": 443827,
+      "total_views": 89428295,
+      "newest": "2026-12-09",
+      "format_kind": "animated",
+      "sources": [
+        {
+          "url": "https://www.youtube.com/shorts/aI4ukjPXh2Q",
+          "title": "The Ponytail Stopped at the Gate",
+          "channel": "Fanal",
+          "views": 11643973,
+          "posted": "2026-11-30",
+          "duration_s": 71
+        },
+        {
+          "url": "https://www.youtube.com/shorts/_co89oCZrak",
+          "title": "The Sperm Journey to the Egg: More Complicated Than You Think! | Fertilisation Explained",
+          "channel": "Lall Baby Steps (Unit of Lall nursing home)gurgaon",
+          "views": 9613766,
+          "posted": "2026-11-25",
+          "duration_s": 92
+        },
+        {
+          "url": "https://www.youtube.com/shorts/rkmVPydWp4Y",
+          "title": "So You Built a Mechanical Watch ⌚",
+          "channel": "So You Built",
+          "views": 4917397,
+          "posted": "2026-11-26",
+          "duration_s": 65
+        },
+        {
+          "url": "https://www.youtube.com/shorts/AGFUDvNgLB0",
+          "title": "Why does school feel so much like prison? 🏫 #school #animation #explained #relatable #students",
+          "channel": "NTreze Animates",
+          "views": 4289360,
+          "posted": "2026-12-02",
+          "duration_s": 64
+        },
+        {
+          "url": "https://www.youtube.com/shorts/pW9a7QB9Vls",
+          "title": "Why Straight Pipelines Dont Work",
+          "channel": "What If history",
+          "views": 4174448,
+          "posted": "2026-11-18",
+          "duration_s": 76
+        },
+        {
+          "url": "https://www.youtube.com/shorts/vzc6ZFeR284",
+          "title": "Everything you need to know about belly buttons",
+          "channel": "KekLol Films",
+          "views": 3766711,
+          "posted": "2026-11-16",
+          "duration_s": 32
+        },
+        {
+          "url": "https://www.youtube.com/shorts/VzSRUWRGFlk",
+          "title": "Judaism, Christianity, Islam in 4,000 Years",
+          "channel": "AnimatedHistoryLore",
+          "views": 3661716,
+          "posted": "2026-11-17",
+          "duration_s": 161
+        },
+        {
+          "url": "https://www.youtube.com/shorts/Vo9-7rs3tm4",
+          "title": "What Happens to a Baby's Heart at Birth? 👶",
+          "channel": "KekLol Films",
+          "views": 3568268,
+          "posted": "2026-11-14",
+          "duration_s": 31
+        },
+        {
+          "url": "https://www.youtube.com/shorts/fBhPadMnE78",
+          "title": "Black Flash, Explained",
+          "channel": "Yasseruto",
+          "views": 3442104,
+          "posted": "2026-11-26",
+          "duration_s": 62
+        },
+        {
+          "url": "https://www.youtube.com/shorts/ilV_CXVnaLE",
+          "title": "The Science Behind Saitama's Training",
+          "channel": "Yasseruto",
+          "views": 3332910,
+          "posted": "2026-11-29",
+          "duration_s": 61
+        },
+        {
+          "url": "https://www.youtube.com/shorts/-PO7V-VpNV8",
+          "title": "How Does a Giant Digger Cross a Highway? #Shorts | #animation #3danimation",
+          "channel": "Zero Effort Lab",
+          "views": 2828803,
+          "posted": "2026-12-01",
+          "duration_s": 61
+        },
+        {
+          "url": "https://www.youtube.com/shorts/GnCuDpYZCmY",
+          "title": "🍎 What Happens to Food After You Eat? | Human Digestive System Explained | Medico Rani",
+          "channel": "Medico Rani",
+          "views": 2519722,
+          "posted": "2026-11-21",
+          "duration_s": 33
+        }
+      ],
+      "tiktok_sources": [],
+      "format_kind_why": "same format as on 2026-12-06..09, classified then from its source frames (trend-sheets.py); carried over, sources not re-viewed tonight",
+      "format_kind_checked": "2026-12-10",
+      "use": "may become a new ad (animated format)"
+    },
+    {
+      "key": "animated_study_tips",
+      "format": "Animated / illustrated study tips",
+      "structure": "study technique explained over illustrations or animation, narrated",
+      "is_trend": false,
+      "youtube_videos": 0,
+      "channels": 0,
+      "median_views": 0,
+      "total_views": 0,
+      "newest": null,
+      "format_kind": "unreviewed",
+      "sources": [],
+      "tiktok_sources": []
+    }
+  ],
+  "instagram": {
+    "status": "not available",
+    "why": "Ayrshare hashtag search answers code 380 and the audio check code 514: Instagram is linked with Instagram Login, not the Facebook Page."
+  },
+  "excluded_sponsored_or_off_audience": [
+    {
+      "url": "https://www.youtube.com/shorts/Vom8cEs3v78",
+      "title": "Japan Made Ramayana Before Bollywood! 😳",
+      "channel": "Hustle Shivam",
+      "views": 11584772,
+      "why": "language hi"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/MBdR_9PH3I8",
+      "title": "Sepatu mangap anak tukang sol jadi bos gue!? #Shorts",
+      "channel": "Wait, Really!?",
+      "views": 3514974,
+      "why": "language id"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/5_RHitKftcM",
+      "title": "😱 True Horror Story | bhoot wala | bhoot wala cartoon | bhutiya cartoon | Horror cartoon story Hindi",
+      "channel": "Desi Khauf Stories\n\n",
+      "views": 2925483,
+      "why": "non-US title (\"wala\")"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/qulUVe7g1zg",
+      "title": "My First Period in 6th Grade 🥺💔 The Fear, The Stain & Mom's Love ❤️ #shorts",
+      "channel": "Suman Shala",
+      "views": 2249731,
+      "why": "language hi"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/-WAsNg_q1Sk",
+      "title": "ടൂർ | Tour #kerala #heartwarming #animation #malayalamshorts",
+      "channel": "Naadum naaattaarum",
+      "views": 1841654,
+      "why": "language ml"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/KIbwkoIaRz0",
+      "title": "ഐടി ലാബ് | The IT Lab 💻 #keralastories #kerala #heartwarming #animation #malayalamshorts",
+      "channel": "Naadum naaattaarum",
+      "views": 1692810,
+      "why": "language ml"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/B74B8N6rgt8",
+      "title": "ഓപ്പറേഷൻ ചിപ്സ് | Operation Chips 🍟muttam stories",
+      "channel": "muttam stories",
+      "views": 1586835,
+      "why": "language ml"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/3rQr8Dso_Uc",
+      "title": "ഇന്നലത്തെ കടം ⚽🌧️ | Innalathe Kadam | Malayalam Animation story by muttam stories #shorts",
+      "channel": "muttam stories",
+      "views": 1386998,
+      "why": "language ml"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/F363abjNMoY",
+      "title": "ഓപ്പറേഷൻ മാങ്ങ 🥭 | സ്കൂളിലെ ഏറ്റവും അപകടം പിടിച്ച മാവ് | Malayalam Animation Story by muttam stories",
+      "channel": "muttam stories",
+      "views": 1414495,
+      "why": "language ml"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/vPYh6oi-ieg",
+      "title": "School Ke Chaprasi Ka Aisa Samman Hua Ki Pura School Khada Ho Gaya! 😭❤️ #shorts #emotionalstory",
+      "channel": "AI KAHANI VERSE",
+      "views": 1623716,
+      "why": "language hi"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/JIlsMo10HeM",
+      "title": "സർക്കാർ സ്കൂൾ | The Government School #keralastories #heartwarming #malayalamshorts #animation",
+      "channel": "Naadum naaattaarum",
+      "views": 1444053,
+      "why": "language ml"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/lAky3fTHYiw",
+      "title": "বন্ধুটা আমাকে জিতিয়ে দিল… ২৫ বছর পর জানলাম সত্য | অংকঘর |#shorts #banglastory #cartoon #2danimation",
+      "channel": "Moonlit Motion",
+      "views": 867991,
+      "why": "non-English title (script)"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/5ph1GZm3bfQ",
+      "title": "ആറ് രൂപയുടെ ചട്ടിപ്പന്ത് ⚽ | School Days Memories | Animated story by muttam stories #shorts",
+      "channel": "muttam stories",
+      "views": 933355,
+      "why": "language ml"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/OtpC_20VmoA",
+      "title": "അസംബ്ലി School Days 🏫 | ഒരിക്കൽ കൂടി ആ വരിയിൽ നിൽക്കാൻ… | Malayalam Animation by muttam stories",
+      "channel": "muttam stories",
+      "views": 828704,
+      "why": "language ml"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/rpMNyB1MNFU",
+      "title": "എവിടെ എത്തി? | Where Have You Reached?  #keralastories #animation #malayalamshorts #heartwarming",
+      "channel": "Naadum naaattaarum",
+      "views": 723251,
+      "why": "language ml"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/Zr504chbeRw",
+      "title": "Iron Man Bankar School Pahunche Sheru Bhai, Teacher Ke Ud Gaye Hosh! 😱🦁 #shorts",
+      "channel": "Ash Extra",
+      "views": 673914,
+      "why": "non-US title (\"Bhai\")"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/ddFb3tWq6fg",
+      "title": "Nesse mundo, quem vai pra escola são os pais... e os filhos assinam o boletim 🎒😢",
+      "channel": "Zunno",
+      "views": 462577,
+      "why": "language pt-BR"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/X7mKzN_Nffw",
+      "title": "✏️ చివరి పాఠం రాసిన చిన్న చాక్ పీస్ ✏️ | Telugu Moral Story",
+      "channel": "Simha story hub ",
+      "views": 360974,
+      "why": "non-English title (script)"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/vYZAlEoAQBs",
+      "title": "ലോകനാഥൻ.. 😂 #animation #story #funny #malayalam#school #crush",
+      "channel": "Solix Frame",
+      "views": 365886,
+      "why": "language ml"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/xtlC_PPKmBY",
+      "title": "गरीब चिंटूचं उत्तर ऐकून मॅडमही झाल्या भावुक! ❤️ | Marathi Moral Story | School Comedy | #shorts",
+      "channel": "real kisse",
+      "views": 427453,
+      "why": "non-English title (script)"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/qnUkVSkC77k",
+      "title": "😱True Horror Story | bhoot wala | bhoot wala cartoon | bhutiya cartoon | Horror cartoon story Hindi",
+      "channel": "AV StoryMitra",
+      "views": 353102,
+      "why": "non-US title (\"wala\")"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/uaViRN6OpPU",
+      "title": "😱True Horror Story | bhoot wala | bhoot wala cartoon | bhutiya cartoon | Horror cartoon story Hindi",
+      "channel": "AV StoryMitra",
+      "views": 358583,
+      "why": "non-US title (\"wala\")"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/6_KqiNyIgnc",
+      "title": "1. Lion vs Tiger: In School | Sheru bhai Part 1 | Animated Story in Telugu #kids #fun",
+      "channel": "AI WORLD 17-S",
+      "views": 269059,
+      "why": "non-US title (\"bhai\")"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/ZOEqAifU4ig",
+      "title": "Roblox Bacon late for school 🎒 🥀  #roblox #animation #fyp",
+      "channel": "UNTIL DK ",
+      "views": 162995,
+      "why": "language hi"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/fIvHzZN-6fg",
+      "title": "School Picnic Turned Into a Flood Rescue 😨 | Hindi Story #90snostalgia #cartoon #hindicartoon #story",
+      "channel": "Ranjan majhi story",
+      "views": 110056,
+      "why": "language hi"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/eCb1_p9ZvEM",
+      "title": "✏️ చివరి బొమ్మ గీసిన చిన్న పెన్సిల్ ✏️ | Telugu Moral Story",
+      "channel": "Simha story hub ",
+      "views": 104808,
+      "why": "non-English title (script)"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/_ukkDaJ295c",
+      "title": "IT Lab-ലെ Button Story | രസകരമായ Animated School Story",
+      "channel": "chakka tv",
+      "views": 72677,
+      "why": "language ml"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/Z2dVKijjeR0",
+      "title": "The Entire School Was Flooded! 😱 | A Terrifying Flood Story | Hindi Animated Story #shorts #ghibli",
+      "channel": "Ghibli Village Valley",
+      "views": 52882,
+      "why": "language hi"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/n-Nm873dHQs",
+      "title": "😱 Haunted School Register | bhoot wala | bhoot wala cartoon | bhutiya cartoon | #horrorstories",
+      "channel": "Darkamann",
+      "views": 52974,
+      "why": "non-US title (\"wala\")"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/jgTGzhH1Sng",
+      "title": "Baccha homework nahi karta? Ye machine bana lo 😂🩴 ( 3d Animation )",
+      "channel": "What If Files",
+      "views": 4974407,
+      "why": "non-US title (\"nahi\")"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/VIHn5N7PcGk",
+      "title": "India's Chief Ministers | 3D Animation",
+      "channel": "3D Eye",
+      "views": 4047803,
+      "why": "language hi"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/Dr7PDVwGGN4",
+      "title": "Schools are  just like jails?",
+      "channel": "Raunak Mishra",
+      "views": 2393983,
+      "why": "language hi"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/wLSjhNzSqQ8",
+      "title": "I'M A STAR… Then They Twisted 🩸 Dessa vs Dioda | Dandy's World 1.0",
+      "channel": "SSIEL 시엘",
+      "views": 1862894,
+      "why": "non-English title (script)"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/PdszpOPce-Y",
+      "title": "How the Bicycle Was Actually Invented! 🤯 (3D Animation) #shorts",
+      "channel": "Engineer Explain in hindi",
+      "views": 1320710,
+      "why": "language hi"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/xtD1oE1Z62A",
+      "title": "İlkokul Aşkımın Sevgilisi Var!",
+      "channel": "Azra Vural",
+      "views": 1305307,
+      "why": "language tr"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/nFxSdupAy9k",
+      "title": "POV:ZAMAN SEKOLAH DULU😭 #fyp #animasi #kucinglucu",
+      "channel": "AnimasiRandom. ",
+      "views": 506655,
+      "why": "language id"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/Ab-1J1crres",
+      "title": "학원버스가 좀비 막는 벙커가 되기까지",
+      "channel": "도파밍시즌",
+      "views": 411249,
+      "why": "non-English title (script)"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/skbGF0Gn1Nk",
+      "title": "दांत निकालने के बाद मसूड़े में क्या होता है? 😱 | Tooth Extraction | TV Health*   दांत उखड़ने",
+      "channel": "TV Health",
+      "views": 465024,
+      "why": "non-English title (script)"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/pdLTYnudvL8",
+      "title": "Chamou a professora de mãe? Faça isso 😳",
+      "channel": "Souzeira",
+      "views": 411555,
+      "why": "language pt-BR"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/GuJc2W4hLak",
+      "title": "🇮🇳 What If Gojo, saitama & Sheru  Became an Indian School Backbenchers? 🏫 #jujutsukaisen #gojosatoru",
+      "channel": "Skeleton Says What If",
+      "views": 317996,
+      "why": "language hi"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/JEXbQPFEF0I",
+      "title": "Jailer 3 -  3D Animation Teaser | ⭐️Superstar Rajinikanth⭐️ | Nelson | Anirudh | Sam Artz",
+      "channel": "Sam Artz",
+      "views": 296505,
+      "why": "language ta"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/Lut1O-lhv_8",
+      "title": "Ek Choti Kaise Bani Bharat Ki Great Wall? Kumbhalgarh 🧱 #Shorts",
+      "channel": "Andar Se 3D",
+      "views": 258142,
+      "why": "non-US title (\"Kaise\")"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/9z3jhO0u0OY",
+      "title": "Tobi y su primer día en el jardín 🐻🎒 #cuentosinfantiles #dibujosanimados",
+      "channel": "Estudio Kids",
+      "views": 143143,
+      "why": "language es"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/Tuih6kMWB-M",
+      "title": "ただの古い電車を、学校にする方法 #3dアニメ #ただのモノ工房",
+      "channel": "ただのモノ工房",
+      "views": 111282,
+      "why": "non-English title (script)"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/cYz13QBLrDM",
+      "title": "Part-5 🦁🔱 Sheru और उसके पिता का मेल❤️ #3danimation #sheruaivideo #sherubhai",
+      "channel": "Rudra Wines",
+      "views": 96703,
+      "why": "non-English title (script)"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/WUJ0zsAxqUQ",
+      "title": "Caiu na frente da menina que você gosta? Faça isso 😳",
+      "channel": "Souzeira",
+      "views": 90724,
+      "why": "language pt-BR"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/X6cfHLqMYBY",
+      "title": "How to Pronounce قل هو الله احد  Correctly | Quran Tajweed 3D Animation #youtube #shorts",
+      "channel": "Raihan International Islamic School",
+      "views": 73179,
+      "why": "non-English title (script)"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/dCN3bIoyeME",
+      "title": "Di Kota Ini Kamu Bisa Melihat Masa Depan Tapi… #roblox #cerita #robloxanimation",
+      "channel": "Itik Films",
+      "views": 11550167,
+      "why": "language id"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/AJw5SLr0A7M",
+      "title": "Aku Menebak Monster Ketujuh!  #animation #roblox",
+      "channel": "Sinopsis Movie Hub",
+      "views": 3350058,
+      "why": "language id"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/NFcQABymGlw",
+      "title": "THE FOURTH BELL🔕",
+      "channel": "3AM Storyworld",
+      "views": 3650091,
+      "why": "language it"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/YT3KcVcHj-w",
+      "title": "Late school Bacon #roblox",
+      "channel": "AnoopX Gamer ",
+      "views": 3782681,
+      "why": "language hi"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/e9WQCwd6Ex8",
+      "title": "Wichteln in der Schule🎁🎄#robloxdeutsch #relatable #roblox #rant #schule #weihnachten",
+      "channel": "Kromir",
+      "views": 1753197,
+      "why": "language de"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/X9DcE9PC8bs",
+      "title": "Film schauen in der Schule🏫🫩 #robloxdeutsch #relatable #roblox #rant #schule",
+      "channel": "Kromir",
+      "views": 1624754,
+      "why": "language de"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/NwyDSF_hDJw",
+      "title": "Le Dernier Jeu de l’École…  #roblox #shorts",
+      "channel": "Movie Flash Français",
+      "views": 1368672,
+      "why": "language fr"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/eUfS0OJ3fXk",
+      "title": "Mobil monster sekolahku bisa muter muter #roblox",
+      "channel": "Rama TUBE Story",
+      "views": 1450617,
+      "why": "language id"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/FQ7qwaIun6M",
+      "title": "Der Zombie Ausbruch In Der Schule 🏫🧟 #roblox #indieserstadt",
+      "channel": "AgentSudais",
+      "views": 1058578,
+      "why": "language de"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/xABzIUIMdNg",
+      "title": "Jinu ganti mobil monster versi sekolah #roblox",
+      "channel": "Rama TUBE Story",
+      "views": 1125294,
+      "why": "language id"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/qwFTWeHZOd8",
+      "title": "Mobil monster sekolah menghancurkan mobil kecil #roblox",
+      "channel": "Rama TUBE Story",
+      "views": 1039321,
+      "why": "language id"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/O5WAohu06fQ",
+      "title": "Brotdosen: Jungs vs Mädchen🥪😑#robloxdeutsch #relatable #roblox #rant #schule",
+      "channel": "Kromir",
+      "views": 950413,
+      "why": "language de"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/XJD52vXoJDY",
+      "title": "БАБУШКА С СЮРПРИЗОМ😳👻 #роблокс #roblox",
+      "channel": "KUBIXru",
+      "views": 884899,
+      "why": "language ru"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/pAoa8d2VdCE",
+      "title": "ASAL MULA FEROS DI SEKAP #roblox",
+      "channel": "Vfika",
+      "views": 961729,
+      "why": "language id"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/S-GytbimaUc",
+      "title": "GUA DISURUH TINGGAL SETELAH SEKOLAH😳 #shorts #roblox #robloxshorts",
+      "channel": "Bang Kuncir",
+      "views": 585714,
+      "why": "language id"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/jDVuKe-c3v4",
+      "title": "historinha de roblox #vem30k #vem30k #roblox # #desflopacomu #brookraven",
+      "channel": "☆Isa☆",
+      "views": 519253,
+      "why": "language pt-PT"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/BXESa17ErIk",
+      "title": "Homework Nahi Kiya Toh Height Kam 😱 Principal Ki Ulti Padi | Roblox Story in Hindi #roblox #comedy",
+      "channel": "Mr. SansVerse",
+      "views": 481027,
+      "why": "non-US title (\"Nahi\")"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/HMICqOsOva4",
+      "title": "Ben’s HILARIOUS Late-to-School Moments! #entertainment #Funny #School #Compilation #Shorts #trending",
+      "channel": "BEN EAGLE",
+      "views": 15190449,
+      "why": "language vi"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/AdxqONzVgt0",
+      "title": "BU Nasıl BİR Okul?😂😀",
+      "channel": "Dublaj Kasabası",
+      "views": 5936505,
+      "why": "language tr"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/mPNXkfl8ASA",
+      "title": "শিক্ষক ও ছাত্রের তুমুল লড়াই। কে জিতবে? #cartoon #animation #funny #comedy",
+      "channel": "NN Annimation ",
+      "views": 2046161,
+      "why": "non-English title (script)"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/2O4I7BVSnp8",
+      "title": "Alarm in der Schule! hättest du die Tür aufgemacht? #pov #animation",
+      "channel": "ZukunftsCheck",
+      "views": 1280747,
+      "why": "language de"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/xVjVUrbtxrw",
+      "title": "EVERY ANOMALY IN A POOL FUNNY FARTING animation #sharts",
+      "channel": "SecretAgentttt",
+      "views": 925255,
+      "why": "language zxx"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/7HwuTzEmDPA",
+      "title": "SHERU BHAI MAFIA KING.     #animation #malayalam #cartoon #funny #sherubhai",
+      "channel": "Shamil Koz",
+      "views": 886096,
+      "why": "non-US title (\"BHAI\")"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/6KuWV0zloD4",
+      "title": "At least you tried Ralsei... | Deltarune Animation  #deltarune #animation #robloxanimation #roblox",
+      "channel": "EL Yoaquin",
+      "views": 681894,
+      "why": "language es"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/JJh2BT50vq8",
+      "title": "Co kdyby školu vymyslely děti? 😂",
+      "channel": "Cliporaa-cz",
+      "views": 677677,
+      "why": "language cs"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/Q5GZx8vJ19w",
+      "title": "Girls vs Boys During exams 😂 #shorts #staywithbela #relatable #collegelife #studentlife  #examtime",
+      "channel": "Stay with Bela",
+      "views": 205157,
+      "why": "language hi"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/nfZC2FxMfnQ",
+      "title": "Soft & Wet. Стэнд за 60 секунд. #anime #animation #jojo #softandwet #josuke",
+      "channel": "Anime in 60 sec",
+      "views": 100755,
+      "why": "language ru"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/iVwqYvjJ3OA",
+      "title": "Delimitation का पूरा खेल समझिए 60 Seconds में! 🧐 !!#physicswallah#currentaffairs#delimitation#shorts",
+      "channel": "OnlyIAS हिंदी माध्यम",
+      "views": 83837,
+      "why": "non-English title (script)"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/ROdA3BcJH80",
+      "title": "BEST AHA BUILD - How to Build Aeon ★ Aha in 60 Seconds #honkaistarrail #starrail #hoyoverse",
+      "channel": "Heero Yuusha Ch.",
+      "views": 69418,
+      "why": "ad or promo wording: affiliate link (\"affiliate link\")"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/KuC4iY9wtWQ",
+      "title": "What Is EEZ? India's Exclusive Economic Zone Explained in 60 Seconds #map",
+      "channel": "KG Explains",
+      "views": 52502,
+      "why": "language hi"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/SyZet9fRLf8",
+      "title": "Vous avez 60 secondes pour apprendre le belge 🇧🇪😂 #sketch #belgique #france #comedie #humour",
+      "channel": "Malou",
+      "views": 105067,
+      "why": "language fr"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/FrRpgXxf3lQ",
+      "title": "How India Tracks Stolen Phones Using IMEI | 3D Animation",
+      "channel": "3D Eye",
+      "views": 4203189,
+      "why": "language hi"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/II0matR3iU0",
+      "title": "How Does a Giant Wind Turbine Make Power | Wind Energy Explained | Tamil #shorts #electrical #energy",
+      "channel": "NEXTRONIX STUDIO TAMIL",
+      "views": 1802064,
+      "why": "language ta"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/f1ud5yFOYHw",
+      "title": "Subah Uthte Hi Aisa Kyun Hota Hai? 🤔 Science Explained in 3D #shorts",
+      "channel": "The Fizay",
+      "views": 1550514,
+      "why": "non-US title (\"Hai\")"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/MbT766pwtcI",
+      "title": "How Deep Is The Ocean | 3D Animation",
+      "channel": "3D Eye",
+      "views": 1677757,
+      "why": "language hi"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/OgalRoZxo-4",
+      "title": "How Average Speed Cameras Catch Over Speeding | 3D Animation",
+      "channel": "3D Eye",
+      "views": 1121994,
+      "why": "language hi"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/WK9V4oN0TVQ",
+      "title": "Gojo's Infinity, Explained by Science",
+      "channel": "Yasseruto",
+      "views": 987319,
+      "why": "language zxx"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/625mpck9ndY",
+      "title": "99% People Don’t Know This Hidden Secret About Mother’s Milk! #newbornbaby #mothermilk  #motherlove",
+      "channel": "3d Vigyan",
+      "views": 613717,
+      "why": "language hi"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/avcOCMCzAGo",
+      "title": "स्टेथोस्कोप कैसे बनता है? 😱  | #science #sciencefacts #scienceshorts #fact #scienceexplained",
+      "channel": "Prerna Inspired ",
+      "views": 544676,
+      "why": "non-English title (script)"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/MwfUjjPbFfo",
+      "title": "Spinal Anesthesia Kaise Diya Jata Hai | Spinal Anesthesia Procedure Explained 3D Animation",
+      "channel": "Brain Spark",
+      "views": 559601,
+      "why": "non-US title (\"Kaise\")"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/wHuVPu87_mM",
+      "title": "Retenir son pipi",
+      "channel": "Mo7Explique",
+      "views": 259426,
+      "why": "language fr"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/-jN_EgaEE1U",
+      "title": "Tank Ke Andar Petrol Kaise Mapta Hai? 🤯 Bike Fuel Sensor Explained! #shorts #shortfeed",
+      "channel": "FactKhoj 3D",
+      "views": 188391,
+      "why": "non-US title (\"Kaise\")"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/5lBuuHmBDVc",
+      "title": "TELEFON ÇİPİ NASIL YAPILIR ?  #science #nasılyapılır #3danimation #animation #facts #curiosity",
+      "channel": "Nasıl Yapılıyor",
+      "views": 80272,
+      "why": "language tr"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/jYwsbESYMkw",
+      "title": "How Diesel vs Petrol Works",
+      "channel": "SciencewithKhatana",
+      "views": 52217,
+      "why": "language hi"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/1c1CCsYL4Is",
+      "title": "महाभारत का पूरा Family Tree! कौन किसका पिता, भाई और पुत्र था? 😱 #mahabharat",
+      "channel": "Sanatan Spark",
+      "views": 713428,
+      "why": "non-English title (script)"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/Jcnx0oa5opo",
+      "title": "Full Money Pay చేసినా Berth Confirm ఎందుకు కాదు! RAC Ticket ఎందుకు ఇస్తారు?",
+      "channel": "Untold Report Telugu",
+      "views": 293130,
+      "why": "non-English title (script)"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/QojUB4dIhMM",
+      "title": "Heatmap Explained #trading #forex",
+      "channel": "Booming Bulls",
+      "views": 178291,
+      "why": "language hi"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/Tb4HmeKAKhA",
+      "title": "Fair Value Gap Explained: 3 Types of FVG, Are They the Same?",
+      "channel": "Thunder Bulls",
+      "views": 111703,
+      "why": "language hi"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/CW2FoN70uyw",
+      "title": "All 77 Districts of Nepal 🇳🇵 | 7 Provinces Explained on Map | Nepal Geography",
+      "channel": "Curious Nepal",
+      "views": 91438,
+      "why": "language ne"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/f1Bz_29G2sw",
+      "title": "3 Charts on FIRE 🔥",
+      "channel": "Kunal Saraogi",
+      "views": 102169,
+      "why": "language hi"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/AMqWC2KZtak",
+      "title": "Charts का छोटा लेकिन बड़ा रहस्य!",
+      "channel": "Kunal Saraogi",
+      "views": 78179,
+      "why": "non-English title (script)"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/uRMYCYGwJzc",
+      "title": "Chart Analysis Kaise Karte Hain? 📊 | Price Action Trading #trading #chartpatterns #candlestick",
+      "channel": "THE WORLD TRADER",
+      "views": 52195,
+      "why": "non-US title (\"Kaise\")"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/E341h7LtCBM",
+      "title": "Chart Explain: Buy Line और Sell Line से Entry कहाँ लें #chartanalysis #liquidity #goldtrading",
+      "channel": "THE WORLD TRADER",
+      "views": 50460,
+      "why": "non-English title (script)"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/g0PxkSmImFY",
+      "title": "12V Battery Voltage, Amp Hour (Ah) & Watt Hour (Wh) Chart | Battery Capacity Explained #electrical",
+      "channel": "M-Tech Center",
+      "views": 50378,
+      "why": "language ur"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/-26jyJ13XsA",
+      "title": "The Hidden Engineering Of The Elevator 😱 (3D Animation) #shorts",
+      "channel": "Engineer Explain in hindi",
+      "views": 3543229,
+      "why": "language hi"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/aBrjHwINhAo",
+      "title": "#bts",
+      "channel": "Ravi_comedy004",
+      "views": 2679427,
+      "why": "language hi"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/NLG6hT9FNBQ",
+      "title": "The Planes That Never Came Back 🤔",
+      "channel": "AI with CB",
+      "views": 2297498,
+      "why": "language zxx"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/xySE0VOW9ds",
+      "title": "DON`T SPLASH vs 2026 polar bear and elephant 2028 animation #shorts",
+      "channel": "SecretAgentttt",
+      "views": 1790408,
+      "why": "language zxx"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/6DJLSLxEZDI",
+      "title": "25 മക്കളുള്ള സ്ത്രീ #malayalam #moives  #explained #shorts #story #cartoon",
+      "channel": "Aanakatha",
+      "views": 738570,
+      "why": "language ml"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/VU2HCoIFt9I",
+      "title": "Giraffe and Moon #shortsfeed #shorts #cartoon",
+      "channel": "Movie Minded",
+      "views": 677848,
+      "why": "language ta"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/hk5qnxTmsX4",
+      "title": "डोरेमोन के एक गैजेट ने बना दिए करोड़ों बन! 😱 | #shorts",
+      "channel": "V1 SCOUT ",
+      "views": 451640,
+      "why": "non-English title (script)"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/bjgkg5NncL4",
+      "title": "Sofa world #shortsfeed #shorts #cartoon",
+      "channel": "Movie Minded",
+      "views": 372732,
+      "why": "language ta"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/lZlFWRrspds",
+      "title": "Delivery mein Cervix 10 cm kaise Khulta hai? 🤯 | Labor 3D Explained #Shorts#pragnancy#longpips#planp",
+      "channel": "medicos ",
+      "views": 473072,
+      "why": "creator declared paid promotion (YouTube paidProductPlacementDetails.hasPaidProductPlacement)"
+    }
+  ],
+  "set": "animated: queries aimed at animated study/school Shorts (owner rule, 2026-12-06); each source's look is checked by eye with scripts/social/trend-sheets.py and recorded with `classify`"
+}

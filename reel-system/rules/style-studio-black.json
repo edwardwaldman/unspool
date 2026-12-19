@@ -1,0 +1,38 @@
+{
+  "extends": "style-default.json",
+  "name": "studio-black",
+  "description": "Studio look (owner 2026-12-13): pure black stage, one key light, extremely realistic animated products drawn in code from reference photos (photos are references only), saturated accents on black, a slow continuous push-in, Spool large with props.",
+  "background": {
+    "mode": "studio",
+    "keyY": 42,
+    "key": "rgba(255,255,255,0.05)"
+  },
+  "colors": {
+    "bgInner": "#000000",
+    "bgOuter": "#000000",
+    "particle": "rgba(0,0,0,0)",
+    "violet": "#A78BFA"
+  },
+  "mascot": {
+    "width": 340,
+    "left": 40,
+    "bottom": 36
+  },
+  "motion": {
+    "particles": 0
+  },
+  "grain": {
+    "opacity": 0.05,
+    "tile": 240
+  },
+  "footnote": {
+    "left": 500,
+    "fontSize": 22,
+    "onlyWithSource": true,
+    "text": "Source"
+  },
+  "camera": {
+    "drift": 0.0005,
+    "driftMax": 0.05
+  }
+}

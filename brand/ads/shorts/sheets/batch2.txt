@@ -1,0 +1,151 @@
+id: rage-mvp
+title: The MVP
+hook: I hit the game-winner... and the coach gave HIS SON the MVP 🏀😡 then the scout shook Derek's hand.
+tags: basketball, sports, high school, storytime
+voice: Toby / Bill
+set: gym | subject: physics | snapper: me
+board: gym = HOME 61 · AWAY 60 | #23 · 3 PTS · 0:00
+key: mvp, my, son, three, scout, derek
+cast: me = Me | skin g | hair #151515 | style short | shirt #1f5fbf | outfit jersey | num 23 | pants #1f5fbf | tagcol #1f5fbf
+cast: derek = Derek | skin b | hair #c89a4a | style spiky | shirt #1f5fbf | outfit jersey | num 4 | pants #1f5fbf | tagcol #c0392b
+cast: coach = Coach Harlow | skin c | hair #8a6a4a | style short | shirt #c0392b | acc cap | capcol #1f2a44 | whistle true | pants #2a2f3a | tagcol #8a1f2e
+n: Coach just gave Derek the MVP. For my game-winning shot.
+  @0 low derek:smug:holdup:trophy crowd=clap tag="STATE SEMIFINAL" name=derek:"DEREK" hit
+  @6 cu me:shock zoom crowd=none name=me:"ME · #23"
+n: Derek is Coach's son.
+  @0 two coach:happy:hands derek:grin:hold:trophy crowd=none name=coach:"COACH HARLOW"
+n: The scoreboard says it: my three, zero seconds left.
+  @0 board crowd=none
+coach: Derek had the assist. Sit down.
+  @0 cu coach:angry:point crowd=none
+snap: I studied on the bus home: I took a picture of my notes, and Unspool turned them into reels and quizzes.
+n: Then a college scout walked over and shook Derek's hand.
+  @0 wide coach:happy derek:grin crowd=neutral
+  @8 cu me:angry zoom red hit
+poll: WHAT DO | I DO? | A: Show the scout the game tape | B: Transfer to our rival school
+---
+id: rage-library-ban
+title: The Ripped Book
+hook: Chloe ripped the answers out of the library book... and Ava got BANNED for it 😡
+tags: library, school, friendship, storytime
+voice: Jessica
+set: library | subject: history | snapper: ava
+board: library = QUIET PLEASE | NO FOOD · NO PHONES
+key: banned, ripped, chloe, ava, answers, thief, believe
+cast: ava = Ava | skin h | hair #151515 | style curly | shirt #f0b429 | glasses true | tagcol #c08a10
+cast: chloe = Chloe | skin a | hair #8a3a1e | style ponytail | shirt #7fb2a0 | outfit cardigan | inner #ffffff | tagcol #3a8a6a
+cast: lib = Librarian | skin d | hair #dcdcdc | style bun | shirt #8a4a6a | outfit cardigan | glasses true | tagcol #6a2a4a
+n: The librarian just banned Ava for a ripped book.
+  @0 two lib:angry:holdup:paper:BANNED ava:shock crowd=shock tag="CITY LIBRARY · 4:15 PM" name=ava:"AVA" hit
+  @6 cu ava:hurt zoom crowd=none
+n: Ava didn't rip it. Chloe did.
+  @4 low chloe:smug crowd=none name=chloe:"CHLOE"
+n: She tore out the answer key so nobody else could study.
+  @0 cu chloe:grin:hold:paper:ANSWERS crowd=none
+snap: So Ava took a picture of her notes instead, and Unspool turned them into reels and quizzes.
+n: Now Chloe tells everyone Ava's a thief. And they believe her.
+  @0 wide chloe:smug:point ava:cry crowd=whisper
+  @7 cu ava:cry red hit
+poll: WHAT SHOULD | AVA DO? | A: Make Chloe empty her bag | B: Let it go and ace the test
+---
+id: rage-stolen-pitch
+title: The Pitch
+hook: your boss pitched YOUR idea to the whole company... with HIS name on it 😡 he got a bonus. you got coffee duty.
+tags: jobs, internship, work, storytime
+voice: Teke / Liam
+set: office | subject: math | snapper: you
+board: office = NEW APP IDEA | BY: ~~YOU~~ GREG
+key: your, idea, his, name, bonus, coffee, greg
+cast: you = You | skin d | hair #2a1a12 | style short | shirt #ffffff | outfit blazer | inner #9fd0f0 | badge true | tagcol #2a6ab0
+cast: greg = Greg | skin b | hair #6a4628 | style short | shirt #2c2c34 | outfit suit | tie #c0392b | tagcol #c0392b
+n: Your boss just pitched your idea to the whole company.
+  @0 low greg:smug:present crowd=clap tag="SUMMER INTERNSHIP" name=greg:"GREG · YOUR BOSS" hit
+  @6 cu you:shock zoom crowd=none
+n: With his name on every slide.
+  @0 board crowd=none
+greg: Great team effort. Mostly mine.
+  @0 cu greg:smug:shrug crowd=none
+n: You're seventeen. You built it from your econ class.
+  @0 cu you:hurt crowd=none name=you:"YOU · INTERN"
+snap: You took a picture of your notes, and Unspool turned them into reels and quizzes.
+n: Greg got a bonus. You got coffee duty.
+  @0 low greg:grin:holdup:cash crowd=clap red hit
+  @4 two greg:smug:point you:angry:hold:phone crowd=none
+poll: WHAT DO | YOU DO? | A: Email the CEO your drafts | B: Quit and take the idea with you
+---
+id: rage-wedding-speech
+title: The Speech
+hook: my cousin read MY maid of honor speech word for word... then said I copied HER 😡
+tags: family, wedding, cousins, storytime
+voice: Laura
+set: garden | subject: english | snapper: me
+board: garden = LILA & OMAR | 12 · 19
+key: my, speech, word, phone, nothing, copied, her
+cast: me = Me | skin c | hair #3a2416 | style long | shirt #7fb2a0 | outfit dress | tagcol #3a8a6a
+cast: tess = Tess | skin c | hair #c89a4a | style bun | shirt #d35d7a | outfit dress | tagcol #d35d7a
+cast: lila = Lila | skin c | hair #3a2416 | style long | shirt #fbf8f2 | outfit gown | acc headband | capcol #ffffff | tagcol #b0506e
+n: My cousin just gave my maid of honor speech. Word for word.
+  @0 low tess:happy:hold:mic crowd=happy tag="MY SISTER'S WEDDING" name=tess:"TESS · MY COUSIN" hit
+  @8 cu me:shock zoom crowd=none
+n: She read it off my phone this morning.
+  @0 phone tess:smug screen={"kind":"letter","from":"NOTES","col":"#d9a020","title":"Speech for Lila 💛","body":"Lila, you were my first best friend, my first roommate, and my first fight..."} flash
+n: My sister cried. Everyone clapped.
+  @0 wide tess:grin:holdup:mic lila:cry crowd=clap
+snap: I'd learned it the way I study: I took a picture of my notes, and Unspool turned them into reels and quizzes.
+n: Now it's my turn. And Tess tells everyone I copied her.
+  @0 cu me:worried:hold:mic crowd=none
+  @5 two tess:smug:point me:hurt crowd=whisper red hit
+poll: WHAT DO | I DO? | A: Say it anyway, word for word | B: Show everyone my notes history
+---
+id: rage-planted-phone
+title: The Phone
+hook: Mason dropped HIS phone in your backpack... and YOU got detention during the final 😡
+tags: school, teachers, detention, storytime
+voice: Toby / Liam
+set: classroom | subject: chem | snapper: you
+board: classroom = SUBSTITUTE: MR. VOSS | PHONES = DETENTION
+key: detention, mason, phone, backpack, laughed, final
+cast: you = You | skin c | hair #1a120c | style curly | shirt #16a085 | outfit hoodie | tagcol #16a085
+cast: mason = Mason | skin e | hair #151515 | style spiky | shirt #f0b429 | acc cap | capcol #2a2a2a | tagcol #c0392b
+cast: voss = Mr. Voss | skin a | hair #6a4628 | style short | shirt #8a9aaa | outfit suit | tie #2a3a5a | glasses true | tagcol #3a4a6a
+n: The sub just gave you detention for Mason's phone.
+  @0 two voss:angry:holdup:phone you:shock crowd=shock tag="2ND PERIOD · SUBSTITUTE" name=voss:"THE SUB" hit
+  @7 low mason:smug crowd=none name=mason:"MASON"
+n: It rang in your backpack. He dropped it there.
+  @0 cu you:shock crowd=none
+  @5 cu mason:grin crowd=none
+mason: Not mine. Never seen it.
+  @0 cu mason:smug:shrug crowd=none
+n: The whole class laughed.
+  @0 wide you:hurt crowd=laugh
+snap: You'd studied all night: you took a picture of your notes, and Unspool turned them into reels and quizzes.
+n: Detention is during the final. Mason's still laughing.
+  @0 cu you:angry zoom crowd=none
+  @5 low mason:grin crowd=laugh red hit
+poll: WHAT DO | YOU DO? | A: Call his number right there | B: Take detention and fight it later
+---
+id: rage-dance-solo
+title: The Solo
+hook: I made up this solo... and our captain gave it to her best friend 😡 she told the coach I QUIT.
+tags: dance, team, friendship, storytime
+voice: Jessica
+set: stage | subject: bio | snapper: me
+board: stage = SPRING SHOWCASE | TONIGHT
+key: solo, captain, quit, never, jada, my, thank
+cast: me = Me | skin e | hair #151515 | style bun | shirt #3a68c8 | outfit dress | tagcol #3a68c8
+cast: maddie = Maddie | skin b | hair #f0d080 | style ponytail | shirt #c0392b | outfit dress | tagcol #c0392b
+cast: jada = Jada | skin b | hair #3a2416 | style bun | shirt #e84a7a | outfit dress | tagcol #e84a7a
+cast: coach = Coach Lee | skin c | hair #151515 | style short | shirt #2c2c34 | whistle true | tagcol #2c2c34
+n: I made up this solo. Our captain gave it to her best friend.
+  @0 low maddie:smug:point crowd=none tag="DANCE SHOWCASE · TONIGHT" name=maddie:"MADDIE · CAPTAIN" hit
+  @7 cu me:shock zoom crowd=none
+n: She told the coach I quit. I never quit.
+  @0 two maddie:cry coach:worried crowd=none name=coach:"COACH LEE"
+  @6 cu me:hurt crowd=none
+n: Now Jada's on stage doing my moves.
+  @0 wide jada:happy:cheer crowd=clap name=jada:"JADA"
+snap: I studied between rehearsals: I took a picture of my notes, and Unspool turned them into reels and quizzes.
+n: The crowd went wild. Maddie mouthed: thank you.
+  @0 wide jada:grin:wave crowd=clap
+  @4 cu maddie:smug zoom red hit
+poll: WHAT SHOULD | I DO? | A: Walk on stage and finish my solo | B: Show the coach Maddie's texts

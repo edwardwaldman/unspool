@@ -1,0 +1,10 @@
+{
+ "line": "You guys chose: lend Chloe the book.",
+ "q": [
+  "WHAT SHOULD",
+  "AVA DO?"
+ ],
+ "pick": "a",
+ "a": "Lend Chloe the book",
+ "b": "Keep the book"
+}

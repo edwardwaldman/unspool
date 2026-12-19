@@ -1,0 +1,60 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "jada",
+ "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+ "voice_name": "Laura",
+ "model": "eleven_v4",
+ "characters": 42,
+ "made_at": "2026-12-11T15:11:07+00:00",
+ "text": "Mila wrote that note herself. She told me.",
+ "words": [
+  {
+   "text": "Mila",
+   "start": 0.0,
+   "end": 0.4,
+   "type": "word"
+  },
+  {
+   "text": "wrote",
+   "start": 0.44,
+   "end": 0.64,
+   "type": "word"
+  },
+  {
+   "text": "that",
+   "start": 0.72,
+   "end": 0.8,
+   "type": "word"
+  },
+  {
+   "text": "note",
+   "start": 0.88,
+   "end": 1.04,
+   "type": "word"
+  },
+  {
+   "text": "herself.",
+   "start": 1.08,
+   "end": 2.08,
+   "type": "word"
+  },
+  {
+   "text": "She",
+   "start": 2.16,
+   "end": 2.24,
+   "type": "word"
+  },
+  {
+   "text": "told",
+   "start": 2.32,
+   "end": 2.48,
+   "type": "word"
+  },
+  {
+   "text": "me.",
+   "start": 2.56,
+   "end": 3.04,
+   "type": "word"
+  }
+ ]
+}

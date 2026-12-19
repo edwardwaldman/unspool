@@ -1,0 +1,262 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "n",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke",
+ "model": "eleven_v4",
+ "characters": 251,
+ "made_at": "2026-12-10T03:43:38+00:00",
+ "text": "You guys chose: do my part early.\n\nI made all twelve slides. Jake presented them.\n\nMs. Reed gave him an A. Me, a D.\n\nThe final was all mine: I took a picture of my notes. Unspool turned them into reels and quizzes.\n\nThen Jake asked to copy my answers.",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "text": "guys",
+   "start": 0.24,
+   "end": 0.48
+  },
+  {
+   "text": "chose:",
+   "start": 0.56,
+   "end": 1.04
+  },
+  {
+   "text": "do",
+   "start": 1.36,
+   "end": 1.52
+  },
+  {
+   "text": "my",
+   "start": 1.6,
+   "end": 1.76
+  },
+  {
+   "text": "part",
+   "start": 1.84,
+   "end": 2.08
+  },
+  {
+   "text": "early.",
+   "start": 2.16,
+   "end": 2.64
+  },
+  {
+   "text": "I",
+   "start": 3.04,
+   "end": 3.12
+  },
+  {
+   "text": "made",
+   "start": 3.28,
+   "end": 3.44
+  },
+  {
+   "text": "all",
+   "start": 3.52,
+   "end": 3.68
+  },
+  {
+   "text": "twelve",
+   "start": 3.76,
+   "end": 4.08
+  },
+  {
+   "text": "slides.",
+   "start": 4.16,
+   "end": 4.72
+  },
+  {
+   "text": "Jake",
+   "start": 5.04,
+   "end": 5.2
+  },
+  {
+   "text": "presented",
+   "start": 5.28,
+   "end": 5.68
+  },
+  {
+   "text": "them.",
+   "start": 5.76,
+   "end": 6.0
+  },
+  {
+   "text": "Ms.",
+   "start": 6.32,
+   "end": 6.52
+  },
+  {
+   "text": "Reed",
+   "start": 6.56,
+   "end": 6.8
+  },
+  {
+   "text": "gave",
+   "start": 6.88,
+   "end": 7.04
+  },
+  {
+   "text": "him",
+   "start": 7.12,
+   "end": 7.2
+  },
+  {
+   "text": "an",
+   "start": 7.28,
+   "end": 7.36
+  },
+  {
+   "text": "A.",
+   "start": 7.44,
+   "end": 7.76
+  },
+  {
+   "text": "Me,",
+   "start": 8.16,
+   "end": 8.56
+  },
+  {
+   "text": "a",
+   "start": 8.72,
+   "end": 8.8
+  },
+  {
+   "text": "D.",
+   "start": 8.88,
+   "end": 9.4
+  },
+  {
+   "text": "The",
+   "start": 9.6,
+   "end": 9.68
+  },
+  {
+   "text": "final",
+   "start": 9.76,
+   "end": 10.08
+  },
+  {
+   "text": "was",
+   "start": 10.16,
+   "end": 10.4
+  },
+  {
+   "text": "all",
+   "start": 10.48,
+   "end": 10.64
+  },
+  {
+   "text": "mine:",
+   "start": 10.72,
+   "end": 11.28
+  },
+  {
+   "text": "I",
+   "start": 11.36,
+   "end": 11.44
+  },
+  {
+   "text": "took",
+   "start": 11.52,
+   "end": 11.6
+  },
+  {
+   "text": "a",
+   "start": 11.653,
+   "end": 11.707
+  },
+  {
+   "text": "picture",
+   "start": 11.76,
+   "end": 12.0
+  },
+  {
+   "text": "of",
+   "start": 12.08,
+   "end": 12.16
+  },
+  {
+   "text": "my",
+   "start": 12.24,
+   "end": 12.32
+  },
+  {
+   "text": "notes.",
+   "start": 12.52,
+   "end": 12.96
+  },
+  {
+   "text": "Unspool",
+   "start": 13.08,
+   "end": 13.6
+  },
+  {
+   "text": "turned",
+   "start": 13.68,
+   "end": 13.84
+  },
+  {
+   "text": "them",
+   "start": 13.92,
+   "end": 14.0
+  },
+  {
+   "text": "into",
+   "start": 14.12,
+   "end": 14.24
+  },
+  {
+   "text": "reels",
+   "start": 14.32,
+   "end": 14.64
+  },
+  {
+   "text": "and",
+   "start": 14.72,
+   "end": 14.8
+  },
+  {
+   "text": "quizzes.",
+   "start": 14.88,
+   "end": 15.6
+  },
+  {
+   "text": "Then",
+   "start": 15.72,
+   "end": 15.84
+  },
+  {
+   "text": "Jake",
+   "start": 16.0,
+   "end": 16.24
+  },
+  {
+   "text": "asked",
+   "start": 16.32,
+   "end": 16.56
+  },
+  {
+   "text": "to",
+   "start": 16.64,
+   "end": 16.72
+  },
+  {
+   "text": "copy",
+   "start": 16.84,
+   "end": 16.96
+  },
+  {
+   "text": "my",
+   "start": 17.04,
+   "end": 17.12
+  },
+  {
+   "text": "answers.",
+   "start": 17.4,
+   "end": 18.0
+  }
+ ]
+}

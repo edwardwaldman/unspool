@@ -1,0 +1,486 @@
+{
+ "source": "ElevenLabs /with-timestamps",
+ "speaker": "main",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke - Documentary Narrator",
+ "model": "eleven_v4",
+ "characters": 440,
+ "made_at": "2026-12-14T23:46:53+00:00",
+ "text": "When a bee stings you, it's not actually the stinger that hurts. What actually hurts is knowing you've got finals this week, and you're still scrolling reels. So make the scroll count. Take a picture of your notes, and Unspool turns them into reels and quizzes. Same scroll. Except every reel is your class, with a quick quiz at the end. Stop rereading your slides. Watch them. Unspool dot C C. Which class are you cramming for? Comment it.",
+ "words": [
+  {
+   "text": "When",
+   "start": 0.0,
+   "end": 0.16,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 0.2,
+   "end": 0.24,
+   "type": "word"
+  },
+  {
+   "text": "bee",
+   "start": 0.32,
+   "end": 0.48,
+   "type": "word"
+  },
+  {
+   "text": "stings",
+   "start": 0.56,
+   "end": 0.88,
+   "type": "word"
+  },
+  {
+   "text": "you,",
+   "start": 0.96,
+   "end": 1.36,
+   "type": "word"
+  },
+  {
+   "text": "it's",
+   "start": 1.4,
+   "end": 1.52,
+   "type": "word"
+  },
+  {
+   "text": "not",
+   "start": 1.6,
+   "end": 1.68,
+   "type": "word"
+  },
+  {
+   "text": "actually",
+   "start": 1.76,
+   "end": 2.08,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 2.12,
+   "end": 2.16,
+   "type": "word"
+  },
+  {
+   "text": "stinger",
+   "start": 2.32,
+   "end": 2.72,
+   "type": "word"
+  },
+  {
+   "text": "that",
+   "start": 2.8,
+   "end": 2.88,
+   "type": "word"
+  },
+  {
+   "text": "hurts.",
+   "start": 2.96,
+   "end": 3.52,
+   "type": "word"
+  },
+  {
+   "text": "What",
+   "start": 3.68,
+   "end": 3.84,
+   "type": "word"
+  },
+  {
+   "text": "actually",
+   "start": 3.92,
+   "end": 4.32,
+   "type": "word"
+  },
+  {
+   "text": "hurts",
+   "start": 4.4,
+   "end": 4.72,
+   "type": "word"
+  },
+  {
+   "text": "is",
+   "start": 4.8,
+   "end": 4.88,
+   "type": "word"
+  },
+  {
+   "text": "knowing",
+   "start": 4.96,
+   "end": 5.2,
+   "type": "word"
+  },
+  {
+   "text": "you've",
+   "start": 5.24,
+   "end": 5.36,
+   "type": "word"
+  },
+  {
+   "text": "got",
+   "start": 5.44,
+   "end": 5.52,
+   "type": "word"
+  },
+  {
+   "text": "finals",
+   "start": 5.68,
+   "end": 6.08,
+   "type": "word"
+  },
+  {
+   "text": "this",
+   "start": 6.16,
+   "end": 6.24,
+   "type": "word"
+  },
+  {
+   "text": "week,",
+   "start": 6.32,
+   "end": 6.64,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 6.68,
+   "end": 6.72,
+   "type": "word"
+  },
+  {
+   "text": "you're",
+   "start": 6.76,
+   "end": 6.96,
+   "type": "word"
+  },
+  {
+   "text": "still",
+   "start": 7.12,
+   "end": 7.28,
+   "type": "word"
+  },
+  {
+   "text": "scrolling",
+   "start": 7.36,
+   "end": 7.76,
+   "type": "word"
+  },
+  {
+   "text": "reels.",
+   "start": 7.84,
+   "end": 8.44,
+   "type": "word"
+  },
+  {
+   "text": "So",
+   "start": 8.64,
+   "end": 8.72,
+   "type": "word"
+  },
+  {
+   "text": "make",
+   "start": 8.8,
+   "end": 8.96,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 9.0,
+   "end": 9.04,
+   "type": "word"
+  },
+  {
+   "text": "scroll",
+   "start": 9.2,
+   "end": 9.36,
+   "type": "word"
+  },
+  {
+   "text": "count.",
+   "start": 9.44,
+   "end": 9.96,
+   "type": "word"
+  },
+  {
+   "text": "Take",
+   "start": 10.08,
+   "end": 10.24,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 10.32,
+   "end": 10.36,
+   "type": "word"
+  },
+  {
+   "text": "picture",
+   "start": 10.4,
+   "end": 10.64,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 10.68,
+   "end": 10.72,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 10.8,
+   "end": 10.88,
+   "type": "word"
+  },
+  {
+   "text": "notes,",
+   "start": 10.96,
+   "end": 11.36,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 11.4,
+   "end": 11.44,
+   "type": "word"
+  },
+  {
+   "text": "Unspool",
+   "start": 11.52,
+   "end": 12.08,
+   "type": "word"
+  },
+  {
+   "text": "turns",
+   "start": 12.2,
+   "end": 12.36,
+   "type": "word"
+  },
+  {
+   "text": "them",
+   "start": 12.4,
+   "end": 12.48,
+   "type": "word"
+  },
+  {
+   "text": "into",
+   "start": 12.6,
+   "end": 12.72,
+   "type": "word"
+  },
+  {
+   "text": "reels",
+   "start": 12.8,
+   "end": 13.12,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 13.2,
+   "end": 13.28,
+   "type": "word"
+  },
+  {
+   "text": "quizzes.",
+   "start": 13.36,
+   "end": 13.84,
+   "type": "word"
+  },
+  {
+   "text": "Same",
+   "start": 14.16,
+   "end": 14.32,
+   "type": "word"
+  },
+  {
+   "text": "scroll.",
+   "start": 14.4,
+   "end": 14.92,
+   "type": "word"
+  },
+  {
+   "text": "Except",
+   "start": 15.04,
+   "end": 15.36,
+   "type": "word"
+  },
+  {
+   "text": "every",
+   "start": 15.44,
+   "end": 15.68,
+   "type": "word"
+  },
+  {
+   "text": "reel",
+   "start": 15.76,
+   "end": 16.0,
+   "type": "word"
+  },
+  {
+   "text": "is",
+   "start": 16.08,
+   "end": 16.16,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 16.24,
+   "end": 16.32,
+   "type": "word"
+  },
+  {
+   "text": "class,",
+   "start": 16.4,
+   "end": 16.96,
+   "type": "word"
+  },
+  {
+   "text": "with",
+   "start": 17.0,
+   "end": 17.04,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 17.12,
+   "end": 17.2,
+   "type": "word"
+  },
+  {
+   "text": "quick",
+   "start": 17.32,
+   "end": 17.44,
+   "type": "word"
+  },
+  {
+   "text": "quiz",
+   "start": 17.56,
+   "end": 17.68,
+   "type": "word"
+  },
+  {
+   "text": "at",
+   "start": 17.72,
+   "end": 17.76,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 17.84,
+   "end": 17.88,
+   "type": "word"
+  },
+  {
+   "text": "end.",
+   "start": 17.92,
+   "end": 18.36,
+   "type": "word"
+  },
+  {
+   "text": "Stop",
+   "start": 18.56,
+   "end": 18.8,
+   "type": "word"
+  },
+  {
+   "text": "rereading",
+   "start": 18.96,
+   "end": 19.52,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 19.6,
+   "end": 19.68,
+   "type": "word"
+  },
+  {
+   "text": "slides.",
+   "start": 19.76,
+   "end": 20.4,
+   "type": "word"
+  },
+  {
+   "text": "Watch",
+   "start": 20.56,
+   "end": 20.8,
+   "type": "word"
+  },
+  {
+   "text": "them.",
+   "start": 20.88,
+   "end": 21.12,
+   "type": "word"
+  },
+  {
+   "text": "Unspool",
+   "start": 21.44,
+   "end": 21.92,
+   "type": "word"
+  },
+  {
+   "text": "dot",
+   "start": 22.0,
+   "end": 22.08,
+   "type": "word"
+  },
+  {
+   "text": "C",
+   "start": 22.24,
+   "end": 22.4,
+   "type": "word"
+  },
+  {
+   "text": "C.",
+   "start": 22.52,
+   "end": 22.72,
+   "type": "word"
+  },
+  {
+   "text": "Which",
+   "start": 23.04,
+   "end": 23.12,
+   "type": "word"
+  },
+  {
+   "text": "class",
+   "start": 23.2,
+   "end": 23.44,
+   "type": "word"
+  },
+  {
+   "text": "are",
+   "start": 23.48,
+   "end": 23.52,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 23.6,
+   "end": 23.68,
+   "type": "word"
+  },
+  {
+   "text": "cramming",
+   "start": 23.72,
+   "end": 24.08,
+   "type": "word"
+  },
+  {
+   "text": "for?",
+   "start": 24.16,
+   "end": 24.56,
+   "type": "word"
+  },
+  {
+   "text": "Comment",
+   "start": 24.76,
+   "end": 24.96,
+   "type": "word"
+  },
+  {
+   "text": "it.",
+   "start": 25.04,
+   "end": 25.44,
+   "type": "word"
+  }
+ ]
+}

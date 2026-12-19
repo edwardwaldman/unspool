@@ -1,0 +1,35 @@
+{
+  "engine": "ElevenLabs text-to-speech with-timestamps",
+  "voice_id": "QlCjkPJUp6HlitA0KpSD",
+  "voice_name": "Teke - Documentary Narrator",
+  "model": "eleven_v4",
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.8,
+    "style": 0.3
+  },
+  "text": "Why can a 16-gig laptop beat a 32-gig one? The one-chip laptop? One shared 16-gig pool. Inside the PC: one, the processor, the thinker. Two, the graphics card, with its own small locker. Three, the RAM, the main library. To work together, data gets photocopied down one narrow hallway. 64 gigs a second, tops. And every copy burns energy. One chip packs all three side by side. One shared library. Both read the same page, no copies. The catch: that graphics locker is still faster. Unspool turns your notes into reels, then quizzes. So, back to that PC...",
+  "characters": 550,
+  "words": 98,
+  "take_wps": 2.31,
+  "stretch": 1.15,
+  "final_wps": 2.65,
+  "duration_s": 37.016,
+  "made_at": "2026-12-13T03:11:33.332Z",
+  "edits": [
+    {
+      "what": "held pause removed",
+      "after_word": "quizzes.",
+      "at_s": 35.553,
+      "removed_s": 1.8,
+      "why": "owner 2026-12-13: \"There's pause after quizzes\" (replaces the earlier 'let the Unspool shot linger', timing.md 13). The 1.8 s of digital silence inserted after 'quizzes.' was cut out again (exactly the inserted samples, 35.553-37.353 s; no new take), which rejoins the start of 'So,' to the rest of the word; the natural sentence gap is back (about 0.25 s of real silence). Words from 'So,' shifted by -1.8 s. The pre-cut file is render/voice-before-unhold.mp3."
+    },
+    {
+      "what": "new hook (owner 2026-12-13: 'apply what you learned from their hook')",
+      "new_take": "one ElevenLabs take for the hook line only: 'Why can a 16-gig laptop beat a 32-gig one?' (same voice, model and settings; saved in render/hook-tts-response.json), sped up x1.15 with pitch kept (rubberband), 3.13 s",
+      "cut": "old take cut between sentences at 2.887 s (in the pause after 'PC.'); the old first sentence '8 gigs for graphics, in a 32-gig PC.' is dropped",
+      "joined": "new hook + 0.25 s silence + old take from 2.887 s; old words from 'The' shifted by +0.493 s",
+      "why": "hook.md: open on a contest, question first"
+    }
+  ]
+}

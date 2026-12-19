@@ -1,0 +1,9 @@
+{
+  "extends": "style-studio-black.json",
+  "name": "product-ad",
+  "description": "Product ad on the studio-black base (notes-to-lesson-in-minutes, owner reference #8): Unspool's own UI drawn in code (forest, lime, sage, coral, Inter), a full-frame stage that draws its own backdrop (remotion/lib/studio/lesson.tsx), word-by-word captions above the centred square so the action also crops to 1:1, no Spool overlay (the ad's characters are inside the app).",
+  "mascot": { "enabled": false },
+  "colors": { "accent": "#d3f05a", "accentSoft": "rgba(211,240,90,0.22)" },
+  "captions": { "top": 268 },
+  "footnote": { "baseline": 1640, "left": 80, "fontSize": 22, "onlyWithSource": true, "text": "Source" }
+}

@@ -1,0 +1,468 @@
+{
+ "source": "ElevenLabs /with-timestamps",
+ "speaker": "main",
+ "voice_id": "QhpsGjDKZmM9qRYdMhBD",
+ "voice_name": "James - Conversational, Energetic, Punchy",
+ "model": "eleven_v4",
+ "characters": 416,
+ "made_at": "2026-12-06T16:06:39+00:00",
+ "text": "What if every scroll stole double the time? One minute. Then two. Then four. Then eight. By sunrise? Eight hours. Your bio chapter? Still unread. By the test? A whole week. Gone. So, don't put it down. Snap the chapter, and BOOM! It turns into TikToks. Short TikToks, made from YOUR chapter. Now every scroll teaches you something. Test day? It STICKS. Don't put it down. Make it count. Try it free. unspool dot c c.",
+ "words": [
+  {
+   "text": "What",
+   "start": 0.0,
+   "end": 0.16,
+   "type": "word"
+  },
+  {
+   "text": "if",
+   "start": 0.28,
+   "end": 0.4,
+   "type": "word"
+  },
+  {
+   "text": "every",
+   "start": 0.48,
+   "end": 0.72,
+   "type": "word"
+  },
+  {
+   "text": "scroll",
+   "start": 0.8,
+   "end": 1.2,
+   "type": "word"
+  },
+  {
+   "text": "stole",
+   "start": 1.28,
+   "end": 1.52,
+   "type": "word"
+  },
+  {
+   "text": "double",
+   "start": 1.76,
+   "end": 2.0,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 2.08,
+   "end": 2.12,
+   "type": "word"
+  },
+  {
+   "text": "time?",
+   "start": 2.16,
+   "end": 2.64,
+   "type": "word"
+  },
+  {
+   "text": "One",
+   "start": 3.04,
+   "end": 3.2,
+   "type": "word"
+  },
+  {
+   "text": "minute.",
+   "start": 3.28,
+   "end": 3.76,
+   "type": "word"
+  },
+  {
+   "text": "Then",
+   "start": 3.92,
+   "end": 4.0,
+   "type": "word"
+  },
+  {
+   "text": "two.",
+   "start": 4.16,
+   "end": 4.72,
+   "type": "word"
+  },
+  {
+   "text": "Then",
+   "start": 4.8,
+   "end": 4.88,
+   "type": "word"
+  },
+  {
+   "text": "four.",
+   "start": 5.04,
+   "end": 5.76,
+   "type": "word"
+  },
+  {
+   "text": "Then",
+   "start": 5.88,
+   "end": 6.0,
+   "type": "word"
+  },
+  {
+   "text": "eight.",
+   "start": 6.16,
+   "end": 6.72,
+   "type": "word"
+  },
+  {
+   "text": "By",
+   "start": 6.88,
+   "end": 6.96,
+   "type": "word"
+  },
+  {
+   "text": "sunrise?",
+   "start": 7.12,
+   "end": 7.84,
+   "type": "word"
+  },
+  {
+   "text": "Eight",
+   "start": 8.0,
+   "end": 8.24,
+   "type": "word"
+  },
+  {
+   "text": "hours.",
+   "start": 8.4,
+   "end": 9.12,
+   "type": "word"
+  },
+  {
+   "text": "Your",
+   "start": 9.28,
+   "end": 9.36,
+   "type": "word"
+  },
+  {
+   "text": "bio",
+   "start": 9.44,
+   "end": 9.68,
+   "type": "word"
+  },
+  {
+   "text": "chapter?",
+   "start": 9.76,
+   "end": 10.36,
+   "type": "word"
+  },
+  {
+   "text": "Still",
+   "start": 10.56,
+   "end": 10.8,
+   "type": "word"
+  },
+  {
+   "text": "unread.",
+   "start": 10.88,
+   "end": 11.44,
+   "type": "word"
+  },
+  {
+   "text": "By",
+   "start": 11.6,
+   "end": 11.76,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 11.8,
+   "end": 11.84,
+   "type": "word"
+  },
+  {
+   "text": "test?",
+   "start": 11.92,
+   "end": 12.48,
+   "type": "word"
+  },
+  {
+   "text": "A",
+   "start": 12.64,
+   "end": 12.72,
+   "type": "word"
+  },
+  {
+   "text": "whole",
+   "start": 12.88,
+   "end": 13.12,
+   "type": "word"
+  },
+  {
+   "text": "week.",
+   "start": 13.28,
+   "end": 13.88,
+   "type": "word"
+  },
+  {
+   "text": "Gone.",
+   "start": 14.08,
+   "end": 14.72,
+   "type": "word"
+  },
+  {
+   "text": "So,",
+   "start": 14.96,
+   "end": 15.36,
+   "type": "word"
+  },
+  {
+   "text": "don't",
+   "start": 15.52,
+   "end": 15.68,
+   "type": "word"
+  },
+  {
+   "text": "put",
+   "start": 15.76,
+   "end": 15.84,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 15.88,
+   "end": 15.92,
+   "type": "word"
+  },
+  {
+   "text": "down.",
+   "start": 16.0,
+   "end": 16.48,
+   "type": "word"
+  },
+  {
+   "text": "Snap",
+   "start": 16.64,
+   "end": 16.96,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 17.0,
+   "end": 17.04,
+   "type": "word"
+  },
+  {
+   "text": "chapter,",
+   "start": 17.12,
+   "end": 17.6,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 17.68,
+   "end": 17.76,
+   "type": "word"
+  },
+  {
+   "text": "BOOM!",
+   "start": 17.92,
+   "end": 18.44,
+   "type": "word"
+  },
+  {
+   "text": "It",
+   "start": 18.56,
+   "end": 18.64,
+   "type": "word"
+  },
+  {
+   "text": "turns",
+   "start": 18.72,
+   "end": 18.96,
+   "type": "word"
+  },
+  {
+   "text": "into",
+   "start": 19.04,
+   "end": 19.12,
+   "type": "word"
+  },
+  {
+   "text": "TikToks.",
+   "start": 19.2,
+   "end": 20.0,
+   "type": "word"
+  },
+  {
+   "text": "Short",
+   "start": 20.16,
+   "end": 20.4,
+   "type": "word"
+  },
+  {
+   "text": "TikToks,",
+   "start": 20.48,
+   "end": 21.16,
+   "type": "word"
+  },
+  {
+   "text": "made",
+   "start": 21.28,
+   "end": 21.44,
+   "type": "word"
+  },
+  {
+   "text": "from",
+   "start": 21.6,
+   "end": 21.76,
+   "type": "word"
+  },
+  {
+   "text": "YOUR",
+   "start": 21.84,
+   "end": 22.08,
+   "type": "word"
+  },
+  {
+   "text": "chapter.",
+   "start": 22.16,
+   "end": 22.88,
+   "type": "word"
+  },
+  {
+   "text": "Now",
+   "start": 22.96,
+   "end": 23.2,
+   "type": "word"
+  },
+  {
+   "text": "every",
+   "start": 23.36,
+   "end": 23.6,
+   "type": "word"
+  },
+  {
+   "text": "scroll",
+   "start": 23.68,
+   "end": 24.0,
+   "type": "word"
+  },
+  {
+   "text": "teaches",
+   "start": 24.08,
+   "end": 24.4,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 24.44,
+   "end": 24.48,
+   "type": "word"
+  },
+  {
+   "text": "something.",
+   "start": 24.56,
+   "end": 25.12,
+   "type": "word"
+  },
+  {
+   "text": "Test",
+   "start": 25.28,
+   "end": 25.44,
+   "type": "word"
+  },
+  {
+   "text": "day?",
+   "start": 25.52,
+   "end": 25.92,
+   "type": "word"
+  },
+  {
+   "text": "It",
+   "start": 26.08,
+   "end": 26.24,
+   "type": "word"
+  },
+  {
+   "text": "STICKS.",
+   "start": 26.4,
+   "end": 27.12,
+   "type": "word"
+  },
+  {
+   "text": "Don't",
+   "start": 27.28,
+   "end": 27.44,
+   "type": "word"
+  },
+  {
+   "text": "put",
+   "start": 27.52,
+   "end": 27.6,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 27.64,
+   "end": 27.68,
+   "type": "word"
+  },
+  {
+   "text": "down.",
+   "start": 27.76,
+   "end": 28.24,
+   "type": "word"
+  },
+  {
+   "text": "Make",
+   "start": 28.4,
+   "end": 28.56,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 28.64,
+   "end": 28.72,
+   "type": "word"
+  },
+  {
+   "text": "count.",
+   "start": 28.8,
+   "end": 29.36,
+   "type": "word"
+  },
+  {
+   "text": "Try",
+   "start": 29.52,
+   "end": 29.68,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 29.72,
+   "end": 29.76,
+   "type": "word"
+  },
+  {
+   "text": "free.",
+   "start": 29.84,
+   "end": 30.28,
+   "type": "word"
+  },
+  {
+   "text": "unspool",
+   "start": 30.4,
+   "end": 30.96,
+   "type": "word"
+  },
+  {
+   "text": "dot",
+   "start": 31.04,
+   "end": 31.12,
+   "type": "word"
+  },
+  {
+   "text": "c",
+   "start": 31.28,
+   "end": 31.44,
+   "type": "word"
+  },
+  {
+   "text": "c.",
+   "start": 31.52,
+   "end": 32.0,
+   "type": "word"
+  }
+ ]
+}

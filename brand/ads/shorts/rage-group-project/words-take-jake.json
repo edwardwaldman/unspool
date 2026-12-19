@@ -1,0 +1,42 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "jake",
+ "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+ "voice_name": "Liam",
+ "model": "eleven_v4",
+ "characters": 33,
+ "made_at": "2026-12-10T03:43:39+00:00",
+ "text": "Honestly, she didn't help at all.",
+ "words": [
+  {
+   "text": "Honestly,",
+   "start": 0.0,
+   "end": 0.88
+  },
+  {
+   "text": "she",
+   "start": 0.96,
+   "end": 1.12
+  },
+  {
+   "text": "didn't",
+   "start": 1.2,
+   "end": 1.36
+  },
+  {
+   "text": "help",
+   "start": 1.44,
+   "end": 1.6
+  },
+  {
+   "text": "at",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "text": "all.",
+   "start": 1.84,
+   "end": 2.4
+  }
+ ]
+}

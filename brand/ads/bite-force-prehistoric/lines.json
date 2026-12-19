@@ -1,0 +1,73 @@
+{
+ "voice": "ElevenLabs Teke - Documentary Narrator (QlCjkPJUp6HlitA0KpSD), eleven_v4, one take per speaker (tools/take.py, 2026-12-14); was Kokoro",
+ "lead": 0.35,
+ "tail": 0,
+ "gap": 0.22,
+ "lines": [
+  [
+   "hook",
+   "Was T. rex the hardest biter ever? Let's work our way up.",
+   0.22
+  ],
+  [
+   "wolf",
+   "A dire wolf: an estimated ninety-one kilos.",
+   0.2
+  ],
+  [
+   "saber",
+   "A saber-toothed cat? Only about one hundred ten. Huge fangs, weak jaws.",
+   0.2
+  ],
+  [
+   "thyla",
+   "A marsupial lion: an estimated one hundred seventy.",
+   0.2
+  ],
+  [
+   "dunk",
+   "Dunkleosteus, an armored fish: around five hundred fifty.",
+   0.3
+  ],
+  [
+   "snap",
+   "Studying this for bio? Take a picture of your notes, and Unspool turns them into reels and quizzes.",
+   0.25
+  ],
+  [
+   "allo",
+   "Back to it. Allosaurus: an estimated six hundred ninety.",
+   0.2
+  ],
+  [
+   "trex",
+   "T. rex: around four thousand five hundred eighty.",
+   0.05
+  ],
+  [
+   "puru",
+   "But a giant caiman, Purussaurus, beats it: about seven thousand forty.",
+   0.2
+  ],
+  [
+   "deino",
+   "And Deinosuchus? An estimated ten thousand four hundred eighty kilos. More than double T. rex.",
+   0.25
+  ],
+  [
+   "cta",
+   "Try Unspool free at unspool dot c c.",
+   0.2,
+   "Try Unspool free at unspool.cc"
+  ],
+  [
+   "end",
+   "",
+   1.2
+  ]
+ ],
+ "snap_text_on_screen": "Take a picture of your notes, and Unspool turns them into reels and quizzes",
+ "kokoro_voice_was": "QlCjkPJUp6HlitA0KpSD",
+ "engine": "files",
+ "files_tempo": 1.12
+}

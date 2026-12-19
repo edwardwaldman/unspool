@@ -1,0 +1,262 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "n",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke",
+ "model": "eleven_v4",
+ "characters": 299,
+ "made_at": "2026-12-10T05:33:35+00:00",
+ "text": "You guys chose: film your drills.\n\nCruz showed Coach a video. You, sitting down, every drill.\n\nHe'd cut out everything else. Coach benched you for the playoffs.\n\nBenched, you studied: you took a picture of your notes. Unspool turned them into reels and quizzes.\n\nThen Cruz started. In your position.",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.133
+  },
+  {
+   "text": "guys",
+   "start": 0.16,
+   "end": 0.4
+  },
+  {
+   "text": "chose:",
+   "start": 0.48,
+   "end": 0.96
+  },
+  {
+   "text": "film",
+   "start": 1.36,
+   "end": 1.6
+  },
+  {
+   "text": "your",
+   "start": 1.68,
+   "end": 1.84
+  },
+  {
+   "text": "drills.",
+   "start": 1.92,
+   "end": 2.64
+  },
+  {
+   "text": "Cruz",
+   "start": 2.88,
+   "end": 3.2
+  },
+  {
+   "text": "showed",
+   "start": 3.28,
+   "end": 3.52
+  },
+  {
+   "text": "Coach",
+   "start": 3.68,
+   "end": 3.84
+  },
+  {
+   "text": "a",
+   "start": 3.88,
+   "end": 3.92
+  },
+  {
+   "text": "video.",
+   "start": 4.0,
+   "end": 4.64
+  },
+  {
+   "text": "You,",
+   "start": 4.88,
+   "end": 5.2
+  },
+  {
+   "text": "sitting",
+   "start": 5.44,
+   "end": 5.76
+  },
+  {
+   "text": "down,",
+   "start": 5.84,
+   "end": 6.4
+  },
+  {
+   "text": "every",
+   "start": 6.6,
+   "end": 6.8
+  },
+  {
+   "text": "drill.",
+   "start": 6.88,
+   "end": 7.52
+  },
+  {
+   "text": "He'd",
+   "start": 7.56,
+   "end": 7.76
+  },
+  {
+   "text": "cut",
+   "start": 7.84,
+   "end": 7.92
+  },
+  {
+   "text": "out",
+   "start": 8.04,
+   "end": 8.16
+  },
+  {
+   "text": "everything",
+   "start": 8.24,
+   "end": 8.64
+  },
+  {
+   "text": "else.",
+   "start": 8.84,
+   "end": 9.24
+  },
+  {
+   "text": "Coach",
+   "start": 9.44,
+   "end": 9.76
+  },
+  {
+   "text": "benched",
+   "start": 9.84,
+   "end": 10.16
+  },
+  {
+   "text": "you",
+   "start": 10.24,
+   "end": 10.32
+  },
+  {
+   "text": "for",
+   "start": 10.4,
+   "end": 10.48
+  },
+  {
+   "text": "the",
+   "start": 10.52,
+   "end": 10.56
+  },
+  {
+   "text": "playoffs.",
+   "start": 10.64,
+   "end": 11.44
+  },
+  {
+   "text": "Benched,",
+   "start": 11.68,
+   "end": 12.44
+  },
+  {
+   "text": "you",
+   "start": 12.64,
+   "end": 12.72
+  },
+  {
+   "text": "studied:",
+   "start": 12.8,
+   "end": 13.6
+  },
+  {
+   "text": "you",
+   "start": 13.64,
+   "end": 13.68
+  },
+  {
+   "text": "took",
+   "start": 13.76,
+   "end": 13.84
+  },
+  {
+   "text": "a",
+   "start": 13.92,
+   "end": 13.96
+  },
+  {
+   "text": "picture",
+   "start": 14.0,
+   "end": 14.32
+  },
+  {
+   "text": "of",
+   "start": 14.4,
+   "end": 14.48
+  },
+  {
+   "text": "your",
+   "start": 14.56,
+   "end": 14.64
+  },
+  {
+   "text": "notes.",
+   "start": 14.88,
+   "end": 15.32
+  },
+  {
+   "text": "Unspool",
+   "start": 15.52,
+   "end": 16.16
+  },
+  {
+   "text": "turned",
+   "start": 16.32,
+   "end": 16.48
+  },
+  {
+   "text": "them",
+   "start": 16.52,
+   "end": 16.56
+  },
+  {
+   "text": "into",
+   "start": 16.64,
+   "end": 16.88
+  },
+  {
+   "text": "reels",
+   "start": 16.96,
+   "end": 17.28
+  },
+  {
+   "text": "and",
+   "start": 17.36,
+   "end": 17.44
+  },
+  {
+   "text": "quizzes.",
+   "start": 17.52,
+   "end": 18.32
+  },
+  {
+   "text": "Then",
+   "start": 18.44,
+   "end": 18.56
+  },
+  {
+   "text": "Cruz",
+   "start": 18.72,
+   "end": 19.04
+  },
+  {
+   "text": "started.",
+   "start": 19.28,
+   "end": 19.92
+  },
+  {
+   "text": "In",
+   "start": 20.0,
+   "end": 20.08
+  },
+  {
+   "text": "your",
+   "start": 20.16,
+   "end": 20.32
+  },
+  {
+   "text": "position.",
+   "start": 20.4,
+   "end": 21.28
+  }
+ ]
+}

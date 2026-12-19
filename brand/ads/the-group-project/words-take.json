@@ -1,0 +1,348 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "main",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke \u2014 Documentary Narrator",
+ "model": "eleven_v4",
+ "characters": 314,
+ "made_at": "2026-12-08T04:39:14+00:00",
+ "text": "Group project. Four people. The group chat goes silent for two weeks. So you make all twelve slides. At two a.m. Presentation day. Jake has never seen the slides. The teacher asks one question. Jake answers it perfectly. Grades come out. Jake gets an A. You get a B. Teacher's note: let your group contribute more.",
+ "words": [
+  {
+   "text": "Group",
+   "start": 0.0,
+   "end": 0.32,
+   "type": "word"
+  },
+  {
+   "text": "project.",
+   "start": 0.4,
+   "end": 1.16,
+   "type": "word"
+  },
+  {
+   "text": "Four",
+   "start": 1.36,
+   "end": 1.52,
+   "type": "word"
+  },
+  {
+   "text": "people.",
+   "start": 1.6,
+   "end": 2.24,
+   "type": "word"
+  },
+  {
+   "text": "The",
+   "start": 2.48,
+   "end": 2.56,
+   "type": "word"
+  },
+  {
+   "text": "group",
+   "start": 2.68,
+   "end": 2.8,
+   "type": "word"
+  },
+  {
+   "text": "chat",
+   "start": 2.88,
+   "end": 3.04,
+   "type": "word"
+  },
+  {
+   "text": "goes",
+   "start": 3.12,
+   "end": 3.36,
+   "type": "word"
+  },
+  {
+   "text": "silent",
+   "start": 3.44,
+   "end": 3.84,
+   "type": "word"
+  },
+  {
+   "text": "for",
+   "start": 3.96,
+   "end": 4.08,
+   "type": "word"
+  },
+  {
+   "text": "two",
+   "start": 4.2,
+   "end": 4.32,
+   "type": "word"
+  },
+  {
+   "text": "weeks.",
+   "start": 4.4,
+   "end": 5.2,
+   "type": "word"
+  },
+  {
+   "text": "So",
+   "start": 5.32,
+   "end": 5.44,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 5.68,
+   "end": 5.76,
+   "type": "word"
+  },
+  {
+   "text": "make",
+   "start": 5.84,
+   "end": 6.08,
+   "type": "word"
+  },
+  {
+   "text": "all",
+   "start": 6.16,
+   "end": 6.4,
+   "type": "word"
+  },
+  {
+   "text": "twelve",
+   "start": 6.48,
+   "end": 6.72,
+   "type": "word"
+  },
+  {
+   "text": "slides.",
+   "start": 6.8,
+   "end": 7.68,
+   "type": "word"
+  },
+  {
+   "text": "At",
+   "start": 7.8,
+   "end": 7.92,
+   "type": "word"
+  },
+  {
+   "text": "two",
+   "start": 8.0,
+   "end": 8.08,
+   "type": "word"
+  },
+  {
+   "text": "a.m.",
+   "start": 8.24,
+   "end": 8.56,
+   "type": "word"
+  },
+  {
+   "text": "Presentation",
+   "start": 8.88,
+   "end": 9.52,
+   "type": "word"
+  },
+  {
+   "text": "day.",
+   "start": 9.6,
+   "end": 10.24,
+   "type": "word"
+  },
+  {
+   "text": "Jake",
+   "start": 10.32,
+   "end": 10.56,
+   "type": "word"
+  },
+  {
+   "text": "has",
+   "start": 10.72,
+   "end": 10.88,
+   "type": "word"
+  },
+  {
+   "text": "never",
+   "start": 10.96,
+   "end": 11.2,
+   "type": "word"
+  },
+  {
+   "text": "seen",
+   "start": 11.28,
+   "end": 11.44,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 11.48,
+   "end": 11.52,
+   "type": "word"
+  },
+  {
+   "text": "slides.",
+   "start": 11.6,
+   "end": 12.4,
+   "type": "word"
+  },
+  {
+   "text": "The",
+   "start": 12.48,
+   "end": 12.56,
+   "type": "word"
+  },
+  {
+   "text": "teacher",
+   "start": 12.76,
+   "end": 12.96,
+   "type": "word"
+  },
+  {
+   "text": "asks",
+   "start": 13.04,
+   "end": 13.36,
+   "type": "word"
+  },
+  {
+   "text": "one",
+   "start": 13.44,
+   "end": 13.6,
+   "type": "word"
+  },
+  {
+   "text": "question.",
+   "start": 13.68,
+   "end": 14.56,
+   "type": "word"
+  },
+  {
+   "text": "Jake",
+   "start": 14.64,
+   "end": 14.88,
+   "type": "word"
+  },
+  {
+   "text": "answers",
+   "start": 14.96,
+   "end": 15.28,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 15.36,
+   "end": 15.52,
+   "type": "word"
+  },
+  {
+   "text": "perfectly.",
+   "start": 15.76,
+   "end": 16.48,
+   "type": "word"
+  },
+  {
+   "text": "Grades",
+   "start": 16.56,
+   "end": 16.8,
+   "type": "word"
+  },
+  {
+   "text": "come",
+   "start": 16.88,
+   "end": 16.96,
+   "type": "word"
+  },
+  {
+   "text": "out.",
+   "start": 17.04,
+   "end": 17.6,
+   "type": "word"
+  },
+  {
+   "text": "Jake",
+   "start": 17.68,
+   "end": 17.84,
+   "type": "word"
+  },
+  {
+   "text": "gets",
+   "start": 17.92,
+   "end": 18.08,
+   "type": "word"
+  },
+  {
+   "text": "an",
+   "start": 18.16,
+   "end": 18.32,
+   "type": "word"
+  },
+  {
+   "text": "A.",
+   "start": 18.4,
+   "end": 18.96,
+   "type": "word"
+  },
+  {
+   "text": "You",
+   "start": 19.08,
+   "end": 19.2,
+   "type": "word"
+  },
+  {
+   "text": "get",
+   "start": 19.36,
+   "end": 19.44,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 19.52,
+   "end": 19.6,
+   "type": "word"
+  },
+  {
+   "text": "B.",
+   "start": 19.68,
+   "end": 20.32,
+   "type": "word"
+  },
+  {
+   "text": "Teacher's",
+   "start": 20.48,
+   "end": 20.72,
+   "type": "word"
+  },
+  {
+   "text": "note:",
+   "start": 20.88,
+   "end": 21.44,
+   "type": "word"
+  },
+  {
+   "text": "let",
+   "start": 21.52,
+   "end": 21.68,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 21.76,
+   "end": 21.84,
+   "type": "word"
+  },
+  {
+   "text": "group",
+   "start": 21.92,
+   "end": 22.16,
+   "type": "word"
+  },
+  {
+   "text": "contribute",
+   "start": 22.28,
+   "end": 22.8,
+   "type": "word"
+  },
+  {
+   "text": "more.",
+   "start": 22.88,
+   "end": 23.52,
+   "type": "word"
+  }
+ ]
+}

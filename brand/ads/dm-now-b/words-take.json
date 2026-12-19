@@ -1,0 +1,132 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "main",
+ "voice_id": "IKne3meq5aSn9XLyUdCD",
+ "voice_name": "Charlie - Deep, Confident, Energetic (Australian)",
+ "model": "eleven_v4",
+ "characters": 118,
+ "made_at": "2026-12-17T16:54:10+00:00",
+ "text": "[shouting angrily] If you DM me RIGHT NOW, I WILL RESPOND! INSTANTLY! Every single DM, day or night! Go ahead! TRY ME!",
+ "words": [
+  {
+   "text": "If",
+   "start": 0.08,
+   "end": 0.16,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 0.24,
+   "end": 0.32,
+   "type": "word"
+  },
+  {
+   "text": "DM",
+   "start": 0.48,
+   "end": 0.8,
+   "type": "word"
+  },
+  {
+   "text": "me",
+   "start": 0.88,
+   "end": 1.12,
+   "type": "word"
+  },
+  {
+   "text": "RIGHT",
+   "start": 1.24,
+   "end": 1.36,
+   "type": "word"
+  },
+  {
+   "text": "NOW,",
+   "start": 1.44,
+   "end": 1.84,
+   "type": "word"
+  },
+  {
+   "text": "I",
+   "start": 2.0,
+   "end": 2.08,
+   "type": "word"
+  },
+  {
+   "text": "WILL",
+   "start": 2.16,
+   "end": 2.4,
+   "type": "word"
+  },
+  {
+   "text": "RESPOND!",
+   "start": 2.56,
+   "end": 3.2,
+   "type": "word"
+  },
+  {
+   "text": "INSTANTLY!",
+   "start": 3.28,
+   "end": 4.16,
+   "type": "word"
+  },
+  {
+   "text": "Every",
+   "start": 4.24,
+   "end": 4.56,
+   "type": "word"
+  },
+  {
+   "text": "single",
+   "start": 4.64,
+   "end": 4.88,
+   "type": "word"
+  },
+  {
+   "text": "DM,",
+   "start": 4.96,
+   "end": 5.52,
+   "type": "word"
+  },
+  {
+   "text": "day",
+   "start": 5.6,
+   "end": 5.76,
+   "type": "word"
+  },
+  {
+   "text": "or",
+   "start": 5.84,
+   "end": 5.92,
+   "type": "word"
+  },
+  {
+   "text": "night!",
+   "start": 6.04,
+   "end": 6.48,
+   "type": "word"
+  },
+  {
+   "text": "Go",
+   "start": 6.56,
+   "end": 6.64,
+   "type": "word"
+  },
+  {
+   "text": "ahead!",
+   "start": 6.72,
+   "end": 7.28,
+   "type": "word"
+  },
+  {
+   "text": "TRY",
+   "start": 7.44,
+   "end": 7.6,
+   "type": "word"
+  },
+  {
+   "text": "ME!",
+   "start": 7.68,
+   "end": 8.16,
+   "type": "word"
+  }
+ ]
+}

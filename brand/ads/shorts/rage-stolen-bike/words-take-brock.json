@@ -1,0 +1,42 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "brock",
+ "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+ "voice_name": "Liam",
+ "model": "eleven_v4",
+ "characters": 35,
+ "made_at": "2026-12-10T05:42:03+00:00",
+ "text": "Bought it online. Prove it's yours.",
+ "words": [
+  {
+   "text": "Bought",
+   "start": 0.0,
+   "end": 0.24
+  },
+  {
+   "text": "it",
+   "start": 0.28,
+   "end": 0.32
+  },
+  {
+   "text": "online.",
+   "start": 0.4,
+   "end": 1.04
+  },
+  {
+   "text": "Prove",
+   "start": 1.2,
+   "end": 1.44
+  },
+  {
+   "text": "it's",
+   "start": 1.48,
+   "end": 1.6
+  },
+  {
+   "text": "yours.",
+   "start": 1.64,
+   "end": 2.32
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "jake",
+ "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+ "voice_name": "Liam",
+ "model": "eleven_v4",
+ "characters": 31,
+ "made_at": "2026-12-13T23:50:33+00:00",
+ "text": "Fine. Take your birthday money.",
+ "words": [
+  {
+   "text": "Fine.",
+   "start": 0.0,
+   "end": 0.56,
+   "type": "word"
+  },
+  {
+   "text": "Take",
+   "start": 0.88,
+   "end": 1.04,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 1.12,
+   "end": 1.2,
+   "type": "word"
+  },
+  {
+   "text": "birthday",
+   "start": 1.4,
+   "end": 1.6,
+   "type": "word"
+  },
+  {
+   "text": "money.",
+   "start": 1.68,
+   "end": 2.24,
+   "type": "word"
+  }
+ ]
+}

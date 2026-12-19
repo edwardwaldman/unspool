@@ -1,0 +1,48 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "open",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke",
+ "model": "eleven_v4",
+ "characters": 31,
+ "made_at": "2026-12-10T15:06:30+00:00",
+ "text": "You guys chose: post her texts.",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.16,
+   "type": "word"
+  },
+  {
+   "text": "guys",
+   "start": 0.24,
+   "end": 0.48,
+   "type": "word"
+  },
+  {
+   "text": "chose:",
+   "start": 0.56,
+   "end": 1.24,
+   "type": "word"
+  },
+  {
+   "text": "post",
+   "start": 1.44,
+   "end": 1.76,
+   "type": "word"
+  },
+  {
+   "text": "her",
+   "start": 1.88,
+   "end": 2.0,
+   "type": "word"
+  },
+  {
+   "text": "texts.",
+   "start": 2.28,
+   "end": 2.88,
+   "type": "word"
+  }
+ ]
+}

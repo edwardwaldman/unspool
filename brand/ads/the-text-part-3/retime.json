@@ -1,0 +1,235 @@
+{
+ "note": "Re-voice map for brand/ads/tools/retime.py: phrases = first words as spoken in voice-take.mp3, with their start in the old timeline the page and mix.py are written in.",
+ "tempo": 1.12,
+ "max_pause": 0.22,
+ "lead": 0.08,
+ "dur_old": 23.5,
+ "last_end_old": 21.846,
+ "phrases": [
+  [
+   "Most of you said",
+   0.083
+  ],
+  [
+   "Walk away",
+   0.876
+  ],
+  [
+   "So you shut your locker",
+   1.584
+  ],
+  [
+   "and walk right past him",
+   2.73
+  ],
+  [
+   "No notes",
+   3.892
+  ],
+  [
+   "Not one page",
+   4.545
+  ],
+  [
+   "The next morning",
+   5.667
+  ],
+  [
+   "the chem final",
+   6.654
+  ],
+  [
+   "Jake's staring at a blank page",
+   7.565
+  ],
+  [
+   "So is she",
+   9.373
+  ],
+  [
+   "But at midnight",
+   10.095
+  ],
+  [
+   "you'd turned your",
+   10.849
+  ],
+  [
+   "textbook",
+   11.32
+  ],
+  [
+   "into reels",
+   11.666
+  ],
+  [
+   "on",
+   12.324
+  ],
+  [
+   "unspool dot c c",
+   12.437
+  ],
+  [
+   "You watched them on the bus",
+   13.453
+  ],
+  [
+   "Grades go up at lunch",
+   14.618
+  ],
+  [
+   "You get an",
+   15.716
+  ],
+  [
+   "A",
+   16.02
+  ],
+  [
+   "Jake gets a",
+   16.434
+  ],
+  [
+   "D",
+   17.038
+  ],
+  [
+   "Then she texts you",
+   17.534
+  ],
+  [
+   "Can we talk",
+   18.334
+  ],
+  [
+   "I made a mistake",
+   19.239
+  ],
+  [
+   "Do you hear her out",
+   20.136
+  ],
+  [
+   "or leave her on read",
+   21.067
+  ]
+ ],
+ "anchors": [
+  [
+   0.08,
+   0.083
+  ],
+  [
+   1.223,
+   0.876
+  ],
+  [
+   2.16,
+   1.584
+  ],
+  [
+   3.446,
+   2.73
+  ],
+  [
+   4.946,
+   3.892
+  ],
+  [
+   5.66,
+   4.545
+  ],
+  [
+   6.776,
+   5.667
+  ],
+  [
+   7.812,
+   6.654
+  ],
+  [
+   8.696,
+   7.565
+  ],
+  [
+   10.678,
+   9.373
+  ],
+  [
+   11.455,
+   10.095
+  ],
+  [
+   12.241,
+   10.849
+  ],
+  [
+   12.884,
+   11.32
+  ],
+  [
+   13.241,
+   11.666
+  ],
+  [
+   13.955,
+   12.324
+  ],
+  [
+   14.134,
+   12.437
+  ],
+  [
+   15.526,
+   13.453
+  ],
+  [
+   16.75,
+   14.618
+  ],
+  [
+   18.035,
+   15.716
+  ],
+  [
+   18.464,
+   16.02
+  ],
+  [
+   19.035,
+   16.434
+  ],
+  [
+   19.75,
+   17.038
+  ],
+  [
+   20.142,
+   17.534
+  ],
+  [
+   21.074,
+   18.334
+  ],
+  [
+   21.803,
+   19.239
+  ],
+  [
+   22.759,
+   20.136
+  ],
+  [
+   23.884,
+   21.067
+  ],
+  [
+   24.955,
+   21.846
+  ]
+ ],
+ "dur_new": 26.609,
+ "voice_seconds": 24.884,
+ "silence_db": -33
+}

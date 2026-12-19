@@ -1,0 +1,28 @@
+{
+  "engine": "ElevenLabs text-to-speech with-timestamps",
+  "voice_id": "QlCjkPJUp6HlitA0KpSD",
+  "voice_name": "Teke - Documentary Narrator",
+  "model": "eleven_v4",
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.8,
+    "style": 0.3
+  },
+  "text": "Highlighting is rated low utility. So is rereading. Only two were rated high: testing and spacing. A week later, testers remembered 56%. Rereaders, 42%. Spread the same hours over days: the best gap gave 64% more recall. Here's the trap: five minutes after studying, rereading wins. A week later, it doesn't. Unspool turns your notes into reels, then quizzes. So before you grab that highlighter...",
+  "characters": 398,
+  "words": 65,
+  "take_wps": 2.14,
+  "stretch": 1.15,
+  "final_wps": 2.46,
+  "duration_s": 28.21,
+  "made_at": "2026-12-13T02:14:35.044Z",
+  "edits": [
+    {
+      "what": "held pause",
+      "after_word": "quizzes.",
+      "at_s": 24.42,
+      "inserted_s": 1.8,
+      "why": "owner feedback 2026-12-13: let the Unspool notes -> reel -> quiz shot linger; silence inserted between sentences, no new take"
+    }
+  ]
+}

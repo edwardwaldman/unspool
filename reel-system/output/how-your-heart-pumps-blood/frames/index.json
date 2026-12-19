@@ -1,0 +1,252 @@
+[
+  {
+    "frame": 0,
+    "tag": "start",
+    "file": "00_t0.00_start.png"
+  },
+  {
+    "frame": 5,
+    "tag": "shot-s1-exploded",
+    "file": "01_t0.17_shot-s1-exploded.png"
+  },
+  {
+    "frame": 15,
+    "tag": "0.5s",
+    "file": "02_t0.50_0.5s.png"
+  },
+  {
+    "frame": 30,
+    "tag": "1.0s",
+    "file": "03_t1.00_1.0s.png"
+  },
+  {
+    "frame": 46,
+    "tag": "beat-s1.1-show0",
+    "file": "04_t1.53_beat-s1.1-show0.png"
+  },
+  {
+    "frame": 70,
+    "tag": "mascot-m1-count1",
+    "file": "05_t2.33_mascot-m1-count1.png"
+  },
+  {
+    "frame": 94,
+    "tag": "beat-s1.2-index",
+    "file": "06_t3.13_beat-s1.2-index.png"
+  },
+  {
+    "frame": 118,
+    "tag": "beat-s1.3-assemble",
+    "file": "07_t3.93_beat-s1.3-assemble.png"
+  },
+  {
+    "frame": 133,
+    "tag": "mascot-m3-thumbsup",
+    "file": "08_t4.43_mascot-m3-thumbsup.png"
+  },
+  {
+    "frame": 159,
+    "tag": "beat-s1.9-show1",
+    "file": "09_t5.30_beat-s1.9-show1.png"
+  },
+  {
+    "frame": 205,
+    "tag": "mascot-m5-thumbsup",
+    "file": "10_t6.83_mascot-m5-thumbsup.png"
+  },
+  {
+    "frame": 226,
+    "tag": "shot-s2-exploded",
+    "file": "11_t7.53_shot-s2-exploded.png"
+  },
+  {
+    "frame": 255,
+    "tag": "beat-s2.2-label1",
+    "file": "12_t8.50_beat-s2.2-label1.png"
+  },
+  {
+    "frame": 296,
+    "tag": "mascot-m7-point",
+    "file": "13_t9.87_mascot-m7-point.png"
+  },
+  {
+    "frame": 312,
+    "tag": "beat-s2.4-show0",
+    "file": "14_t10.40_beat-s2.4-show0.png"
+  },
+  {
+    "frame": 343,
+    "tag": "beat-s2.5-show6",
+    "file": "15_t11.43_beat-s2.5-show6.png"
+  },
+  {
+    "frame": 384,
+    "tag": "mascot-m8-count2",
+    "file": "16_t12.80_mascot-m8-count2.png"
+  },
+  {
+    "frame": 408,
+    "tag": "beat-s2.10-label2",
+    "file": "17_t13.60_beat-s2.10-label2.png"
+  },
+  {
+    "frame": 442,
+    "tag": "beat-s2.12-cam60096010",
+    "file": "18_t14.73_beat-s2.12-cam60096010.png"
+  },
+  {
+    "frame": 451,
+    "tag": "beat-s2.16-show8",
+    "file": "19_t15.03_beat-s2.16-show8.png"
+  },
+  {
+    "frame": 492,
+    "tag": "beat-s2.21-show10",
+    "file": "20_t16.40_beat-s2.21-show10.png"
+  },
+  {
+    "frame": 516,
+    "tag": "beat-s2.22-cam60097010",
+    "file": "21_t17.20_beat-s2.22-cam60097010.png"
+  },
+  {
+    "frame": 547,
+    "tag": "beat-s2.26-label3",
+    "file": "22_t18.23_beat-s2.26-label3.png"
+  },
+  {
+    "frame": 577,
+    "tag": "beat-s2.28-show3",
+    "file": "23_t19.23_beat-s2.28-show3.png"
+  },
+  {
+    "frame": 607,
+    "tag": "beat-s2.29-hide10",
+    "file": "24_t20.23_beat-s2.29-hide10.png"
+  },
+  {
+    "frame": 617,
+    "tag": "beat-s2.30-show11",
+    "file": "25_t20.57_beat-s2.30-show11.png"
+  },
+  {
+    "frame": 649,
+    "tag": "mascot-m12-count4",
+    "file": "26_t21.63_mascot-m12-count4.png"
+  },
+  {
+    "frame": 677,
+    "tag": "beat-s2.35-label4",
+    "file": "27_t22.57_beat-s2.35-label4.png"
+  },
+  {
+    "frame": 712,
+    "tag": "beat-s2.41-cam5901000095",
+    "file": "28_t23.73_beat-s2.41-cam5901000095.png"
+  },
+  {
+    "frame": 720,
+    "tag": "beat-s2.43-show14",
+    "file": "29_t24.00_beat-s2.43-show14.png"
+  },
+  {
+    "frame": 754,
+    "tag": "beat-s2.49-show16",
+    "file": "30_t25.13_beat-s2.49-show16.png"
+  },
+  {
+    "frame": 790,
+    "tag": "mascot-m14-point",
+    "file": "31_t26.33_mascot-m14-point.png"
+  },
+  {
+    "frame": 826,
+    "tag": "shot-s3-exploded",
+    "file": "32_t27.53_shot-s3-exploded.png"
+  },
+  {
+    "frame": 843,
+    "tag": "beat-s3.0-focus0",
+    "file": "33_t28.10_beat-s3.0-focus0.png"
+  },
+  {
+    "frame": 879,
+    "tag": "beat-s3.1-show0",
+    "file": "34_t29.30_beat-s3.1-show0.png"
+  },
+  {
+    "frame": 901,
+    "tag": "mascot-m16-stop",
+    "file": "35_t30.03_mascot-m16-stop.png"
+  },
+  {
+    "frame": 931,
+    "tag": "beat-s3.2-show1",
+    "file": "36_t31.03_beat-s3.2-show1.png"
+  },
+  {
+    "frame": 954,
+    "tag": "mascot-m17-point",
+    "file": "37_t31.80_mascot-m17-point.png"
+  },
+  {
+    "frame": 967,
+    "tag": "beat-s3.3-show2",
+    "file": "38_t32.23_beat-s3.3-show2.png"
+  },
+  {
+    "frame": 1008,
+    "tag": "beat-s3.5-hide0",
+    "file": "39_t33.60_beat-s3.5-hide0.png"
+  },
+  {
+    "frame": 1023,
+    "tag": "beat-s3.9-show5",
+    "file": "40_t34.10_beat-s3.9-show5.png"
+  },
+  {
+    "frame": 1037,
+    "tag": "beat-s3.10-show4",
+    "file": "41_t34.57_beat-s3.10-show4.png"
+  },
+  {
+    "frame": 1060,
+    "tag": "shot-s4-cta",
+    "file": "42_t35.33_shot-s4-cta.png"
+  },
+  {
+    "frame": 1075,
+    "tag": "beat-s4.0-url",
+    "file": "43_t35.83_beat-s4.0-url.png"
+  },
+  {
+    "frame": 1085,
+    "tag": "beat-s4.1-card",
+    "file": "44_t36.17_beat-s4.1-card.png"
+  },
+  {
+    "frame": 1119,
+    "tag": "beat-s4.2-select1",
+    "file": "45_t37.30_beat-s4.2-select1.png"
+  },
+  {
+    "frame": 1143,
+    "tag": "shot-s5-exploded",
+    "file": "46_t38.10_shot-s5-exploded.png"
+  },
+  {
+    "frame": 1179,
+    "tag": "beat-s5.0-focus3",
+    "file": "47_t39.30_beat-s5.0-focus3.png"
+  },
+  {
+    "frame": 1200,
+    "tag": "beat-s5.1-unfocus",
+    "file": "48_t40.00_beat-s5.1-unfocus.png"
+  },
+  {
+    "frame": 1227,
+    "tag": "last",
+    "file": "49_t40.90_last.png"
+  }
+]

@@ -1,0 +1,317 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "n",
+ "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+ "voice_name": "Laura",
+ "model": "eleven_v4",
+ "characters": 329,
+ "made_at": "2026-12-10T01:46:02+00:00",
+ "text": "You guys chose: let Tasha start.\n\nTasha false-started the relay. Our team got disqualified.\n\nThen she told Coach it was me.\n\nCoach benched me for the season.\n\nBenched, I studied in the stands: I took a picture of my notes, and Unspool turned them into reels and quizzes.\n\nThen my mom sent me her video of the start. It was Tasha.",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "text": "guys",
+   "start": 0.24,
+   "end": 0.48
+  },
+  {
+   "text": "chose:",
+   "start": 0.6,
+   "end": 1.16
+  },
+  {
+   "text": "let",
+   "start": 1.36,
+   "end": 1.52
+  },
+  {
+   "text": "Tasha",
+   "start": 1.6,
+   "end": 1.92
+  },
+  {
+   "text": "start.",
+   "start": 2.0,
+   "end": 2.8
+  },
+  {
+   "text": "Tasha",
+   "start": 2.88,
+   "end": 3.2
+  },
+  {
+   "text": "false-started",
+   "start": 3.36,
+   "end": 3.92
+  },
+  {
+   "text": "the",
+   "start": 4.0,
+   "end": 4.04
+  },
+  {
+   "text": "relay.",
+   "start": 4.08,
+   "end": 4.72
+  },
+  {
+   "text": "Our",
+   "start": 4.88,
+   "end": 5.04
+  },
+  {
+   "text": "team",
+   "start": 5.16,
+   "end": 5.28
+  },
+  {
+   "text": "got",
+   "start": 5.36,
+   "end": 5.44
+  },
+  {
+   "text": "disqualified.",
+   "start": 5.52,
+   "end": 6.72
+  },
+  {
+   "text": "Then",
+   "start": 6.8,
+   "end": 6.88
+  },
+  {
+   "text": "she",
+   "start": 6.96,
+   "end": 7.04
+  },
+  {
+   "text": "told",
+   "start": 7.12,
+   "end": 7.28
+  },
+  {
+   "text": "Coach",
+   "start": 7.36,
+   "end": 7.6
+  },
+  {
+   "text": "it",
+   "start": 7.68,
+   "end": 7.72
+  },
+  {
+   "text": "was",
+   "start": 7.76,
+   "end": 7.92
+  },
+  {
+   "text": "me.",
+   "start": 8.0,
+   "end": 8.64
+  },
+  {
+   "text": "Coach",
+   "start": 8.8,
+   "end": 8.96
+  },
+  {
+   "text": "benched",
+   "start": 9.12,
+   "end": 9.44
+  },
+  {
+   "text": "me",
+   "start": 9.52,
+   "end": 9.6
+  },
+  {
+   "text": "for",
+   "start": 9.68,
+   "end": 9.76
+  },
+  {
+   "text": "the",
+   "start": 9.84,
+   "end": 9.92
+  },
+  {
+   "text": "season.",
+   "start": 10.2,
+   "end": 10.96
+  },
+  {
+   "text": "Benched,",
+   "start": 11.44,
+   "end": 12.16
+  },
+  {
+   "text": "I",
+   "start": 12.24,
+   "end": 12.32
+  },
+  {
+   "text": "studied",
+   "start": 12.48,
+   "end": 12.68
+  },
+  {
+   "text": "in",
+   "start": 12.72,
+   "end": 12.76
+  },
+  {
+   "text": "the",
+   "start": 12.8,
+   "end": 12.88
+  },
+  {
+   "text": "stands:",
+   "start": 13.44,
+   "end": 13.84
+  },
+  {
+   "text": "I",
+   "start": 13.92,
+   "end": 14.0
+  },
+  {
+   "text": "took",
+   "start": 14.08,
+   "end": 14.107
+  },
+  {
+   "text": "a",
+   "start": 14.133,
+   "end": 14.16
+  },
+  {
+   "text": "picture",
+   "start": 14.48,
+   "end": 14.52
+  },
+  {
+   "text": "of",
+   "start": 14.56,
+   "end": 14.64
+  },
+  {
+   "text": "my",
+   "start": 14.72,
+   "end": 14.8
+  },
+  {
+   "text": "notes,",
+   "start": 15.2,
+   "end": 15.4
+  },
+  {
+   "text": "and",
+   "start": 15.52,
+   "end": 15.6
+  },
+  {
+   "text": "Unspool",
+   "start": 15.84,
+   "end": 16.32
+  },
+  {
+   "text": "turned",
+   "start": 16.48,
+   "end": 16.56
+  },
+  {
+   "text": "them",
+   "start": 16.64,
+   "end": 16.76
+  },
+  {
+   "text": "into",
+   "start": 16.88,
+   "end": 16.96
+  },
+  {
+   "text": "reels",
+   "start": 17.04,
+   "end": 17.32
+  },
+  {
+   "text": "and",
+   "start": 17.36,
+   "end": 17.44
+  },
+  {
+   "text": "quizzes.",
+   "start": 17.52,
+   "end": 18.32
+  },
+  {
+   "text": "Then",
+   "start": 18.4,
+   "end": 18.48
+  },
+  {
+   "text": "my",
+   "start": 18.64,
+   "end": 18.76
+  },
+  {
+   "text": "mom",
+   "start": 18.88,
+   "end": 18.96
+  },
+  {
+   "text": "sent",
+   "start": 19.12,
+   "end": 19.16
+  },
+  {
+   "text": "me",
+   "start": 19.2,
+   "end": 19.32
+  },
+  {
+   "text": "her",
+   "start": 19.44,
+   "end": 19.6
+  },
+  {
+   "text": "video",
+   "start": 19.76,
+   "end": 19.8
+  },
+  {
+   "text": "of",
+   "start": 19.84,
+   "end": 19.92
+  },
+  {
+   "text": "the",
+   "start": 20.0,
+   "end": 20.08
+  },
+  {
+   "text": "start.",
+   "start": 20.48,
+   "end": 20.84
+  },
+  {
+   "text": "It",
+   "start": 20.88,
+   "end": 20.96
+  },
+  {
+   "text": "was",
+   "start": 21.12,
+   "end": 21.16
+  },
+  {
+   "text": "Tasha.",
+   "start": 21.2,
+   "end": 22.08
+  }
+ ]
+}

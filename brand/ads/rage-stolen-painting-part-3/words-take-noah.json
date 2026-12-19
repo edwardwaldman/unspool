@@ -1,0 +1,36 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "noah",
+ "voice_id": "bIHbv24MWmeRgasZH58o",
+ "voice_name": "Will",
+ "model": "eleven_v4",
+ "characters": 26,
+ "made_at": "2026-12-11T07:07:10+00:00",
+ "text": "She's still jealous, guys.",
+ "words": [
+  {
+   "text": "She's",
+   "start": 0.0,
+   "end": 0.32,
+   "type": "word"
+  },
+  {
+   "text": "still",
+   "start": 0.48,
+   "end": 0.64,
+   "type": "word"
+  },
+  {
+   "text": "jealous,",
+   "start": 0.8,
+   "end": 1.28,
+   "type": "word"
+  },
+  {
+   "text": "guys.",
+   "start": 1.4,
+   "end": 2.08,
+   "type": "word"
+  }
+ ]
+}

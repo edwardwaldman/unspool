@@ -1,0 +1,31 @@
+{
+ "id": "how-do-people-yawn",
+ "file": "brand/social/unspool-ad-how-do-people-yawn.mp4",
+ "family": "how-do-people-yawn",
+ "title": "Why You Yawn When You See Someone Yawn",
+ "duration_s": 33.87,
+ "size": "1080x1920",
+ "caption_short_form": "most people yawn just watching a yawn 🥱 5 moves, about 6 seconds, and a cold pack on the forehead dropped contagious yawns from 41% to 9% (Gallup & Gallup 2007). Unspool turns your notes into reels, then quizzes · unspool.cc (link in bio)",
+ "caption_instagram": "most people yawn just watching a yawn 🥱 5 moves, about 6 seconds, and a cold pack on the forehead dropped contagious yawns from 41% to 9% (Gallup & Gallup 2007). Unspool turns your notes into reels, then quizzes · unspool.cc (link in bio)",
+ "eligible": true,
+ "format": "trend-explainer",
+ "format_why": "reel-system explainer (reel-system/output/how-do-people-yawn): painted head and cut-through anatomy, five yawn moves, brain-cooling theory, 41% vs 9% bars, Spool mascot, held CTA phone shot notes → reel → quiz; QA pass round 3",
+ "series": null,
+ "voice": "narrated",
+ "voice_engine": "elevenlabs",
+ "voice_engine_why": "one ElevenLabs take, Teke (eleven_v4), via reel-system voice stage",
+ "says_snap_line": false,
+ "says_snap_line_note": "says \"Unspool turns your notes into reels, then quizzes\" but not \"take a picture of your notes\"",
+ "owner_approved_as_is": {
+  "quote": "for these ai ones that are experimental with the good quality only post them sporadically on insta as a test",
+  "at": "2026-12-13"
+ },
+ "ai_reel_test": true,
+ "ai_reel_test_why": "owner 2026-12-13: reel-system AI explainers go on Instagram only, sporadically, as a test",
+ "topic_tags": ["learnontiktok", "highschool", "studytok", "biology"],
+ "topic_tags_why": "science explainer: #learnontiktok + #highschool always, #studytok niche, #biology topic (in the TikTok tag bank)",
+ "music": "original bed generated in code (reel-system/pipeline/stages/synth.mjs)",
+ "ai_generated": true,
+ "ai_generated_why": "realistic AI voiceover (ElevenLabs) and code-made animation; carries the AI label",
+ "family_why": "its own family, so the no-reposts check does not treat it as a repost"
+}

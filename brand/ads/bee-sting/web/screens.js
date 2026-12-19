@@ -1,0 +1,1 @@
+window.SCREENS = ["reels/r1-01.jpg","reels/r2-02.jpg","reels/r1-03.jpg","reels/r2-06.jpg","reels/r3-01.jpg","reels/r1-07.jpg","reels/r2-10.jpg","reels/r3-04.jpg","reels/r1-09.jpg","reels/r2-12.jpg","reels/r3-06.jpg","reels/r2-07.jpg","reels/r3-08.jpg","reels/r2-11.jpg","reels/r1-05.jpg","reels/r3-13.jpg","reels/r1-12.jpg"];

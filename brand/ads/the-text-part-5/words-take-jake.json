@@ -1,0 +1,60 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "jake",
+ "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+ "voice_name": "Liam",
+ "model": "eleven_v4",
+ "characters": 38,
+ "made_at": "2026-12-09T22:15:28+00:00",
+ "text": "Thanks. I stayed up all week on these.",
+ "words": [
+  {
+   "text": "Thanks.",
+   "start": 0.0,
+   "end": 0.8,
+   "type": "word"
+  },
+  {
+   "text": "I",
+   "start": 0.84,
+   "end": 0.88,
+   "type": "word"
+  },
+  {
+   "text": "stayed",
+   "start": 1.04,
+   "end": 1.2,
+   "type": "word"
+  },
+  {
+   "text": "up",
+   "start": 1.28,
+   "end": 1.52,
+   "type": "word"
+  },
+  {
+   "text": "all",
+   "start": 1.68,
+   "end": 1.84,
+   "type": "word"
+  },
+  {
+   "text": "week",
+   "start": 2.0,
+   "end": 2.24,
+   "type": "word"
+  },
+  {
+   "text": "on",
+   "start": 2.32,
+   "end": 2.4,
+   "type": "word"
+  },
+  {
+   "text": "these.",
+   "start": 2.48,
+   "end": 3.04,
+   "type": "word"
+  }
+ ]
+}

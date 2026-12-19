@@ -1,0 +1,187 @@
+{
+ "note": "Re-voice map for brand/ads/tools/retime.py: phrases = first words as spoken in voice-take.mp3, with their start in the old timeline the page and mix.py are written in.",
+ "tempo": 1.12,
+ "max_pause": 0.22,
+ "lead": 0.08,
+ "dur_old": 21.5,
+ "last_end_old": 20.216,
+ "phrases": [
+  [
+   "Most of you said",
+   0.083
+  ],
+  [
+   "Explain every page",
+   0.883
+  ],
+  [
+   "So you stand up",
+   2.188
+  ],
+  [
+   "and explain all twelve pages",
+   2.928
+  ],
+  [
+   "perfectly",
+   4.558
+  ],
+  [
+   "Then Jake stands up",
+   5.253
+  ],
+  [
+   "and reads your notes",
+   6.237
+  ],
+  [
+   "off his phone",
+   7.27
+  ],
+  [
+   "Great job both of you",
+   8.224
+  ],
+  [
+   "He still gets the",
+   9.337
+  ],
+  [
+   "A",
+   10.036
+  ],
+  [
+   "You get a",
+   10.315
+  ],
+  [
+   "B",
+   10.803
+  ],
+  [
+   "for copying",
+   11.165
+  ],
+  [
+   "He posts your essay",
+   12.057
+  ],
+  [
+   "with his name on it",
+   13.007
+  ],
+  [
+   "Ten thousand likes by lunch",
+   14.103
+  ],
+  [
+   "But you made your reels on unspool dot c c",
+   15.603
+  ],
+  [
+   "the night before",
+   17.824
+  ],
+  [
+   "Report him",
+   18.795
+  ],
+  [
+   "or post the proof",
+   19.461
+  ]
+ ],
+ "anchors": [
+  [
+   0.08,
+   0.083
+  ],
+  [
+   1.107,
+   0.883
+  ],
+  [
+   2.607,
+   2.188
+  ],
+  [
+   3.643,
+   2.928
+  ],
+  [
+   5.491,
+   4.558
+  ],
+  [
+   6.303,
+   5.253
+  ],
+  [
+   7.41,
+   6.237
+  ],
+  [
+   8.125,
+   7.27
+  ],
+  [
+   8.857,
+   8.224
+  ],
+  [
+   10.169,
+   9.337
+  ],
+  [
+   10.955,
+   10.036
+  ],
+  [
+   11.357,
+   10.315
+  ],
+  [
+   11.785,
+   10.803
+  ],
+  [
+   12.214,
+   11.165
+  ],
+  [
+   12.991,
+   12.057
+  ],
+  [
+   13.919,
+   13.007
+  ],
+  [
+   15.098,
+   14.103
+  ],
+  [
+   16.821,
+   15.603
+  ],
+  [
+   19.107,
+   17.824
+  ],
+  [
+   20.098,
+   18.795
+  ],
+  [
+   20.821,
+   19.461
+  ],
+  [
+   22.142,
+   20.216
+  ]
+ ],
+ "dur_new": 23.426,
+ "voice_seconds": 22.071,
+ "silence_db": -33
+}

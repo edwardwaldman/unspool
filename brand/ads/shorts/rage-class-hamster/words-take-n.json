@@ -1,0 +1,292 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "n",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke",
+ "model": "eleven_v4",
+ "characters": 319,
+ "made_at": "2026-12-10T05:09:05+00:00",
+ "text": "You guys chose: take the hamster home.\n\nYou kept Peanut, the class hamster, alive all summer.\n\nHarlow told Ms. Price she did. She got the caretaker award.\n\nPlus a gift card.\n\nYou studied anyway: you took a picture of your notes. Unspool turned them into reels and quizzes.\n\nThen Peanut ran from Harlow. Straight to you.",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "text": "guys",
+   "start": 0.24,
+   "end": 0.48
+  },
+  {
+   "text": "chose:",
+   "start": 0.56,
+   "end": 1.04
+  },
+  {
+   "text": "take",
+   "start": 1.36,
+   "end": 1.52
+  },
+  {
+   "text": "the",
+   "start": 1.6,
+   "end": 1.68
+  },
+  {
+   "text": "hamster",
+   "start": 1.92,
+   "end": 2.16
+  },
+  {
+   "text": "home.",
+   "start": 2.24,
+   "end": 2.64
+  },
+  {
+   "text": "You",
+   "start": 3.04,
+   "end": 3.12
+  },
+  {
+   "text": "kept",
+   "start": 3.24,
+   "end": 3.36
+  },
+  {
+   "text": "Peanut,",
+   "start": 3.44,
+   "end": 4.08
+  },
+  {
+   "text": "the",
+   "start": 4.12,
+   "end": 4.16
+  },
+  {
+   "text": "class",
+   "start": 4.24,
+   "end": 4.48
+  },
+  {
+   "text": "hamster,",
+   "start": 4.56,
+   "end": 5.04
+  },
+  {
+   "text": "alive",
+   "start": 5.12,
+   "end": 5.52
+  },
+  {
+   "text": "all",
+   "start": 5.68,
+   "end": 5.92
+  },
+  {
+   "text": "summer.",
+   "start": 6.08,
+   "end": 6.48
+  },
+  {
+   "text": "Harlow",
+   "start": 6.8,
+   "end": 7.2
+  },
+  {
+   "text": "told",
+   "start": 7.28,
+   "end": 7.44
+  },
+  {
+   "text": "Ms.",
+   "start": 7.52,
+   "end": 7.72
+  },
+  {
+   "text": "Price",
+   "start": 7.76,
+   "end": 8.0
+  },
+  {
+   "text": "she",
+   "start": 8.08,
+   "end": 8.16
+  },
+  {
+   "text": "did.",
+   "start": 8.24,
+   "end": 8.8
+  },
+  {
+   "text": "She",
+   "start": 8.88,
+   "end": 8.96
+  },
+  {
+   "text": "got",
+   "start": 9.04,
+   "end": 9.12
+  },
+  {
+   "text": "the",
+   "start": 9.16,
+   "end": 9.2
+  },
+  {
+   "text": "caretaker",
+   "start": 9.28,
+   "end": 9.76
+  },
+  {
+   "text": "award.",
+   "start": 9.84,
+   "end": 10.4
+  },
+  {
+   "text": "Plus",
+   "start": 10.56,
+   "end": 10.72
+  },
+  {
+   "text": "a",
+   "start": 10.8,
+   "end": 10.84
+  },
+  {
+   "text": "gift",
+   "start": 10.88,
+   "end": 11.12
+  },
+  {
+   "text": "card.",
+   "start": 11.2,
+   "end": 11.84
+  },
+  {
+   "text": "You",
+   "start": 11.92,
+   "end": 12.0
+  },
+  {
+   "text": "studied",
+   "start": 12.08,
+   "end": 12.4
+  },
+  {
+   "text": "anyway:",
+   "start": 12.52,
+   "end": 13.2
+  },
+  {
+   "text": "you",
+   "start": 13.28,
+   "end": 13.36
+  },
+  {
+   "text": "took",
+   "start": 13.44,
+   "end": 13.52
+  },
+  {
+   "text": "a",
+   "start": 13.573,
+   "end": 13.627
+  },
+  {
+   "text": "picture",
+   "start": 13.68,
+   "end": 14.0
+  },
+  {
+   "text": "of",
+   "start": 14.04,
+   "end": 14.08
+  },
+  {
+   "text": "your",
+   "start": 14.16,
+   "end": 14.24
+  },
+  {
+   "text": "notes.",
+   "start": 14.32,
+   "end": 15.04
+  },
+  {
+   "text": "Unspool",
+   "start": 15.16,
+   "end": 15.68
+  },
+  {
+   "text": "turned",
+   "start": 15.76,
+   "end": 16.0
+  },
+  {
+   "text": "them",
+   "start": 16.04,
+   "end": 16.08
+  },
+  {
+   "text": "into",
+   "start": 16.16,
+   "end": 16.4
+  },
+  {
+   "text": "reels",
+   "start": 16.48,
+   "end": 16.8
+  },
+  {
+   "text": "and",
+   "start": 16.88,
+   "end": 16.96
+  },
+  {
+   "text": "quizzes.",
+   "start": 17.04,
+   "end": 17.84
+  },
+  {
+   "text": "Then",
+   "start": 18.0,
+   "end": 18.16
+  },
+  {
+   "text": "Peanut",
+   "start": 18.4,
+   "end": 18.8
+  },
+  {
+   "text": "ran",
+   "start": 18.88,
+   "end": 19.12
+  },
+  {
+   "text": "from",
+   "start": 19.2,
+   "end": 19.28
+  },
+  {
+   "text": "Harlow.",
+   "start": 19.36,
+   "end": 20.0
+  },
+  {
+   "text": "Straight",
+   "start": 20.2,
+   "end": 20.4
+  },
+  {
+   "text": "to",
+   "start": 20.48,
+   "end": 20.56
+  },
+  {
+   "text": "you.",
+   "start": 20.68,
+   "end": 21.12
+  }
+ ]
+}

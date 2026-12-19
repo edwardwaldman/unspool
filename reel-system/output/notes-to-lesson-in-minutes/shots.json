@@ -1,0 +1,541 @@
+{
+ "fps": 30,
+ "style": "rules/style-product-ad.json",
+ "hold_to_s": 23.12,
+ "mascot": false,
+ "hook_payload_index": 1,
+ "caption_keys": [
+  1,
+  9,
+  16,
+  19,
+  23,
+  29,
+  32,
+  33,
+  40,
+  44,
+  51,
+  54,
+  56
+ ],
+ "shots": [
+  {
+   "id": "s0",
+   "type": "studio",
+   "camera": "none",
+   "word_index": 0,
+   "word": "Your",
+   "line": "burst: the Unspool mark",
+   "props": {
+    "setup": "lesson"
+   },
+   "beats": [
+    {
+     "word_index": 0,
+     "word": "Your",
+     "after": 0.01,
+     "action": "burst lands, app rises",
+     "frame": 5,
+     "time": 0
+    }
+   ],
+   "frame": 0,
+   "time": 0
+  },
+  {
+   "id": "s1",
+   "type": "studio",
+   "camera": "join",
+   "word_index": 1,
+   "word": "notes",
+   "at": 0.7917,
+   "line": "the app, a reel playing",
+   "props": {
+    "setup": "lesson"
+   },
+   "beats": [
+    {
+     "word_index": 5,
+     "word": "like",
+     "after": 0.02,
+     "action": "Maya pops",
+     "frame": 39,
+     "time": 1.2
+    },
+    {
+     "word_index": 7,
+     "word": "class.",
+     "at": 0.7187,
+     "action": "graph draws",
+     "frame": 57,
+     "time": 1.44
+    }
+   ],
+   "frame": 13,
+   "time": 0.24
+  },
+  {
+   "id": "s2",
+   "type": "studio",
+   "camera": "join",
+   "word_index": 8,
+   "word": "Bad",
+   "line": "whip to the desk",
+   "props": {
+    "setup": "lesson"
+   },
+   "sfx": "whoosh",
+   "beats": [],
+   "frame": 72,
+   "time": 2.4
+  },
+  {
+   "id": "s3",
+   "type": "studio",
+   "camera": "join",
+   "word_index": 9,
+   "word": "test?",
+   "at": 0.35,
+   "line": "the test close-up, red pen, 100 -> 38",
+   "props": {
+    "setup": "lesson"
+   },
+   "beats": [
+    {
+     "word_index": 9,
+     "word": "test?",
+     "after": 0.08,
+     "action": "X marks",
+     "frame": 102,
+     "time": 2.72
+    },
+    {
+     "word_index": 12,
+     "word": "our",
+     "after": 0.02,
+     "action": "circle",
+     "frame": 116,
+     "time": 3.76
+    }
+   ],
+   "frame": 88,
+   "time": 2.72
+  },
+  {
+   "id": "s4",
+   "type": "studio",
+   "camera": "join",
+   "word_index": 13,
+   "word": "reels",
+   "at": 0.5625,
+   "line": "whip up to the insights header",
+   "props": {
+    "setup": "lesson"
+   },
+   "sfx": "whoosh",
+   "source": "Instagram views via Ayrshare, 13 Dec 2026",
+   "beats": [
+    {
+     "word_index": 15,
+     "word": "hit",
+     "after": 0.03,
+     "action": "counter slams in",
+     "frame": 140,
+     "time": 4.48
+    },
+    {
+     "word_index": 17,
+     "word": "thousand",
+     "at": 0.25,
+     "action": "61,653 locks, ring flash",
+     "sfx": "pop",
+     "frame": 171,
+     "time": 5.6
+    },
+    {
+     "word_index": 17,
+     "word": "thousand",
+     "after": 0,
+     "action": "counter shrinks",
+     "frame": 180,
+     "time": 5.6
+    }
+   ],
+   "frame": 123,
+   "time": 3.92
+  },
+  {
+   "id": "s5",
+   "type": "studio",
+   "camera": "join",
+   "word_index": 18,
+   "word": "views.",
+   "at": 0.5441,
+   "line": "whip back down to the test",
+   "props": {
+    "setup": "lesson"
+   },
+   "beats": [],
+   "frame": 196,
+   "time": 6.16
+  },
+  {
+   "id": "s6",
+   "type": "studio",
+   "camera": "join",
+   "word_index": 18,
+   "word": "views.",
+   "after": 0.09,
+   "line": "notes page slides up",
+   "props": {
+    "setup": "lesson"
+   },
+   "sfx": "whoosh",
+   "beats": [
+    {
+     "word_index": 20,
+     "word": "your",
+     "after": 0.01,
+     "action": "highlighter sweep",
+     "frame": 224,
+     "time": 7.4
+    }
+   ],
+   "frame": 208,
+   "time": 6.16
+  },
+  {
+   "id": "s7",
+   "type": "studio",
+   "camera": "join",
+   "word_index": 22,
+   "word": "and",
+   "after": 0.07,
+   "line": "viewfinder, shutter, the photo into the composer",
+   "props": {
+    "setup": "lesson"
+   },
+   "beats": [
+    {
+     "word_index": 23,
+     "word": "Unspool",
+     "at": 0.0833,
+     "action": "shutter flash",
+     "sfx": "pop",
+     "frame": 246,
+     "time": 8.16
+    },
+    {
+     "word_index": 25,
+     "word": "them",
+     "action": "cursor clicks",
+     "frame": 270,
+     "time": 9
+    }
+   ],
+   "frame": 242,
+   "time": 7.96
+  },
+  {
+   "id": "s7b",
+   "type": "studio",
+   "camera": "join",
+   "word_index": 26,
+   "word": "into",
+   "at": 0.75,
+   "line": "Unspooling: clock + checklist",
+   "props": {
+    "setup": "lesson"
+   },
+   "beats": [
+    {
+     "word_index": 29,
+     "word": "quizzes.",
+     "action": "reels list builds",
+     "frame": 300,
+     "time": 10
+    }
+   ],
+   "frame": 277,
+   "time": 9.12
+  },
+  {
+   "id": "s8",
+   "type": "studio",
+   "camera": "join",
+   "word_index": 29,
+   "word": "quizzes.",
+   "at": 0.7031,
+   "line": "reels peel into a 3D arc",
+   "props": {
+    "setup": "lesson"
+   },
+   "sfx": "whoosh",
+   "beats": [
+    {
+     "word_index": 30,
+     "word": "Every",
+     "at": 0.625,
+     "action": "push into reel 1",
+     "frame": 329,
+     "time": 10.8
+    }
+   ],
+   "frame": 313,
+   "time": 10
+  },
+  {
+   "id": "s9",
+   "type": "studio",
+   "camera": "join",
+   "word_index": 31,
+   "word": "page,",
+   "at": 0.625,
+   "line": "reel 1 playing",
+   "props": {
+    "setup": "lesson"
+   },
+   "beats": [
+    {
+     "word_index": 32,
+     "word": "narrated.",
+     "at": 0.2727,
+     "action": "slide to the caption",
+     "frame": 360,
+     "time": 11.76
+    }
+   ],
+   "frame": 344,
+   "time": 11.12
+  },
+  {
+   "id": "s10",
+   "type": "studio",
+   "camera": "join",
+   "word_index": 32,
+   "word": "narrated.",
+   "at": 0.7614,
+   "line": "zoom-whip into the equation",
+   "props": {
+    "setup": "lesson"
+   },
+   "sfx": "whoosh",
+   "beats": [
+    {
+     "word_index": 32,
+     "word": "narrated.",
+     "at": 0.9773,
+     "action": "terms box one by one",
+     "frame": 379,
+     "time": 11.76
+    }
+   ],
+   "frame": 373,
+   "time": 11.76
+  },
+  {
+   "id": "s11",
+   "type": "studio",
+   "camera": "join",
+   "word_index": 34,
+   "word": "draw",
+   "after": 0.02,
+   "line": "the graph draws itself",
+   "props": {
+    "setup": "lesson"
+   },
+   "beats": [
+    {
+     "word_index": 35,
+     "word": "themselves.",
+     "at": 0.869,
+     "action": "levels off label",
+     "frame": 421,
+     "time": 13.32
+    }
+   ],
+   "frame": 399,
+   "time": 13.12
+  },
+  {
+   "id": "s12",
+   "type": "studio",
+   "camera": "join",
+   "word_index": 36,
+   "word": "Share",
+   "at": 0.6875,
+   "line": "nudge: Know someone studying this?",
+   "props": {
+    "setup": "lesson"
+   },
+   "sfx": "pop",
+   "beats": [
+    {
+     "word_index": 40,
+     "word": "friend.",
+     "at": 0.6964,
+     "action": "tap Share",
+     "frame": 458,
+     "time": 14.88
+    }
+   ],
+   "frame": 433,
+   "time": 14.32
+  },
+  {
+   "id": "s13",
+   "type": "studio",
+   "camera": "join",
+   "word_index": 40,
+   "word": "friend.",
+   "at": 0.875,
+   "line": "share sheet",
+   "props": {
+    "setup": "lesson"
+   },
+   "beats": [
+    {
+     "word_index": 42,
+     "word": "a",
+     "at": 0.625,
+     "action": "Copied link",
+     "frame": 479,
+     "time": 15.92
+    }
+   ],
+   "frame": 461,
+   "time": 14.88
+  },
+  {
+   "id": "s14",
+   "type": "studio",
+   "camera": "join",
+   "word_index": 44,
+   "word": "check",
+   "after": 0.01,
+   "line": "whip out, flash",
+   "props": {
+    "setup": "lesson"
+   },
+   "sfx": "whoosh",
+   "beats": [],
+   "frame": 497,
+   "time": 16.32
+  },
+  {
+   "id": "s15",
+   "type": "studio",
+   "camera": "join",
+   "word_index": 45,
+   "word": "after",
+   "at": 0.5417,
+   "line": "the app: the quick check",
+   "props": {
+    "setup": "lesson"
+   },
+   "beats": [
+    {
+     "word_index": 46,
+     "word": "every",
+     "after": 0.05,
+     "action": "quiz card in",
+     "frame": 518,
+     "time": 16.96
+    },
+    {
+     "word_index": 48,
+     "word": "Tap,",
+     "action": "tap Water",
+     "frame": 540,
+     "time": 18
+    },
+    {
+     "word_index": 48,
+     "word": "Tap,",
+     "at": 0.75,
+     "action": "Correct, confetti",
+     "sfx": "pop",
+     "frame": 549,
+     "time": 18
+    }
+   ],
+   "frame": 503,
+   "time": 16.64
+  },
+  {
+   "id": "s16",
+   "type": "studio",
+   "camera": "join",
+   "word_index": 49,
+   "word": "and",
+   "at": 0.9375,
+   "line": "tilt, the why types",
+   "props": {
+    "setup": "lesson"
+   },
+   "beats": [
+    {
+     "word_index": 51,
+     "word": "why.",
+     "at": 0.7857,
+     "action": "why typing",
+     "frame": 582,
+     "time": 18.96
+    },
+    {
+     "word_index": 54,
+     "word": "free",
+     "at": 0.75,
+     "action": "Up next",
+     "frame": 606,
+     "time": 20.08
+    }
+   ],
+   "frame": 559,
+   "time": 18.48
+  },
+  {
+   "id": "s17",
+   "type": "studio",
+   "camera": "join",
+   "word_index": 56,
+   "word": "unspool",
+   "at": 0.6818,
+   "line": "comments sheet (real comments, anonymised)",
+   "props": {
+    "setup": "lesson"
+   },
+   "sfx": "whoosh",
+   "beats": [
+    {
+     "word_index": 59,
+     "word": "c.",
+     "at": 0.5357,
+     "action": "pinned unspool.cc glows",
+     "frame": 657,
+     "time": 21.6
+    }
+   ],
+   "frame": 627,
+   "time": 20.6
+  },
+  {
+   "id": "s18",
+   "type": "studio",
+   "camera": "join",
+   "word_index": 59,
+   "word": "c.",
+   "after": 0.44,
+   "line": "end card unspool.cc",
+   "props": {
+    "setup": "lesson"
+   },
+   "sfx": "pop",
+   "beats": [],
+   "frame": 678,
+   "time": 21.6
+  }
+ ],
+ "duration_frames": 694
+}

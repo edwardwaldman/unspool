@@ -1,0 +1,174 @@
+{
+ "source": "ElevenLabs /with-timestamps",
+ "speaker": "main",
+ "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+ "voice_name": "Liam - Energetic, Social Media Creator",
+ "model": "eleven_v4",
+ "characters": 156,
+ "made_at": "2026-12-06T16:12:06+00:00",
+ "text": "Spool. My bio final is in eight hours, and I haven't opened the textbook. Four hundred and twelve pages. That's it? Wait. I actually get photosynthesis now.",
+ "words": [
+  {
+   "text": "Spool.",
+   "start": 0.0,
+   "end": 0.64,
+   "type": "word"
+  },
+  {
+   "text": "My",
+   "start": 0.72,
+   "end": 1.44,
+   "type": "word"
+  },
+  {
+   "text": "bio",
+   "start": 1.6,
+   "end": 1.76,
+   "type": "word"
+  },
+  {
+   "text": "final",
+   "start": 1.84,
+   "end": 2.08,
+   "type": "word"
+  },
+  {
+   "text": "is",
+   "start": 2.16,
+   "end": 2.24,
+   "type": "word"
+  },
+  {
+   "text": "in",
+   "start": 2.36,
+   "end": 2.48,
+   "type": "word"
+  },
+  {
+   "text": "eight",
+   "start": 2.6,
+   "end": 2.72,
+   "type": "word"
+  },
+  {
+   "text": "hours,",
+   "start": 2.8,
+   "end": 3.36,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 3.4,
+   "end": 3.44,
+   "type": "word"
+  },
+  {
+   "text": "I",
+   "start": 3.56,
+   "end": 3.68,
+   "type": "word"
+  },
+  {
+   "text": "haven't",
+   "start": 3.76,
+   "end": 4.0,
+   "type": "word"
+  },
+  {
+   "text": "opened",
+   "start": 4.12,
+   "end": 4.24,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 4.293,
+   "end": 4.347,
+   "type": "word"
+  },
+  {
+   "text": "textbook.",
+   "start": 4.4,
+   "end": 4.96,
+   "type": "word"
+  },
+  {
+   "text": "Four",
+   "start": 5.52,
+   "end": 5.68,
+   "type": "word"
+  },
+  {
+   "text": "hundred",
+   "start": 5.76,
+   "end": 5.92,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 6.0,
+   "end": 6.16,
+   "type": "word"
+  },
+  {
+   "text": "twelve",
+   "start": 6.24,
+   "end": 6.4,
+   "type": "word"
+  },
+  {
+   "text": "pages.",
+   "start": 6.56,
+   "end": 7.28,
+   "type": "word"
+  },
+  {
+   "text": "That's",
+   "start": 7.44,
+   "end": 7.68,
+   "type": "word"
+  },
+  {
+   "text": "it?",
+   "start": 7.8,
+   "end": 8.0,
+   "type": "word"
+  },
+  {
+   "text": "Wait.",
+   "start": 8.56,
+   "end": 8.88,
+   "type": "word"
+  },
+  {
+   "text": "I",
+   "start": 9.2,
+   "end": 9.36,
+   "type": "word"
+  },
+  {
+   "text": "actually",
+   "start": 9.52,
+   "end": 9.68,
+   "type": "word"
+  },
+  {
+   "text": "get",
+   "start": 9.76,
+   "end": 9.84,
+   "type": "word"
+  },
+  {
+   "text": "photosynthesis",
+   "start": 9.92,
+   "end": 10.64,
+   "type": "word"
+  },
+  {
+   "text": "now.",
+   "start": 10.72,
+   "end": 11.2,
+   "type": "word"
+  }
+ ]
+}

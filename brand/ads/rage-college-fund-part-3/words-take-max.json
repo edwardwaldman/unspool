@@ -1,0 +1,42 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "max",
+ "voice_id": "bIHbv24MWmeRgasZH58o",
+ "voice_name": "Will",
+ "model": "eleven_v4",
+ "characters": 22,
+ "made_at": "2026-12-11T07:07:05+00:00",
+ "text": "Bye! I call your room.",
+ "words": [
+  {
+   "text": "Bye!",
+   "start": 0.0,
+   "end": 0.72,
+   "type": "word"
+  },
+  {
+   "text": "I",
+   "start": 0.96,
+   "end": 1.04,
+   "type": "word"
+  },
+  {
+   "text": "call",
+   "start": 1.12,
+   "end": 1.28,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 1.36,
+   "end": 1.44,
+   "type": "word"
+  },
+  {
+   "text": "room.",
+   "start": 1.52,
+   "end": 2.08,
+   "type": "word"
+  }
+ ]
+}

@@ -1,0 +1,247 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "n",
+ "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+ "voice_name": "Laura",
+ "model": "eleven_v4",
+ "characters": 261,
+ "made_at": "2026-12-10T00:10:57+00:00",
+ "text": "My boyfriend just posted my painting. As his.\n\nForty-eight thousand likes. Then an art school messaged him.\n\nThat week I was buried in finals: I took a picture of my notes, and Unspool turned them into reels and quizzes.\n\nNow he wants me to paint his portfolio.",
+ "words": [
+  {
+   "text": "My",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "text": "boyfriend",
+   "start": 0.24,
+   "end": 0.64
+  },
+  {
+   "text": "just",
+   "start": 0.72,
+   "end": 0.88
+  },
+  {
+   "text": "posted",
+   "start": 1.08,
+   "end": 1.28
+  },
+  {
+   "text": "my",
+   "start": 1.4,
+   "end": 1.52
+  },
+  {
+   "text": "painting.",
+   "start": 1.72,
+   "end": 2.56
+  },
+  {
+   "text": "As",
+   "start": 2.68,
+   "end": 2.8
+  },
+  {
+   "text": "his.",
+   "start": 2.88,
+   "end": 3.76
+  },
+  {
+   "text": "Forty-eight",
+   "start": 3.84,
+   "end": 4.48
+  },
+  {
+   "text": "thousand",
+   "start": 4.72,
+   "end": 5.12
+  },
+  {
+   "text": "likes.",
+   "start": 5.2,
+   "end": 6.08
+  },
+  {
+   "text": "Then",
+   "start": 6.16,
+   "end": 6.48
+  },
+  {
+   "text": "an",
+   "start": 6.56,
+   "end": 6.72
+  },
+  {
+   "text": "art",
+   "start": 6.8,
+   "end": 6.88
+  },
+  {
+   "text": "school",
+   "start": 6.96,
+   "end": 7.2
+  },
+  {
+   "text": "messaged",
+   "start": 7.28,
+   "end": 7.6
+  },
+  {
+   "text": "him.",
+   "start": 7.72,
+   "end": 8.4
+  },
+  {
+   "text": "That",
+   "start": 8.48,
+   "end": 8.64
+  },
+  {
+   "text": "week",
+   "start": 8.72,
+   "end": 9.04
+  },
+  {
+   "text": "I",
+   "start": 9.08,
+   "end": 9.12
+  },
+  {
+   "text": "was",
+   "start": 9.2,
+   "end": 9.52
+  },
+  {
+   "text": "buried",
+   "start": 9.64,
+   "end": 9.92
+  },
+  {
+   "text": "in",
+   "start": 10.0,
+   "end": 10.08
+  },
+  {
+   "text": "finals:",
+   "start": 10.28,
+   "end": 10.96
+  },
+  {
+   "text": "I",
+   "start": 11.04,
+   "end": 11.12
+  },
+  {
+   "text": "took",
+   "start": 11.16,
+   "end": 11.2
+  },
+  {
+   "text": "a",
+   "start": 11.28,
+   "end": 11.32
+  },
+  {
+   "text": "picture",
+   "start": 11.36,
+   "end": 11.6
+  },
+  {
+   "text": "of",
+   "start": 11.68,
+   "end": 11.76
+  },
+  {
+   "text": "my",
+   "start": 11.84,
+   "end": 11.92
+  },
+  {
+   "text": "notes,",
+   "start": 12.16,
+   "end": 12.48
+  },
+  {
+   "text": "and",
+   "start": 12.56,
+   "end": 12.64
+  },
+  {
+   "text": "Unspool",
+   "start": 12.72,
+   "end": 13.2
+  },
+  {
+   "text": "turned",
+   "start": 13.28,
+   "end": 13.44
+  },
+  {
+   "text": "them",
+   "start": 13.52,
+   "end": 13.6
+  },
+  {
+   "text": "into",
+   "start": 13.72,
+   "end": 13.84
+  },
+  {
+   "text": "reels",
+   "start": 13.92,
+   "end": 14.24
+  },
+  {
+   "text": "and",
+   "start": 14.32,
+   "end": 14.4
+  },
+  {
+   "text": "quizzes.",
+   "start": 14.44,
+   "end": 15.36
+  },
+  {
+   "text": "Now",
+   "start": 15.44,
+   "end": 15.68
+  },
+  {
+   "text": "he",
+   "start": 15.76,
+   "end": 15.92
+  },
+  {
+   "text": "wants",
+   "start": 16.0,
+   "end": 16.16
+  },
+  {
+   "text": "me",
+   "start": 16.2,
+   "end": 16.24
+  },
+  {
+   "text": "to",
+   "start": 16.32,
+   "end": 16.4
+  },
+  {
+   "text": "paint",
+   "start": 16.52,
+   "end": 16.64
+  },
+  {
+   "text": "his",
+   "start": 16.72,
+   "end": 16.8
+  },
+  {
+   "text": "portfolio.",
+   "start": 16.88,
+   "end": 18.0
+  }
+ ]
+}

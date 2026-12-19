@@ -1,0 +1,307 @@
+[
+  {
+    "frame": 0,
+    "tag": "start",
+    "file": "00_t0.00_start.png"
+  },
+  {
+    "frame": 5,
+    "tag": "shot-s1-studio",
+    "file": "01_t0.17_shot-s1-studio.png"
+  },
+  {
+    "frame": 14,
+    "tag": "beat-s1.0-push",
+    "file": "02_t0.47_beat-s1.0-push.png"
+  },
+  {
+    "frame": 15,
+    "tag": "0.5s",
+    "file": "03_t0.50_0.5s.png"
+  },
+  {
+    "frame": 26,
+    "tag": "beat-s1.1-land",
+    "file": "04_t0.87_beat-s1.1-land.png"
+  },
+  {
+    "frame": 30,
+    "tag": "1.0s",
+    "file": "05_t1.00_1.0s.png"
+  },
+  {
+    "frame": 53,
+    "tag": "beat-s1.2-glow",
+    "file": "06_t1.77_beat-s1.2-glow.png"
+  },
+  {
+    "frame": 75,
+    "tag": "shot-s2-studio",
+    "file": "07_t2.50_shot-s2-studio.png"
+  },
+  {
+    "frame": 95,
+    "tag": "beat-s2.1-pins",
+    "file": "08_t3.17_beat-s2.1-pins.png"
+  },
+  {
+    "frame": 116,
+    "tag": "beat-s2.2-land",
+    "file": "09_t3.87_beat-s2.2-land.png"
+  },
+  {
+    "frame": 136,
+    "tag": "shot-s3-studio",
+    "file": "10_t4.53_shot-s3-studio.png"
+  },
+  {
+    "frame": 166,
+    "tag": "beat-s3.1-port",
+    "file": "11_t5.53_beat-s3.1-port.png"
+  },
+  {
+    "frame": 182,
+    "tag": "beat-s3.2-springs",
+    "file": "12_t6.07_beat-s3.2-springs.png"
+  },
+  {
+    "frame": 205,
+    "tag": "beat-s3.3-vbus",
+    "file": "13_t6.83_beat-s3.3-vbus.png"
+  },
+  {
+    "frame": 224,
+    "tag": "beat-s3.4-gnd",
+    "file": "14_t7.47_beat-s3.4-gnd.png"
+  },
+  {
+    "frame": 249,
+    "tag": "beat-s3.5-data",
+    "file": "15_t8.30_beat-s3.5-data.png"
+  },
+  {
+    "frame": 275,
+    "tag": "shot-s4-studio",
+    "file": "16_t9.17_shot-s4-studio.png"
+  },
+  {
+    "frame": 298,
+    "tag": "beat-s4.1-turns",
+    "file": "17_t9.93_beat-s4.1-turns.png"
+  },
+  {
+    "frame": 327,
+    "tag": "beat-s4.2-land",
+    "file": "18_t10.90_beat-s4.2-land.png"
+  },
+  {
+    "frame": 358,
+    "tag": "shot-s5-studio",
+    "file": "19_t11.93_shot-s5-studio.png"
+  },
+  {
+    "frame": 385,
+    "tag": "beat-s5.0-count",
+    "file": "20_t12.83_beat-s5.0-count.png"
+  },
+  {
+    "frame": 426,
+    "tag": "beat-s5.1-land",
+    "file": "21_t14.20_beat-s5.1-land.png"
+  },
+  {
+    "frame": 448,
+    "tag": "shot-s6-studio",
+    "file": "22_t14.93_shot-s6-studio.png"
+  },
+  {
+    "frame": 471,
+    "tag": "beat-s6.1-adds",
+    "file": "23_t15.70_beat-s6.1-adds.png"
+  },
+  {
+    "frame": 505,
+    "tag": "beat-s6.2-row",
+    "file": "24_t16.83_beat-s6.2-row.png"
+  },
+  {
+    "frame": 528,
+    "tag": "beat-s6.3-land",
+    "file": "25_t17.60_beat-s6.3-land.png"
+  },
+  {
+    "frame": 547,
+    "tag": "shot-s7-studio",
+    "file": "26_t18.23_shot-s7-studio.png"
+  },
+  {
+    "frame": 558,
+    "tag": "beat-s7.1-pairs",
+    "file": "27_t18.60_beat-s7.1-pairs.png"
+  },
+  {
+    "frame": 597,
+    "tag": "beat-s7.2-tx",
+    "file": "28_t19.90_beat-s7.2-tx.png"
+  },
+  {
+    "frame": 636,
+    "tag": "beat-s7.3-rx",
+    "file": "29_t21.20_beat-s7.3-rx.png"
+  },
+  {
+    "frame": 660,
+    "tag": "beat-s7.4-both",
+    "file": "30_t22.00_beat-s7.4-both.png"
+  },
+  {
+    "frame": 689,
+    "tag": "shot-s8-studio",
+    "file": "31_t22.97_shot-s8-studio.png"
+  },
+  {
+    "frame": 703,
+    "tag": "beat-s8.0-pin7",
+    "file": "32_t23.43_beat-s8.0-pin7.png"
+  },
+  {
+    "frame": 728,
+    "tag": "beat-s8.1-cable",
+    "file": "33_t24.27_beat-s8.1-cable.png"
+  },
+  {
+    "frame": 751,
+    "tag": "beat-s8.2-foil",
+    "file": "34_t25.03_beat-s8.2-foil.png"
+  },
+  {
+    "frame": 776,
+    "tag": "shot-s9-studio",
+    "file": "35_t25.87_shot-s9-studio.png"
+  },
+  {
+    "frame": 797,
+    "tag": "beat-s9.1-gb",
+    "file": "36_t26.57_beat-s9.1-gb.png"
+  },
+  {
+    "frame": 815,
+    "tag": "beat-s9.2-second",
+    "file": "37_t27.17_beat-s9.2-second.png"
+  },
+  {
+    "frame": 843,
+    "tag": "beat-s9.3-ten",
+    "file": "38_t28.10_beat-s9.3-ten.png"
+  },
+  {
+    "frame": 880,
+    "tag": "shot-s10-studio",
+    "file": "39_t29.33_shot-s10-studio.png"
+  },
+  {
+    "frame": 907,
+    "tag": "beat-s10.1-touch",
+    "file": "40_t30.23_beat-s10.1-touch.png"
+  },
+  {
+    "frame": 948,
+    "tag": "beat-s10.2-land",
+    "file": "41_t31.60_beat-s10.2-land.png"
+  },
+  {
+    "frame": 972,
+    "tag": "shot-s11-studio",
+    "file": "42_t32.40_shot-s11-studio.png"
+  },
+  {
+    "frame": 998,
+    "tag": "beat-s11.1-swatch",
+    "file": "43_t33.27_beat-s11.1-swatch.png"
+  },
+  {
+    "frame": 1021,
+    "tag": "beat-s11.2-c",
+    "file": "44_t34.03_beat-s11.2-c.png"
+  },
+  {
+    "frame": 1053,
+    "tag": "beat-s11.3-page",
+    "file": "45_t35.10_beat-s11.3-page.png"
+  },
+  {
+    "frame": 1073,
+    "tag": "beat-s11.4-hi",
+    "file": "46_t35.77_beat-s11.4-hi.png"
+  },
+  {
+    "frame": 1103,
+    "tag": "beat-s11.5-info",
+    "file": "47_t36.77_beat-s11.5-info.png"
+  },
+  {
+    "frame": 1125,
+    "tag": "shot-s12-studio",
+    "file": "48_t37.50_shot-s12-studio.png"
+  },
+  {
+    "frame": 1143,
+    "tag": "beat-s12.1-red",
+    "file": "49_t38.10_beat-s12.1-red.png"
+  },
+  {
+    "frame": 1171,
+    "tag": "beat-s12.2-land",
+    "file": "50_t39.03_beat-s12.2-land.png"
+  },
+  {
+    "frame": 1212,
+    "tag": "beat-s12.3-phone",
+    "file": "51_t40.40_beat-s12.3-phone.png"
+  },
+  {
+    "frame": 1230,
+    "tag": "beat-s12.4-led",
+    "file": "52_t41.00_beat-s12.4-led.png"
+  },
+  {
+    "frame": 1251,
+    "tag": "shot-s13-unspool",
+    "file": "53_t41.70_shot-s13-unspool.png"
+  },
+  {
+    "frame": 1281,
+    "tag": "beat-s13.1-ui2",
+    "file": "54_t42.70_beat-s13.1-ui2.png"
+  },
+  {
+    "frame": 1318,
+    "tag": "beat-s13.2-ui3",
+    "file": "55_t43.93_beat-s13.2-ui3.png"
+  },
+  {
+    "frame": 1350,
+    "tag": "beat-s13.3-ui4",
+    "file": "56_t45.00_beat-s13.3-ui4.png"
+  },
+  {
+    "frame": 1360,
+    "tag": "shot-s14-studio",
+    "file": "57_t45.33_shot-s14-studio.png"
+  },
+  {
+    "frame": 1370,
+    "tag": "beat-s14.0-land",
+    "file": "58_t45.67_beat-s14.0-land.png"
+  },
+  {
+    "frame": 1400,
+    "tag": "beat-s14.1-land",
+    "file": "59_t46.67_beat-s14.1-land.png"
+  },
+  {
+    "frame": 1419,
+    "tag": "last",
+    "file": "60_t47.30_last.png"
+  }
+]

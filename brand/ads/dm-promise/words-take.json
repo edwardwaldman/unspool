@@ -1,0 +1,150 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "main",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke - Documentary Narrator",
+ "model": "eleven_v4",
+ "characters": 126,
+ "made_at": "2026-12-17T06:30:14+00:00",
+ "text": "I'll answer every DM you send. Instantly. Or just take a picture of your notes, and Unspool turns them into reels and quizzes.",
+ "words": [
+  {
+   "text": "I'll",
+   "start": 0.0,
+   "end": 0.16,
+   "type": "word"
+  },
+  {
+   "text": "answer",
+   "start": 0.24,
+   "end": 0.56,
+   "type": "word"
+  },
+  {
+   "text": "every",
+   "start": 0.8,
+   "end": 1.04,
+   "type": "word"
+  },
+  {
+   "text": "DM",
+   "start": 1.12,
+   "end": 1.44,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 1.52,
+   "end": 1.6,
+   "type": "word"
+  },
+  {
+   "text": "send.",
+   "start": 1.8,
+   "end": 2.16,
+   "type": "word"
+  },
+  {
+   "text": "Instantly.",
+   "start": 2.32,
+   "end": 3.16,
+   "type": "word"
+  },
+  {
+   "text": "Or",
+   "start": 3.36,
+   "end": 3.6,
+   "type": "word"
+  },
+  {
+   "text": "just",
+   "start": 3.84,
+   "end": 3.92,
+   "type": "word"
+  },
+  {
+   "text": "take",
+   "start": 4.0,
+   "end": 4.08,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 4.16,
+   "end": 4.24,
+   "type": "word"
+  },
+  {
+   "text": "picture",
+   "start": 4.4,
+   "end": 4.56,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 4.6,
+   "end": 4.64,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 4.72,
+   "end": 4.8,
+   "type": "word"
+  },
+  {
+   "text": "notes,",
+   "start": 4.88,
+   "end": 5.28,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 5.36,
+   "end": 5.44,
+   "type": "word"
+  },
+  {
+   "text": "Unspool",
+   "start": 5.52,
+   "end": 6.0,
+   "type": "word"
+  },
+  {
+   "text": "turns",
+   "start": 6.08,
+   "end": 6.36,
+   "type": "word"
+  },
+  {
+   "text": "them",
+   "start": 6.4,
+   "end": 6.48,
+   "type": "word"
+  },
+  {
+   "text": "into",
+   "start": 6.6,
+   "end": 6.72,
+   "type": "word"
+  },
+  {
+   "text": "reels",
+   "start": 6.8,
+   "end": 7.2,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 7.28,
+   "end": 7.36,
+   "type": "word"
+  },
+  {
+   "text": "quizzes.",
+   "start": 7.44,
+   "end": 8.16,
+   "type": "word"
+  }
+ ]
+}

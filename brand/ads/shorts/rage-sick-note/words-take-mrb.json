@@ -1,0 +1,32 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "mrb",
+ "voice_id": "pqHfZKP75CvOlQylNhV4",
+ "voice_name": "Bill",
+ "model": "eleven_v4",
+ "characters": 23,
+ "made_at": "2026-12-10T02:49:27+00:00",
+ "text": "Rules are rules, Caleb.",
+ "words": [
+  {
+   "text": "Rules",
+   "start": 0.0,
+   "end": 0.56
+  },
+  {
+   "text": "are",
+   "start": 0.72,
+   "end": 0.88
+  },
+  {
+   "text": "rules,",
+   "start": 0.96,
+   "end": 1.52
+  },
+  {
+   "text": "Caleb.",
+   "start": 1.56,
+   "end": 2.32
+  }
+ ]
+}

@@ -1,0 +1,292 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "n",
+ "voice_id": "9rsicjjKdYCqJToSadMQ",
+ "voice_name": "Toby",
+ "model": "eleven_v4",
+ "characters": 297,
+ "made_at": "2026-12-10T05:37:48+00:00",
+ "text": "You guys chose: lend him my earbuds.\n\nI lent Jay my new earbuds. A week later, they were his.\n\nMs. Ruiz made me apologize. For accusing him.\n\nI studied at lunch alone: I took a picture of my notes. Unspool turned them into reels and quizzes.\n\nThen his phone connected. To my earbuds. With my name.",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "text": "guys",
+   "start": 0.24,
+   "end": 0.48
+  },
+  {
+   "text": "chose:",
+   "start": 0.56,
+   "end": 1.24
+  },
+  {
+   "text": "lend",
+   "start": 1.44,
+   "end": 1.68
+  },
+  {
+   "text": "him",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "text": "my",
+   "start": 1.92,
+   "end": 2.08
+  },
+  {
+   "text": "earbuds.",
+   "start": 2.2,
+   "end": 2.92
+  },
+  {
+   "text": "I",
+   "start": 3.12,
+   "end": 3.2
+  },
+  {
+   "text": "lent",
+   "start": 3.28,
+   "end": 3.52
+  },
+  {
+   "text": "Jay",
+   "start": 3.6,
+   "end": 3.84
+  },
+  {
+   "text": "my",
+   "start": 3.92,
+   "end": 4.0
+  },
+  {
+   "text": "new",
+   "start": 4.08,
+   "end": 4.24
+  },
+  {
+   "text": "earbuds.",
+   "start": 4.32,
+   "end": 5.12
+  },
+  {
+   "text": "A",
+   "start": 5.28,
+   "end": 5.36
+  },
+  {
+   "text": "week",
+   "start": 5.44,
+   "end": 5.6
+  },
+  {
+   "text": "later,",
+   "start": 5.8,
+   "end": 6.12
+  },
+  {
+   "text": "they",
+   "start": 6.24,
+   "end": 6.32
+  },
+  {
+   "text": "were",
+   "start": 6.4,
+   "end": 6.48
+  },
+  {
+   "text": "his.",
+   "start": 6.68,
+   "end": 7.12
+  },
+  {
+   "text": "Ms.",
+   "start": 7.36,
+   "end": 7.6
+  },
+  {
+   "text": "Ruiz",
+   "start": 7.68,
+   "end": 8.0
+  },
+  {
+   "text": "made",
+   "start": 8.08,
+   "end": 8.24
+  },
+  {
+   "text": "me",
+   "start": 8.32,
+   "end": 8.4
+  },
+  {
+   "text": "apologize.",
+   "start": 8.52,
+   "end": 9.56
+  },
+  {
+   "text": "For",
+   "start": 9.68,
+   "end": 9.84
+  },
+  {
+   "text": "accusing",
+   "start": 9.96,
+   "end": 10.4
+  },
+  {
+   "text": "him.",
+   "start": 10.48,
+   "end": 10.96
+  },
+  {
+   "text": "I",
+   "start": 11.2,
+   "end": 11.28
+  },
+  {
+   "text": "studied",
+   "start": 11.36,
+   "end": 11.68
+  },
+  {
+   "text": "at",
+   "start": 11.76,
+   "end": 11.84
+  },
+  {
+   "text": "lunch",
+   "start": 11.92,
+   "end": 12.24
+  },
+  {
+   "text": "alone:",
+   "start": 12.32,
+   "end": 13.12
+  },
+  {
+   "text": "I",
+   "start": 13.2,
+   "end": 13.28
+  },
+  {
+   "text": "took",
+   "start": 13.36,
+   "end": 13.44
+  },
+  {
+   "text": "a",
+   "start": 13.493,
+   "end": 13.547
+  },
+  {
+   "text": "picture",
+   "start": 13.6,
+   "end": 13.84
+  },
+  {
+   "text": "of",
+   "start": 13.92,
+   "end": 14.0
+  },
+  {
+   "text": "my",
+   "start": 14.08,
+   "end": 14.16
+  },
+  {
+   "text": "notes.",
+   "start": 14.24,
+   "end": 14.84
+  },
+  {
+   "text": "Unspool",
+   "start": 14.96,
+   "end": 15.6
+  },
+  {
+   "text": "turned",
+   "start": 15.68,
+   "end": 15.92
+  },
+  {
+   "text": "them",
+   "start": 15.96,
+   "end": 16.0
+  },
+  {
+   "text": "into",
+   "start": 16.08,
+   "end": 16.32
+  },
+  {
+   "text": "reels",
+   "start": 16.4,
+   "end": 16.72
+  },
+  {
+   "text": "and",
+   "start": 16.8,
+   "end": 16.88
+  },
+  {
+   "text": "quizzes.",
+   "start": 16.96,
+   "end": 17.68
+  },
+  {
+   "text": "Then",
+   "start": 17.84,
+   "end": 18.08
+  },
+  {
+   "text": "his",
+   "start": 18.24,
+   "end": 18.4
+  },
+  {
+   "text": "phone",
+   "start": 18.48,
+   "end": 18.72
+  },
+  {
+   "text": "connected.",
+   "start": 19.0,
+   "end": 19.4
+  },
+  {
+   "text": "To",
+   "start": 19.52,
+   "end": 19.6
+  },
+  {
+   "text": "my",
+   "start": 19.68,
+   "end": 19.84
+  },
+  {
+   "text": "earbuds.",
+   "start": 19.96,
+   "end": 20.6
+  },
+  {
+   "text": "With",
+   "start": 20.72,
+   "end": 20.88
+  },
+  {
+   "text": "my",
+   "start": 20.96,
+   "end": 21.12
+  },
+  {
+   "text": "name.",
+   "start": 21.32,
+   "end": 21.76
+  }
+ ]
+}

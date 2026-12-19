@@ -1,0 +1,287 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "n",
+ "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+ "voice_name": "Laura",
+ "model": "eleven_v4",
+ "characters": 312,
+ "made_at": "2026-12-10T05:05:05+00:00",
+ "text": "You guys chose: work the summer.\n\nYour first paycheck. Eighty hours worked. Paid for forty.\n\nMr. Pratt said you clocked out early. You never did.\n\nYou still had finals: you took a picture of your notes. Unspool turned them into reels and quizzes.\n\nThen you saw the timesheet. His nephew was paid for your shifts.",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "text": "guys",
+   "start": 0.24,
+   "end": 0.48
+  },
+  {
+   "text": "chose:",
+   "start": 0.56,
+   "end": 1.04
+  },
+  {
+   "text": "work",
+   "start": 1.36,
+   "end": 1.6
+  },
+  {
+   "text": "the",
+   "start": 1.64,
+   "end": 1.68
+  },
+  {
+   "text": "summer.",
+   "start": 1.84,
+   "end": 2.24
+  },
+  {
+   "text": "Your",
+   "start": 2.8,
+   "end": 2.88
+  },
+  {
+   "text": "first",
+   "start": 3.04,
+   "end": 3.28
+  },
+  {
+   "text": "paycheck.",
+   "start": 3.36,
+   "end": 4.0
+  },
+  {
+   "text": "Eighty",
+   "start": 4.4,
+   "end": 4.64
+  },
+  {
+   "text": "hours",
+   "start": 4.72,
+   "end": 4.96
+  },
+  {
+   "text": "worked.",
+   "start": 5.04,
+   "end": 5.76
+  },
+  {
+   "text": "Paid",
+   "start": 5.88,
+   "end": 6.0
+  },
+  {
+   "text": "for",
+   "start": 6.08,
+   "end": 6.16
+  },
+  {
+   "text": "forty.",
+   "start": 6.24,
+   "end": 6.88
+  },
+  {
+   "text": "Mr.",
+   "start": 7.12,
+   "end": 7.36
+  },
+  {
+   "text": "Pratt",
+   "start": 7.44,
+   "end": 7.76
+  },
+  {
+   "text": "said",
+   "start": 7.88,
+   "end": 8.0
+  },
+  {
+   "text": "you",
+   "start": 8.08,
+   "end": 8.16
+  },
+  {
+   "text": "clocked",
+   "start": 8.28,
+   "end": 8.48
+  },
+  {
+   "text": "out",
+   "start": 8.56,
+   "end": 8.64
+  },
+  {
+   "text": "early.",
+   "start": 8.72,
+   "end": 9.52
+  },
+  {
+   "text": "You",
+   "start": 9.6,
+   "end": 9.68
+  },
+  {
+   "text": "never",
+   "start": 9.76,
+   "end": 10.0
+  },
+  {
+   "text": "did.",
+   "start": 10.08,
+   "end": 10.8
+  },
+  {
+   "text": "You",
+   "start": 10.88,
+   "end": 10.96
+  },
+  {
+   "text": "still",
+   "start": 11.04,
+   "end": 11.2
+  },
+  {
+   "text": "had",
+   "start": 11.28,
+   "end": 11.36
+  },
+  {
+   "text": "finals:",
+   "start": 11.44,
+   "end": 12.4
+  },
+  {
+   "text": "you",
+   "start": 12.48,
+   "end": 12.56
+  },
+  {
+   "text": "took",
+   "start": 12.64,
+   "end": 12.72
+  },
+  {
+   "text": "a",
+   "start": 12.773,
+   "end": 12.827
+  },
+  {
+   "text": "picture",
+   "start": 12.88,
+   "end": 13.12
+  },
+  {
+   "text": "of",
+   "start": 13.2,
+   "end": 13.28
+  },
+  {
+   "text": "your",
+   "start": 13.36,
+   "end": 13.44
+  },
+  {
+   "text": "notes.",
+   "start": 13.68,
+   "end": 14.24
+  },
+  {
+   "text": "Unspool",
+   "start": 14.36,
+   "end": 14.88
+  },
+  {
+   "text": "turned",
+   "start": 15.0,
+   "end": 15.12
+  },
+  {
+   "text": "them",
+   "start": 15.16,
+   "end": 15.2
+  },
+  {
+   "text": "into",
+   "start": 15.28,
+   "end": 15.44
+  },
+  {
+   "text": "reels",
+   "start": 15.52,
+   "end": 15.92
+  },
+  {
+   "text": "and",
+   "start": 16.0,
+   "end": 16.08
+  },
+  {
+   "text": "quizzes.",
+   "start": 16.16,
+   "end": 17.12
+  },
+  {
+   "text": "Then",
+   "start": 17.28,
+   "end": 17.52
+  },
+  {
+   "text": "you",
+   "start": 17.6,
+   "end": 17.76
+  },
+  {
+   "text": "saw",
+   "start": 17.813,
+   "end": 17.92
+  },
+  {
+   "text": "the",
+   "start": 18.0,
+   "end": 18.08
+  },
+  {
+   "text": "timesheet.",
+   "start": 18.28,
+   "end": 19.04
+  },
+  {
+   "text": "His",
+   "start": 19.16,
+   "end": 19.28
+  },
+  {
+   "text": "nephew",
+   "start": 19.44,
+   "end": 19.84
+  },
+  {
+   "text": "was",
+   "start": 19.96,
+   "end": 20.08
+  },
+  {
+   "text": "paid",
+   "start": 20.2,
+   "end": 20.32
+  },
+  {
+   "text": "for",
+   "start": 20.36,
+   "end": 20.4
+  },
+  {
+   "text": "your",
+   "start": 20.48,
+   "end": 20.64
+  },
+  {
+   "text": "shifts.",
+   "start": 20.72,
+   "end": 21.52
+  }
+ ]
+}

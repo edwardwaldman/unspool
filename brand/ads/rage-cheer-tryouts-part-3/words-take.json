@@ -1,0 +1,924 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "main",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke",
+ "model": "eleven_v4",
+ "characters": 850,
+ "made_at": "2026-12-11T15:11:05+00:00",
+ "text": "So you take the torn page straight to the principal. But she calls in a witness. Jada. Your best friend on the squad since sixth grade. And Jada won't even look at you. The principal folds your page: \"Forging evidence, Mila? You're suspended from cheer.\" And your spot at regionals goes to Jada. That night, Skyler posts them together: \"new flyer unlocked.\" Six hundred likes. Even your dad asks why you'd lie. But Coach gives you one way back: ace the Spanish oral exam Monday. So all weekend, you take a picture of your notes, and Unspool turns them into reels and quizzes. Monday, you nail every question. Coach sighs: \"Fine. You're back.\" But she puts you at the bottom of the pyramid. And Jada on top, with Skyler. Then Skyler texts you: \"Jada's my best friend now.\" Do you show the squad Jada's real texts... or get Skyler kicked off regionals?",
+ "words": [
+  {
+   "text": "So",
+   "start": 0.0,
+   "end": 0.16,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 0.24,
+   "end": 0.32,
+   "type": "word"
+  },
+  {
+   "text": "take",
+   "start": 0.4,
+   "end": 0.48,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 0.52,
+   "end": 0.56,
+   "type": "word"
+  },
+  {
+   "text": "torn",
+   "start": 0.64,
+   "end": 0.88,
+   "type": "word"
+  },
+  {
+   "text": "page",
+   "start": 0.96,
+   "end": 1.28,
+   "type": "word"
+  },
+  {
+   "text": "straight",
+   "start": 1.44,
+   "end": 1.76,
+   "type": "word"
+  },
+  {
+   "text": "to",
+   "start": 1.8,
+   "end": 1.84,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 1.92,
+   "end": 1.96,
+   "type": "word"
+  },
+  {
+   "text": "principal.",
+   "start": 2.0,
+   "end": 2.56,
+   "type": "word"
+  },
+  {
+   "text": "But",
+   "start": 2.88,
+   "end": 2.96,
+   "type": "word"
+  },
+  {
+   "text": "she",
+   "start": 3.04,
+   "end": 3.2,
+   "type": "word"
+  },
+  {
+   "text": "calls",
+   "start": 3.32,
+   "end": 3.44,
+   "type": "word"
+  },
+  {
+   "text": "in",
+   "start": 3.48,
+   "end": 3.52,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 3.6,
+   "end": 3.64,
+   "type": "word"
+  },
+  {
+   "text": "witness.",
+   "start": 3.68,
+   "end": 4.36,
+   "type": "word"
+  },
+  {
+   "text": "Jada.",
+   "start": 4.56,
+   "end": 5.12,
+   "type": "word"
+  },
+  {
+   "text": "Your",
+   "start": 5.28,
+   "end": 5.44,
+   "type": "word"
+  },
+  {
+   "text": "best",
+   "start": 5.56,
+   "end": 5.68,
+   "type": "word"
+  },
+  {
+   "text": "friend",
+   "start": 5.8,
+   "end": 5.92,
+   "type": "word"
+  },
+  {
+   "text": "on",
+   "start": 5.96,
+   "end": 6.0,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 6.04,
+   "end": 6.08,
+   "type": "word"
+  },
+  {
+   "text": "squad",
+   "start": 6.16,
+   "end": 6.48,
+   "type": "word"
+  },
+  {
+   "text": "since",
+   "start": 6.56,
+   "end": 6.8,
+   "type": "word"
+  },
+  {
+   "text": "sixth",
+   "start": 6.88,
+   "end": 7.12,
+   "type": "word"
+  },
+  {
+   "text": "grade.",
+   "start": 7.2,
+   "end": 7.68,
+   "type": "word"
+  },
+  {
+   "text": "And",
+   "start": 7.84,
+   "end": 8.0,
+   "type": "word"
+  },
+  {
+   "text": "Jada",
+   "start": 8.08,
+   "end": 8.4,
+   "type": "word"
+  },
+  {
+   "text": "won't",
+   "start": 8.44,
+   "end": 8.56,
+   "type": "word"
+  },
+  {
+   "text": "even",
+   "start": 8.64,
+   "end": 8.8,
+   "type": "word"
+  },
+  {
+   "text": "look",
+   "start": 8.96,
+   "end": 9.12,
+   "type": "word"
+  },
+  {
+   "text": "at",
+   "start": 9.2,
+   "end": 9.28,
+   "type": "word"
+  },
+  {
+   "text": "you.",
+   "start": 9.36,
+   "end": 9.72,
+   "type": "word"
+  },
+  {
+   "text": "The",
+   "start": 9.92,
+   "end": 10.0,
+   "type": "word"
+  },
+  {
+   "text": "principal",
+   "start": 10.08,
+   "end": 10.48,
+   "type": "word"
+  },
+  {
+   "text": "folds",
+   "start": 10.64,
+   "end": 10.88,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 10.96,
+   "end": 11.04,
+   "type": "word"
+  },
+  {
+   "text": "page:",
+   "start": 11.12,
+   "end": 11.76,
+   "type": "word"
+  },
+  {
+   "text": "\"Forging",
+   "start": 11.84,
+   "end": 12.16,
+   "type": "word"
+  },
+  {
+   "text": "evidence,",
+   "start": 12.24,
+   "end": 12.68,
+   "type": "word"
+  },
+  {
+   "text": "Mila?",
+   "start": 12.72,
+   "end": 13.28,
+   "type": "word"
+  },
+  {
+   "text": "You're",
+   "start": 13.36,
+   "end": 13.44,
+   "type": "word"
+  },
+  {
+   "text": "suspended",
+   "start": 13.48,
+   "end": 14.0,
+   "type": "word"
+  },
+  {
+   "text": "from",
+   "start": 14.08,
+   "end": 14.16,
+   "type": "word"
+  },
+  {
+   "text": "cheer.\"",
+   "start": 14.24,
+   "end": 14.88,
+   "type": "word"
+  },
+  {
+   "text": "And",
+   "start": 14.96,
+   "end": 15.04,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 15.12,
+   "end": 15.2,
+   "type": "word"
+  },
+  {
+   "text": "spot",
+   "start": 15.32,
+   "end": 15.44,
+   "type": "word"
+  },
+  {
+   "text": "at",
+   "start": 15.52,
+   "end": 15.6,
+   "type": "word"
+  },
+  {
+   "text": "regionals",
+   "start": 15.76,
+   "end": 16.16,
+   "type": "word"
+  },
+  {
+   "text": "goes",
+   "start": 16.24,
+   "end": 16.4,
+   "type": "word"
+  },
+  {
+   "text": "to",
+   "start": 16.48,
+   "end": 16.56,
+   "type": "word"
+  },
+  {
+   "text": "Jada.",
+   "start": 16.64,
+   "end": 17.04,
+   "type": "word"
+  },
+  {
+   "text": "That",
+   "start": 17.44,
+   "end": 17.6,
+   "type": "word"
+  },
+  {
+   "text": "night,",
+   "start": 17.68,
+   "end": 18.08,
+   "type": "word"
+  },
+  {
+   "text": "Skyler",
+   "start": 18.16,
+   "end": 18.56,
+   "type": "word"
+  },
+  {
+   "text": "posts",
+   "start": 18.64,
+   "end": 18.88,
+   "type": "word"
+  },
+  {
+   "text": "them",
+   "start": 18.96,
+   "end": 19.04,
+   "type": "word"
+  },
+  {
+   "text": "together:",
+   "start": 19.12,
+   "end": 19.84,
+   "type": "word"
+  },
+  {
+   "text": "\"new",
+   "start": 19.92,
+   "end": 20.08,
+   "type": "word"
+  },
+  {
+   "text": "flyer",
+   "start": 20.16,
+   "end": 20.48,
+   "type": "word"
+  },
+  {
+   "text": "unlocked.\"",
+   "start": 20.56,
+   "end": 21.24,
+   "type": "word"
+  },
+  {
+   "text": "Six",
+   "start": 21.44,
+   "end": 21.68,
+   "type": "word"
+  },
+  {
+   "text": "hundred",
+   "start": 21.76,
+   "end": 22.08,
+   "type": "word"
+  },
+  {
+   "text": "likes.",
+   "start": 22.16,
+   "end": 22.72,
+   "type": "word"
+  },
+  {
+   "text": "Even",
+   "start": 22.88,
+   "end": 23.12,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 23.2,
+   "end": 23.28,
+   "type": "word"
+  },
+  {
+   "text": "dad",
+   "start": 23.36,
+   "end": 23.6,
+   "type": "word"
+  },
+  {
+   "text": "asks",
+   "start": 23.68,
+   "end": 24.0,
+   "type": "word"
+  },
+  {
+   "text": "why",
+   "start": 24.08,
+   "end": 24.16,
+   "type": "word"
+  },
+  {
+   "text": "you'd",
+   "start": 24.2,
+   "end": 24.4,
+   "type": "word"
+  },
+  {
+   "text": "lie.",
+   "start": 24.56,
+   "end": 24.8,
+   "type": "word"
+  },
+  {
+   "text": "But",
+   "start": 25.04,
+   "end": 25.12,
+   "type": "word"
+  },
+  {
+   "text": "Coach",
+   "start": 25.2,
+   "end": 25.44,
+   "type": "word"
+  },
+  {
+   "text": "gives",
+   "start": 25.52,
+   "end": 25.68,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 25.76,
+   "end": 25.84,
+   "type": "word"
+  },
+  {
+   "text": "one",
+   "start": 25.92,
+   "end": 26.08,
+   "type": "word"
+  },
+  {
+   "text": "way",
+   "start": 26.16,
+   "end": 26.24,
+   "type": "word"
+  },
+  {
+   "text": "back:",
+   "start": 26.32,
+   "end": 26.96,
+   "type": "word"
+  },
+  {
+   "text": "ace",
+   "start": 27.08,
+   "end": 27.2,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 27.28,
+   "end": 27.36,
+   "type": "word"
+  },
+  {
+   "text": "Spanish",
+   "start": 27.56,
+   "end": 27.76,
+   "type": "word"
+  },
+  {
+   "text": "oral",
+   "start": 27.84,
+   "end": 28.0,
+   "type": "word"
+  },
+  {
+   "text": "exam",
+   "start": 28.08,
+   "end": 28.4,
+   "type": "word"
+  },
+  {
+   "text": "Monday.",
+   "start": 28.48,
+   "end": 29.08,
+   "type": "word"
+  },
+  {
+   "text": "So",
+   "start": 29.28,
+   "end": 29.44,
+   "type": "word"
+  },
+  {
+   "text": "all",
+   "start": 29.52,
+   "end": 29.68,
+   "type": "word"
+  },
+  {
+   "text": "weekend,",
+   "start": 29.76,
+   "end": 30.2,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 30.24,
+   "end": 30.32,
+   "type": "word"
+  },
+  {
+   "text": "take",
+   "start": 30.4,
+   "end": 30.48,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 30.56,
+   "end": 30.64,
+   "type": "word"
+  },
+  {
+   "text": "picture",
+   "start": 30.76,
+   "end": 30.88,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 30.96,
+   "end": 31.04,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 31.08,
+   "end": 31.12,
+   "type": "word"
+  },
+  {
+   "text": "notes,",
+   "start": 31.2,
+   "end": 31.68,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 31.76,
+   "end": 31.84,
+   "type": "word"
+  },
+  {
+   "text": "Unspool",
+   "start": 31.96,
+   "end": 32.48,
+   "type": "word"
+  },
+  {
+   "text": "turns",
+   "start": 32.6,
+   "end": 32.76,
+   "type": "word"
+  },
+  {
+   "text": "them",
+   "start": 32.8,
+   "end": 32.88,
+   "type": "word"
+  },
+  {
+   "text": "into",
+   "start": 33.0,
+   "end": 33.12,
+   "type": "word"
+  },
+  {
+   "text": "reels",
+   "start": 33.2,
+   "end": 33.52,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 33.56,
+   "end": 33.6,
+   "type": "word"
+  },
+  {
+   "text": "quizzes.",
+   "start": 33.76,
+   "end": 34.24,
+   "type": "word"
+  },
+  {
+   "text": "Monday,",
+   "start": 34.56,
+   "end": 35.12,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 35.2,
+   "end": 35.28,
+   "type": "word"
+  },
+  {
+   "text": "nail",
+   "start": 35.32,
+   "end": 35.52,
+   "type": "word"
+  },
+  {
+   "text": "every",
+   "start": 35.76,
+   "end": 36.0,
+   "type": "word"
+  },
+  {
+   "text": "question.",
+   "start": 36.08,
+   "end": 36.72,
+   "type": "word"
+  },
+  {
+   "text": "Coach",
+   "start": 36.88,
+   "end": 37.2,
+   "type": "word"
+  },
+  {
+   "text": "sighs:",
+   "start": 37.24,
+   "end": 38.0,
+   "type": "word"
+  },
+  {
+   "text": "\"Fine.",
+   "start": 38.16,
+   "end": 38.8,
+   "type": "word"
+  },
+  {
+   "text": "You're",
+   "start": 38.84,
+   "end": 38.96,
+   "type": "word"
+  },
+  {
+   "text": "back.\"",
+   "start": 39.12,
+   "end": 39.68,
+   "type": "word"
+  },
+  {
+   "text": "But",
+   "start": 39.72,
+   "end": 39.76,
+   "type": "word"
+  },
+  {
+   "text": "she",
+   "start": 39.88,
+   "end": 40.0,
+   "type": "word"
+  },
+  {
+   "text": "puts",
+   "start": 40.08,
+   "end": 40.16,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 40.24,
+   "end": 40.32,
+   "type": "word"
+  },
+  {
+   "text": "at",
+   "start": 40.36,
+   "end": 40.4,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 40.48,
+   "end": 40.56,
+   "type": "word"
+  },
+  {
+   "text": "bottom",
+   "start": 40.64,
+   "end": 40.88,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 40.96,
+   "end": 41.04,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 41.08,
+   "end": 41.12,
+   "type": "word"
+  },
+  {
+   "text": "pyramid.",
+   "start": 41.2,
+   "end": 41.8,
+   "type": "word"
+  },
+  {
+   "text": "And",
+   "start": 41.92,
+   "end": 42.08,
+   "type": "word"
+  },
+  {
+   "text": "Jada",
+   "start": 42.16,
+   "end": 42.48,
+   "type": "word"
+  },
+  {
+   "text": "on",
+   "start": 42.56,
+   "end": 42.64,
+   "type": "word"
+  },
+  {
+   "text": "top,",
+   "start": 42.72,
+   "end": 43.28,
+   "type": "word"
+  },
+  {
+   "text": "with",
+   "start": 43.36,
+   "end": 43.44,
+   "type": "word"
+  },
+  {
+   "text": "Skyler.",
+   "start": 43.52,
+   "end": 44.32,
+   "type": "word"
+  },
+  {
+   "text": "Then",
+   "start": 44.4,
+   "end": 44.48,
+   "type": "word"
+  },
+  {
+   "text": "Skyler",
+   "start": 44.56,
+   "end": 44.88,
+   "type": "word"
+  },
+  {
+   "text": "texts",
+   "start": 45.08,
+   "end": 45.28,
+   "type": "word"
+  },
+  {
+   "text": "you:",
+   "start": 45.32,
+   "end": 45.76,
+   "type": "word"
+  },
+  {
+   "text": "\"Jada's",
+   "start": 45.787,
+   "end": 46.08,
+   "type": "word"
+  },
+  {
+   "text": "my",
+   "start": 46.16,
+   "end": 46.24,
+   "type": "word"
+  },
+  {
+   "text": "best",
+   "start": 46.36,
+   "end": 46.48,
+   "type": "word"
+  },
+  {
+   "text": "friend",
+   "start": 46.6,
+   "end": 46.72,
+   "type": "word"
+  },
+  {
+   "text": "now.\"",
+   "start": 46.84,
+   "end": 47.16,
+   "type": "word"
+  },
+  {
+   "text": "Do",
+   "start": 47.36,
+   "end": 47.44,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 47.52,
+   "end": 47.6,
+   "type": "word"
+  },
+  {
+   "text": "show",
+   "start": 47.68,
+   "end": 47.76,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 47.8,
+   "end": 47.84,
+   "type": "word"
+  },
+  {
+   "text": "squad",
+   "start": 47.92,
+   "end": 48.24,
+   "type": "word"
+  },
+  {
+   "text": "Jada's",
+   "start": 48.32,
+   "end": 48.72,
+   "type": "word"
+  },
+  {
+   "text": "real",
+   "start": 48.8,
+   "end": 48.88,
+   "type": "word"
+  },
+  {
+   "text": "texts...",
+   "start": 48.96,
+   "end": 49.76,
+   "type": "word"
+  },
+  {
+   "text": "or",
+   "start": 49.8,
+   "end": 49.84,
+   "type": "word"
+  },
+  {
+   "text": "get",
+   "start": 49.92,
+   "end": 50.08,
+   "type": "word"
+  },
+  {
+   "text": "Skyler",
+   "start": 50.2,
+   "end": 50.48,
+   "type": "word"
+  },
+  {
+   "text": "kicked",
+   "start": 50.56,
+   "end": 50.72,
+   "type": "word"
+  },
+  {
+   "text": "off",
+   "start": 50.8,
+   "end": 50.96,
+   "type": "word"
+  },
+  {
+   "text": "regionals?",
+   "start": 51.12,
+   "end": 51.76,
+   "type": "word"
+  }
+ ]
+}

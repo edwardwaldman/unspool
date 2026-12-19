@@ -1,0 +1,180 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "main",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke - Documentary Narrator",
+ "model": "eleven_v4",
+ "characters": 146,
+ "made_at": "2026-12-13T23:51:41+00:00",
+ "text": "Pause it right before the rubber band snaps. Or just take a picture of your notes, or upload a PDF, and Unspool turns them into reels and quizzes.",
+ "words": [
+  {
+   "text": "Pause",
+   "start": 0.0,
+   "end": 0.32,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 0.4,
+   "end": 0.48,
+   "type": "word"
+  },
+  {
+   "text": "right",
+   "start": 0.64,
+   "end": 0.88,
+   "type": "word"
+  },
+  {
+   "text": "before",
+   "start": 1.04,
+   "end": 1.2,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 1.24,
+   "end": 1.28,
+   "type": "word"
+  },
+  {
+   "text": "rubber",
+   "start": 1.36,
+   "end": 1.52,
+   "type": "word"
+  },
+  {
+   "text": "band",
+   "start": 1.6,
+   "end": 1.84,
+   "type": "word"
+  },
+  {
+   "text": "snaps.",
+   "start": 1.92,
+   "end": 2.68,
+   "type": "word"
+  },
+  {
+   "text": "Or",
+   "start": 2.88,
+   "end": 3.12,
+   "type": "word"
+  },
+  {
+   "text": "just",
+   "start": 3.36,
+   "end": 3.44,
+   "type": "word"
+  },
+  {
+   "text": "take",
+   "start": 3.52,
+   "end": 3.68,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 3.733,
+   "end": 3.787,
+   "type": "word"
+  },
+  {
+   "text": "picture",
+   "start": 3.84,
+   "end": 4.08,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 4.16,
+   "end": 4.24,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 4.28,
+   "end": 4.32,
+   "type": "word"
+  },
+  {
+   "text": "notes,",
+   "start": 4.4,
+   "end": 4.88,
+   "type": "word"
+  },
+  {
+   "text": "or",
+   "start": 4.96,
+   "end": 5.04,
+   "type": "word"
+  },
+  {
+   "text": "upload",
+   "start": 5.2,
+   "end": 5.52,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 5.547,
+   "end": 5.573,
+   "type": "word"
+  },
+  {
+   "text": "PDF,",
+   "start": 5.6,
+   "end": 6.32,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 6.4,
+   "end": 6.48,
+   "type": "word"
+  },
+  {
+   "text": "Unspool",
+   "start": 6.56,
+   "end": 7.04,
+   "type": "word"
+  },
+  {
+   "text": "turns",
+   "start": 7.12,
+   "end": 7.4,
+   "type": "word"
+  },
+  {
+   "text": "them",
+   "start": 7.44,
+   "end": 7.52,
+   "type": "word"
+  },
+  {
+   "text": "into",
+   "start": 7.6,
+   "end": 7.84,
+   "type": "word"
+  },
+  {
+   "text": "reels",
+   "start": 7.92,
+   "end": 8.32,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 8.4,
+   "end": 8.48,
+   "type": "word"
+  },
+  {
+   "text": "quizzes.",
+   "start": 8.56,
+   "end": 9.28,
+   "type": "word"
+  }
+ ]
+}

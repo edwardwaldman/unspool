@@ -1,0 +1,28 @@
+{
+  "name": "reel-system",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Topic -> finished vertical short (research, script, voice, shots, Remotion render, mix, QA).",
+  "scripts": {
+    "studio": "remotion studio remotion/index.ts",
+    "qa": "node pipeline/qa.mjs",
+    "timing": "node pipeline/timing-check.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "@fontsource/caveat": "^5.3.1",
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/patrick-hand": "^5.3.1",
+    "@fontsource/source-serif-4": "^5.3.2",
+    "@remotion/bundler": "^4.0.549",
+    "@remotion/cli": "^4.0.549",
+    "@remotion/renderer": "^4.0.549",
+    "@types/react": "^19.3.3",
+    "dotenv": "^18.0.10",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.549",
+    "typescript": "^7.0.2"
+  }
+}

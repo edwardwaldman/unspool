@@ -1,0 +1,1079 @@
+{
+  "checked_on": "2026-12-09",
+  "window": "last 30 days (published after 2026-11-09)",
+  "method": "YouTube Data API v3: search.list (type=video, videoDuration=short, order=viewCount, relevanceLanguage=en, regionCode=US) for each query, then videos.list. Kept: Shorts (<=180 s) with 50K+ views that are organic (no paid-promotion declaration, not a study-app channel, no ad/promo wording or app hashtag) and in English for a US audience. Format = regex on title + first 300 characters of the description. A format is a trend with 3+ kept videos from 2+ channels. TikTok: organic videos from the tag-bank sample, classified the same way. Instagram: hashtag search unavailable while Instagram is linked with Instagram Login (Ayrshare 380/514), so no Instagram data.",
+  "rules": "Use the format, never the content: no creator's video, likeness, script or audio is copied. Sounds are not exposed by the YouTube API.",
+  "queries": [
+    {
+      "query": "pov student",
+      "results": 50,
+      "new_videos": 50
+    },
+    {
+      "query": "pov studying for finals",
+      "results": 50,
+      "new_videos": 50
+    },
+    {
+      "query": "things I wish I knew before college",
+      "results": 50,
+      "new_videos": 50
+    },
+    {
+      "query": "study tips I wish I knew",
+      "results": 50,
+      "new_videos": 47
+    },
+    {
+      "query": "rating study methods",
+      "results": 50,
+      "new_videos": 50
+    },
+    {
+      "query": "rate my study method",
+      "results": 7,
+      "new_videos": 7
+    },
+    {
+      "query": "night before exam",
+      "results": 50,
+      "new_videos": 49
+    },
+    {
+      "query": "finals week",
+      "results": 50,
+      "new_videos": 50
+    },
+    {
+      "query": "how I went from failing to straight A",
+      "results": 5,
+      "new_videos": 5
+    },
+    {
+      "query": "study hack that actually works",
+      "results": 50,
+      "new_videos": 50
+    },
+    {
+      "query": "teacher vs student",
+      "results": 50,
+      "new_videos": 50
+    },
+    {
+      "query": "how to remember everything you study",
+      "results": 50,
+      "new_videos": 47
+    }
+  ],
+  "quota_units": 1212,
+  "kept_videos": 123,
+  "trends": [
+    {
+      "key": "skit",
+      "format": "Teacher vs student / class skit",
+      "structure": "short skit with two roles",
+      "is_trend": true,
+      "youtube_videos": 51,
+      "channels": 43,
+      "median_views": 1447187,
+      "total_views": 114180998,
+      "newest": "2026-12-07",
+      "format_kind": "live-action",
+      "sources": [
+        {
+          "url": "https://www.youtube.com/shorts/MTvldwIbGDc",
+          "title": "Bro Created His Own Version of ABCD 😭😂 | Teacher vs Student 💀",
+          "channel": "Shadow_Trivia",
+          "views": 10705350,
+          "posted": "2026-11-15",
+          "duration_s": 6,
+          "look": "live-action"
+        },
+        {
+          "url": "https://www.youtube.com/shorts/-RNGf0VxBUQ",
+          "title": "\"Yo teach can i sit at the back\" #school #teacher #students #doctor #student",
+          "channel": "Dr. Nick",
+          "views": 9780228,
+          "posted": "2026-11-10",
+          "duration_s": 7,
+          "look": "live-action"
+        },
+        {
+          "url": "https://www.youtube.com/shorts/RHFFcCI4Smg",
+          "title": "strict teacher v/s Badtameez student😵 #school #funny #comedy  #teacher #strict #schoollife",
+          "channel": "fattafatschool",
+          "views": 7409383,
+          "posted": "2026-11-25",
+          "duration_s": 129,
+          "look": "live-action"
+        },
+        {
+          "url": "https://www.youtube.com/shorts/8YErQSdZi5I",
+          "title": "2 Powerful Study Techniques | Active Recall vs Feynman Method 🔥",
+          "channel": "More Najia",
+          "views": 7218291,
+          "posted": "2026-11-26",
+          "duration_s": 12,
+          "look": "live-action"
+        },
+        {
+          "url": "https://www.youtube.com/shorts/-vjzP2eYuq0",
+          "title": "POV: That one student who's always got your back#teachersoftiktok #teacher #teacherhumor #preschool",
+          "channel": "Voice of Sozoni",
+          "views": 5268678,
+          "posted": "2026-11-30",
+          "duration_s": 57,
+          "look": "animated"
+        },
+        {
+          "url": "https://www.youtube.com/shorts/0QzWaEFOyFs",
+          "title": "Student Ragebaits Teacher With Logic 💀 #shorts",
+          "channel": "Underpaid Teacher",
+          "views": 5139174,
+          "posted": "2026-11-20",
+          "duration_s": 48,
+          "look": "mixed"
+        },
+        {
+          "url": "https://www.youtube.com/shorts/EARJG-ocI4Q",
+          "title": "POV: TYPES OF TEACHERS IN MY SCHOOL  | EVERY STUDENT CAN RELATE!#shorts#trendingshorts #viralshorts",
+          "channel": "SUNILEDITZ",
+          "views": 4826838,
+          "posted": "2026-11-14",
+          "duration_s": 22
+        },
+        {
+          "url": "https://www.youtube.com/shorts/Dzcu4YgihGo",
+          "title": "Ultimate Classroom Escape Behind Strict Teacher 😂🏫",
+          "channel": "SpinFactz",
+          "views": 4122480,
+          "posted": "2026-11-24",
+          "duration_s": 24
+        }
+      ],
+      "tiktok_sources": [],
+      "format_kind_why": "4 of 6 top sources are people filmed in classrooms or to camera; #5 and #6 are illustrated meme edits",
+      "format_kind_checked": "2026-12-09",
+      "use": "filming ideas only (live-action); not a new ad"
+    },
+    {
+      "key": "pov",
+      "format": "POV",
+      "structure": "first-person setup line on screen (\"POV: ...\"), then the moment plays out",
+      "is_trend": true,
+      "youtube_videos": 25,
+      "channels": 21,
+      "median_views": 1215095,
+      "total_views": 48779524,
+      "newest": "2026-12-07",
+      "format_kind": "live-action",
+      "sources": [
+        {
+          "url": "https://www.youtube.com/shorts/8r-9avWWq7c",
+          "title": "Prof forgot his lesson after this💀😭#pov #socialanxiety #collegelife #speaker #accident",
+          "channel": "Jewish Ukrainian Lgbt BLM Abortions Supporter",
+          "views": 9361438,
+          "posted": "2026-11-17",
+          "duration_s": 31,
+          "look": "live-action"
+        },
+        {
+          "url": "https://www.youtube.com/shorts/wTOcQKkyIjU",
+          "title": "POV: Maths student with zero brain cells 😂",
+          "channel": "Cenzo - BlockmanGo",
+          "views": 5854010,
+          "posted": "2026-12-03",
+          "duration_s": 11,
+          "look": "live-action"
+        },
+        {
+          "url": "https://www.youtube.com/shorts/-vjzP2eYuq0",
+          "title": "POV: That one student who's always got your back#teachersoftiktok #teacher #teacherhumor #preschool",
+          "channel": "Voice of Sozoni",
+          "views": 5268678,
+          "posted": "2026-11-30",
+          "duration_s": 57,
+          "look": "animated"
+        },
+        {
+          "url": "https://www.youtube.com/shorts/EARJG-ocI4Q",
+          "title": "POV: TYPES OF TEACHERS IN MY SCHOOL  | EVERY STUDENT CAN RELATE!#shorts#trendingshorts #viralshorts",
+          "channel": "SUNILEDITZ",
+          "views": 4826838,
+          "posted": "2026-11-14",
+          "duration_s": 22,
+          "look": "live-action"
+        },
+        {
+          "url": "https://www.youtube.com/shorts/ng0X15yMtZ0",
+          "title": "Pov:\"Your math teacher\".💀",
+          "channel": "PSYCHO EDIT",
+          "views": 2506660,
+          "posted": "2026-11-30",
+          "duration_s": 37,
+          "look": "live-action"
+        },
+        {
+          "url": "https://www.youtube.com/shorts/OPRj99ouj-4",
+          "title": "Pov: When a ghost seen in school💀|| #relatable #memes #ytshorts #shorts",
+          "channel": "Anurag Editz 10K",
+          "views": 2166919,
+          "posted": "2026-11-24",
+          "duration_s": 21,
+          "look": "live-action"
+        },
+        {
+          "url": "https://www.youtube.com/shorts/CVbqaJBjCNo",
+          "title": "POV: That one student who's always got your back#teachersoftiktok #teacher #teacherhumor #preschool",
+          "channel": "MugLiar",
+          "views": 1727481,
+          "posted": "2026-12-02",
+          "duration_s": 57
+        },
+        {
+          "url": "https://www.youtube.com/shorts/QCqhxvSIjbQ",
+          "title": "POV: you’re wearing a pad at school and every step sounds like a crisp packet",
+          "channel": "IDIOCRAZY",
+          "views": 1495281,
+          "posted": "2026-11-14",
+          "duration_s": 64
+        }
+      ],
+      "tiktok_sources": [],
+      "format_kind_why": "5 of 6 are people filmed (lecture hall, to-camera POV skits); #3 is an illustrated edit",
+      "format_kind_checked": "2026-12-09",
+      "use": "filming ideas only (live-action); not a new ad"
+    },
+    {
+      "key": "study_hack",
+      "format": "Study hack / tip that actually works",
+      "structure": "one concrete trick shown fast, often with a claim to test",
+      "is_trend": true,
+      "youtube_videos": 14,
+      "channels": 11,
+      "median_views": 682133,
+      "total_views": 16467440,
+      "newest": "2026-12-06",
+      "format_kind": "live-action",
+      "sources": [
+        {
+          "url": "https://www.youtube.com/shorts/8YErQSdZi5I",
+          "title": "2 Powerful Study Techniques | Active Recall vs Feynman Method 🔥",
+          "channel": "More Najia",
+          "views": 7218291,
+          "posted": "2026-11-26",
+          "duration_s": 12,
+          "look": "live-action"
+        },
+        {
+          "url": "https://www.youtube.com/shorts/W84nPrcpbsI",
+          "title": "The BEST Study Method",
+          "channel": "JuicedItUp",
+          "views": 2305517,
+          "posted": "2026-11-18",
+          "duration_s": 11,
+          "look": "live-action"
+        },
+        {
+          "url": "https://www.youtube.com/shorts/0-Dq9-OsKII",
+          "title": "This Study Technique Was Hidden From Students! 🤯 #shorts #students #study #viral #studytips",
+          "channel": "Mindset With Shiva",
+          "views": 1804375,
+          "posted": "2026-11-24",
+          "duration_s": 65,
+          "look": "live-action"
+        },
+        {
+          "url": "https://www.youtube.com/shorts/xuBDiCyO8Aw",
+          "title": "🧠 6 Memorization Tricks Every Student NEEDS! 📚",
+          "channel": "StyledByAva",
+          "views": 1483162,
+          "posted": "2026-11-23",
+          "duration_s": 22,
+          "look": "live-action"
+        },
+        {
+          "url": "https://www.youtube.com/shorts/2fZsgRAKmCU",
+          "title": "SECRET STUDY TIPS to Score 95%+ in Exams🔥 #studymotivation",
+          "channel": "Career with Pooja ",
+          "views": 770129,
+          "posted": "2026-12-05",
+          "duration_s": 60,
+          "look": "live-action"
+        },
+        {
+          "url": "https://www.youtube.com/shorts/0KQV3ueA-4Q",
+          "title": "3 Powerful Study Hacks to Improve Focus & Concentration 📚🔥 #StudyTips #StudyHacks #Shorts",
+          "channel": "Brain Nuora",
+          "views": 738039,
+          "posted": "2026-11-12",
+          "duration_s": 53,
+          "look": "live-action"
+        },
+        {
+          "url": "https://www.youtube.com/shorts/9vkccZNzGLU",
+          "title": "🕵️‍♂️ The \"Secret\" Study Trick That Beats Highlighting Every Time #StudyTips #ActiveRecall",
+          "channel": "Chatting Mindset ",
+          "views": 682133,
+          "posted": "2026-12-01",
+          "duration_s": 61
+        },
+        {
+          "url": "https://www.youtube.com/shorts/CCDA3R1CToI",
+          "title": "6 Daily Study Habits to Score High Marks in Exams | Smart Study Tips for Students 2027",
+          "channel": "The Iconic Faculty",
+          "views": 311316,
+          "posted": "2026-11-20",
+          "duration_s": 66
+        }
+      ],
+      "tiktok_sources": [],
+      "format_kind_why": "all six are creators filmed talking or studying, with text overlays",
+      "format_kind_checked": "2026-12-09",
+      "use": "filming ideas only (live-action); not a new ad"
+    },
+    {
+      "key": "night_before",
+      "format": "Night before / last-minute exam",
+      "structure": "panic moment the night before, then the fix",
+      "is_trend": true,
+      "youtube_videos": 21,
+      "channels": 16,
+      "median_views": 159082,
+      "total_views": 7686120,
+      "newest": "2026-12-07",
+      "format_kind": "mixed",
+      "sources": [
+        {
+          "url": "https://www.youtube.com/shorts/m6ErdzPkJrk",
+          "title": "In a World Full of People who only Study the Night before Exam",
+          "channel": "GelNox",
+          "views": 3049670,
+          "posted": "2026-11-11",
+          "duration_s": 9,
+          "look": "animated"
+        },
+        {
+          "url": "https://www.youtube.com/shorts/GMKksbSHnc8",
+          "title": "Why Do You Have 2 Weeks To Study But Only Start The Night Before The Test??😭🙏",
+          "channel": "Jie GamingStudio",
+          "views": 715240,
+          "posted": "2026-11-22",
+          "duration_s": 49,
+          "look": "animated"
+        },
+        {
+          "url": "https://www.youtube.com/shorts/ofCQVJC0JQI",
+          "title": "5:00 AM Finals Week Grind (Day 4/30) 📚☕ #shorts",
+          "channel": "Studywithemmane",
+          "views": 701520,
+          "posted": "2026-11-23",
+          "duration_s": 8,
+          "look": "live-action"
+        },
+        {
+          "url": "https://www.youtube.com/shorts/8koK53Tw4j8",
+          "title": "Cramming The Night Before An Exam VS…",
+          "channel": "JuicedItUp",
+          "views": 545134,
+          "posted": "2026-12-07",
+          "duration_s": 19,
+          "look": "live-action"
+        },
+        {
+          "url": "https://www.youtube.com/shorts/9o1ckAsZ_Vs",
+          "title": "Engineering Students The Night Before An Exam",
+          "channel": "JuicedItUp",
+          "views": 362261,
+          "posted": "2026-11-10",
+          "duration_s": 88,
+          "look": "live-action"
+        },
+        {
+          "url": "https://www.youtube.com/shorts/404ANA8rysw",
+          "title": "One night before exam me 🤣😂🫠🫠🥲#studyvoice #motivation #hastagsekuchnahihota",
+          "channel": "STUDY VOICE",
+          "views": 270310,
+          "posted": "2026-12-01",
+          "duration_s": 9,
+          "look": "live-action"
+        },
+        {
+          "url": "https://www.youtube.com/shorts/Zr6fq9fwZEM",
+          "title": "Biology Students The Night Before An Exam",
+          "channel": "JuicedItUp",
+          "views": 254448,
+          "posted": "2026-11-19",
+          "duration_s": 95
+        },
+        {
+          "url": "https://www.youtube.com/shorts/umKD5QLbsVY",
+          "title": "Me The Night Before Exam",
+          "channel": "JuicedItUp",
+          "views": 232445,
+          "posted": "2026-11-30",
+          "duration_s": 18
+        }
+      ],
+      "tiktok_sources": [],
+      "format_kind_why": "#1 is a stick-figure globe animation and #2 a Roblox animation; #3-#6 are filmed creators",
+      "format_kind_checked": "2026-12-09",
+      "use": "filming ideas only (live-action); not a new ad"
+    },
+    {
+      "key": "finals_week",
+      "format": "Finals week / exam season moments",
+      "structure": "relatable exam-season moment",
+      "is_trend": true,
+      "youtube_videos": 15,
+      "channels": 7,
+      "median_views": 205227,
+      "total_views": 7551803,
+      "newest": "2026-12-06",
+      "format_kind": "live-action",
+      "sources": [
+        {
+          "url": "https://www.youtube.com/shorts/8BJbgzXiaaA",
+          "title": "Life When You Have No Exams VS During Exam Week",
+          "channel": "JuicedItUp",
+          "views": 2978027,
+          "posted": "2026-11-16",
+          "duration_s": 19,
+          "look": "live-action"
+        },
+        {
+          "url": "https://www.youtube.com/shorts/8SGugcLdrcU",
+          "title": "how to mog finals week IDEA: ava 🫧🧁🎀🤍 #vlog #schoolgrwm",
+          "channel": "aliya",
+          "views": 1108465,
+          "posted": "2026-12-02",
+          "duration_s": 90,
+          "look": "live-action"
+        },
+        {
+          "url": "https://www.youtube.com/shorts/ofCQVJC0JQI",
+          "title": "5:00 AM Finals Week Grind (Day 4/30) 📚☕ #shorts",
+          "channel": "Studywithemmane",
+          "views": 701520,
+          "posted": "2026-11-23",
+          "duration_s": 8,
+          "look": "live-action"
+        },
+        {
+          "url": "https://www.youtube.com/shorts/9gDxBqXIFYQ",
+          "title": "Day 1/30 Studying at 5:00 AM for Final Exams 📚🌅 #shorts",
+          "channel": "Studywithemmane",
+          "views": 610124,
+          "posted": "2026-11-12",
+          "duration_s": 12,
+          "look": "live-action"
+        },
+        {
+          "url": "https://www.youtube.com/shorts/p89GWlHjruY",
+          "title": "College Students During Finals Week #comedy",
+          "channel": "Biggy Bailey",
+          "views": 499490,
+          "posted": "2026-12-04",
+          "duration_s": 62,
+          "look": "live-action"
+        },
+        {
+          "url": "https://www.youtube.com/shorts/U38h8Bt0qJk",
+          "title": "Average SEC Couple During Finals Week #comedy",
+          "channel": "Biggy Bailey",
+          "views": 465908,
+          "posted": "2026-12-01",
+          "duration_s": 62,
+          "look": "live-action"
+        },
+        {
+          "url": "https://www.youtube.com/shorts/B6pTvy8a_mo",
+          "title": "how to remember what you study",
+          "channel": "liz | studytube",
+          "views": 207543,
+          "posted": "2026-12-06",
+          "duration_s": 69
+        },
+        {
+          "url": "https://www.youtube.com/shorts/O4QyOKTCuEM",
+          "title": "do this one hour before your exam",
+          "channel": "liz | studytube",
+          "views": 205227,
+          "posted": "2026-11-30",
+          "duration_s": 44
+        }
+      ],
+      "tiktok_sources": [],
+      "format_kind_why": "all six are filmed vlogs or comedy skits",
+      "format_kind_checked": "2026-12-09",
+      "use": "filming ideas only (live-action); not a new ad"
+    },
+    {
+      "key": "how_to_remember",
+      "format": "How to remember / memorise",
+      "structure": "explainer answering one question",
+      "is_trend": false,
+      "youtube_videos": 1,
+      "channels": 1,
+      "median_views": 207543,
+      "total_views": 207543,
+      "newest": "2026-12-06",
+      "format_kind": "live-action",
+      "sources": [
+        {
+          "url": "https://www.youtube.com/shorts/B6pTvy8a_mo",
+          "title": "how to remember what you study",
+          "channel": "liz | studytube",
+          "views": 207543,
+          "posted": "2026-12-06",
+          "duration_s": 69,
+          "look": "live-action"
+        }
+      ],
+      "tiktok_sources": [],
+      "format_kind_why": "the one source is hands writing on paper, filmed",
+      "format_kind_checked": "2026-12-09",
+      "use": "filming ideas only (live-action); not a new ad"
+    },
+    {
+      "key": "wish_i_knew",
+      "format": "Things I wish I knew",
+      "structure": "list of lessons learned the hard way, one per beat",
+      "is_trend": false,
+      "youtube_videos": 1,
+      "channels": 1,
+      "median_views": 186676,
+      "total_views": 186676,
+      "newest": "2026-11-12",
+      "format_kind": "unreviewed",
+      "sources": [
+        {
+          "url": "https://www.youtube.com/shorts/d4x_kxQQTf0",
+          "title": "ROB RUN Tips I WISH I Knew Sooner! (Beginner's Guide)",
+          "channel": "Smooooth",
+          "views": 186676,
+          "posted": "2026-11-12",
+          "duration_s": 104
+        }
+      ],
+      "tiktok_sources": []
+    },
+    {
+      "key": "rate_method",
+      "format": "Rating study methods",
+      "structure": "tries several methods and scores each, ending on the best",
+      "is_trend": false,
+      "youtube_videos": 0,
+      "channels": 0,
+      "median_views": 0,
+      "total_views": 0,
+      "newest": null,
+      "format_kind": "unreviewed",
+      "sources": [],
+      "tiktok_sources": []
+    },
+    {
+      "key": "grade_glowup",
+      "format": "Grade glow-up (from X to A)",
+      "structure": "before/after: bad grade, what changed, the result",
+      "is_trend": false,
+      "youtube_videos": 0,
+      "channels": 0,
+      "median_views": 0,
+      "total_views": 0,
+      "newest": null,
+      "format_kind": "unreviewed",
+      "sources": [],
+      "tiktok_sources": []
+    }
+  ],
+  "instagram": {
+    "status": "not available",
+    "why": "Ayrshare hashtag search answers code 380 and the audio check code 514: Instagram is linked with Instagram Login, not the Facebook Page."
+  },
+  "excluded_sponsored_or_off_audience": [
+    {
+      "url": "https://www.youtube.com/shorts/VaAgP-r8kMg",
+      "title": "First day as a chashmish🥸 #haslebhayi",
+      "channel": "Hasle bhayi",
+      "views": 50005958,
+      "why": "non-US title (\"chashmish\")"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/6gofYPpwJTM",
+      "title": "Harry Potter, but you’re a background character 🫠 #alexandrashchichko #comedy #sketch #harrypotter",
+      "channel": "Alexandra Shchichko",
+      "views": 5357727,
+      "why": "language ru"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/8rQgg5esedQ",
+      "title": "Pov -Guru Nanak Jayanti Rehearsal in School #students #teacher",
+      "channel": "Comedy with Karishma Sengar",
+      "views": 3590941,
+      "why": "non-US title (\"Jayanti\")"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/XMAKH7ugN7Q",
+      "title": "pov: type of teacher in my school ☠️☠️#relatable #memes l #funny  #edit #exam #students #school",
+      "channel": " BK NØRZIQ ",
+      "views": 2268910,
+      "why": "language hi"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/pQGCmYbkanE",
+      "title": "When the teacher's favorite student is absent 😭 #shorts #relatable",
+      "channel": "Jeevi Sekar",
+      "views": 1145486,
+      "why": "language ta"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/3zCe6T5vGPc",
+      "title": "POV: Types of Teachers in My School 🤣📚।। #shorts #ytshorts #relatable #memes #aryankelvin#shortsfeed",
+      "channel": "Adi_Edit_Yt",
+      "views": 782519,
+      "why": "non-English title (script)"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/Jtv4ds-wDCI",
+      "title": "Which type of student are you when the teacher leaves the room? @VitaMahjongOfficial",
+      "channel": "Auntie Charli",
+      "views": 656134,
+      "why": "creator declared paid promotion (YouTube paidProductPlacementDetails.hasPaidProductPlacement)"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/4Zl5U9xmSQw",
+      "title": "Teacher and student swap roles! Students give the teacher homework.",
+      "channel": "DJ REMIX MUZIK ",
+      "views": 566573,
+      "why": "language hi"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/UBPPL2TNsUc",
+      "title": "#pov Si teman ✨Tipe B✨ pas mau UAS/ PAS #shorts",
+      "channel": "Christabella Cindy",
+      "views": 126447,
+      "why": "language id"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/PPveHLihpog",
+      "title": "4 Topper Tricks to Score 95% Marks in Exams! 🤯 #shorts #students #topper #school #viral #exam",
+      "channel": "Mindset With Shiva",
+      "views": 1226857,
+      "why": "Indian exam-board tag #topper"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/1GlgUadYcE4",
+      "title": "Study Only 3 Hours a Day & Score Better Marks? Smart Student Time Table That Actually Works",
+      "channel": "Businessmarket__",
+      "views": 1865508,
+      "why": "language te"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/tG1gqwdfofI",
+      "title": "【学年別】12月勉強法を紹介、最後の締めくくりへ！ #勉強法 #中学生 #高校受験 #受験生 #ラオ先生 #受験勉強",
+      "channel": "ラオ先生＠高校受験チャンネル",
+      "views": 288952,
+      "why": "non-English title (script)"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/szQqhpFowKw",
+      "title": "NEET 2027: Topper’s Timetable to Score 600+ Marks 🔥 | NEET Preparation Strategy #neet #shorts",
+      "channel": "MeDico Shalini 🩺",
+      "views": 281852,
+      "why": "Indian exam-board tag #neet"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/h4xJreswm_8",
+      "title": "4 Topper Tricks to Score 95% Marks in Exams! 🤯 #shorts #students #topper #school #viral #exam",
+      "channel": "𝙰𝚋𝚑𝚊𝚢 𝙳𝚎𝚌𝚘𝚍𝚎",
+      "views": 105316,
+      "why": "Indian exam-board tag #topper"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/jKELipS8JNk",
+      "title": "EN TUHAF DERS ÇALIŞMA YÖNTEMLERİNİ SIRALIYORUZ!",
+      "channel": "Nova Zeka",
+      "views": 110470,
+      "why": "language tr"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/prVTxA6Lqtc",
+      "title": "1 Japanese Study Technique 🤯 Score 100/100 #study #studytips #examtips",
+      "channel": "Motivation QuoteShala",
+      "views": 129400,
+      "why": "language hi"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/xO8LKGIwkiE",
+      "title": "Tamil Paper Presentation Tips | Half Yearly Exams | Tamil Handwriting | #studytips #tamilhandwriting",
+      "channel": "Calli Krish",
+      "views": 96815,
+      "why": "language ta"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/X8DfT4BBlPY",
+      "title": "How to Score Full Marks in English Paragraph Writing! | #studytips #handwriting",
+      "channel": "Calli Krish",
+      "views": 85609,
+      "why": "Indian exam-board tag #boardexam"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/X8eqFHrIkZY",
+      "title": "PYQ Solving Strategy: Study Smart, Score More 🔥#physicswallah #PW #neetpyqs#neetaspirants#pwPYQbook",
+      "channel": "it's Anjali ",
+      "views": 66340,
+      "why": "Indian exam-board tag #neetpreparation"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/plVi45VN5lU",
+      "title": "SECRET STUDY TIPS to Score 95%+ in Exam🔥 #studymotivation #shorts",
+      "channel": "Vishaal Warrior ",
+      "views": 53403,
+      "why": "language hi"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/hj_arzAqZWE",
+      "title": "This is Why Toppers score More Marks than You !🤫#study #studytips #shorts",
+      "channel": "ClassXplained",
+      "views": 64535,
+      "why": "Indian exam-board tag #topper"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/Dr66wqe1j1o",
+      "title": "పరీక్షల్లో 90% పైగా మార్కులు సాధించాలంటే ఈ 8 చిట్కాలు పాటించండి! | High Score Study Tips in Telugu",
+      "channel": "Anil Nair Classes ",
+      "views": 51442,
+      "why": "ad or promo wording: links to an app store listing (\"play.google.com/store\")"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/fhv9AZa4UoM",
+      "title": "Pakka pass hojaunga 🥲#viral #students #exam #memes #fyp #relatable #comedy #explore",
+      "channel": "Prathamesh Pande",
+      "views": 18724448,
+      "why": "language hi"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/MDVXCPoSgMg",
+      "title": "Every Student Before Every Exam Ever 😂⏰ #Shorts",
+      "channel": "The Top Percentile - MBA",
+      "views": 2844600,
+      "why": "language hi"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/KC2co0xMJVM",
+      "title": "Last night before exam 😮😭😄 | Ab Tayyari Kaise Hogi? #funny #comedy #examw",
+      "channel": "Zeekaand",
+      "views": 828251,
+      "why": "non-US title (\"Tayyari\")"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/PW-wyTaDvsw",
+      "title": "Studying 1 Day Before Exam By 12th%💀#IndianDad #DadReaction #12thMarks #BoardExam #ExamTime",
+      "channel": "iamATHARVSHARMA",
+      "views": 635350,
+      "why": "Indian exam-board tag #boardexam"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/n6A-0e460GQ",
+      "title": "পরীক্ষার আগের রাত: টপার বনাম লাস্ট বেঞ্চার 😂 | Exam Night: Topper vs Backbencher",
+      "channel": "Digital Genii",
+      "views": 437630,
+      "why": "non-English title (script)"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/zXwLzC14RuE",
+      "title": "Me one night before exam😭💔",
+      "channel": "Family TV 2.O",
+      "views": 419727,
+      "why": "language hi"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/OZgG1sct1wA",
+      "title": "قروب الفصل ليلة الاختبار 😂 كلهم ما ذاكروا… إلا أنت! #shorts",
+      "channel": "Ziara TV",
+      "views": 354065,
+      "why": "non-English title (script)"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/YMybz3l_-7w",
+      "title": "Last night before exam | #comedy #funny #ytshorts",
+      "channel": "Mishthi ",
+      "views": 264194,
+      "why": "language hi"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/Ul-2K866H7A",
+      "title": "الطلاب ليله الامتحان 🤯",
+      "channel": "دوشة |Dawsha",
+      "views": 244386,
+      "why": "non-English title (script)"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/siNyDI1ZgQI",
+      "title": "Day vs Night Study 😱 Which is Better? #studytips #study #exam",
+      "channel": "Motivation QuoteShala",
+      "views": 278438,
+      "why": "language hi"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/8p_aq0zfYRs",
+      "title": "One Night Before the Exam: My Brain Has Given Up! 💀😂",
+      "channel": "Vaishnavi Kurmi",
+      "views": 245309,
+      "why": "language hi"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/LFbCiNdSxq8",
+      "title": "പരീക്ഷയുടെ തലേന്ന് 😁",
+      "channel": "Priyapramod Uppu",
+      "views": 116872,
+      "why": "language ml"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/X5LR1API8GI",
+      "title": "Studying 1 Night Before Exam By 12th%💀📚#IndianDad #DadReaction #12thMarks #BoardExam #ExamNight",
+      "channel": "iamATHARVSHARMA",
+      "views": 101850,
+      "why": "Indian exam-board tag #boardexam"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/K0gTwXBHq1k",
+      "title": "3 Last-Minute Exam Preparation Hacks 🧠 #exampreparation #viralshorts",
+      "channel": "Rise Mind Tube",
+      "views": 86125,
+      "why": "language ur"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/kNJ1qAAEEvA",
+      "title": "How To Complete Syllabus In 1 Day 💀||Prashant Kirad #shorts #class10 #boardexam #shortsviral #cbse",
+      "channel": "PrashantKirad_Motivation",
+      "views": 80666,
+      "why": "Indian exam-board tag #class10"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/L6hUIp-a-FI",
+      "title": "Studying 1 Night Before Exam by 12th%📚💀 #IndianDad #DadReaction #12thMarks #BoardExam #ExamNight",
+      "channel": "iamATHARVSHARMA",
+      "views": 81913,
+      "why": "Indian exam-board tag #boardexam"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/k_t8ekZrec0",
+      "title": "Complete syllabus in 1 Day ☠️| pre boards 2026 hacker strategy | #shorts",
+      "channel": "You Can Learn it",
+      "views": 76771,
+      "why": "Indian exam-board tag #class10"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/9YM0w_qtvQA",
+      "title": "미국 대학생도 겪는 시험기간 밈",
+      "channel": "김블루",
+      "views": 236876,
+      "why": "non-English title (script)"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/6Z6x6awGD0M",
+      "title": "Les étudiants universitaires quand c’est la fin de session",
+      "channel": "Zequoiza",
+      "views": 152881,
+      "why": "language fr"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/Ym2SEztIizM",
+      "title": "3 Psychology Study Hacks🧠#shorts",
+      "channel": "GRONEXA ",
+      "views": 313584,
+      "why": "language hi"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/ZpVveG6sGCI",
+      "title": "How to Memorize a Full Chapter in 1 Hour (Free PDF) ⬇️🤯 #shorts #studytips #ytshorts #study",
+      "channel": "Study with affu",
+      "views": 320086,
+      "why": "language hi"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/Ejcd0Dj1mmQ",
+      "title": "Toppers ke 3 secret study hacks! 🧠🔥#fyp #shorts #trending #selfimprovement #motivation #study",
+      "channel": "reboot memory",
+      "views": 102983,
+      "why": "language hi"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/od0hWdIN6jo",
+      "title": "Every Strict Teacher In School 💀😂 #shorts #funny #comedy #schoollife #viral",
+      "channel": "BREAK TIME",
+      "views": 11477610,
+      "why": "language hi"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/ien-YBcCneQ",
+      "title": "Students Taught Their Teacher Chinese, but Ended Up Pranking Her!",
+      "channel": "TinyBits",
+      "views": 6038427,
+      "why": "language ar"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/iBTdttHVhzI",
+      "title": "The Craziest Exam Day Ever: Teachers vs Students [I AM BEN] #martialarts #kungfu #training #iamben",
+      "channel": "I AM BEN",
+      "views": 4489757,
+      "why": "language zxx"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/0U1aRNETpLM",
+      "title": "Principal Teacher vs Student 😱❤️ DIWALI STORY 🪔 #shorts #emotional #viral #reels",
+      "channel": "Jomy Production",
+      "views": 2549547,
+      "why": "non-US title (\"DIWALI\")"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/rrlvU2O9jrQ",
+      "title": "Teacher vs Student 🤣 | @KuldeepSinghaniaShorts",
+      "channel": "Cartoonwala",
+      "views": 2543226,
+      "why": "language hi"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/2WOx2s-ZdvY",
+      "title": "ബുജി പ്രണയം🤣|TEACHER VS STUDENTS |Fun Da |Malayalam Comedy |Shorts|",
+      "channel": "Fun Da.",
+      "views": 1858486,
+      "why": "language ml"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/veffhU6lyX0",
+      "title": "🥺❤️Kundanbabu की बात सुनकर Sir और सभी Students की सोच बदल गई!🙏 #shorts #emotional #motivation",
+      "channel": "MRKANHAIE220",
+      "views": 1650901,
+      "why": "non-English title (script)"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/P68PDgbVFmQ",
+      "title": "Учитель vs ученица",
+      "channel": "Qqq.0011",
+      "views": 1693021,
+      "why": "language ru"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/V6v2mEGnV5w",
+      "title": "Teacher's choice vs student's choice #shorts #trend #fyp #viral #asethetic",
+      "channel": "siya official",
+      "views": 1699215,
+      "why": "language hi"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/ikzWtrmHaUU",
+      "title": "Who's Actually the Brightest Student?",
+      "channel": "وهبي الحمادي",
+      "views": 1325626,
+      "why": "non-English title (script)"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/BhiwstExU-8",
+      "title": "Who Is the Students' Favourite Teacher? 😂 | Teacher vs Teacher Challenge #shorts",
+      "channel": "Digital Education",
+      "views": 1298550,
+      "why": "language ur"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/klt948mNY-0",
+      "title": "🤪 Student కి Teacher కి మధ్య అసలైన War ఇదే! #viral #shorts",
+      "channel": "Bandari Poojitha Official",
+      "views": 1009954,
+      "why": "non-English title (script)"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/KOIGAEQva1o",
+      "title": "Tution Teacher Vs Students 😝 #funny #shorts #trending #viral",
+      "channel": "Bandari Poojitha Official",
+      "views": 784325,
+      "why": "language te"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/RD-cl2vlsuE",
+      "title": "Teacher vs Student: Who Wins? 175 × 201 🔥 #shorts #maths #mathstricks #mathematics #mathstricks",
+      "channel": "Al Barkat Learning Hub ",
+      "views": 1138191,
+      "why": "language ur"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/0t372qw1FhE",
+      "title": "Tution Teacher Vs Students 😝 #funny #tution #teacher #viral",
+      "channel": "Bandari Poojitha Official",
+      "views": 569139,
+      "why": "language te"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/tXeA_NS0Kr0",
+      "title": "Teacher Vs Student।। #Chair #shortsviral #trending #schoolactivity #Focusgame #cgmusic #schoollife",
+      "channel": "CL The School Guru",
+      "views": 433909,
+      "why": "non-English title (script)"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/DBKi43w8gSc",
+      "title": "Indian Teacher Meets 😳 His Old Student 😂🔥 #shorts #funny #relatable",
+      "channel": "Typical Verse",
+      "views": 424538,
+      "why": "language hi"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/PrnnUauo01M",
+      "title": "male Vs Female Teacher comedy 🤣 #youtubeshorts #femaleteacher #onlineteacher #comedyshorts",
+      "channel": "Dhruvil Brahmbhatt",
+      "views": 303103,
+      "why": "language hi"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/48O613eDoUg",
+      "title": "Principal Teacher vs Student DIWALI STORY #shorts #videos #viral #reels",
+      "channel": "JODEX ERA ",
+      "views": 192937,
+      "why": "non-US title (\"DIWALI\")"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/3leVYUJgECU",
+      "title": "Miss Sana Ki Acting Karna Mehnga Par Gaya 😂 | Funny School Comedy | Teacher vs Students",
+      "channel": "Tasawoor ki kahaniyan ",
+      "views": 247531,
+      "why": "language ur"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/Dqy5TUT5ALs",
+      "title": "कौन जितेगा?🤔 teacher Vs student #school#teacher #activity# #viral #schoollife #trending #shortsfeed#",
+      "channel": "Meena Kumari.. All is well👍☺️",
+      "views": 162061,
+      "why": "non-English title (script)"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/xjM_UcorbxU",
+      "title": "😱 ఎగ్జామ్‌కి వెళ్లే ముందు యాలకులు తింటే చదివింది గుర్తొస్తుందా? 🧠 #ExamTips #StudyTips #MemoryTrick",
+      "channel": "Vynexx 🍁",
+      "views": 649542,
+      "why": "non-English title (script)"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/jJr5U9Kqayc",
+      "title": "How to Remember Everything You Study? | 4 Scientific Study Techniques | Study Tips in Telugu #Shorts",
+      "channel": "College Dost Telugu ",
+      "views": 72647,
+      "why": "language te"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/zad0Wu0_xFQ",
+      "title": "This Study Technique Helps You Remember More! 🧠 #study #learningtips #shorts",
+      "channel": "CoreChanger ",
+      "views": 78073,
+      "why": "language hi"
+    },
+    {
+      "url": "https://www.youtube.com/shorts/3LO0QLUpaEg",
+      "title": "3 Study Techniques That Make Learning 10X Faster 🚀 #shorts #studytechniques #studytips",
+      "channel": "JITOLOGYX",
+      "views": 70355,
+      "why": "language hi"
+    }
+  ]
+}

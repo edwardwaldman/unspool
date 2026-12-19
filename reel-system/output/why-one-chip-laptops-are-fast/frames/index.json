@@ -1,0 +1,287 @@
+[
+  {
+    "frame": 0,
+    "tag": "start",
+    "file": "00_t0.00_start.png"
+  },
+  {
+    "frame": 5,
+    "tag": "shot-s1-studio",
+    "file": "01_t0.17_shot-s1-studio.png"
+  },
+  {
+    "frame": 13,
+    "tag": "beat-s1.0-go",
+    "file": "02_t0.43_beat-s1.0-go.png"
+  },
+  {
+    "frame": 15,
+    "tag": "0.5s",
+    "file": "03_t0.50_0.5s.png"
+  },
+  {
+    "frame": 22,
+    "tag": "beat-s1.1-land",
+    "file": "04_t0.73_beat-s1.1-land.png"
+  },
+  {
+    "frame": 30,
+    "tag": "1.0s",
+    "file": "05_t1.00_1.0s.png"
+  },
+  {
+    "frame": 57,
+    "tag": "beat-s1.2-win",
+    "file": "06_t1.90_beat-s1.2-win.png"
+  },
+  {
+    "frame": 67,
+    "tag": "beat-s1.3-land",
+    "file": "07_t2.23_beat-s1.3-land.png"
+  },
+  {
+    "frame": 112,
+    "tag": "shot-s2-studio",
+    "file": "08_t3.73_shot-s2-studio.png"
+  },
+  {
+    "frame": 127,
+    "tag": "beat-s2.0-land",
+    "file": "09_t4.23_beat-s2.0-land.png"
+  },
+  {
+    "frame": 151,
+    "tag": "beat-s2.1-land",
+    "file": "10_t5.03_beat-s2.1-land.png"
+  },
+  {
+    "frame": 163,
+    "tag": "mascot-m2-armswide",
+    "file": "11_t5.43_mascot-m2-armswide.png"
+  },
+  {
+    "frame": 172,
+    "tag": "beat-s2.2-show0",
+    "file": "12_t5.73_beat-s2.2-show0.png"
+  },
+  {
+    "frame": 193,
+    "tag": "beat-s2.3-land",
+    "file": "13_t6.43_beat-s2.3-land.png"
+  },
+  {
+    "frame": 214,
+    "tag": "shot-s3-studio",
+    "file": "14_t7.13_shot-s3-studio.png"
+  },
+  {
+    "frame": 257,
+    "tag": "mascot-m4-count1",
+    "file": "15_t8.57_mascot-m4-count1.png"
+  },
+  {
+    "frame": 275,
+    "tag": "mascot-m5-pointup",
+    "file": "16_t9.17_mascot-m5-pointup.png"
+  },
+  {
+    "frame": 296,
+    "tag": "shot-s4-studio",
+    "file": "17_t9.87_shot-s4-studio.png"
+  },
+  {
+    "frame": 305,
+    "tag": "mascot-m6-think",
+    "file": "18_t10.17_mascot-m6-think.png"
+  },
+  {
+    "frame": 327,
+    "tag": "shot-s5-studio",
+    "file": "19_t10.90_shot-s5-studio.png"
+  },
+  {
+    "frame": 344,
+    "tag": "mascot-m8-point",
+    "file": "20_t11.47_mascot-m8-point.png"
+  },
+  {
+    "frame": 384,
+    "tag": "mascot-m9-pointup",
+    "file": "21_t12.80_mascot-m9-pointup.png"
+  },
+  {
+    "frame": 391,
+    "tag": "beat-s5.0-show0",
+    "file": "22_t13.03_beat-s5.0-show0.png"
+  },
+  {
+    "frame": 412,
+    "tag": "shot-s6-studio",
+    "file": "23_t13.73_shot-s6-studio.png"
+  },
+  {
+    "frame": 434,
+    "tag": "mascot-m11-hold",
+    "file": "24_t14.47_mascot-m11-hold.png"
+  },
+  {
+    "frame": 463,
+    "tag": "mascot-m12-openpalm",
+    "file": "25_t15.43_mascot-m12-openpalm.png"
+  },
+  {
+    "frame": 484,
+    "tag": "shot-s7-studio",
+    "file": "26_t16.13_shot-s7-studio.png"
+  },
+  {
+    "frame": 531,
+    "tag": "mascot-m14-hold",
+    "file": "27_t17.70_mascot-m14-hold.png"
+  },
+  {
+    "frame": 548,
+    "tag": "shot-s8-studio",
+    "file": "28_t18.27_shot-s8-studio.png"
+  },
+  {
+    "frame": 560,
+    "tag": "beat-s8.0-land",
+    "file": "29_t18.67_beat-s8.0-land.png"
+  },
+  {
+    "frame": 571,
+    "tag": "beat-s8.1-land",
+    "file": "30_t19.03_beat-s8.1-land.png"
+  },
+  {
+    "frame": 593,
+    "tag": "beat-s8.2-show0",
+    "file": "31_t19.77_beat-s8.2-show0.png"
+  },
+  {
+    "frame": 615,
+    "tag": "beat-s8.3-land",
+    "file": "32_t20.50_beat-s8.3-land.png"
+  },
+  {
+    "frame": 633,
+    "tag": "beat-s8.4-land",
+    "file": "33_t21.10_beat-s8.4-land.png"
+  },
+  {
+    "frame": 651,
+    "tag": "shot-s9-studio",
+    "file": "34_t21.70_shot-s9-studio.png"
+  },
+  {
+    "frame": 679,
+    "tag": "beat-s9.0-show0",
+    "file": "35_t22.63_beat-s9.0-show0.png"
+  },
+  {
+    "frame": 713,
+    "tag": "shot-s10-studio",
+    "file": "36_t23.77_shot-s10-studio.png"
+  },
+  {
+    "frame": 743,
+    "tag": "mascot-m19-count3",
+    "file": "37_t24.77_mascot-m19-count3.png"
+  },
+  {
+    "frame": 760,
+    "tag": "mascot-m20-handstogether",
+    "file": "38_t25.33_mascot-m20-handstogether.png"
+  },
+  {
+    "frame": 789,
+    "tag": "shot-s11-studio",
+    "file": "39_t26.30_shot-s11-studio.png"
+  },
+  {
+    "frame": 832,
+    "tag": "mascot-m22-point",
+    "file": "40_t27.73_mascot-m22-point.png"
+  },
+  {
+    "frame": 867,
+    "tag": "beat-s11.0-show0",
+    "file": "41_t28.90_beat-s11.0-show0.png"
+  },
+  {
+    "frame": 894,
+    "tag": "shot-s12-studio",
+    "file": "42_t29.80_shot-s12-studio.png"
+  },
+  {
+    "frame": 902,
+    "tag": "beat-s12.0-land",
+    "file": "43_t30.07_beat-s12.0-land.png"
+  },
+  {
+    "frame": 917,
+    "tag": "beat-s12.1-land",
+    "file": "44_t30.57_beat-s12.1-land.png"
+  },
+  {
+    "frame": 924,
+    "tag": "mascot-m25-lean",
+    "file": "45_t30.80_mascot-m25-lean.png"
+  },
+  {
+    "frame": 944,
+    "tag": "beat-s12.2-land",
+    "file": "46_t31.47_beat-s12.2-land.png"
+  },
+  {
+    "frame": 959,
+    "tag": "beat-s12.3-land",
+    "file": "47_t31.97_beat-s12.3-land.png"
+  },
+  {
+    "frame": 980,
+    "tag": "shot-s13-unspool",
+    "file": "48_t32.67_shot-s13-unspool.png"
+  },
+  {
+    "frame": 1005,
+    "tag": "beat-s13.1-ui2",
+    "file": "49_t33.50_beat-s13.1-ui2.png"
+  },
+  {
+    "frame": 1046,
+    "tag": "beat-s13.2-ui3",
+    "file": "50_t34.87_beat-s13.2-ui3.png"
+  },
+  {
+    "frame": 1064,
+    "tag": "beat-s13.3-ui4",
+    "file": "51_t35.47_beat-s13.3-ui4.png"
+  },
+  {
+    "frame": 1074,
+    "tag": "shot-s14-studio",
+    "file": "52_t35.80_shot-s14-studio.png"
+  },
+  {
+    "frame": 1086,
+    "tag": "beat-s14.0-cam30172058",
+    "file": "53_t36.20_beat-s14.0-cam30172058.png"
+  },
+  {
+    "frame": 1093,
+    "tag": "beat-s14.1-cam10170056",
+    "file": "54_t36.43_beat-s14.1-cam10170056.png"
+  },
+  {
+    "frame": 1102,
+    "tag": "mascot-m28-off",
+    "file": "55_t36.73_mascot-m28-off.png"
+  },
+  {
+    "frame": 1118,
+    "tag": "last",
+    "file": "56_t37.27_last.png"
+  }
+]

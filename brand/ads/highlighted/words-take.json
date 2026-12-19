@@ -1,0 +1,546 @@
+{
+ "source": "ElevenLabs /with-timestamps",
+ "speaker": "main",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke - Documentary Narrator",
+ "model": "eleven_v4",
+ "characters": 475,
+ "made_at": "2026-12-08T17:36:18+00:00",
+ "text": "You can highlight every line of the chapter, and still remember none of it. But why? When you highlight, your eyes do the work. Your brain barely has to. So the color stays on the page, and the memory doesn't. What actually sticks is pulling the answer out yourself, with nothing to look at. Every time you quiz yourself, that path gets stronger. So test yourself with Unspool: take a picture of your notes and turn it into reels and quizzes. Try it free, at unspool dot c c.",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.08,
+   "type": "word"
+  },
+  {
+   "text": "can",
+   "start": 0.16,
+   "end": 0.24,
+   "type": "word"
+  },
+  {
+   "text": "highlight",
+   "start": 0.32,
+   "end": 0.72,
+   "type": "word"
+  },
+  {
+   "text": "every",
+   "start": 0.88,
+   "end": 1.12,
+   "type": "word"
+  },
+  {
+   "text": "line",
+   "start": 1.2,
+   "end": 1.44,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 1.48,
+   "end": 1.52,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 1.56,
+   "end": 1.6,
+   "type": "word"
+  },
+  {
+   "text": "chapter,",
+   "start": 1.68,
+   "end": 2.32,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 2.4,
+   "end": 2.48,
+   "type": "word"
+  },
+  {
+   "text": "still",
+   "start": 2.56,
+   "end": 2.8,
+   "type": "word"
+  },
+  {
+   "text": "remember",
+   "start": 2.88,
+   "end": 3.2,
+   "type": "word"
+  },
+  {
+   "text": "none",
+   "start": 3.36,
+   "end": 3.52,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 3.56,
+   "end": 3.6,
+   "type": "word"
+  },
+  {
+   "text": "it.",
+   "start": 3.68,
+   "end": 3.92,
+   "type": "word"
+  },
+  {
+   "text": "But",
+   "start": 4.24,
+   "end": 4.4,
+   "type": "word"
+  },
+  {
+   "text": "why?",
+   "start": 4.48,
+   "end": 5.12,
+   "type": "word"
+  },
+  {
+   "text": "When",
+   "start": 5.36,
+   "end": 5.44,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 5.52,
+   "end": 5.6,
+   "type": "word"
+  },
+  {
+   "text": "highlight,",
+   "start": 5.68,
+   "end": 6.32,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 6.44,
+   "end": 6.56,
+   "type": "word"
+  },
+  {
+   "text": "eyes",
+   "start": 6.64,
+   "end": 6.96,
+   "type": "word"
+  },
+  {
+   "text": "do",
+   "start": 7.04,
+   "end": 7.12,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 7.16,
+   "end": 7.2,
+   "type": "word"
+  },
+  {
+   "text": "work.",
+   "start": 7.28,
+   "end": 7.76,
+   "type": "word"
+  },
+  {
+   "text": "Your",
+   "start": 7.84,
+   "end": 7.92,
+   "type": "word"
+  },
+  {
+   "text": "brain",
+   "start": 8.08,
+   "end": 8.24,
+   "type": "word"
+  },
+  {
+   "text": "barely",
+   "start": 8.32,
+   "end": 8.64,
+   "type": "word"
+  },
+  {
+   "text": "has",
+   "start": 8.76,
+   "end": 8.88,
+   "type": "word"
+  },
+  {
+   "text": "to.",
+   "start": 8.96,
+   "end": 9.44,
+   "type": "word"
+  },
+  {
+   "text": "So",
+   "start": 9.48,
+   "end": 9.52,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 9.6,
+   "end": 9.68,
+   "type": "word"
+  },
+  {
+   "text": "color",
+   "start": 9.76,
+   "end": 10.0,
+   "type": "word"
+  },
+  {
+   "text": "stays",
+   "start": 10.08,
+   "end": 10.4,
+   "type": "word"
+  },
+  {
+   "text": "on",
+   "start": 10.44,
+   "end": 10.48,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 10.56,
+   "end": 10.64,
+   "type": "word"
+  },
+  {
+   "text": "page,",
+   "start": 10.88,
+   "end": 11.28,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 11.32,
+   "end": 11.36,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 11.44,
+   "end": 11.48,
+   "type": "word"
+  },
+  {
+   "text": "memory",
+   "start": 11.52,
+   "end": 11.92,
+   "type": "word"
+  },
+  {
+   "text": "doesn't.",
+   "start": 12.0,
+   "end": 12.72,
+   "type": "word"
+  },
+  {
+   "text": "What",
+   "start": 12.8,
+   "end": 12.88,
+   "type": "word"
+  },
+  {
+   "text": "actually",
+   "start": 12.96,
+   "end": 13.36,
+   "type": "word"
+  },
+  {
+   "text": "sticks",
+   "start": 13.44,
+   "end": 13.84,
+   "type": "word"
+  },
+  {
+   "text": "is",
+   "start": 13.92,
+   "end": 14.08,
+   "type": "word"
+  },
+  {
+   "text": "pulling",
+   "start": 14.16,
+   "end": 14.4,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 14.44,
+   "end": 14.48,
+   "type": "word"
+  },
+  {
+   "text": "answer",
+   "start": 14.56,
+   "end": 14.8,
+   "type": "word"
+  },
+  {
+   "text": "out",
+   "start": 14.88,
+   "end": 15.04,
+   "type": "word"
+  },
+  {
+   "text": "yourself,",
+   "start": 15.16,
+   "end": 15.76,
+   "type": "word"
+  },
+  {
+   "text": "with",
+   "start": 15.84,
+   "end": 15.92,
+   "type": "word"
+  },
+  {
+   "text": "nothing",
+   "start": 16.08,
+   "end": 16.4,
+   "type": "word"
+  },
+  {
+   "text": "to",
+   "start": 16.48,
+   "end": 16.56,
+   "type": "word"
+  },
+  {
+   "text": "look",
+   "start": 16.64,
+   "end": 16.72,
+   "type": "word"
+  },
+  {
+   "text": "at.",
+   "start": 16.8,
+   "end": 17.28,
+   "type": "word"
+  },
+  {
+   "text": "Every",
+   "start": 17.36,
+   "end": 17.6,
+   "type": "word"
+  },
+  {
+   "text": "time",
+   "start": 17.68,
+   "end": 17.76,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 17.84,
+   "end": 17.92,
+   "type": "word"
+  },
+  {
+   "text": "quiz",
+   "start": 18.0,
+   "end": 18.16,
+   "type": "word"
+  },
+  {
+   "text": "yourself,",
+   "start": 18.24,
+   "end": 18.88,
+   "type": "word"
+  },
+  {
+   "text": "that",
+   "start": 19.0,
+   "end": 19.12,
+   "type": "word"
+  },
+  {
+   "text": "path",
+   "start": 19.28,
+   "end": 19.44,
+   "type": "word"
+  },
+  {
+   "text": "gets",
+   "start": 19.56,
+   "end": 19.68,
+   "type": "word"
+  },
+  {
+   "text": "stronger.",
+   "start": 19.84,
+   "end": 20.56,
+   "type": "word"
+  },
+  {
+   "text": "So",
+   "start": 20.6,
+   "end": 20.64,
+   "type": "word"
+  },
+  {
+   "text": "test",
+   "start": 20.72,
+   "end": 20.96,
+   "type": "word"
+  },
+  {
+   "text": "yourself",
+   "start": 21.04,
+   "end": 21.36,
+   "type": "word"
+  },
+  {
+   "text": "with",
+   "start": 21.44,
+   "end": 21.52,
+   "type": "word"
+  },
+  {
+   "text": "Unspool:",
+   "start": 21.6,
+   "end": 22.4,
+   "type": "word"
+  },
+  {
+   "text": "take",
+   "start": 22.48,
+   "end": 22.56,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 22.64,
+   "end": 22.72,
+   "type": "word"
+  },
+  {
+   "text": "picture",
+   "start": 22.84,
+   "end": 22.96,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 23.04,
+   "end": 23.12,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 23.2,
+   "end": 23.28,
+   "type": "word"
+  },
+  {
+   "text": "notes",
+   "start": 23.44,
+   "end": 23.6,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 23.68,
+   "end": 23.84,
+   "type": "word"
+  },
+  {
+   "text": "turn",
+   "start": 23.92,
+   "end": 24.0,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 24.08,
+   "end": 24.16,
+   "type": "word"
+  },
+  {
+   "text": "into",
+   "start": 24.28,
+   "end": 24.4,
+   "type": "word"
+  },
+  {
+   "text": "reels",
+   "start": 24.48,
+   "end": 24.8,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 24.88,
+   "end": 24.96,
+   "type": "word"
+  },
+  {
+   "text": "quizzes.",
+   "start": 25.04,
+   "end": 25.68,
+   "type": "word"
+  },
+  {
+   "text": "Try",
+   "start": 25.76,
+   "end": 25.84,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 25.92,
+   "end": 26.08,
+   "type": "word"
+  },
+  {
+   "text": "free,",
+   "start": 26.28,
+   "end": 26.533,
+   "type": "word"
+  },
+  {
+   "text": "at",
+   "start": 26.587,
+   "end": 26.64,
+   "type": "word"
+  },
+  {
+   "text": "unspool",
+   "start": 26.72,
+   "end": 27.28,
+   "type": "word"
+  },
+  {
+   "text": "dot",
+   "start": 27.32,
+   "end": 27.36,
+   "type": "word"
+  },
+  {
+   "text": "c",
+   "start": 27.52,
+   "end": 27.68,
+   "type": "word"
+  },
+  {
+   "text": "c.",
+   "start": 27.8,
+   "end": 28.24,
+   "type": "word"
+  }
+ ]
+}

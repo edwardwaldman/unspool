@@ -1,0 +1,282 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "n",
+ "voice_id": "9rsicjjKdYCqJToSadMQ",
+ "voice_name": "Toby",
+ "model": "eleven_v4",
+ "characters": 297,
+ "made_at": "2026-12-10T00:14:36+00:00",
+ "text": "Coach just gave Derek the MVP. For my game-winning shot.\n\nDerek is Coach's son.\n\nThe scoreboard says it: my three, zero seconds left.\n\nI studied on the bus home: I took a picture of my notes, and Unspool turned them into reels and quizzes.\n\nThen a college scout walked over and shook Derek's hand.",
+ "words": [
+  {
+   "text": "Coach",
+   "start": 0.0,
+   "end": 0.32
+  },
+  {
+   "text": "just",
+   "start": 0.4,
+   "end": 0.56
+  },
+  {
+   "text": "gave",
+   "start": 0.6,
+   "end": 0.72
+  },
+  {
+   "text": "Derek",
+   "start": 0.88,
+   "end": 1.2
+  },
+  {
+   "text": "the",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "text": "MVP.",
+   "start": 1.44,
+   "end": 2.24
+  },
+  {
+   "text": "For",
+   "start": 2.48,
+   "end": 2.56
+  },
+  {
+   "text": "my",
+   "start": 2.64,
+   "end": 2.72
+  },
+  {
+   "text": "game-winning",
+   "start": 2.88,
+   "end": 3.44
+  },
+  {
+   "text": "shot.",
+   "start": 3.52,
+   "end": 4.0
+  },
+  {
+   "text": "Derek",
+   "start": 4.32,
+   "end": 4.64
+  },
+  {
+   "text": "is",
+   "start": 4.72,
+   "end": 4.8
+  },
+  {
+   "text": "Coach's",
+   "start": 4.88,
+   "end": 5.28
+  },
+  {
+   "text": "son.",
+   "start": 5.44,
+   "end": 5.68
+  },
+  {
+   "text": "The",
+   "start": 5.92,
+   "end": 6.0
+  },
+  {
+   "text": "scoreboard",
+   "start": 6.16,
+   "end": 6.48
+  },
+  {
+   "text": "says",
+   "start": 6.56,
+   "end": 6.72
+  },
+  {
+   "text": "it:",
+   "start": 6.8,
+   "end": 7.2
+  },
+  {
+   "text": "my",
+   "start": 7.28,
+   "end": 7.52
+  },
+  {
+   "text": "three,",
+   "start": 7.6,
+   "end": 8.24
+  },
+  {
+   "text": "zero",
+   "start": 8.36,
+   "end": 8.48
+  },
+  {
+   "text": "seconds",
+   "start": 8.56,
+   "end": 8.88
+  },
+  {
+   "text": "left.",
+   "start": 8.96,
+   "end": 9.36
+  },
+  {
+   "text": "I",
+   "start": 9.76,
+   "end": 9.84
+  },
+  {
+   "text": "studied",
+   "start": 10.0,
+   "end": 10.24
+  },
+  {
+   "text": "on",
+   "start": 10.32,
+   "end": 10.4
+  },
+  {
+   "text": "the",
+   "start": 10.44,
+   "end": 10.48
+  },
+  {
+   "text": "bus",
+   "start": 10.56,
+   "end": 10.72
+  },
+  {
+   "text": "home:",
+   "start": 10.8,
+   "end": 11.44
+  },
+  {
+   "text": "I",
+   "start": 11.48,
+   "end": 11.52
+  },
+  {
+   "text": "took",
+   "start": 11.6,
+   "end": 11.68
+  },
+  {
+   "text": "a",
+   "start": 11.76,
+   "end": 11.8
+  },
+  {
+   "text": "picture",
+   "start": 11.84,
+   "end": 12.08
+  },
+  {
+   "text": "of",
+   "start": 12.16,
+   "end": 12.24
+  },
+  {
+   "text": "my",
+   "start": 12.32,
+   "end": 12.4
+  },
+  {
+   "text": "notes,",
+   "start": 12.48,
+   "end": 12.96
+  },
+  {
+   "text": "and",
+   "start": 13.04,
+   "end": 13.12
+  },
+  {
+   "text": "Unspool",
+   "start": 13.2,
+   "end": 13.76
+  },
+  {
+   "text": "turned",
+   "start": 13.84,
+   "end": 14.0
+  },
+  {
+   "text": "them",
+   "start": 14.04,
+   "end": 14.08
+  },
+  {
+   "text": "into",
+   "start": 14.16,
+   "end": 14.4
+  },
+  {
+   "text": "reels",
+   "start": 14.48,
+   "end": 14.8
+  },
+  {
+   "text": "and",
+   "start": 14.88,
+   "end": 14.96
+  },
+  {
+   "text": "quizzes.",
+   "start": 15.04,
+   "end": 15.6
+  },
+  {
+   "text": "Then",
+   "start": 15.92,
+   "end": 16.08
+  },
+  {
+   "text": "a",
+   "start": 16.12,
+   "end": 16.16
+  },
+  {
+   "text": "college",
+   "start": 16.24,
+   "end": 16.56
+  },
+  {
+   "text": "scout",
+   "start": 16.64,
+   "end": 16.88
+  },
+  {
+   "text": "walked",
+   "start": 16.96,
+   "end": 17.12
+  },
+  {
+   "text": "over",
+   "start": 17.2,
+   "end": 17.44
+  },
+  {
+   "text": "and",
+   "start": 17.52,
+   "end": 17.6
+  },
+  {
+   "text": "shook",
+   "start": 17.76,
+   "end": 17.92
+  },
+  {
+   "text": "Derek's",
+   "start": 18.0,
+   "end": 18.32
+  },
+  {
+   "text": "hand.",
+   "start": 18.48,
+   "end": 18.96
+  }
+ ]
+}

@@ -1,0 +1,192 @@
+{
+ "source": "ElevenLabs /with-timestamps",
+ "speaker": "af_bella",
+ "voice_id": "cgSgspJ2msm6clMCkdW9",
+ "voice_name": "Jessica - Playful, Bright, Warm",
+ "model": "eleven_v4",
+ "characters": 160,
+ "made_at": "2026-12-06T16:12:09+00:00",
+ "text": "Okay. Don't panic. Just drop it in. Every chapter's now a short reel. Narrated, captioned, with a quiz at the end. Told you. First reel's free. unspool dot c c.",
+ "words": [
+  {
+   "text": "Okay.",
+   "start": 0.0,
+   "end": 0.56,
+   "type": "word"
+  },
+  {
+   "text": "Don't",
+   "start": 0.72,
+   "end": 0.96,
+   "type": "word"
+  },
+  {
+   "text": "panic.",
+   "start": 1.04,
+   "end": 1.52,
+   "type": "word"
+  },
+  {
+   "text": "Just",
+   "start": 1.84,
+   "end": 2.08,
+   "type": "word"
+  },
+  {
+   "text": "drop",
+   "start": 2.24,
+   "end": 2.4,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 2.44,
+   "end": 2.48,
+   "type": "word"
+  },
+  {
+   "text": "in.",
+   "start": 2.56,
+   "end": 3.0,
+   "type": "word"
+  },
+  {
+   "text": "Every",
+   "start": 3.2,
+   "end": 3.36,
+   "type": "word"
+  },
+  {
+   "text": "chapter's",
+   "start": 3.44,
+   "end": 3.92,
+   "type": "word"
+  },
+  {
+   "text": "now",
+   "start": 4.0,
+   "end": 4.16,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 4.213,
+   "end": 4.267,
+   "type": "word"
+  },
+  {
+   "text": "short",
+   "start": 4.32,
+   "end": 4.48,
+   "type": "word"
+  },
+  {
+   "text": "reel.",
+   "start": 4.56,
+   "end": 4.88,
+   "type": "word"
+  },
+  {
+   "text": "Narrated,",
+   "start": 5.2,
+   "end": 5.84,
+   "type": "word"
+  },
+  {
+   "text": "captioned,",
+   "start": 6.08,
+   "end": 6.56,
+   "type": "word"
+  },
+  {
+   "text": "with",
+   "start": 6.6,
+   "end": 6.64,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 6.72,
+   "end": 6.76,
+   "type": "word"
+  },
+  {
+   "text": "quiz",
+   "start": 6.8,
+   "end": 6.96,
+   "type": "word"
+  },
+  {
+   "text": "at",
+   "start": 7.0,
+   "end": 7.04,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 7.12,
+   "end": 7.16,
+   "type": "word"
+  },
+  {
+   "text": "end.",
+   "start": 7.2,
+   "end": 7.52,
+   "type": "word"
+  },
+  {
+   "text": "Told",
+   "start": 7.92,
+   "end": 8.16,
+   "type": "word"
+  },
+  {
+   "text": "you.",
+   "start": 8.28,
+   "end": 8.6,
+   "type": "word"
+  },
+  {
+   "text": "First",
+   "start": 8.8,
+   "end": 8.96,
+   "type": "word"
+  },
+  {
+   "text": "reel's",
+   "start": 9.04,
+   "end": 9.36,
+   "type": "word"
+  },
+  {
+   "text": "free.",
+   "start": 9.48,
+   "end": 10.0,
+   "type": "word"
+  },
+  {
+   "text": "unspool",
+   "start": 10.12,
+   "end": 10.56,
+   "type": "word"
+  },
+  {
+   "text": "dot",
+   "start": 10.64,
+   "end": 10.8,
+   "type": "word"
+  },
+  {
+   "text": "c",
+   "start": 10.88,
+   "end": 11.04,
+   "type": "word"
+  },
+  {
+   "text": "c.",
+   "start": 11.12,
+   "end": 11.68,
+   "type": "word"
+  }
+ ]
+}

@@ -1,0 +1,228 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "main",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke",
+ "model": "eleven_v4",
+ "characters": 195,
+ "made_at": "2026-12-19T15:23:42+00:00",
+ "text": "Only one percent can cap the metallic marker when it flashes green. Don't blink, don't blink. Or just take a picture of your notes, or upload a PDF, and Unspool turns them into reels and quizzes.",
+ "words": [
+  {
+   "text": "Only",
+   "start": 0.0,
+   "end": 0.32,
+   "type": "word"
+  },
+  {
+   "text": "one",
+   "start": 0.48,
+   "end": 0.56,
+   "type": "word"
+  },
+  {
+   "text": "percent",
+   "start": 0.72,
+   "end": 1.12,
+   "type": "word"
+  },
+  {
+   "text": "can",
+   "start": 1.2,
+   "end": 1.36,
+   "type": "word"
+  },
+  {
+   "text": "cap",
+   "start": 1.48,
+   "end": 1.6,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 1.64,
+   "end": 1.68,
+   "type": "word"
+  },
+  {
+   "text": "metallic",
+   "start": 1.84,
+   "end": 2.08,
+   "type": "word"
+  },
+  {
+   "text": "marker",
+   "start": 2.24,
+   "end": 2.56,
+   "type": "word"
+  },
+  {
+   "text": "when",
+   "start": 2.64,
+   "end": 2.72,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 2.76,
+   "end": 2.8,
+   "type": "word"
+  },
+  {
+   "text": "flashes",
+   "start": 2.88,
+   "end": 3.2,
+   "type": "word"
+  },
+  {
+   "text": "green.",
+   "start": 3.28,
+   "end": 3.68,
+   "type": "word"
+  },
+  {
+   "text": "Don't",
+   "start": 4.0,
+   "end": 4.16,
+   "type": "word"
+  },
+  {
+   "text": "blink,",
+   "start": 4.32,
+   "end": 4.64,
+   "type": "word"
+  },
+  {
+   "text": "don't",
+   "start": 4.68,
+   "end": 4.88,
+   "type": "word"
+  },
+  {
+   "text": "blink.",
+   "start": 5.08,
+   "end": 5.36,
+   "type": "word"
+  },
+  {
+   "text": "Or",
+   "start": 5.84,
+   "end": 6.08,
+   "type": "word"
+  },
+  {
+   "text": "just",
+   "start": 6.24,
+   "end": 6.4,
+   "type": "word"
+  },
+  {
+   "text": "take",
+   "start": 6.48,
+   "end": 6.56,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 6.6,
+   "end": 6.64,
+   "type": "word"
+  },
+  {
+   "text": "picture",
+   "start": 6.72,
+   "end": 6.96,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 7.04,
+   "end": 7.12,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 7.16,
+   "end": 7.2,
+   "type": "word"
+  },
+  {
+   "text": "notes,",
+   "start": 7.28,
+   "end": 7.76,
+   "type": "word"
+  },
+  {
+   "text": "or",
+   "start": 7.88,
+   "end": 8.0,
+   "type": "word"
+  },
+  {
+   "text": "upload",
+   "start": 8.08,
+   "end": 8.4,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 8.44,
+   "end": 8.48,
+   "type": "word"
+  },
+  {
+   "text": "PDF,",
+   "start": 8.52,
+   "end": 9.2,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 9.28,
+   "end": 9.36,
+   "type": "word"
+  },
+  {
+   "text": "Unspool",
+   "start": 9.44,
+   "end": 10.0,
+   "type": "word"
+  },
+  {
+   "text": "turns",
+   "start": 10.08,
+   "end": 10.32,
+   "type": "word"
+  },
+  {
+   "text": "them",
+   "start": 10.36,
+   "end": 10.4,
+   "type": "word"
+  },
+  {
+   "text": "into",
+   "start": 10.48,
+   "end": 10.72,
+   "type": "word"
+  },
+  {
+   "text": "reels",
+   "start": 10.8,
+   "end": 11.12,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 11.2,
+   "end": 11.28,
+   "type": "word"
+  },
+  {
+   "text": "quizzes.",
+   "start": 11.36,
+   "end": 12.16,
+   "type": "word"
+  }
+ ]
+}

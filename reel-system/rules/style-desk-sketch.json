@@ -1,0 +1,51 @@
+{
+  "extends": "style-default.json",
+  "name": "desk-and-sketch",
+  "description": "Owner reference #4 look: a real-world cold open on a warm wooden desk (painted props, shallow depth of field, lamp light, grain), a hard switch into a chalk-sketch explain mode on charcoal with bokeh (wobbly white line art drawn on stroke by stroke, hand-lettered uppercase labels, one growing diagram, a fixed colour code), quiet captions at 62% height. Everything not listed here comes from style-default.json.",
+  "captions": {
+    "mode": "quiet",
+    "quiet": {
+      "y": 1190,
+      "fontSize": 50,
+      "lineHeight": 1.2,
+      "weight": 600,
+      "maxWords": 6,
+      "maxChars": 36,
+      "maxWidth": 880,
+      "scrim": 0.85,
+      "color": "#F4F1EA",
+      "shadow": "0 2px 3px rgba(0,0,0,0.9), 0 0 12px rgba(0,0,0,0.85), 0 0 28px rgba(0,0,0,0.65), 0 0 48px rgba(0,0,0,0.4)"
+    }
+  },
+  "footnote": {"baseline": 1490, "left": 80, "fontSize": 24, "text": "Illustration", "color": "#D8D2C8", "bg": "rgba(14,11,9,0.55)", "shadow": "0 1px 3px rgba(0,0,0,0.8)"},
+  "grain": {"opacity": 0.09, "tile": 240},
+  "code": {
+    "high": "#F2B544",
+    "mid": "#D9DDE3",
+    "low": "#8EA6C2",
+    "legend": "gold = rated high utility (practice testing, spaced practice, self-testing); blue-grey = rated low utility (highlighting, rereading); chalk white = moderate or neutral"
+  },
+  "sketch": {
+    "bg": "#1A1D22",
+    "bgInner": "#2B3038",
+    "bokeh": {"count": 14, "minR": 60, "maxR": 190, "opacity": 0.07, "blur": 38, "drift": 0.12},
+    "ink": "#EEF0F2",
+    "inkDim": "#9BA3AE",
+    "line": 4,
+    "jitter": 2.4,
+    "drawFrames": 14,
+    "font": "Patrick Hand",
+    "labelSize": 34,
+    "header": {"y": 255, "height": 200, "slots": [[200, 0], [540, 0], [880, 0]], "scale": 0.32, "opacity": 1, "frames": 9, "clear": 4},
+    "main": {"top": 470, "bottom": 1100}
+  },
+  "desk": {
+    "wood": {"dark": "#3B1E0E", "mid": "#6E3A1A", "light": "#9A5A2C", "grain": 0.55},
+    "lamp": {"x": 230, "y": 260, "color": "#FFD9A0", "strength": 0.55},
+    "dof": {"maxBlur": 11, "band": 380},
+    "tilt": 34,
+    "perspective": 1500
+  },
+  "switch": {"frames": 6, "flash": 0.32},
+  "mascot": {"hideIn": ["desk"]}
+}

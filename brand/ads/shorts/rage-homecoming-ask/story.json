@@ -1,0 +1,206 @@
+{
+ "cast": {
+  "lena": {
+   "name": "Lena",
+   "skin": "c",
+   "hair": "#2a1a12",
+   "style": "long",
+   "shirt": "#f2c94c",
+   "outfit": "cardigan",
+   "inner": "#ffffff",
+   "tagcol": "#c99a1a"
+  },
+  "rory": {
+   "name": "Rory",
+   "skin": "a",
+   "hair": "#c89a4a",
+   "style": "ponytail",
+   "shirt": "#e84a7a",
+   "outfit": "blazer",
+   "inner": "#ffffff",
+   "tagcol": "#e84a7a"
+  },
+  "miles": {
+   "name": "Miles",
+   "skin": "d",
+   "hair": "#151515",
+   "style": "short",
+   "shirt": "#1f5fbf",
+   "outfit": "jersey",
+   "num": "3",
+   "tagcol": "#1f5fbf"
+  }
+ },
+ "lines": [
+  {
+   "who": "n",
+   "opener": true,
+   "text": "You guys chose: plan a big ask."
+  },
+  {
+   "who": "n",
+   "text": "Lena spent two weeks on a homecoming sign for Miles.",
+   "shots": [
+    {
+     "who": [
+      "lena"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "lena": "happy"
+     },
+     "pose": {
+      "lena": "holdup"
+     },
+     "prop": {
+      "lena": "paper:HOCO?"
+     },
+     "crowd": "none",
+     "tag": "HOMECOMING WEEK",
+     "names": {
+      "lena": "LENA"
+     },
+     "hit": true
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "She showed her best friend Rory. The next morning, Rory asked him. With Lena's idea.",
+   "shots": [
+    {
+     "who": [
+      "rory"
+     ],
+     "w": 0,
+     "type": "low",
+     "face": {
+      "rory": "smug"
+     },
+     "pose": {
+      "rory": "holdup"
+     },
+     "prop": {
+      "rory": "paper:HOCO?"
+     },
+     "crowd": "clap",
+     "names": {
+      "rory": "RORY · BEST FRIEND"
+     },
+     "hit": true
+    },
+    {
+     "who": [
+      "lena"
+     ],
+     "w": 8,
+     "type": "cu",
+     "face": {
+      "lena": "shock"
+     },
+     "zoom": true
+    }
+   ]
+  },
+  {
+   "who": "miles",
+   "text": "Yeah, of course I'll go!",
+   "shots": [
+    {
+     "who": [
+      "miles",
+      "rory"
+     ],
+     "w": 0,
+     "type": "two",
+     "face": {
+      "miles": "happy",
+      "rory": "grin"
+     },
+     "pose": {
+      "miles": "point"
+     },
+     "crowd": "clap",
+     "names": {
+      "miles": "MILES"
+     }
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "snap": true,
+   "text": "Lena studied that weekend: she took a picture of her notes. Unspool turned them into reels and quizzes."
+  },
+  {
+   "who": "n",
+   "text": "Then Rory asked to borrow Lena's dress.",
+   "shots": [
+    {
+     "who": [
+      "rory"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "rory": "grin"
+     },
+     "pose": {
+      "rory": "point"
+     },
+     "crowd": "none",
+     "zoom": true,
+     "red": true,
+     "hit": true
+    }
+   ]
+  }
+ ],
+ "tempo": "auto",
+ "id": "rage-homecoming-ask",
+ "prev": {
+  "q": [
+   "WHAT SHOULD",
+   "LENA DO?"
+  ],
+  "a": "Plan a big ask",
+  "b": "Just text him",
+  "pick": "a"
+ },
+ "opener_line": "You guys chose: plan a big ask.",
+ "title": "The Homecoming Ask",
+ "hook": "Lena planned the perfect homecoming ask... and her best friend used it on him first 😡",
+ "tags": [
+  "homecoming",
+  "friendship",
+  "school",
+  "storytime"
+ ],
+ "narrator": "Jessica",
+ "char_voice": "Liam",
+ "set": "hallway",
+ "subject": "spanish",
+ "snapper": "lena",
+ "boards": {
+  "hallway": [
+   "HOMECOMING",
+   "SATURDAY 7 PM"
+  ]
+ },
+ "key": [
+  "homecoming",
+  "sign",
+  "rory",
+  "miles",
+  "idea"
+ ],
+ "poll": {
+  "q": [
+   "WHAT SHOULD",
+   "LENA DO?"
+  ],
+  "a": "Tell Miles the truth",
+  "b": "Go with her friends instead"
+ }
+}

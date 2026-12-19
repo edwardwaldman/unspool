@@ -1,0 +1,552 @@
+{
+ "source": "ElevenLabs /with-timestamps",
+ "speaker": "main",
+ "voice_id": "QhpsGjDKZmM9qRYdMhBD",
+ "voice_name": "James - Conversational, Energetic, Punchy",
+ "model": "eleven_v4",
+ "characters": 476,
+ "made_at": "2026-12-08T17:56:55+00:00",
+ "text": "WHY does EVERYONE do better than you in class?! You read the chapter. THREE times! And on the test? GONE! But a TikTok you saw ONCE? You know every word! Unspool fixes that! Take a picture of your notes and turn it into reels and quizzes! Snap the chapter, and BOOM! It turns into TikToks! Short TikToks, made from YOUR chapter! So you scroll, like you already do. And you actually LEARN it! Next test? It STICKS! Now YOU'RE the one doing better! Try it free! unspool dot c c!",
+ "words": [
+  {
+   "text": "WHY",
+   "start": 0.0,
+   "end": 0.2,
+   "type": "word"
+  },
+  {
+   "text": "does",
+   "start": 0.24,
+   "end": 0.48,
+   "type": "word"
+  },
+  {
+   "text": "EVERYONE",
+   "start": 0.56,
+   "end": 0.96,
+   "type": "word"
+  },
+  {
+   "text": "do",
+   "start": 1.04,
+   "end": 1.2,
+   "type": "word"
+  },
+  {
+   "text": "better",
+   "start": 1.28,
+   "end": 1.52,
+   "type": "word"
+  },
+  {
+   "text": "than",
+   "start": 1.6,
+   "end": 1.68,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 1.76,
+   "end": 1.84,
+   "type": "word"
+  },
+  {
+   "text": "in",
+   "start": 1.92,
+   "end": 2.0,
+   "type": "word"
+  },
+  {
+   "text": "class?!",
+   "start": 2.08,
+   "end": 2.88,
+   "type": "word"
+  },
+  {
+   "text": "You",
+   "start": 2.96,
+   "end": 3.04,
+   "type": "word"
+  },
+  {
+   "text": "read",
+   "start": 3.12,
+   "end": 3.28,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 3.36,
+   "end": 3.44,
+   "type": "word"
+  },
+  {
+   "text": "chapter.",
+   "start": 3.52,
+   "end": 4.16,
+   "type": "word"
+  },
+  {
+   "text": "THREE",
+   "start": 4.32,
+   "end": 4.56,
+   "type": "word"
+  },
+  {
+   "text": "times!",
+   "start": 4.72,
+   "end": 5.4,
+   "type": "word"
+  },
+  {
+   "text": "And",
+   "start": 5.52,
+   "end": 5.6,
+   "type": "word"
+  },
+  {
+   "text": "on",
+   "start": 5.68,
+   "end": 5.76,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 5.8,
+   "end": 5.84,
+   "type": "word"
+  },
+  {
+   "text": "test?",
+   "start": 5.92,
+   "end": 6.48,
+   "type": "word"
+  },
+  {
+   "text": "GONE!",
+   "start": 6.64,
+   "end": 7.28,
+   "type": "word"
+  },
+  {
+   "text": "But",
+   "start": 7.44,
+   "end": 7.52,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 7.56,
+   "end": 7.6,
+   "type": "word"
+  },
+  {
+   "text": "TikTok",
+   "start": 7.68,
+   "end": 8.16,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 8.24,
+   "end": 8.32,
+   "type": "word"
+  },
+  {
+   "text": "saw",
+   "start": 8.36,
+   "end": 8.64,
+   "type": "word"
+  },
+  {
+   "text": "ONCE?",
+   "start": 8.72,
+   "end": 9.28,
+   "type": "word"
+  },
+  {
+   "text": "You",
+   "start": 9.44,
+   "end": 9.52,
+   "type": "word"
+  },
+  {
+   "text": "know",
+   "start": 9.6,
+   "end": 9.76,
+   "type": "word"
+  },
+  {
+   "text": "every",
+   "start": 9.84,
+   "end": 10.16,
+   "type": "word"
+  },
+  {
+   "text": "word!",
+   "start": 10.24,
+   "end": 10.88,
+   "type": "word"
+  },
+  {
+   "text": "Unspool",
+   "start": 11.12,
+   "end": 11.68,
+   "type": "word"
+  },
+  {
+   "text": "fixes",
+   "start": 11.84,
+   "end": 12.16,
+   "type": "word"
+  },
+  {
+   "text": "that!",
+   "start": 12.24,
+   "end": 12.64,
+   "type": "word"
+  },
+  {
+   "text": "Take",
+   "start": 12.8,
+   "end": 12.88,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 12.96,
+   "end": 13.0,
+   "type": "word"
+  },
+  {
+   "text": "picture",
+   "start": 13.04,
+   "end": 13.28,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 13.36,
+   "end": 13.44,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 13.48,
+   "end": 13.52,
+   "type": "word"
+  },
+  {
+   "text": "notes",
+   "start": 13.6,
+   "end": 13.92,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 14.0,
+   "end": 14.08,
+   "type": "word"
+  },
+  {
+   "text": "turn",
+   "start": 14.16,
+   "end": 14.32,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 14.36,
+   "end": 14.4,
+   "type": "word"
+  },
+  {
+   "text": "into",
+   "start": 14.48,
+   "end": 14.64,
+   "type": "word"
+  },
+  {
+   "text": "reels",
+   "start": 14.72,
+   "end": 15.04,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 15.08,
+   "end": 15.12,
+   "type": "word"
+  },
+  {
+   "text": "quizzes!",
+   "start": 15.2,
+   "end": 15.84,
+   "type": "word"
+  },
+  {
+   "text": "Snap",
+   "start": 16.0,
+   "end": 16.24,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 16.32,
+   "end": 16.36,
+   "type": "word"
+  },
+  {
+   "text": "chapter,",
+   "start": 16.4,
+   "end": 16.96,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 17.04,
+   "end": 17.2,
+   "type": "word"
+  },
+  {
+   "text": "BOOM!",
+   "start": 17.36,
+   "end": 17.84,
+   "type": "word"
+  },
+  {
+   "text": "It",
+   "start": 17.92,
+   "end": 18.0,
+   "type": "word"
+  },
+  {
+   "text": "turns",
+   "start": 18.08,
+   "end": 18.36,
+   "type": "word"
+  },
+  {
+   "text": "into",
+   "start": 18.4,
+   "end": 18.56,
+   "type": "word"
+  },
+  {
+   "text": "TikToks!",
+   "start": 18.64,
+   "end": 19.28,
+   "type": "word"
+  },
+  {
+   "text": "Short",
+   "start": 19.6,
+   "end": 19.84,
+   "type": "word"
+  },
+  {
+   "text": "TikToks,",
+   "start": 19.92,
+   "end": 20.56,
+   "type": "word"
+  },
+  {
+   "text": "made",
+   "start": 20.64,
+   "end": 20.88,
+   "type": "word"
+  },
+  {
+   "text": "from",
+   "start": 20.96,
+   "end": 21.12,
+   "type": "word"
+  },
+  {
+   "text": "YOUR",
+   "start": 21.28,
+   "end": 21.44,
+   "type": "word"
+  },
+  {
+   "text": "chapter!",
+   "start": 21.6,
+   "end": 22.2,
+   "type": "word"
+  },
+  {
+   "text": "So",
+   "start": 22.4,
+   "end": 22.56,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 22.64,
+   "end": 22.72,
+   "type": "word"
+  },
+  {
+   "text": "scroll,",
+   "start": 22.92,
+   "end": 23.28,
+   "type": "word"
+  },
+  {
+   "text": "like",
+   "start": 23.36,
+   "end": 23.44,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 23.52,
+   "end": 23.6,
+   "type": "word"
+  },
+  {
+   "text": "already",
+   "start": 23.76,
+   "end": 23.92,
+   "type": "word"
+  },
+  {
+   "text": "do.",
+   "start": 24.0,
+   "end": 24.36,
+   "type": "word"
+  },
+  {
+   "text": "And",
+   "start": 24.48,
+   "end": 24.56,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 24.64,
+   "end": 24.8,
+   "type": "word"
+  },
+  {
+   "text": "actually",
+   "start": 25.08,
+   "end": 25.36,
+   "type": "word"
+  },
+  {
+   "text": "LEARN",
+   "start": 25.52,
+   "end": 25.76,
+   "type": "word"
+  },
+  {
+   "text": "it!",
+   "start": 25.84,
+   "end": 26.16,
+   "type": "word"
+  },
+  {
+   "text": "Next",
+   "start": 26.32,
+   "end": 26.56,
+   "type": "word"
+  },
+  {
+   "text": "test?",
+   "start": 26.76,
+   "end": 27.08,
+   "type": "word"
+  },
+  {
+   "text": "It",
+   "start": 27.2,
+   "end": 27.36,
+   "type": "word"
+  },
+  {
+   "text": "STICKS!",
+   "start": 27.52,
+   "end": 28.2,
+   "type": "word"
+  },
+  {
+   "text": "Now",
+   "start": 28.32,
+   "end": 28.56,
+   "type": "word"
+  },
+  {
+   "text": "YOU'RE",
+   "start": 28.72,
+   "end": 28.96,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 29.0,
+   "end": 29.04,
+   "type": "word"
+  },
+  {
+   "text": "one",
+   "start": 29.12,
+   "end": 29.28,
+   "type": "word"
+  },
+  {
+   "text": "doing",
+   "start": 29.36,
+   "end": 29.52,
+   "type": "word"
+  },
+  {
+   "text": "better!",
+   "start": 29.6,
+   "end": 29.92,
+   "type": "word"
+  },
+  {
+   "text": "Try",
+   "start": 30.24,
+   "end": 30.4,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 30.48,
+   "end": 30.56,
+   "type": "word"
+  },
+  {
+   "text": "free!",
+   "start": 30.64,
+   "end": 31.12,
+   "type": "word"
+  },
+  {
+   "text": "unspool",
+   "start": 31.2,
+   "end": 31.76,
+   "type": "word"
+  },
+  {
+   "text": "dot",
+   "start": 31.84,
+   "end": 31.92,
+   "type": "word"
+  },
+  {
+   "text": "c",
+   "start": 32.08,
+   "end": 32.24,
+   "type": "word"
+  },
+  {
+   "text": "c!",
+   "start": 32.4,
+   "end": 32.8,
+   "type": "word"
+  }
+ ]
+}

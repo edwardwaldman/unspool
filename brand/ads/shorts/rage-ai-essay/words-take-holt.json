@@ -1,0 +1,42 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "holt",
+ "voice_id": "pqHfZKP75CvOlQylNhV4",
+ "voice_name": "Bill",
+ "model": "eleven_v4",
+ "characters": 33,
+ "made_at": "2026-12-10T01:40:25+00:00",
+ "text": "Nobody your age writes like this.",
+ "words": [
+  {
+   "text": "Nobody",
+   "start": 0.0,
+   "end": 0.56
+  },
+  {
+   "text": "your",
+   "start": 0.64,
+   "end": 0.88
+  },
+  {
+   "text": "age",
+   "start": 0.96,
+   "end": 1.2
+  },
+  {
+   "text": "writes",
+   "start": 1.28,
+   "end": 1.6
+  },
+  {
+   "text": "like",
+   "start": 1.68,
+   "end": 1.84
+  },
+  {
+   "text": "this.",
+   "start": 1.92,
+   "end": 2.56
+  }
+ ]
+}

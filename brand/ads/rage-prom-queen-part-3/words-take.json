@@ -1,0 +1,1002 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "main",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke",
+ "model": "eleven_v4",
+ "characters": 886,
+ "made_at": "2026-12-11T07:06:59+00:00",
+ "text": "So you do both. You post the real count online. Two hundred twelve to forty-one. But by morning, it's gone. Reported as fake, by Brielle. So you take it to the school board. And the board president is Brielle's mom. She doesn't even look at the count. The principal says you made it up. Then Brielle stands up and smiles. So the board gives you a week of detention, for lying. And Brielle gets her crown back on stage. In detention, there's one thing to study: the civics final. The top score runs next year's prom vote. So you take a picture of your notes, and Unspool turns them into reels and quizzes. Friday, you score a hundred. The top score in the school. But Brielle's mom gives the prom vote to Brielle anyway. And names her Student of the Year. Then Brielle texts you: \"detention looks good on you bestie.\" Do you find the real ballots... or expose her at Student of the Year?",
+ "words": [
+  {
+   "text": "So",
+   "start": 0.0,
+   "end": 0.18,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 0.24,
+   "end": 0.533,
+   "type": "word"
+  },
+  {
+   "text": "do",
+   "start": 0.56,
+   "end": 0.68,
+   "type": "word"
+  },
+  {
+   "text": "both.",
+   "start": 0.72,
+   "end": 1.36,
+   "type": "word"
+  },
+  {
+   "text": "You",
+   "start": 1.52,
+   "end": 1.6,
+   "type": "word"
+  },
+  {
+   "text": "post",
+   "start": 1.72,
+   "end": 1.84,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 1.88,
+   "end": 1.92,
+   "type": "word"
+  },
+  {
+   "text": "real",
+   "start": 2.0,
+   "end": 2.24,
+   "type": "word"
+  },
+  {
+   "text": "count",
+   "start": 2.32,
+   "end": 2.56,
+   "type": "word"
+  },
+  {
+   "text": "online.",
+   "start": 2.8,
+   "end": 3.12,
+   "type": "word"
+  },
+  {
+   "text": "Two",
+   "start": 3.36,
+   "end": 3.44,
+   "type": "word"
+  },
+  {
+   "text": "hundred",
+   "start": 3.52,
+   "end": 3.68,
+   "type": "word"
+  },
+  {
+   "text": "twelve",
+   "start": 3.84,
+   "end": 4.08,
+   "type": "word"
+  },
+  {
+   "text": "to",
+   "start": 4.24,
+   "end": 4.4,
+   "type": "word"
+  },
+  {
+   "text": "forty-one.",
+   "start": 4.52,
+   "end": 5.28,
+   "type": "word"
+  },
+  {
+   "text": "But",
+   "start": 5.36,
+   "end": 5.44,
+   "type": "word"
+  },
+  {
+   "text": "by",
+   "start": 5.52,
+   "end": 5.6,
+   "type": "word"
+  },
+  {
+   "text": "morning,",
+   "start": 5.68,
+   "end": 6.24,
+   "type": "word"
+  },
+  {
+   "text": "it's",
+   "start": 6.28,
+   "end": 6.48,
+   "type": "word"
+  },
+  {
+   "text": "gone.",
+   "start": 6.68,
+   "end": 7.04,
+   "type": "word"
+  },
+  {
+   "text": "Reported",
+   "start": 7.2,
+   "end": 7.6,
+   "type": "word"
+  },
+  {
+   "text": "as",
+   "start": 7.68,
+   "end": 7.76,
+   "type": "word"
+  },
+  {
+   "text": "fake,",
+   "start": 7.84,
+   "end": 8.4,
+   "type": "word"
+  },
+  {
+   "text": "by",
+   "start": 8.48,
+   "end": 8.56,
+   "type": "word"
+  },
+  {
+   "text": "Brielle.",
+   "start": 8.64,
+   "end": 9.44,
+   "type": "word"
+  },
+  {
+   "text": "So",
+   "start": 9.56,
+   "end": 9.68,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 9.84,
+   "end": 9.92,
+   "type": "word"
+  },
+  {
+   "text": "take",
+   "start": 10.04,
+   "end": 10.16,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 10.2,
+   "end": 10.24,
+   "type": "word"
+  },
+  {
+   "text": "to",
+   "start": 10.28,
+   "end": 10.32,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 10.4,
+   "end": 10.44,
+   "type": "word"
+  },
+  {
+   "text": "school",
+   "start": 10.48,
+   "end": 10.72,
+   "type": "word"
+  },
+  {
+   "text": "board.",
+   "start": 10.8,
+   "end": 11.36,
+   "type": "word"
+  },
+  {
+   "text": "And",
+   "start": 11.4,
+   "end": 11.44,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 11.48,
+   "end": 11.52,
+   "type": "word"
+  },
+  {
+   "text": "board",
+   "start": 11.6,
+   "end": 11.76,
+   "type": "word"
+  },
+  {
+   "text": "president",
+   "start": 11.84,
+   "end": 12.32,
+   "type": "word"
+  },
+  {
+   "text": "is",
+   "start": 12.4,
+   "end": 12.48,
+   "type": "word"
+  },
+  {
+   "text": "Brielle's",
+   "start": 12.56,
+   "end": 12.96,
+   "type": "word"
+  },
+  {
+   "text": "mom.",
+   "start": 13.12,
+   "end": 13.6,
+   "type": "word"
+  },
+  {
+   "text": "She",
+   "start": 13.64,
+   "end": 13.68,
+   "type": "word"
+  },
+  {
+   "text": "doesn't",
+   "start": 13.76,
+   "end": 13.96,
+   "type": "word"
+  },
+  {
+   "text": "even",
+   "start": 14.0,
+   "end": 14.24,
+   "type": "word"
+  },
+  {
+   "text": "look",
+   "start": 14.32,
+   "end": 14.48,
+   "type": "word"
+  },
+  {
+   "text": "at",
+   "start": 14.52,
+   "end": 14.56,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 14.64,
+   "end": 14.68,
+   "type": "word"
+  },
+  {
+   "text": "count.",
+   "start": 14.72,
+   "end": 15.36,
+   "type": "word"
+  },
+  {
+   "text": "The",
+   "start": 15.44,
+   "end": 15.52,
+   "type": "word"
+  },
+  {
+   "text": "principal",
+   "start": 15.72,
+   "end": 15.92,
+   "type": "word"
+  },
+  {
+   "text": "says",
+   "start": 16.0,
+   "end": 16.24,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 16.32,
+   "end": 16.48,
+   "type": "word"
+  },
+  {
+   "text": "made",
+   "start": 16.56,
+   "end": 16.64,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 16.68,
+   "end": 16.72,
+   "type": "word"
+  },
+  {
+   "text": "up.",
+   "start": 16.8,
+   "end": 17.36,
+   "type": "word"
+  },
+  {
+   "text": "Then",
+   "start": 17.48,
+   "end": 17.6,
+   "type": "word"
+  },
+  {
+   "text": "Brielle",
+   "start": 17.84,
+   "end": 18.16,
+   "type": "word"
+  },
+  {
+   "text": "stands",
+   "start": 18.24,
+   "end": 18.56,
+   "type": "word"
+  },
+  {
+   "text": "up",
+   "start": 18.64,
+   "end": 18.88,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 18.96,
+   "end": 19.04,
+   "type": "word"
+  },
+  {
+   "text": "smiles.",
+   "start": 19.12,
+   "end": 20.0,
+   "type": "word"
+  },
+  {
+   "text": "So",
+   "start": 20.08,
+   "end": 20.16,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 20.2,
+   "end": 20.24,
+   "type": "word"
+  },
+  {
+   "text": "board",
+   "start": 20.32,
+   "end": 20.56,
+   "type": "word"
+  },
+  {
+   "text": "gives",
+   "start": 20.6,
+   "end": 20.8,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 20.88,
+   "end": 20.96,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 21.04,
+   "end": 21.12,
+   "type": "word"
+  },
+  {
+   "text": "week",
+   "start": 21.2,
+   "end": 21.28,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 21.36,
+   "end": 21.44,
+   "type": "word"
+  },
+  {
+   "text": "detention,",
+   "start": 21.52,
+   "end": 22.24,
+   "type": "word"
+  },
+  {
+   "text": "for",
+   "start": 22.32,
+   "end": 22.4,
+   "type": "word"
+  },
+  {
+   "text": "lying.",
+   "start": 22.48,
+   "end": 23.2,
+   "type": "word"
+  },
+  {
+   "text": "And",
+   "start": 23.28,
+   "end": 23.36,
+   "type": "word"
+  },
+  {
+   "text": "Brielle",
+   "start": 23.4,
+   "end": 23.76,
+   "type": "word"
+  },
+  {
+   "text": "gets",
+   "start": 23.84,
+   "end": 24.0,
+   "type": "word"
+  },
+  {
+   "text": "her",
+   "start": 24.08,
+   "end": 24.16,
+   "type": "word"
+  },
+  {
+   "text": "crown",
+   "start": 24.2,
+   "end": 24.48,
+   "type": "word"
+  },
+  {
+   "text": "back",
+   "start": 24.6,
+   "end": 24.72,
+   "type": "word"
+  },
+  {
+   "text": "on",
+   "start": 24.8,
+   "end": 24.88,
+   "type": "word"
+  },
+  {
+   "text": "stage.",
+   "start": 24.96,
+   "end": 25.76,
+   "type": "word"
+  },
+  {
+   "text": "In",
+   "start": 25.8,
+   "end": 25.84,
+   "type": "word"
+  },
+  {
+   "text": "detention,",
+   "start": 25.92,
+   "end": 26.56,
+   "type": "word"
+  },
+  {
+   "text": "there's",
+   "start": 26.6,
+   "end": 26.88,
+   "type": "word"
+  },
+  {
+   "text": "one",
+   "start": 26.96,
+   "end": 27.12,
+   "type": "word"
+  },
+  {
+   "text": "thing",
+   "start": 27.24,
+   "end": 27.36,
+   "type": "word"
+  },
+  {
+   "text": "to",
+   "start": 27.4,
+   "end": 27.44,
+   "type": "word"
+  },
+  {
+   "text": "study:",
+   "start": 27.52,
+   "end": 28.16,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 28.2,
+   "end": 28.24,
+   "type": "word"
+  },
+  {
+   "text": "civics",
+   "start": 28.32,
+   "end": 28.64,
+   "type": "word"
+  },
+  {
+   "text": "final.",
+   "start": 28.72,
+   "end": 29.36,
+   "type": "word"
+  },
+  {
+   "text": "The",
+   "start": 29.44,
+   "end": 29.52,
+   "type": "word"
+  },
+  {
+   "text": "top",
+   "start": 29.64,
+   "end": 29.76,
+   "type": "word"
+  },
+  {
+   "text": "score",
+   "start": 29.84,
+   "end": 30.16,
+   "type": "word"
+  },
+  {
+   "text": "runs",
+   "start": 30.32,
+   "end": 30.48,
+   "type": "word"
+  },
+  {
+   "text": "next",
+   "start": 30.6,
+   "end": 30.72,
+   "type": "word"
+  },
+  {
+   "text": "year's",
+   "start": 30.8,
+   "end": 30.96,
+   "type": "word"
+  },
+  {
+   "text": "prom",
+   "start": 31.08,
+   "end": 31.2,
+   "type": "word"
+  },
+  {
+   "text": "vote.",
+   "start": 31.28,
+   "end": 31.84,
+   "type": "word"
+  },
+  {
+   "text": "So",
+   "start": 31.96,
+   "end": 32.08,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 32.24,
+   "end": 32.32,
+   "type": "word"
+  },
+  {
+   "text": "take",
+   "start": 32.4,
+   "end": 32.48,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 32.56,
+   "end": 32.64,
+   "type": "word"
+  },
+  {
+   "text": "picture",
+   "start": 32.76,
+   "end": 32.88,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 32.96,
+   "end": 33.04,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 33.08,
+   "end": 33.12,
+   "type": "word"
+  },
+  {
+   "text": "notes,",
+   "start": 33.2,
+   "end": 33.68,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 33.76,
+   "end": 33.84,
+   "type": "word"
+  },
+  {
+   "text": "Unspool",
+   "start": 33.92,
+   "end": 34.4,
+   "type": "word"
+  },
+  {
+   "text": "turns",
+   "start": 34.48,
+   "end": 34.64,
+   "type": "word"
+  },
+  {
+   "text": "them",
+   "start": 34.68,
+   "end": 34.72,
+   "type": "word"
+  },
+  {
+   "text": "into",
+   "start": 34.8,
+   "end": 35.04,
+   "type": "word"
+  },
+  {
+   "text": "reels",
+   "start": 35.12,
+   "end": 35.44,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 35.52,
+   "end": 35.6,
+   "type": "word"
+  },
+  {
+   "text": "quizzes.",
+   "start": 35.68,
+   "end": 36.48,
+   "type": "word"
+  },
+  {
+   "text": "Friday,",
+   "start": 36.56,
+   "end": 37.12,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 37.16,
+   "end": 37.2,
+   "type": "word"
+  },
+  {
+   "text": "score",
+   "start": 37.28,
+   "end": 37.52,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 37.6,
+   "end": 37.68,
+   "type": "word"
+  },
+  {
+   "text": "hundred.",
+   "start": 37.72,
+   "end": 38.4,
+   "type": "word"
+  },
+  {
+   "text": "The",
+   "start": 38.44,
+   "end": 38.48,
+   "type": "word"
+  },
+  {
+   "text": "top",
+   "start": 38.56,
+   "end": 38.8,
+   "type": "word"
+  },
+  {
+   "text": "score",
+   "start": 38.88,
+   "end": 39.12,
+   "type": "word"
+  },
+  {
+   "text": "in",
+   "start": 39.2,
+   "end": 39.24,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 39.28,
+   "end": 39.32,
+   "type": "word"
+  },
+  {
+   "text": "school.",
+   "start": 39.36,
+   "end": 40.08,
+   "type": "word"
+  },
+  {
+   "text": "But",
+   "start": 40.12,
+   "end": 40.16,
+   "type": "word"
+  },
+  {
+   "text": "Brielle's",
+   "start": 40.24,
+   "end": 40.64,
+   "type": "word"
+  },
+  {
+   "text": "mom",
+   "start": 40.76,
+   "end": 40.88,
+   "type": "word"
+  },
+  {
+   "text": "gives",
+   "start": 40.96,
+   "end": 41.12,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 41.16,
+   "end": 41.2,
+   "type": "word"
+  },
+  {
+   "text": "prom",
+   "start": 41.28,
+   "end": 41.52,
+   "type": "word"
+  },
+  {
+   "text": "vote",
+   "start": 41.64,
+   "end": 41.76,
+   "type": "word"
+  },
+  {
+   "text": "to",
+   "start": 41.8,
+   "end": 41.84,
+   "type": "word"
+  },
+  {
+   "text": "Brielle",
+   "start": 41.92,
+   "end": 42.24,
+   "type": "word"
+  },
+  {
+   "text": "anyway.",
+   "start": 42.32,
+   "end": 42.96,
+   "type": "word"
+  },
+  {
+   "text": "And",
+   "start": 43.04,
+   "end": 43.12,
+   "type": "word"
+  },
+  {
+   "text": "names",
+   "start": 43.24,
+   "end": 43.36,
+   "type": "word"
+  },
+  {
+   "text": "her",
+   "start": 43.44,
+   "end": 43.68,
+   "type": "word"
+  },
+  {
+   "text": "Student",
+   "start": 43.76,
+   "end": 44.08,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 44.16,
+   "end": 44.2,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 44.24,
+   "end": 44.32,
+   "type": "word"
+  },
+  {
+   "text": "Year.",
+   "start": 44.4,
+   "end": 45.04,
+   "type": "word"
+  },
+  {
+   "text": "Then",
+   "start": 45.16,
+   "end": 45.28,
+   "type": "word"
+  },
+  {
+   "text": "Brielle",
+   "start": 45.36,
+   "end": 45.68,
+   "type": "word"
+  },
+  {
+   "text": "texts",
+   "start": 45.88,
+   "end": 46.08,
+   "type": "word"
+  },
+  {
+   "text": "you:",
+   "start": 46.16,
+   "end": 46.56,
+   "type": "word"
+  },
+  {
+   "text": "\"detention",
+   "start": 46.64,
+   "end": 47.04,
+   "type": "word"
+  },
+  {
+   "text": "looks",
+   "start": 47.16,
+   "end": 47.28,
+   "type": "word"
+  },
+  {
+   "text": "good",
+   "start": 47.36,
+   "end": 47.44,
+   "type": "word"
+  },
+  {
+   "text": "on",
+   "start": 47.52,
+   "end": 47.6,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 47.64,
+   "end": 47.68,
+   "type": "word"
+  },
+  {
+   "text": "bestie.\"",
+   "start": 47.76,
+   "end": 48.56,
+   "type": "word"
+  },
+  {
+   "text": "Do",
+   "start": 48.6,
+   "end": 48.64,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 48.72,
+   "end": 48.8,
+   "type": "word"
+  },
+  {
+   "text": "find",
+   "start": 48.88,
+   "end": 49.04,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 49.08,
+   "end": 49.12,
+   "type": "word"
+  },
+  {
+   "text": "real",
+   "start": 49.28,
+   "end": 49.44,
+   "type": "word"
+  },
+  {
+   "text": "ballots...",
+   "start": 49.52,
+   "end": 50.32,
+   "type": "word"
+  },
+  {
+   "text": "or",
+   "start": 50.36,
+   "end": 50.4,
+   "type": "word"
+  },
+  {
+   "text": "expose",
+   "start": 50.48,
+   "end": 50.96,
+   "type": "word"
+  },
+  {
+   "text": "her",
+   "start": 51.04,
+   "end": 51.2,
+   "type": "word"
+  },
+  {
+   "text": "at",
+   "start": 51.28,
+   "end": 51.36,
+   "type": "word"
+  },
+  {
+   "text": "Student",
+   "start": 51.44,
+   "end": 51.76,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 51.8,
+   "end": 51.84,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 51.92,
+   "end": 52.0,
+   "type": "word"
+  },
+  {
+   "text": "Year?",
+   "start": 52.08,
+   "end": 52.64,
+   "type": "word"
+  }
+ ]
+}

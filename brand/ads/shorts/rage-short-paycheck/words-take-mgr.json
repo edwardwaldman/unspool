@@ -1,0 +1,37 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "mgr",
+ "voice_id": "bIHbv24MWmeRgasZH58o",
+ "voice_name": "Will",
+ "model": "eleven_v4",
+ "characters": 25,
+ "made_at": "2026-12-10T05:05:06+00:00",
+ "text": "Read the fine print, kid.",
+ "words": [
+  {
+   "text": "Read",
+   "start": 0.0,
+   "end": 0.24
+  },
+  {
+   "text": "the",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "text": "fine",
+   "start": 0.48,
+   "end": 0.72
+  },
+  {
+   "text": "print,",
+   "start": 0.8,
+   "end": 1.2
+  },
+  {
+   "text": "kid.",
+   "start": 1.36,
+   "end": 1.92
+  }
+ ]
+}

@@ -1,0 +1,228 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "main",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke - Documentary Narrator",
+ "model": "eleven_v4",
+ "characters": 184,
+ "made_at": "2026-12-17T12:21:35+00:00",
+ "text": "If you DM me right now, I will respond. Instantly. Every single DM, day or night. Go ahead. Try me. Or just take a picture of your notes, and Unspool turns them into reels and quizzes.",
+ "words": [
+  {
+   "text": "If",
+   "start": 0.0,
+   "end": 0.16,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 0.24,
+   "end": 0.32,
+   "type": "word"
+  },
+  {
+   "text": "DM",
+   "start": 0.4,
+   "end": 0.72,
+   "type": "word"
+  },
+  {
+   "text": "me",
+   "start": 0.8,
+   "end": 0.88,
+   "type": "word"
+  },
+  {
+   "text": "right",
+   "start": 1.04,
+   "end": 1.28,
+   "type": "word"
+  },
+  {
+   "text": "now,",
+   "start": 1.4,
+   "end": 1.84,
+   "type": "word"
+  },
+  {
+   "text": "I",
+   "start": 1.88,
+   "end": 1.92,
+   "type": "word"
+  },
+  {
+   "text": "will",
+   "start": 2.0,
+   "end": 2.08,
+   "type": "word"
+  },
+  {
+   "text": "respond.",
+   "start": 2.16,
+   "end": 2.88,
+   "type": "word"
+  },
+  {
+   "text": "Instantly.",
+   "start": 3.04,
+   "end": 3.68,
+   "type": "word"
+  },
+  {
+   "text": "Every",
+   "start": 4.0,
+   "end": 4.32,
+   "type": "word"
+  },
+  {
+   "text": "single",
+   "start": 4.48,
+   "end": 4.8,
+   "type": "word"
+  },
+  {
+   "text": "DM,",
+   "start": 4.88,
+   "end": 5.44,
+   "type": "word"
+  },
+  {
+   "text": "day",
+   "start": 5.6,
+   "end": 5.84,
+   "type": "word"
+  },
+  {
+   "text": "or",
+   "start": 6.0,
+   "end": 6.08,
+   "type": "word"
+  },
+  {
+   "text": "night.",
+   "start": 6.16,
+   "end": 6.56,
+   "type": "word"
+  },
+  {
+   "text": "Go",
+   "start": 6.88,
+   "end": 6.96,
+   "type": "word"
+  },
+  {
+   "text": "ahead.",
+   "start": 7.04,
+   "end": 7.36,
+   "type": "word"
+  },
+  {
+   "text": "Try",
+   "start": 7.6,
+   "end": 7.76,
+   "type": "word"
+  },
+  {
+   "text": "me.",
+   "start": 7.84,
+   "end": 8.24,
+   "type": "word"
+  },
+  {
+   "text": "Or",
+   "start": 8.48,
+   "end": 8.72,
+   "type": "word"
+  },
+  {
+   "text": "just",
+   "start": 8.96,
+   "end": 9.04,
+   "type": "word"
+  },
+  {
+   "text": "take",
+   "start": 9.12,
+   "end": 9.2,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 9.28,
+   "end": 9.32,
+   "type": "word"
+  },
+  {
+   "text": "picture",
+   "start": 9.36,
+   "end": 9.6,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 9.68,
+   "end": 9.76,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 9.8,
+   "end": 9.84,
+   "type": "word"
+  },
+  {
+   "text": "notes,",
+   "start": 9.92,
+   "end": 10.4,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 10.44,
+   "end": 10.48,
+   "type": "word"
+  },
+  {
+   "text": "Unspool",
+   "start": 10.56,
+   "end": 11.04,
+   "type": "word"
+  },
+  {
+   "text": "turns",
+   "start": 11.12,
+   "end": 11.36,
+   "type": "word"
+  },
+  {
+   "text": "them",
+   "start": 11.4,
+   "end": 11.44,
+   "type": "word"
+  },
+  {
+   "text": "into",
+   "start": 11.52,
+   "end": 11.76,
+   "type": "word"
+  },
+  {
+   "text": "reels",
+   "start": 11.84,
+   "end": 12.16,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 12.24,
+   "end": 12.32,
+   "type": "word"
+  },
+  {
+   "text": "quizzes.",
+   "start": 12.4,
+   "end": 13.12,
+   "type": "word"
+  }
+ ]
+}

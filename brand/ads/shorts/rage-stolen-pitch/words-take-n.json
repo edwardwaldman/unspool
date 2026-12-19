@@ -1,0 +1,252 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "n",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke",
+ "model": "eleven_v4",
+ "characters": 262,
+ "made_at": "2026-12-10T00:23:55+00:00",
+ "text": "Your boss just pitched your idea to the whole company.\n\nWith his name on every slide.\n\nYou're seventeen. You built it from your econ class.\n\nYou took a picture of your notes, and Unspool turned them into reels and quizzes.\n\nGreg got a bonus. You got coffee duty.",
+ "words": [
+  {
+   "text": "Your",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "text": "boss",
+   "start": 0.24,
+   "end": 0.48
+  },
+  {
+   "text": "just",
+   "start": 0.56,
+   "end": 0.72
+  },
+  {
+   "text": "pitched",
+   "start": 0.8,
+   "end": 1.04
+  },
+  {
+   "text": "your",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "text": "idea",
+   "start": 1.4,
+   "end": 1.6
+  },
+  {
+   "text": "to",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "text": "the",
+   "start": 1.8,
+   "end": 1.84
+  },
+  {
+   "text": "whole",
+   "start": 2.0,
+   "end": 2.24
+  },
+  {
+   "text": "company.",
+   "start": 2.32,
+   "end": 2.92
+  },
+  {
+   "text": "With",
+   "start": 3.04,
+   "end": 3.2
+  },
+  {
+   "text": "his",
+   "start": 3.32,
+   "end": 3.44
+  },
+  {
+   "text": "name",
+   "start": 3.52,
+   "end": 3.76
+  },
+  {
+   "text": "on",
+   "start": 3.84,
+   "end": 3.92
+  },
+  {
+   "text": "every",
+   "start": 4.08,
+   "end": 4.4
+  },
+  {
+   "text": "slide.",
+   "start": 4.48,
+   "end": 5.12
+  },
+  {
+   "text": "You're",
+   "start": 5.36,
+   "end": 5.52
+  },
+  {
+   "text": "seventeen.",
+   "start": 5.6,
+   "end": 6.44
+  },
+  {
+   "text": "You",
+   "start": 6.64,
+   "end": 6.72
+  },
+  {
+   "text": "built",
+   "start": 6.8,
+   "end": 6.96
+  },
+  {
+   "text": "it",
+   "start": 7.04,
+   "end": 7.12
+  },
+  {
+   "text": "from",
+   "start": 7.2,
+   "end": 7.36
+  },
+  {
+   "text": "your",
+   "start": 7.44,
+   "end": 7.52
+  },
+  {
+   "text": "econ",
+   "start": 7.6,
+   "end": 7.92
+  },
+  {
+   "text": "class.",
+   "start": 8.0,
+   "end": 8.56
+  },
+  {
+   "text": "You",
+   "start": 8.72,
+   "end": 8.8
+  },
+  {
+   "text": "took",
+   "start": 8.88,
+   "end": 8.96
+  },
+  {
+   "text": "a",
+   "start": 9.04,
+   "end": 9.08
+  },
+  {
+   "text": "picture",
+   "start": 9.12,
+   "end": 9.36
+  },
+  {
+   "text": "of",
+   "start": 9.44,
+   "end": 9.52
+  },
+  {
+   "text": "your",
+   "start": 9.6,
+   "end": 9.68
+  },
+  {
+   "text": "notes,",
+   "start": 9.88,
+   "end": 10.16
+  },
+  {
+   "text": "and",
+   "start": 10.28,
+   "end": 10.4
+  },
+  {
+   "text": "Unspool",
+   "start": 10.48,
+   "end": 11.12
+  },
+  {
+   "text": "turned",
+   "start": 11.24,
+   "end": 11.36
+  },
+  {
+   "text": "them",
+   "start": 11.44,
+   "end": 11.52
+  },
+  {
+   "text": "into",
+   "start": 11.64,
+   "end": 11.76
+  },
+  {
+   "text": "reels",
+   "start": 11.84,
+   "end": 12.24
+  },
+  {
+   "text": "and",
+   "start": 12.28,
+   "end": 12.32
+  },
+  {
+   "text": "quizzes.",
+   "start": 12.48,
+   "end": 13.16
+  },
+  {
+   "text": "Greg",
+   "start": 13.36,
+   "end": 13.6
+  },
+  {
+   "text": "got",
+   "start": 13.68,
+   "end": 13.76
+  },
+  {
+   "text": "a",
+   "start": 13.8,
+   "end": 13.84
+  },
+  {
+   "text": "bonus.",
+   "start": 13.92,
+   "end": 14.48
+  },
+  {
+   "text": "You",
+   "start": 14.88,
+   "end": 15.12
+  },
+  {
+   "text": "got",
+   "start": 15.2,
+   "end": 15.36
+  },
+  {
+   "text": "coffee",
+   "start": 15.44,
+   "end": 15.68
+  },
+  {
+   "text": "duty.",
+   "start": 15.76,
+   "end": 16.4
+  }
+ ]
+}

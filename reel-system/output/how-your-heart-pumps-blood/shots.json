@@ -1,0 +1,1488 @@
+{
+ "fps": 30,
+ "hook_payload_index": 1,
+ "caption_icons": {
+  "9": "heart",
+  "41": "lungs",
+  "98": "quiz"
+ },
+ "caption_keys": [
+  1,
+  11,
+  19,
+  27,
+  34,
+  37,
+  46,
+  52,
+  59,
+  62,
+  67,
+  74,
+  92,
+  93,
+  103
+ ],
+ "mascot": [
+  {
+   "word_index": 0,
+   "pose": "count-4",
+   "word": "Four",
+   "frame": 0,
+   "time": 0
+  },
+  {
+   "word_index": 4,
+   "pose": "count-1",
+   "word": "one",
+   "frame": 62,
+   "time": 2.08
+  },
+  {
+   "word_index": 6,
+   "pose": "point",
+   "word": "order.",
+   "frame": 89,
+   "time": 2.96
+  },
+  {
+   "word_index": 9,
+   "pose": "thumbs-up",
+   "word": "heart,",
+   "frame": 125,
+   "time": 4.16
+  },
+  {
+   "word_index": 11,
+   "pose": "point-up",
+   "word": "100,000",
+   "frame": 154,
+   "time": 5.12
+  },
+  {
+   "word_index": 14,
+   "pose": "thumbs-up",
+   "word": "day.",
+   "frame": 197,
+   "time": 6.56
+  },
+  {
+   "word_index": 15,
+   "pose": "count-1",
+   "word": "Room",
+   "frame": 221,
+   "time": 7.36
+  },
+  {
+   "word_index": 21,
+   "pose": "point",
+   "word": "blood",
+   "frame": 288,
+   "time": 9.6
+  },
+  {
+   "word_index": 30,
+   "pose": "count-2",
+   "word": "room",
+   "frame": 376,
+   "time": 12.52
+  },
+  {
+   "word_index": 37,
+   "pose": "point-up",
+   "word": "pulmonary",
+   "frame": 446,
+   "time": 14.88
+  },
+  {
+   "word_index": 42,
+   "pose": "count-3",
+   "word": "Room",
+   "frame": 511,
+   "time": 17.04
+  },
+  {
+   "word_index": 47,
+   "pose": "point",
+   "word": "takes",
+   "frame": 572,
+   "time": 19.08
+  },
+  {
+   "word_index": 55,
+   "pose": "count-4",
+   "word": "room",
+   "frame": 641,
+   "time": 21.36
+  },
+  {
+   "word_index": 64,
+   "pose": "thumbs-up",
+   "word": "5",
+   "frame": 749,
+   "time": 24.96
+  },
+  {
+   "word_index": 69,
+   "pose": "point",
+   "word": "minute",
+   "frame": 782,
+   "time": 26.08
+  },
+  {
+   "word_index": 74,
+   "pose": "facepalm",
+   "word": "mistake:",
+   "frame": 838,
+   "time": 27.92
+  },
+  {
+   "word_index": 78,
+   "pose": "stop",
+   "word": "left",
+   "frame": 893,
+   "time": 29.76
+  },
+  {
+   "word_index": 83,
+   "pose": "point",
+   "word": "Diagrams",
+   "frame": 946,
+   "time": 31.52
+  },
+  {
+   "word_index": 92,
+   "pose": "thumbs-up",
+   "word": "right.",
+   "frame": 1032,
+   "time": 34.4
+  },
+  {
+   "word_index": 93,
+   "pose": "wave",
+   "word": "Unspool",
+   "frame": 1055,
+   "time": 35.16
+  },
+  {
+   "word_index": 99,
+   "pose": "point",
+   "word": "Say",
+   "frame": 1138,
+   "time": 37.92
+  },
+  {
+   "word_index": 102,
+   "pose": "count-4",
+   "word": "four",
+   "frame": 1168,
+   "time": 38.92
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "type": "exploded",
+   "word_index": 0,
+   "preroll": 2,
+   "line": "Four rooms, four doors, one exact order.",
+   "key": true,
+   "camera": "punch",
+   "source": "NHLBI · Michigan Medicine",
+   "props": {
+    "subject": {
+     "art": "heart-exterior",
+     "x": 520,
+     "y": 1015,
+     "scale": 1.05
+    },
+    "parts": [
+     {
+      "layer": "rightAtrium",
+      "beat": "a",
+      "z": 13,
+      "label": "Right atrium",
+      "index": 1,
+      "label_at": [
+       200,
+       860
+      ],
+      "move": [
+       -105,
+       0
+      ]
+     },
+     {
+      "layer": "rightVentricle",
+      "beat": "v",
+      "z": 11,
+      "label": "Right ventricle",
+      "index": 2,
+      "label_at": [
+       300,
+       1400
+      ],
+      "move": [
+       -70,
+       80
+      ]
+     },
+     {
+      "layer": "leftAtrium",
+      "beat": "a",
+      "z": 12,
+      "label": "Left atrium",
+      "index": 3,
+      "label_at": [
+       850,
+       640
+      ],
+      "move": [
+       110,
+       -40
+      ]
+     },
+     {
+      "layer": "leftVentricle",
+      "beat": "v",
+      "z": 10,
+      "label": "Left ventricle",
+      "index": 4,
+      "label_at": [
+       770,
+       1440
+      ],
+      "move": [
+       90,
+       70
+      ]
+     },
+     {
+      "layer": "shadow",
+      "z": -3
+     },
+     {
+      "layer": "underlay",
+      "z": -2,
+      "ghost": true
+     },
+     {
+      "layer": "pulmonaryVeins",
+      "z": 6,
+      "move": [
+       150,
+       -40
+      ]
+     },
+     {
+      "layer": "svc",
+      "z": 7,
+      "move": [
+       -30,
+       -90
+      ]
+     },
+     {
+      "layer": "aorta",
+      "z": 8,
+      "move": [
+       -5,
+       -70
+      ]
+     },
+     {
+      "layer": "ivc",
+      "z": 9,
+      "move": [
+       -100,
+       75
+      ]
+     },
+     {
+      "layer": "pulmonaryTrunk",
+      "z": 14,
+      "move": [
+       70,
+       -45
+      ]
+     },
+     {
+      "layer": "coronaries",
+      "z": 15,
+      "ghost": true
+     },
+     {
+      "layer": "tricuspidValve",
+      "z": 20,
+      "burstOnly": true,
+      "move": [
+       -98,
+       56
+      ]
+     },
+     {
+      "layer": "pulmonaryValve",
+      "z": 21,
+      "burstOnly": true,
+      "move": [
+       59,
+       -40
+      ]
+     },
+     {
+      "layer": "aorticValve",
+      "z": 22,
+      "burstOnly": true,
+      "move": [
+       -31,
+       -71
+      ]
+     },
+     {
+      "layer": "mitralValve",
+      "z": 23,
+      "burstOnly": true,
+      "move": [
+       89,
+       28
+      ]
+     }
+    ],
+    "stagger": 1,
+    "pulse": {
+     "bpm": 66,
+     "amount": 0.018
+    }
+   },
+   "overlays": [
+    {
+     "type": "rings",
+     "points": [
+      "@tricuspidValve-98,+56",
+      "@pulmonaryValve+59,-40",
+      "@mitralValve+89,+28",
+      "@aorticValve-31,-71"
+     ],
+     "r": 46
+    },
+    {
+     "type": "spec",
+     "value": "100,000",
+     "unit": "beats",
+     "sub": "> a day, about",
+     "count": false,
+     "x": 150,
+     "y": 422
+    }
+   ],
+   "beats": [
+    {
+     "word_index": 1,
+     "action": "labels",
+     "word": "rooms,",
+     "frame": 10,
+     "time": 0.32
+    },
+    {
+     "word_index": 3,
+     "action": "show:0",
+     "sfx": "pop",
+     "word": "doors,",
+     "frame": 41,
+     "time": 1.36
+    },
+    {
+     "word_index": 6,
+     "action": "index",
+     "word": "order.",
+     "frame": 89,
+     "time": 2.96
+    },
+    {
+     "word_index": 7,
+     "action": "assemble",
+     "sfx": "whoosh",
+     "word": "That's",
+     "frame": 113,
+     "time": 3.76
+    },
+    {
+     "word_index": 7,
+     "action": "hide:0",
+     "word": "That's",
+     "frame": 113,
+     "time": 3.76
+    },
+    {
+     "word_index": 7,
+     "action": "unlabel:0",
+     "word": "That's",
+     "frame": 113,
+     "time": 3.76
+    },
+    {
+     "word_index": 7,
+     "action": "unlabel:1",
+     "word": "That's",
+     "frame": 113,
+     "time": 3.76
+    },
+    {
+     "word_index": 7,
+     "action": "unlabel:2",
+     "word": "That's",
+     "frame": 113,
+     "time": 3.76
+    },
+    {
+     "word_index": 7,
+     "action": "unlabel:3",
+     "word": "That's",
+     "frame": 113,
+     "time": 3.76
+    },
+    {
+     "word_index": 11,
+     "action": "show:1",
+     "word": "100,000",
+     "frame": 154,
+     "time": 5.12
+    }
+   ],
+   "word": "Four",
+   "frame": 0,
+   "time": 0
+  },
+  {
+   "id": "s2",
+   "type": "exploded",
+   "word_index": 15,
+   "line": "Room one ... 5 to 6 liters a minute at rest.",
+   "camera": "none",
+   "source": "NHLBI · MSD Manual · StatPearls",
+   "props": {
+    "subject": {
+     "ext": {
+      "art": "heart-exterior",
+      "x": 520,
+      "y": 1015,
+      "scale": 1.05
+     },
+     "sec": {
+      "art": "heart-section",
+      "x": 520,
+      "y": 1015,
+      "scale": 1.05
+     }
+    },
+    "parts": [
+     {
+      "layer": "whole",
+      "subject": "ext",
+      "cover": true,
+      "z": 50
+     },
+     {
+      "layer": "raCavity",
+      "subject": "sec",
+      "label": "Right atrium",
+      "index": 1,
+      "beat": "a",
+      "z": 7,
+      "label_at": [
+       144.5,
+       898.2
+      ]
+     },
+     {
+      "layer": "rvCavity",
+      "subject": "sec",
+      "label": "Right ventricle",
+      "index": 2,
+      "beat": "v",
+      "z": 9,
+      "label_at": [
+       303.6,
+       1407.3
+      ]
+     },
+     {
+      "layer": "laCavity",
+      "subject": "sec",
+      "label": "Left atrium",
+      "index": 3,
+      "beat": "a",
+      "z": 8,
+      "label_at": [
+       620.0,
+       530.0
+      ]
+     },
+     {
+      "layer": "lvCavity",
+      "subject": "sec",
+      "label": "Left ventricle",
+      "index": 4,
+      "beat": "v",
+      "z": 10,
+      "label_at": [
+       820.0,
+       1440.0
+      ]
+     },
+     {
+      "layer": "tricuspidValve",
+      "subject": "sec",
+      "z": 12
+     },
+     {
+      "layer": "mitralValve",
+      "subject": "sec",
+      "z": 13
+     },
+     {
+      "layer": "pulmonaryValve",
+      "subject": "sec",
+      "z": 14
+     },
+     {
+      "layer": "aorticValve",
+      "subject": "sec",
+      "z": 15
+     },
+     {
+      "layer": "shadow",
+      "subject": "sec",
+      "z": 0
+     },
+     {
+      "layer": "wall",
+      "subject": "sec",
+      "z": 1
+     },
+     {
+      "layer": "ivc",
+      "subject": "sec",
+      "z": 2
+     },
+     {
+      "layer": "svc",
+      "subject": "sec",
+      "z": 3
+     },
+     {
+      "layer": "pulmonaryVeins",
+      "subject": "sec",
+      "z": 4
+     },
+     {
+      "layer": "aorta",
+      "subject": "sec",
+      "z": 5
+     },
+     {
+      "layer": "pulmonaryTrunk",
+      "subject": "sec",
+      "z": 6
+     },
+     {
+      "layer": "septum",
+      "subject": "sec",
+      "z": 11
+     }
+    ],
+    "pulse": {
+     "bpm": 66,
+     "amount": 0.015,
+     "offset": 223
+    }
+   },
+   "overlays": [
+    {
+     "type": "flow",
+     "kind": "poor",
+     "points": [
+      "@sec.svcTop",
+      "@sec.svcLow",
+      "@sec.raCenter"
+     ]
+    },
+    {
+     "type": "flow",
+     "kind": "poor",
+     "points": [
+      "@sec.raCenter",
+      "@sec.tricuspid",
+      "@sec.rvCenter"
+     ]
+    },
+    {
+     "type": "flow",
+     "kind": "poor",
+     "points": [
+      "@sec.rvCenter",
+      "@sec.rvOutflow",
+      "@sec.pulmonary",
+      "@sec.ptMid",
+      "@sec.ptBend",
+      "@sec.lpa",
+      "@sec.lpaEnd",
+      "@sec.lungs-30,+50"
+     ]
+    },
+    {
+     "type": "flow",
+     "kind": "rich",
+     "points": [
+      "@sec.lungs+40,+40",
+      "@sec.pvOut",
+      "@sec.pvIn",
+      "@sec.pvMid",
+      "@sec.laCenter"
+     ]
+    },
+    {
+     "type": "flow",
+     "kind": "rich",
+     "points": [
+      "@sec.laCenter",
+      "@sec.mitral",
+      "@sec.lvTop",
+      "@sec.lvCenter"
+     ]
+    },
+    {
+     "type": "flow",
+     "kind": "rich",
+     "points": [
+      "@sec.lvCenter",
+      "@sec.lvOut",
+      "@sec.aortic",
+      "@sec.aoRoot",
+      "@sec.aoAsc",
+      "@sec.aoUp",
+      "@sec.aoArch1",
+      "@sec.archTop",
+      "@sec.subclavianRoot",
+      "@sec.subclavianMid",
+      "@sec.subclavianEnd"
+     ]
+    },
+    {
+     "type": "rings",
+     "points": [
+      "@sec.tricuspidValve"
+     ],
+     "r": 40
+    },
+    {
+     "type": "pill",
+     "text": "Tricuspid valve",
+     "x": 162.7,
+     "y": 1302.7,
+     "anchor": "@sec.tricuspidValve"
+    },
+    {
+     "type": "rings",
+     "points": [
+      "@sec.pulmonaryValve"
+     ],
+     "r": 38
+    },
+    {
+     "type": "pill",
+     "text": "Pulmonary valve",
+     "x": 285.0,
+     "y": 590.0,
+     "anchor": "@sec.pulmonaryValve"
+    },
+    {
+     "type": "glyph",
+     "name": "lungs",
+     "text": "Lungs",
+     "size": 104,
+     "color": "#9FB6FF",
+     "at": "@sec.lungs"
+    },
+    {
+     "type": "rings",
+     "points": [
+      "@sec.mitralValve"
+     ],
+     "r": 40
+    },
+    {
+     "type": "pill",
+     "text": "Mitral valve",
+     "x": 880.0,
+     "y": 1190.0,
+     "anchor": "@sec.mitralValve"
+    },
+    {
+     "type": "spec",
+     "value": 130,
+     "unit": "mmHg",
+     "sub": "> peak, vs 25 on the right",
+     "count": false,
+     "x": 655.0,
+     "y": 422.0,
+     "color": "loss"
+    },
+    {
+     "type": "rings",
+     "points": [
+      "@sec.aorticValve"
+     ],
+     "r": 38
+    },
+    {
+     "type": "pill",
+     "text": "Aortic valve",
+     "x": 247.9,
+     "y": 621.1,
+     "anchor": "@sec.aorticValve"
+    },
+    {
+     "type": "spec",
+     "value": "5–6",
+     "unit": "L/min",
+     "sub": "> at rest",
+     "count": false,
+     "x": 684.7,
+     "y": 415.8
+    }
+   ],
+   "beats": [
+    {
+     "word_index": 15,
+     "action": "cam:440,1080,1.1",
+     "word": "Room",
+     "frame": 221,
+     "time": 7.36
+    },
+    {
+     "word_index": 15,
+     "word": "Room",
+     "action": "inside",
+     "frame": 221
+    },
+    {
+     "word_index": 18,
+     "action": "label:1",
+     "sfx": "pop",
+     "word": "right",
+     "frame": 250,
+     "time": 8.32
+    },
+    {
+     "word_index": 18,
+     "action": "focus:1",
+     "word": "right",
+     "frame": 250,
+     "time": 8.32
+    },
+    {
+     "word_index": 24,
+     "action": "show:0",
+     "word": "body.",
+     "frame": 307,
+     "time": 10.24
+    },
+    {
+     "word_index": 27,
+     "action": "show:6",
+     "word": "tricuspid",
+     "frame": 338,
+     "time": 11.28
+    },
+    {
+     "word_index": 27,
+     "action": "show:7",
+     "word": "tricuspid",
+     "frame": 338,
+     "time": 11.28
+    },
+    {
+     "word_index": 27,
+     "action": "open:5",
+     "word": "tricuspid",
+     "frame": 338,
+     "time": 11.28
+    },
+    {
+     "word_index": 27,
+     "action": "focus:5",
+     "word": "tricuspid",
+     "frame": 338,
+     "time": 11.28
+    },
+    {
+     "word_index": 27,
+     "action": "show:1",
+     "word": "tricuspid",
+     "frame": 338,
+     "time": 11.28
+    },
+    {
+     "word_index": 33,
+     "action": "label:2",
+     "sfx": "pop",
+     "word": "right",
+     "frame": 403,
+     "time": 13.44
+    },
+    {
+     "word_index": 33,
+     "action": "focus:2",
+     "word": "right",
+     "frame": 403,
+     "time": 13.44
+    },
+    {
+     "word_index": 35,
+     "action": "cam:600,960,1.0",
+     "word": "Out",
+     "frame": 437,
+     "time": 14.56
+    },
+    {
+     "word_index": 35,
+     "action": "unlabel:1",
+     "word": "Out",
+     "frame": 437,
+     "time": 14.56
+    },
+    {
+     "word_index": 35,
+     "action": "hide:6",
+     "word": "Out",
+     "frame": 437,
+     "time": 14.56
+    },
+    {
+     "word_index": 35,
+     "action": "hide:7",
+     "word": "Out",
+     "frame": 437,
+     "time": 14.56
+    },
+    {
+     "word_index": 37,
+     "action": "show:8",
+     "word": "pulmonary",
+     "frame": 446,
+     "time": 14.88
+    },
+    {
+     "word_index": 37,
+     "action": "show:9",
+     "word": "pulmonary",
+     "frame": 446,
+     "time": 14.88
+    },
+    {
+     "word_index": 37,
+     "action": "open:7",
+     "word": "pulmonary",
+     "frame": 446,
+     "time": 14.88
+    },
+    {
+     "word_index": 37,
+     "action": "focus:7",
+     "word": "pulmonary",
+     "frame": 446,
+     "time": 14.88
+    },
+    {
+     "word_index": 37,
+     "action": "show:2",
+     "word": "pulmonary",
+     "frame": 446,
+     "time": 14.88
+    },
+    {
+     "word_index": 41,
+     "action": "show:10",
+     "sfx": "pop",
+     "word": "lungs.",
+     "frame": 487,
+     "time": 16.24
+    },
+    {
+     "word_index": 42,
+     "action": "cam:600,970,1.0",
+     "word": "Room",
+     "frame": 511,
+     "time": 17.04
+    },
+    {
+     "word_index": 42,
+     "action": "unlabel:2",
+     "word": "Room",
+     "frame": 511,
+     "time": 17.04
+    },
+    {
+     "word_index": 42,
+     "action": "hide:8",
+     "word": "Room",
+     "frame": 511,
+     "time": 17.04
+    },
+    {
+     "word_index": 42,
+     "action": "hide:9",
+     "word": "Room",
+     "frame": 511,
+     "time": 17.04
+    },
+    {
+     "word_index": 45,
+     "action": "label:3",
+     "sfx": "pop",
+     "word": "left",
+     "frame": 542,
+     "time": 18.08
+    },
+    {
+     "word_index": 45,
+     "action": "focus:3",
+     "word": "left",
+     "frame": 542,
+     "time": 18.08
+    },
+    {
+     "word_index": 47,
+     "action": "show:3",
+     "word": "takes",
+     "frame": 572,
+     "time": 19.08
+    },
+    {
+     "word_index": 50,
+     "action": "hide:10",
+     "word": "Through",
+     "frame": 602,
+     "time": 20.08
+    },
+    {
+     "word_index": 52,
+     "action": "show:11",
+     "word": "mitral",
+     "frame": 612,
+     "time": 20.4
+    },
+    {
+     "word_index": 52,
+     "action": "show:12",
+     "word": "mitral",
+     "frame": 612,
+     "time": 20.4
+    },
+    {
+     "word_index": 52,
+     "action": "open:6",
+     "word": "mitral",
+     "frame": 612,
+     "time": 20.4
+    },
+    {
+     "word_index": 52,
+     "action": "focus:6",
+     "word": "mitral",
+     "frame": 612,
+     "time": 20.4
+    },
+    {
+     "word_index": 52,
+     "action": "show:4",
+     "word": "mitral",
+     "frame": 612,
+     "time": 20.4
+    },
+    {
+     "word_index": 58,
+     "action": "label:4",
+     "sfx": "pop",
+     "word": "left",
+     "frame": 672,
+     "time": 22.4
+    },
+    {
+     "word_index": 58,
+     "action": "focus:4",
+     "word": "left",
+     "frame": 672,
+     "time": 22.4
+    },
+    {
+     "word_index": 58,
+     "action": "unlabel:3",
+     "word": "left",
+     "frame": 672,
+     "time": 22.4
+    },
+    {
+     "word_index": 58,
+     "action": "hide:11",
+     "word": "left",
+     "frame": 672,
+     "time": 22.4
+    },
+    {
+     "word_index": 58,
+     "action": "hide:12",
+     "word": "left",
+     "frame": 672,
+     "time": 22.4
+    },
+    {
+     "word_index": 58,
+     "action": "show:13",
+     "word": "left",
+     "frame": 672,
+     "time": 22.4
+    },
+    {
+     "word_index": 60,
+     "action": "cam:590,1000,0.95",
+     "word": "Out",
+     "frame": 707,
+     "time": 23.56
+    },
+    {
+     "word_index": 60,
+     "action": "hide:13",
+     "word": "Out",
+     "frame": 707,
+     "time": 23.56
+    },
+    {
+     "word_index": 62,
+     "action": "show:14",
+     "word": "aortic",
+     "frame": 715,
+     "time": 23.84
+    },
+    {
+     "word_index": 62,
+     "action": "show:15",
+     "word": "aortic",
+     "frame": 715,
+     "time": 23.84
+    },
+    {
+     "word_index": 62,
+     "action": "open:8",
+     "word": "aortic",
+     "frame": 715,
+     "time": 23.84
+    },
+    {
+     "word_index": 62,
+     "action": "focus:8",
+     "word": "aortic",
+     "frame": 715,
+     "time": 23.84
+    },
+    {
+     "word_index": 62,
+     "action": "show:5",
+     "word": "aortic",
+     "frame": 715,
+     "time": 23.84
+    },
+    {
+     "word_index": 62,
+     "action": "unlabel:4",
+     "word": "aortic",
+     "frame": 715,
+     "time": 23.84
+    },
+    {
+     "word_index": 64,
+     "action": "show:16",
+     "sfx": "pop",
+     "word": "5",
+     "frame": 749,
+     "time": 24.96
+    },
+    {
+     "word_index": 64,
+     "action": "unfocus",
+     "word": "5",
+     "frame": 749,
+     "time": 24.96
+    }
+   ],
+   "word": "Room",
+   "frame": 221,
+   "time": 7.36
+  },
+  {
+   "id": "s3",
+   "type": "exploded",
+   "word_index": 72,
+   "line": "The classic mistake: reading the diagram's left as the heart's left. Diagrams face you, so its left is on your right.",
+   "key": true,
+   "camera": "dolly-out",
+   "sfx": "whoosh",
+   "source": "anatomical-position convention · UW Pressbooks",
+   "props": {
+    "subject": {
+     "art": "heart-exterior",
+     "x": 520,
+     "y": 1060,
+     "scale": 0.92
+    },
+    "parts": [
+     {
+      "layer": "rightAtrium",
+      "beat": "a",
+      "z": 13
+     },
+     {
+      "layer": "rightVentricle",
+      "beat": "v",
+      "z": 11
+     },
+     {
+      "layer": "leftAtrium",
+      "beat": "a",
+      "z": 12
+     },
+     {
+      "layer": "leftVentricle",
+      "beat": "v",
+      "z": 10
+     },
+     {
+      "layer": "shadow",
+      "z": -3
+     },
+     {
+      "layer": "underlay",
+      "z": -2
+     },
+     {
+      "layer": "pulmonaryVeins",
+      "z": 6
+     },
+     {
+      "layer": "svc",
+      "z": 7
+     },
+     {
+      "layer": "aorta",
+      "z": 8
+     },
+     {
+      "layer": "ivc",
+      "z": 9
+     },
+     {
+      "layer": "pulmonaryTrunk",
+      "z": 14
+     },
+     {
+      "layer": "coronaries",
+      "z": 15
+     }
+    ],
+    "pulse": {
+     "bpm": 66,
+     "amount": 0.016
+    }
+   },
+   "overlays": [
+    {
+     "type": "pill",
+     "text": "Left?",
+     "x": 200,
+     "y": 900,
+     "anchor": "@viewerLeft"
+    },
+    {
+     "type": "verdict",
+     "kind": "cross",
+     "x": 200,
+     "y": 800
+    },
+    {
+     "type": "glyph",
+     "name": "person",
+     "text": "Facing you",
+     "x": 540,
+     "y": 560,
+     "size": 100,
+     "color": "#9FB6FF"
+    },
+    {
+     "type": "pill",
+     "text": "Heart's left",
+     "x": 830,
+     "y": 900,
+     "anchor": "@viewerRight"
+    },
+    {
+     "type": "verdict",
+     "kind": "check",
+     "x": 920,
+     "y": 800
+    },
+    {
+     "type": "pill",
+     "text": "Heart's right",
+     "x": 200,
+     "y": 900,
+     "anchor": "@viewerLeft"
+    }
+   ],
+   "beats": [
+    {
+     "word_index": 74,
+     "action": "focus:0",
+     "word": "mistake:",
+     "frame": 838,
+     "time": 27.92
+    },
+    {
+     "word_index": 77,
+     "action": "show:0",
+     "sfx": "pop",
+     "word": "diagram's",
+     "frame": 874,
+     "time": 29.12
+    },
+    {
+     "word_index": 82,
+     "action": "show:1",
+     "word": "left.",
+     "frame": 926,
+     "time": 30.88
+    },
+    {
+     "word_index": 84,
+     "action": "show:2",
+     "word": "face",
+     "frame": 962,
+     "time": 32.08
+    },
+    {
+     "word_index": 84,
+     "action": "unfocus",
+     "word": "face",
+     "frame": 962,
+     "time": 32.08
+    },
+    {
+     "word_index": 88,
+     "action": "hide:0",
+     "word": "left",
+     "frame": 1003,
+     "time": 33.44
+    },
+    {
+     "word_index": 88,
+     "action": "hide:1",
+     "word": "left",
+     "frame": 1003,
+     "time": 33.44
+    },
+    {
+     "word_index": 88,
+     "action": "show:3",
+     "word": "left",
+     "frame": 1003,
+     "time": 33.44
+    },
+    {
+     "word_index": 88,
+     "action": "hide:2",
+     "word": "left",
+     "frame": 1003,
+     "time": 33.44
+    },
+    {
+     "word_index": 90,
+     "action": "show:5",
+     "word": "on",
+     "frame": 1018,
+     "time": 33.92
+    },
+    {
+     "word_index": 92,
+     "action": "show:4",
+     "sfx": "click",
+     "word": "right.",
+     "frame": 1032,
+     "time": 34.4
+    }
+   ],
+   "word": "The",
+   "frame": 821,
+   "time": 27.36
+  },
+  {
+   "id": "s4",
+   "type": "cta",
+   "word_index": 93,
+   "line": "Unspool turns diagrams into quick quizzes.",
+   "camera": "slide-up",
+   "props": {
+    "app": "Unspool",
+    "cardTitle": "FROM YOUR DIAGRAM",
+    "question": "Which chamber pumps blood to your whole body?",
+    "options": [
+     "Right atrium",
+     "Left ventricle",
+     "Right ventricle"
+    ],
+    "correct": 1,
+    "url": "unspool.cc"
+   },
+   "beats": [
+    {
+     "word_index": 94,
+     "action": "url",
+     "word": "turns",
+     "frame": 1070,
+     "time": 35.68
+    },
+    {
+     "word_index": 95,
+     "action": "card",
+     "word": "diagrams",
+     "frame": 1080,
+     "time": 36
+    },
+    {
+     "word_index": 98,
+     "action": "select:1",
+     "sfx": "click",
+     "word": "quizzes.",
+     "frame": 1114,
+     "time": 37.12
+    }
+   ],
+   "word": "Unspool",
+   "frame": 1055,
+   "time": 35.16
+  },
+  {
+   "id": "s5",
+   "type": "exploded",
+   "word_index": 99,
+   "line": "Say it back: four rooms, four doors...",
+   "camera": "dolly-out",
+   "source": "NHLBI · Michigan Medicine",
+   "props": {
+    "subject": {
+     "art": "heart-exterior",
+     "x": 520,
+     "y": 1015,
+     "scale": 1.05
+    },
+    "parts": [
+     {
+      "layer": "rightAtrium",
+      "beat": "a",
+      "z": 13
+     },
+     {
+      "layer": "rightVentricle",
+      "beat": "v",
+      "z": 11
+     },
+     {
+      "layer": "leftAtrium",
+      "beat": "a",
+      "z": 12
+     },
+     {
+      "layer": "leftVentricle",
+      "beat": "v",
+      "z": 10
+     },
+     {
+      "layer": "shadow",
+      "z": -3
+     },
+     {
+      "layer": "underlay",
+      "z": -2
+     },
+     {
+      "layer": "pulmonaryVeins",
+      "z": 6
+     },
+     {
+      "layer": "svc",
+      "z": 7
+     },
+     {
+      "layer": "aorta",
+      "z": 8
+     },
+     {
+      "layer": "ivc",
+      "z": 9
+     },
+     {
+      "layer": "pulmonaryTrunk",
+      "z": 14
+     },
+     {
+      "layer": "coronaries",
+      "z": 15
+     }
+    ],
+    "pulse": {
+     "bpm": 66,
+     "amount": 0.018
+    }
+   },
+   "overlays": [
+    {
+     "type": "rings",
+     "points": [
+      "@tricuspid",
+      "@pulmonary",
+      "@mitral",
+      "@aortic"
+     ],
+     "r": 30
+    }
+   ],
+   "beats": [
+    {
+     "word_index": 103,
+     "action": "focus:3",
+     "word": "rooms,",
+     "frame": 1174,
+     "time": 39.12
+    },
+    {
+     "word_index": 104,
+     "action": "unfocus",
+     "word": "four",
+     "frame": 1195,
+     "time": 39.84
+    },
+    {
+     "word_index": 104,
+     "action": "show:0",
+     "sfx": "pop",
+     "word": "four",
+     "frame": 1195,
+     "time": 39.84
+    }
+   ],
+   "word": "Say",
+   "frame": 1138,
+   "time": 37.92
+  }
+ ],
+ "duration_frames": 1228
+}

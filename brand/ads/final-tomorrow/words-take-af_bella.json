@@ -1,0 +1,306 @@
+{
+ "source": "ElevenLabs /with-timestamps",
+ "speaker": "af_bella",
+ "voice_id": "cgSgspJ2msm6clMCkdW9",
+ "voice_name": "Jessica - Playful, Bright, Warm",
+ "model": "eleven_v4",
+ "characters": 258,
+ "made_at": "2026-12-06T16:09:05+00:00",
+ "text": "How ready are you? Okay. Give me your notes. Step one. Snap them, or drop in the PDF. Step two. Every idea becomes a short reel. Narrated, with captions. Step three. Every reel ends with a quiz, so you know it stuck. Yes. Easiest studying you'll do all year.",
+ "words": [
+  {
+   "text": "How",
+   "start": 0.0,
+   "end": 0.24,
+   "type": "word"
+  },
+  {
+   "text": "ready",
+   "start": 0.32,
+   "end": 0.56,
+   "type": "word"
+  },
+  {
+   "text": "are",
+   "start": 0.64,
+   "end": 0.72,
+   "type": "word"
+  },
+  {
+   "text": "you?",
+   "start": 0.8,
+   "end": 1.04,
+   "type": "word"
+  },
+  {
+   "text": "Okay.",
+   "start": 1.44,
+   "end": 1.76,
+   "type": "word"
+  },
+  {
+   "text": "Give",
+   "start": 2.08,
+   "end": 2.16,
+   "type": "word"
+  },
+  {
+   "text": "me",
+   "start": 2.2,
+   "end": 2.24,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 2.28,
+   "end": 2.32,
+   "type": "word"
+  },
+  {
+   "text": "notes.",
+   "start": 2.4,
+   "end": 2.8,
+   "type": "word"
+  },
+  {
+   "text": "Step",
+   "start": 3.2,
+   "end": 3.44,
+   "type": "word"
+  },
+  {
+   "text": "one.",
+   "start": 3.52,
+   "end": 3.84,
+   "type": "word"
+  },
+  {
+   "text": "Snap",
+   "start": 4.16,
+   "end": 4.48,
+   "type": "word"
+  },
+  {
+   "text": "them,",
+   "start": 4.6,
+   "end": 4.96,
+   "type": "word"
+  },
+  {
+   "text": "or",
+   "start": 5.04,
+   "end": 5.12,
+   "type": "word"
+  },
+  {
+   "text": "drop",
+   "start": 5.28,
+   "end": 5.52,
+   "type": "word"
+  },
+  {
+   "text": "in",
+   "start": 5.56,
+   "end": 5.6,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 5.64,
+   "end": 5.68,
+   "type": "word"
+  },
+  {
+   "text": "PDF.",
+   "start": 5.76,
+   "end": 6.32,
+   "type": "word"
+  },
+  {
+   "text": "Step",
+   "start": 6.72,
+   "end": 6.96,
+   "type": "word"
+  },
+  {
+   "text": "two.",
+   "start": 7.04,
+   "end": 7.44,
+   "type": "word"
+  },
+  {
+   "text": "Every",
+   "start": 7.76,
+   "end": 8.0,
+   "type": "word"
+  },
+  {
+   "text": "idea",
+   "start": 8.08,
+   "end": 8.48,
+   "type": "word"
+  },
+  {
+   "text": "becomes",
+   "start": 8.56,
+   "end": 8.88,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 8.92,
+   "end": 8.96,
+   "type": "word"
+  },
+  {
+   "text": "short",
+   "start": 9.12,
+   "end": 9.36,
+   "type": "word"
+  },
+  {
+   "text": "reel.",
+   "start": 9.44,
+   "end": 9.76,
+   "type": "word"
+  },
+  {
+   "text": "Narrated,",
+   "start": 10.08,
+   "end": 10.76,
+   "type": "word"
+  },
+  {
+   "text": "with",
+   "start": 10.88,
+   "end": 11.04,
+   "type": "word"
+  },
+  {
+   "text": "captions.",
+   "start": 11.12,
+   "end": 11.96,
+   "type": "word"
+  },
+  {
+   "text": "Step",
+   "start": 12.16,
+   "end": 12.4,
+   "type": "word"
+  },
+  {
+   "text": "three.",
+   "start": 12.48,
+   "end": 12.88,
+   "type": "word"
+  },
+  {
+   "text": "Every",
+   "start": 13.2,
+   "end": 13.52,
+   "type": "word"
+  },
+  {
+   "text": "reel",
+   "start": 13.6,
+   "end": 13.84,
+   "type": "word"
+  },
+  {
+   "text": "ends",
+   "start": 14.0,
+   "end": 14.16,
+   "type": "word"
+  },
+  {
+   "text": "with",
+   "start": 14.24,
+   "end": 14.32,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 14.373,
+   "end": 14.427,
+   "type": "word"
+  },
+  {
+   "text": "quiz,",
+   "start": 14.48,
+   "end": 14.96,
+   "type": "word"
+  },
+  {
+   "text": "so",
+   "start": 15.04,
+   "end": 15.12,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 15.2,
+   "end": 15.36,
+   "type": "word"
+  },
+  {
+   "text": "know",
+   "start": 15.44,
+   "end": 15.6,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 15.68,
+   "end": 15.76,
+   "type": "word"
+  },
+  {
+   "text": "stuck.",
+   "start": 15.84,
+   "end": 16.24,
+   "type": "word"
+  },
+  {
+   "text": "Yes.",
+   "start": 16.64,
+   "end": 17.28,
+   "type": "word"
+  },
+  {
+   "text": "Easiest",
+   "start": 17.44,
+   "end": 17.84,
+   "type": "word"
+  },
+  {
+   "text": "studying",
+   "start": 17.96,
+   "end": 18.24,
+   "type": "word"
+  },
+  {
+   "text": "you'll",
+   "start": 18.32,
+   "end": 18.48,
+   "type": "word"
+  },
+  {
+   "text": "do",
+   "start": 18.56,
+   "end": 18.64,
+   "type": "word"
+  },
+  {
+   "text": "all",
+   "start": 18.8,
+   "end": 18.96,
+   "type": "word"
+  },
+  {
+   "text": "year.",
+   "start": 19.04,
+   "end": 19.68,
+   "type": "word"
+  }
+ ]
+}

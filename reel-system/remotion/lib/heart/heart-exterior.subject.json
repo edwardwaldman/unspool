@@ -1,0 +1,34 @@
+{
+  "name": "heart-exterior",
+  "about": "Heart, anterior view (patient's left on the viewer's right, apex down-right). Local px; drawn by HeartExterior.tsx.",
+  "size": [620, 790],
+  "layers": {
+    "shadow":          { "center": [310, 395], "bbox": [70, 300, 600, 806], "anchor": [330, 770] },
+    "underlay":        { "center": [320, 500], "bbox": [62, 222, 578, 781], "anchor": [320, 500] },
+    "tricuspidValve":  { "center": [232, 470], "bbox": [195, 433, 269, 507], "anchor": [232, 470] },
+    "pulmonaryValve":  { "center": [330, 352], "bbox": [297, 319, 363, 385], "anchor": [330, 352] },
+    "aorticValve":     { "center": [292, 334], "bbox": [259, 301, 325, 367], "anchor": [292, 334] },
+    "mitralValve":     { "center": [430, 392], "bbox": [393, 355, 467, 429], "anchor": [430, 392] },
+    "pulmonaryVeins":  { "center": [565, 274], "bbox": [505, 225, 625, 322], "anchor": [598, 272] },
+    "svc":             { "center": [207, 180], "bbox": [170, 45, 245, 318], "anchor": [205, 130] },
+    "aorta":           { "center": [370, 194], "bbox": [232, 0, 510, 388], "anchor": [276, 236] },
+    "ivc":             { "center": [131, 585], "bbox": [102, 520, 164, 650], "anchor": [129, 615] },
+    "leftVentricle":   { "center": [488, 576], "bbox": [396, 370, 579, 783], "anchor": [505, 600] },
+    "rightVentricle":  { "center": [321, 555], "bbox": [196, 334, 446, 776], "anchor": [300, 540] },
+    "leftAtrium":      { "center": [478, 313], "bbox": [404, 234, 553, 392], "anchor": [466, 334] },
+    "rightAtrium":     { "center": [185, 416], "bbox": [70, 252, 300, 580], "anchor": [140, 440] },
+    "pulmonaryTrunk":  { "center": [430, 298], "bbox": [290, 180, 570, 416], "anchor": [372, 262] },
+    "coronaries":      { "center": [385, 545], "bbox": [190, 330, 580, 760], "anchor": [405, 560] }
+  },
+  "points": {
+    "center": [310, 395],
+    "tricuspid": [232, 470],
+    "pulmonary": [330, 352],
+    "aortic": [292, 334],
+    "mitral": [430, 392],
+    "apex": [452, 781],
+    "archTop": [360, 120],
+    "viewerLeft": [140, 440],
+    "viewerRight": [505, 560]
+  }
+}

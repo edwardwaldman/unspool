@@ -1,0 +1,312 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "n",
+ "voice_id": "9rsicjjKdYCqJToSadMQ",
+ "voice_name": "Toby",
+ "model": "eleven_v4",
+ "characters": 346,
+ "made_at": "2026-12-10T02:53:34+00:00",
+ "text": "You guys chose: join Ryan's table.\n\nRyan threw the first tray. Then shoved it into Dev's hands.\n\nThat's when the lunch monitor turned around.\n\nDev got banned from the trip. Ryan's still going.\n\nDev spent the trip day studying: he took a picture of his notes, and Unspool turned them into reels and quizzes.\n\nRyan posted the whole fight. Laughing.",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "text": "guys",
+   "start": 0.24,
+   "end": 0.48
+  },
+  {
+   "text": "chose:",
+   "start": 0.56,
+   "end": 1.04
+  },
+  {
+   "text": "join",
+   "start": 1.44,
+   "end": 1.68
+  },
+  {
+   "text": "Ryan's",
+   "start": 1.84,
+   "end": 2.24
+  },
+  {
+   "text": "table.",
+   "start": 2.44,
+   "end": 2.72
+  },
+  {
+   "text": "Ryan",
+   "start": 3.2,
+   "end": 3.44
+  },
+  {
+   "text": "threw",
+   "start": 3.52,
+   "end": 3.68
+  },
+  {
+   "text": "the",
+   "start": 3.76,
+   "end": 3.84
+  },
+  {
+   "text": "first",
+   "start": 3.92,
+   "end": 4.16
+  },
+  {
+   "text": "tray.",
+   "start": 4.24,
+   "end": 4.8
+  },
+  {
+   "text": "Then",
+   "start": 4.96,
+   "end": 5.12
+  },
+  {
+   "text": "shoved",
+   "start": 5.28,
+   "end": 5.6
+  },
+  {
+   "text": "it",
+   "start": 5.64,
+   "end": 5.68
+  },
+  {
+   "text": "into",
+   "start": 5.76,
+   "end": 5.92
+  },
+  {
+   "text": "Dev's",
+   "start": 6.0,
+   "end": 6.24
+  },
+  {
+   "text": "hands.",
+   "start": 6.32,
+   "end": 6.96
+  },
+  {
+   "text": "That's",
+   "start": 7.12,
+   "end": 7.36
+  },
+  {
+   "text": "when",
+   "start": 7.44,
+   "end": 7.52
+  },
+  {
+   "text": "the",
+   "start": 7.56,
+   "end": 7.6
+  },
+  {
+   "text": "lunch",
+   "start": 7.68,
+   "end": 7.92
+  },
+  {
+   "text": "monitor",
+   "start": 8.0,
+   "end": 8.32
+  },
+  {
+   "text": "turned",
+   "start": 8.4,
+   "end": 8.64
+  },
+  {
+   "text": "around.",
+   "start": 8.88,
+   "end": 9.32
+  },
+  {
+   "text": "Dev",
+   "start": 9.52,
+   "end": 9.68
+  },
+  {
+   "text": "got",
+   "start": 9.76,
+   "end": 10.0
+  },
+  {
+   "text": "banned",
+   "start": 10.08,
+   "end": 10.4
+  },
+  {
+   "text": "from",
+   "start": 10.48,
+   "end": 10.56
+  },
+  {
+   "text": "the",
+   "start": 10.6,
+   "end": 10.64
+  },
+  {
+   "text": "trip.",
+   "start": 10.72,
+   "end": 11.12
+  },
+  {
+   "text": "Ryan's",
+   "start": 11.52,
+   "end": 11.92
+  },
+  {
+   "text": "still",
+   "start": 12.04,
+   "end": 12.16
+  },
+  {
+   "text": "going.",
+   "start": 12.24,
+   "end": 12.88
+  },
+  {
+   "text": "Dev",
+   "start": 13.12,
+   "end": 13.28
+  },
+  {
+   "text": "spent",
+   "start": 13.36,
+   "end": 13.6
+  },
+  {
+   "text": "the",
+   "start": 13.64,
+   "end": 13.68
+  },
+  {
+   "text": "trip",
+   "start": 13.76,
+   "end": 13.92
+  },
+  {
+   "text": "day",
+   "start": 14.0,
+   "end": 14.16
+  },
+  {
+   "text": "studying:",
+   "start": 14.32,
+   "end": 15.2
+  },
+  {
+   "text": "he",
+   "start": 15.28,
+   "end": 15.36
+  },
+  {
+   "text": "took",
+   "start": 15.44,
+   "end": 15.52
+  },
+  {
+   "text": "a",
+   "start": 15.573,
+   "end": 15.627
+  },
+  {
+   "text": "picture",
+   "start": 15.68,
+   "end": 15.92
+  },
+  {
+   "text": "of",
+   "start": 15.96,
+   "end": 16.0
+  },
+  {
+   "text": "his",
+   "start": 16.08,
+   "end": 16.16
+  },
+  {
+   "text": "notes,",
+   "start": 16.24,
+   "end": 16.72
+  },
+  {
+   "text": "and",
+   "start": 16.84,
+   "end": 16.96
+  },
+  {
+   "text": "Unspool",
+   "start": 17.04,
+   "end": 17.6
+  },
+  {
+   "text": "turned",
+   "start": 17.72,
+   "end": 17.84
+  },
+  {
+   "text": "them",
+   "start": 17.88,
+   "end": 17.92
+  },
+  {
+   "text": "into",
+   "start": 18.0,
+   "end": 18.16
+  },
+  {
+   "text": "reels",
+   "start": 18.24,
+   "end": 18.64
+  },
+  {
+   "text": "and",
+   "start": 18.68,
+   "end": 18.72
+  },
+  {
+   "text": "quizzes.",
+   "start": 18.88,
+   "end": 19.56
+  },
+  {
+   "text": "Ryan",
+   "start": 19.76,
+   "end": 20.08
+  },
+  {
+   "text": "posted",
+   "start": 20.24,
+   "end": 20.64
+  },
+  {
+   "text": "the",
+   "start": 20.72,
+   "end": 20.88
+  },
+  {
+   "text": "whole",
+   "start": 20.96,
+   "end": 21.2
+  },
+  {
+   "text": "fight.",
+   "start": 21.36,
+   "end": 21.88
+  },
+  {
+   "text": "Laughing.",
+   "start": 22.08,
+   "end": 22.88
+  }
+ ]
+}

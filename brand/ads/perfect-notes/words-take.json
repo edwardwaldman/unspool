@@ -1,0 +1,498 @@
+{
+ "source": "ElevenLabs /with-timestamps",
+ "speaker": "main",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke - Documentary Narrator",
+ "model": "eleven_v4",
+ "characters": 411,
+ "made_at": "2026-12-08T17:46:57+00:00",
+ "text": "You can make perfect notes, and still remember none of it. But why? Copying feels like studying. But the words go from the page, to your pen, to the page. Your brain copied them. It never had to use them. So they fade. Pulling the answer out yourself is what makes it stick. So use Unspool: take a picture of your notes and turn it into reels and quizzes that explain it simply. Try it free, at unspool dot c c.",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.16,
+   "type": "word"
+  },
+  {
+   "text": "can",
+   "start": 0.2,
+   "end": 0.24,
+   "type": "word"
+  },
+  {
+   "text": "make",
+   "start": 0.32,
+   "end": 0.48,
+   "type": "word"
+  },
+  {
+   "text": "perfect",
+   "start": 0.64,
+   "end": 1.12,
+   "type": "word"
+  },
+  {
+   "text": "notes,",
+   "start": 1.2,
+   "end": 1.76,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 1.84,
+   "end": 1.92,
+   "type": "word"
+  },
+  {
+   "text": "still",
+   "start": 2.0,
+   "end": 2.24,
+   "type": "word"
+  },
+  {
+   "text": "remember",
+   "start": 2.44,
+   "end": 2.64,
+   "type": "word"
+  },
+  {
+   "text": "none",
+   "start": 2.8,
+   "end": 2.96,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 3.0,
+   "end": 3.04,
+   "type": "word"
+  },
+  {
+   "text": "it.",
+   "start": 3.12,
+   "end": 3.36,
+   "type": "word"
+  },
+  {
+   "text": "But",
+   "start": 3.68,
+   "end": 3.76,
+   "type": "word"
+  },
+  {
+   "text": "why?",
+   "start": 3.92,
+   "end": 4.56,
+   "type": "word"
+  },
+  {
+   "text": "Copying",
+   "start": 4.8,
+   "end": 5.28,
+   "type": "word"
+  },
+  {
+   "text": "feels",
+   "start": 5.44,
+   "end": 5.76,
+   "type": "word"
+  },
+  {
+   "text": "like",
+   "start": 5.84,
+   "end": 6.0,
+   "type": "word"
+  },
+  {
+   "text": "studying.",
+   "start": 6.08,
+   "end": 6.64,
+   "type": "word"
+  },
+  {
+   "text": "But",
+   "start": 6.88,
+   "end": 6.96,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 7.0,
+   "end": 7.04,
+   "type": "word"
+  },
+  {
+   "text": "words",
+   "start": 7.12,
+   "end": 7.36,
+   "type": "word"
+  },
+  {
+   "text": "go",
+   "start": 7.44,
+   "end": 7.52,
+   "type": "word"
+  },
+  {
+   "text": "from",
+   "start": 7.6,
+   "end": 7.76,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 7.8,
+   "end": 7.84,
+   "type": "word"
+  },
+  {
+   "text": "page,",
+   "start": 7.92,
+   "end": 8.56,
+   "type": "word"
+  },
+  {
+   "text": "to",
+   "start": 8.6,
+   "end": 8.64,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 8.72,
+   "end": 8.8,
+   "type": "word"
+  },
+  {
+   "text": "pen,",
+   "start": 8.88,
+   "end": 9.44,
+   "type": "word"
+  },
+  {
+   "text": "to",
+   "start": 9.48,
+   "end": 9.52,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 9.6,
+   "end": 9.64,
+   "type": "word"
+  },
+  {
+   "text": "page.",
+   "start": 9.68,
+   "end": 10.32,
+   "type": "word"
+  },
+  {
+   "text": "Your",
+   "start": 10.48,
+   "end": 10.64,
+   "type": "word"
+  },
+  {
+   "text": "brain",
+   "start": 10.8,
+   "end": 10.96,
+   "type": "word"
+  },
+  {
+   "text": "copied",
+   "start": 11.04,
+   "end": 11.44,
+   "type": "word"
+  },
+  {
+   "text": "them.",
+   "start": 11.56,
+   "end": 11.92,
+   "type": "word"
+  },
+  {
+   "text": "It",
+   "start": 11.96,
+   "end": 12.0,
+   "type": "word"
+  },
+  {
+   "text": "never",
+   "start": 12.16,
+   "end": 12.4,
+   "type": "word"
+  },
+  {
+   "text": "had",
+   "start": 12.48,
+   "end": 12.56,
+   "type": "word"
+  },
+  {
+   "text": "to",
+   "start": 12.64,
+   "end": 12.72,
+   "type": "word"
+  },
+  {
+   "text": "use",
+   "start": 12.8,
+   "end": 13.04,
+   "type": "word"
+  },
+  {
+   "text": "them.",
+   "start": 13.12,
+   "end": 13.6,
+   "type": "word"
+  },
+  {
+   "text": "So",
+   "start": 13.68,
+   "end": 13.76,
+   "type": "word"
+  },
+  {
+   "text": "they",
+   "start": 14.0,
+   "end": 14.16,
+   "type": "word"
+  },
+  {
+   "text": "fade.",
+   "start": 14.36,
+   "end": 14.88,
+   "type": "word"
+  },
+  {
+   "text": "Pulling",
+   "start": 14.96,
+   "end": 15.12,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 15.2,
+   "end": 15.24,
+   "type": "word"
+  },
+  {
+   "text": "answer",
+   "start": 15.28,
+   "end": 15.6,
+   "type": "word"
+  },
+  {
+   "text": "out",
+   "start": 15.68,
+   "end": 15.76,
+   "type": "word"
+  },
+  {
+   "text": "yourself",
+   "start": 15.88,
+   "end": 16.4,
+   "type": "word"
+  },
+  {
+   "text": "is",
+   "start": 16.48,
+   "end": 16.56,
+   "type": "word"
+  },
+  {
+   "text": "what",
+   "start": 16.64,
+   "end": 16.72,
+   "type": "word"
+  },
+  {
+   "text": "makes",
+   "start": 16.8,
+   "end": 16.96,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 17.0,
+   "end": 17.04,
+   "type": "word"
+  },
+  {
+   "text": "stick.",
+   "start": 17.2,
+   "end": 17.92,
+   "type": "word"
+  },
+  {
+   "text": "So",
+   "start": 18.0,
+   "end": 18.08,
+   "type": "word"
+  },
+  {
+   "text": "use",
+   "start": 18.16,
+   "end": 18.32,
+   "type": "word"
+  },
+  {
+   "text": "Unspool:",
+   "start": 18.4,
+   "end": 19.28,
+   "type": "word"
+  },
+  {
+   "text": "take",
+   "start": 19.36,
+   "end": 19.44,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 19.48,
+   "end": 19.52,
+   "type": "word"
+  },
+  {
+   "text": "picture",
+   "start": 19.6,
+   "end": 19.84,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 19.88,
+   "end": 19.92,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 20.0,
+   "end": 20.08,
+   "type": "word"
+  },
+  {
+   "text": "notes",
+   "start": 20.28,
+   "end": 20.48,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 20.56,
+   "end": 20.64,
+   "type": "word"
+  },
+  {
+   "text": "turn",
+   "start": 20.72,
+   "end": 20.8,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 20.88,
+   "end": 20.96,
+   "type": "word"
+  },
+  {
+   "text": "into",
+   "start": 21.08,
+   "end": 21.2,
+   "type": "word"
+  },
+  {
+   "text": "reels",
+   "start": 21.28,
+   "end": 21.6,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 21.68,
+   "end": 21.76,
+   "type": "word"
+  },
+  {
+   "text": "quizzes",
+   "start": 21.8,
+   "end": 22.16,
+   "type": "word"
+  },
+  {
+   "text": "that",
+   "start": 22.2,
+   "end": 22.24,
+   "type": "word"
+  },
+  {
+   "text": "explain",
+   "start": 22.32,
+   "end": 22.72,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 22.8,
+   "end": 22.88,
+   "type": "word"
+  },
+  {
+   "text": "simply.",
+   "start": 22.96,
+   "end": 23.6,
+   "type": "word"
+  },
+  {
+   "text": "Try",
+   "start": 23.72,
+   "end": 23.84,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 23.92,
+   "end": 24.0,
+   "type": "word"
+  },
+  {
+   "text": "free,",
+   "start": 24.12,
+   "end": 24.4,
+   "type": "word"
+  },
+  {
+   "text": "at",
+   "start": 24.48,
+   "end": 24.56,
+   "type": "word"
+  },
+  {
+   "text": "unspool",
+   "start": 24.64,
+   "end": 25.2,
+   "type": "word"
+  },
+  {
+   "text": "dot",
+   "start": 25.28,
+   "end": 25.36,
+   "type": "word"
+  },
+  {
+   "text": "c",
+   "start": 25.44,
+   "end": 25.6,
+   "type": "word"
+  },
+  {
+   "text": "c.",
+   "start": 25.68,
+   "end": 26.16,
+   "type": "word"
+  }
+ ]
+}

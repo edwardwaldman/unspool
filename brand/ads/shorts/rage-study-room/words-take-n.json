@@ -1,0 +1,287 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "n",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke",
+ "model": "eleven_v4",
+ "characters": 298,
+ "made_at": "2026-12-10T05:25:38+00:00",
+ "text": "You guys chose: book the study room.\n\nAsha booked study room B for finals week.\n\nBianca's group walked in and took it. Threw her stuff in the hall.\n\nAsha studied on the floor: she took a picture of her notes. Unspool turned them into reels and quizzes.\n\nThen Bianca's group asked to copy her notes.",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "text": "guys",
+   "start": 0.24,
+   "end": 0.48
+  },
+  {
+   "text": "chose:",
+   "start": 0.56,
+   "end": 1.04
+  },
+  {
+   "text": "book",
+   "start": 1.36,
+   "end": 1.6
+  },
+  {
+   "text": "the",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "text": "study",
+   "start": 1.84,
+   "end": 2.08
+  },
+  {
+   "text": "room.",
+   "start": 2.16,
+   "end": 2.72
+  },
+  {
+   "text": "Asha",
+   "start": 2.96,
+   "end": 3.28
+  },
+  {
+   "text": "booked",
+   "start": 3.36,
+   "end": 3.6
+  },
+  {
+   "text": "study",
+   "start": 3.68,
+   "end": 3.92
+  },
+  {
+   "text": "room",
+   "start": 4.0,
+   "end": 4.24
+  },
+  {
+   "text": "B",
+   "start": 4.32,
+   "end": 4.64
+  },
+  {
+   "text": "for",
+   "start": 4.72,
+   "end": 4.8
+  },
+  {
+   "text": "finals",
+   "start": 4.88,
+   "end": 5.28
+  },
+  {
+   "text": "week.",
+   "start": 5.44,
+   "end": 5.8
+  },
+  {
+   "text": "Bianca's",
+   "start": 6.0,
+   "end": 6.4
+  },
+  {
+   "text": "group",
+   "start": 6.48,
+   "end": 6.72
+  },
+  {
+   "text": "walked",
+   "start": 6.84,
+   "end": 7.04
+  },
+  {
+   "text": "in",
+   "start": 7.16,
+   "end": 7.28
+  },
+  {
+   "text": "and",
+   "start": 7.36,
+   "end": 7.44
+  },
+  {
+   "text": "took",
+   "start": 7.52,
+   "end": 7.68
+  },
+  {
+   "text": "it.",
+   "start": 7.76,
+   "end": 8.08
+  },
+  {
+   "text": "Threw",
+   "start": 8.24,
+   "end": 8.4
+  },
+  {
+   "text": "her",
+   "start": 8.48,
+   "end": 8.56
+  },
+  {
+   "text": "stuff",
+   "start": 8.64,
+   "end": 8.88
+  },
+  {
+   "text": "in",
+   "start": 8.96,
+   "end": 9.04
+  },
+  {
+   "text": "the",
+   "start": 9.08,
+   "end": 9.12
+  },
+  {
+   "text": "hall.",
+   "start": 9.2,
+   "end": 9.76
+  },
+  {
+   "text": "Asha",
+   "start": 10.0,
+   "end": 10.32
+  },
+  {
+   "text": "studied",
+   "start": 10.4,
+   "end": 10.72
+  },
+  {
+   "text": "on",
+   "start": 10.8,
+   "end": 10.88
+  },
+  {
+   "text": "the",
+   "start": 10.92,
+   "end": 10.96
+  },
+  {
+   "text": "floor:",
+   "start": 11.04,
+   "end": 11.68
+  },
+  {
+   "text": "she",
+   "start": 11.76,
+   "end": 11.84
+  },
+  {
+   "text": "took",
+   "start": 11.92,
+   "end": 12.0
+  },
+  {
+   "text": "a",
+   "start": 12.053,
+   "end": 12.107
+  },
+  {
+   "text": "picture",
+   "start": 12.16,
+   "end": 12.48
+  },
+  {
+   "text": "of",
+   "start": 12.52,
+   "end": 12.56
+  },
+  {
+   "text": "her",
+   "start": 12.64,
+   "end": 12.72
+  },
+  {
+   "text": "notes.",
+   "start": 12.8,
+   "end": 13.4
+  },
+  {
+   "text": "Unspool",
+   "start": 13.6,
+   "end": 14.24
+  },
+  {
+   "text": "turned",
+   "start": 14.32,
+   "end": 14.56
+  },
+  {
+   "text": "them",
+   "start": 14.64,
+   "end": 14.72
+  },
+  {
+   "text": "into",
+   "start": 14.84,
+   "end": 14.96
+  },
+  {
+   "text": "reels",
+   "start": 15.04,
+   "end": 15.36
+  },
+  {
+   "text": "and",
+   "start": 15.44,
+   "end": 15.52
+  },
+  {
+   "text": "quizzes.",
+   "start": 15.6,
+   "end": 16.4
+  },
+  {
+   "text": "Then",
+   "start": 16.52,
+   "end": 16.64
+  },
+  {
+   "text": "Bianca's",
+   "start": 16.8,
+   "end": 17.28
+  },
+  {
+   "text": "group",
+   "start": 17.4,
+   "end": 17.52
+  },
+  {
+   "text": "asked",
+   "start": 17.6,
+   "end": 17.84
+  },
+  {
+   "text": "to",
+   "start": 17.88,
+   "end": 17.92
+  },
+  {
+   "text": "copy",
+   "start": 18.0,
+   "end": 18.24
+  },
+  {
+   "text": "her",
+   "start": 18.32,
+   "end": 18.4
+  },
+  {
+   "text": "notes.",
+   "start": 18.64,
+   "end": 19.12
+  }
+ ]
+}

@@ -1,0 +1,198 @@
+{
+ "cast": {
+  "nia": {
+   "name": "Nia",
+   "skin": "h",
+   "hair": "#151515",
+   "style": "bun",
+   "shirt": "#f2a7c0",
+   "outfit": "apron",
+   "apron": "#ffffff",
+   "tagcol": "#d35d7a"
+  },
+  "harper": {
+   "name": "Harper",
+   "skin": "a",
+   "hair": "#f0d080",
+   "style": "long",
+   "shirt": "#7fb2a0",
+   "acc": "headband",
+   "capcol": "#ffffff",
+   "tagcol": "#3a8a6a"
+  },
+  "mr": {
+   "name": "Mr. Kent",
+   "skin": "c",
+   "hair": "#6a4628",
+   "style": "short",
+   "shirt": "#5a6a8a",
+   "outfit": "cardigan",
+   "glasses": "true",
+   "tagcol": "#3a4a6a"
+  }
+ },
+ "lines": [
+  {
+   "who": "n",
+   "text": "Nia baked two hundred cupcakes. Harper put her name on the sign.",
+   "shots": [
+    {
+     "who": [],
+     "w": 0,
+     "type": "board",
+     "crowd": "happy",
+     "tag": "BAKE SALE · 7:30 AM",
+     "hit": true
+    },
+    {
+     "who": [
+      "harper"
+     ],
+     "w": 6,
+     "type": "low",
+     "face": {
+      "harper": "smug"
+     },
+     "pose": {
+      "harper": "hold"
+     },
+     "prop": {
+      "harper": "cake"
+     },
+     "crowd": "none",
+     "names": {
+      "harper": "HARPER"
+     }
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "Mr. Kent thanked Harper in front of everyone.",
+   "shots": [
+    {
+     "who": [
+      "mr",
+      "harper",
+      "nia"
+     ],
+     "w": 0,
+     "type": "wide",
+     "face": {
+      "mr": "happy",
+      "harper": "grin",
+      "nia": "hurt"
+     },
+     "pose": {
+      "harper": "hold"
+     },
+     "prop": {
+      "harper": "cake"
+     },
+     "crowd": "clap",
+     "names": {
+      "mr": "MR. KENT"
+     }
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "Nia was up till three baking.",
+   "shots": [
+    {
+     "who": [
+      "nia"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "nia": "hurt"
+     },
+     "crowd": "none",
+     "names": {
+      "nia": "NIA"
+     }
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "snap": true,
+   "text": "Between batches, she took a picture of her notes, and Unspool turned them into reels and quizzes."
+  },
+  {
+   "who": "n",
+   "text": "Then the trip money went missing. Harper said Nia took it.",
+   "shots": [
+    {
+     "who": [
+      "nia"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "nia": "shock"
+     },
+     "zoom": true,
+     "crowd": "none"
+    },
+    {
+     "who": [
+      "harper",
+      "nia"
+     ],
+     "w": 6,
+     "type": "two",
+     "face": {
+      "harper": "cry",
+      "nia": "shock"
+     },
+     "pose": {
+      "harper": "point"
+     },
+     "crowd": "whisper",
+     "red": true,
+     "hit": true
+    }
+   ]
+  }
+ ],
+ "tempo": "auto",
+ "id": "rage-bake-sale",
+ "title": "The Bake Sale",
+ "hook": "Nia baked 200 cupcakes... and Harper put HER name on the sign 😡 then took the trip money.",
+ "tags": [
+  "school",
+  "friendship",
+  "bake sale",
+  "storytime"
+ ],
+ "narrator": "Jessica",
+ "char_voice": "Liam",
+ "set": "cafeteria",
+ "subject": "chem",
+ "snapper": "nia",
+ "boards": {
+  "cafeteria": [
+   "BAKE SALE BY HARPER 🧁",
+   "ALL MONEY → CLASS TRIP"
+  ]
+ },
+ "key": [
+  "two",
+  "hundred",
+  "harper",
+  "nia",
+  "name",
+  "trip"
+ ],
+ "poll": {
+  "q": [
+   "WHAT SHOULD",
+   "NIA DO?"
+  ],
+  "a": "Ask to check Harper's bag",
+  "b": "Show the baking videos she filmed"
+ }
+}

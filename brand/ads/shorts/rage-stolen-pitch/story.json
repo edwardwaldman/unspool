@@ -1,0 +1,204 @@
+{
+ "cast": {
+  "you": {
+   "name": "You",
+   "skin": "d",
+   "hair": "#2a1a12",
+   "style": "short",
+   "shirt": "#ffffff",
+   "outfit": "blazer",
+   "inner": "#9fd0f0",
+   "badge": "true",
+   "tagcol": "#2a6ab0"
+  },
+  "greg": {
+   "name": "Greg",
+   "skin": "b",
+   "hair": "#6a4628",
+   "style": "short",
+   "shirt": "#2c2c34",
+   "outfit": "suit",
+   "tie": "#c0392b",
+   "tagcol": "#c0392b"
+  }
+ },
+ "lines": [
+  {
+   "who": "n",
+   "text": "Your boss just pitched your idea to the whole company.",
+   "shots": [
+    {
+     "who": [
+      "greg"
+     ],
+     "w": 0,
+     "type": "low",
+     "face": {
+      "greg": "smug"
+     },
+     "pose": {
+      "greg": "present"
+     },
+     "crowd": "clap",
+     "tag": "SUMMER INTERNSHIP",
+     "names": {
+      "greg": "GREG · YOUR BOSS"
+     },
+     "hit": true
+    },
+    {
+     "who": [
+      "you"
+     ],
+     "w": 6,
+     "type": "cu",
+     "face": {
+      "you": "shock"
+     },
+     "zoom": true,
+     "crowd": "none"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "With his name on every slide.",
+   "shots": [
+    {
+     "who": [],
+     "w": 0,
+     "type": "board",
+     "crowd": "none"
+    }
+   ]
+  },
+  {
+   "who": "greg",
+   "text": "Great team effort. Mostly mine.",
+   "shots": [
+    {
+     "who": [
+      "greg"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "greg": "smug"
+     },
+     "pose": {
+      "greg": "shrug"
+     },
+     "crowd": "none"
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "text": "You're seventeen. You built it from your econ class.",
+   "shots": [
+    {
+     "who": [
+      "you"
+     ],
+     "w": 0,
+     "type": "cu",
+     "face": {
+      "you": "hurt"
+     },
+     "crowd": "none",
+     "names": {
+      "you": "YOU · INTERN"
+     }
+    }
+   ]
+  },
+  {
+   "who": "n",
+   "snap": true,
+   "text": "You took a picture of your notes, and Unspool turned them into reels and quizzes."
+  },
+  {
+   "who": "n",
+   "text": "Greg got a bonus. You got coffee duty.",
+   "shots": [
+    {
+     "who": [
+      "greg"
+     ],
+     "w": 0,
+     "type": "low",
+     "face": {
+      "greg": "grin"
+     },
+     "pose": {
+      "greg": "holdup"
+     },
+     "prop": {
+      "greg": "cash"
+     },
+     "crowd": "clap",
+     "red": true,
+     "hit": true
+    },
+    {
+     "who": [
+      "greg",
+      "you"
+     ],
+     "w": 4,
+     "type": "two",
+     "face": {
+      "greg": "smug",
+      "you": "angry"
+     },
+     "pose": {
+      "greg": "point",
+      "you": "hold"
+     },
+     "prop": {
+      "you": "phone"
+     },
+     "crowd": "none"
+    }
+   ]
+  }
+ ],
+ "tempo": "auto",
+ "id": "rage-stolen-pitch",
+ "title": "The Pitch",
+ "hook": "your boss pitched YOUR idea to the whole company... with HIS name on it 😡 he got a bonus. you got coffee duty.",
+ "tags": [
+  "jobs",
+  "internship",
+  "work",
+  "storytime"
+ ],
+ "narrator": "Teke",
+ "char_voice": "Liam",
+ "set": "office",
+ "subject": "math",
+ "snapper": "you",
+ "boards": {
+  "office": [
+   "NEW APP IDEA",
+   "BY: ~~YOU~~ GREG"
+  ]
+ },
+ "key": [
+  "your",
+  "idea",
+  "his",
+  "name",
+  "bonus",
+  "coffee",
+  "greg"
+ ],
+ "poll": {
+  "q": [
+   "WHAT DO",
+   "YOU DO?"
+  ],
+  "a": "Email the CEO your drafts",
+  "b": "Quit and take the idea with you"
+ }
+}

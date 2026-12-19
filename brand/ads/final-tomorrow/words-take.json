@@ -1,0 +1,144 @@
+{
+ "source": "ElevenLabs /with-timestamps",
+ "speaker": "main",
+ "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+ "voice_name": "Liam - Energetic, Social Media Creator",
+ "model": "eleven_v4",
+ "characters": 138,
+ "made_at": "2026-12-06T16:09:01+00:00",
+ "text": "Spool. My final is tomorrow. I've read zero chapters. All sixty-four pages?! So I just... scroll? Wait. I actually get photosynthesis now.",
+ "words": [
+  {
+   "text": "Spool.",
+   "start": 0.0,
+   "end": 0.56,
+   "type": "word"
+  },
+  {
+   "text": "My",
+   "start": 0.64,
+   "end": 1.2,
+   "type": "word"
+  },
+  {
+   "text": "final",
+   "start": 1.28,
+   "end": 1.6,
+   "type": "word"
+  },
+  {
+   "text": "is",
+   "start": 1.68,
+   "end": 1.76,
+   "type": "word"
+  },
+  {
+   "text": "tomorrow.",
+   "start": 1.88,
+   "end": 2.56,
+   "type": "word"
+  },
+  {
+   "text": "I've",
+   "start": 2.72,
+   "end": 2.88,
+   "type": "word"
+  },
+  {
+   "text": "read",
+   "start": 3.0,
+   "end": 3.12,
+   "type": "word"
+  },
+  {
+   "text": "zero",
+   "start": 3.28,
+   "end": 3.6,
+   "type": "word"
+  },
+  {
+   "text": "chapters.",
+   "start": 3.68,
+   "end": 4.4,
+   "type": "word"
+  },
+  {
+   "text": "All",
+   "start": 4.56,
+   "end": 4.8,
+   "type": "word"
+  },
+  {
+   "text": "sixty-four",
+   "start": 4.96,
+   "end": 5.6,
+   "type": "word"
+  },
+  {
+   "text": "pages?!",
+   "start": 5.76,
+   "end": 6.56,
+   "type": "word"
+  },
+  {
+   "text": "So",
+   "start": 6.8,
+   "end": 6.88,
+   "type": "word"
+  },
+  {
+   "text": "I",
+   "start": 6.96,
+   "end": 7.04,
+   "type": "word"
+  },
+  {
+   "text": "just...",
+   "start": 7.12,
+   "end": 7.92,
+   "type": "word"
+  },
+  {
+   "text": "scroll?",
+   "start": 8.16,
+   "end": 8.48,
+   "type": "word"
+  },
+  {
+   "text": "Wait.",
+   "start": 9.04,
+   "end": 9.36,
+   "type": "word"
+  },
+  {
+   "text": "I",
+   "start": 9.68,
+   "end": 9.84,
+   "type": "word"
+  },
+  {
+   "text": "actually",
+   "start": 9.92,
+   "end": 10.32,
+   "type": "word"
+  },
+  {
+   "text": "get",
+   "start": 10.4,
+   "end": 10.48,
+   "type": "word"
+  },
+  {
+   "text": "photosynthesis",
+   "start": 10.56,
+   "end": 11.28,
+   "type": "word"
+  },
+  {
+   "text": "now.",
+   "start": 11.36,
+   "end": 11.92,
+   "type": "word"
+  }
+ ]
+}

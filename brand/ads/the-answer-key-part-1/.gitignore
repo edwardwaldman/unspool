@@ -1,0 +1,4 @@
+# build output of opener.py / render-fresh.mjs (rebuilt, not committed)
+cut/
+opener/frames/
+opener/*.wav

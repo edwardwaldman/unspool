@@ -1,0 +1,318 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "leo",
+ "voice_id": "9rsicjjKdYCqJToSadMQ",
+ "voice_name": "Toby - Young & Friendly, Storytelling",
+ "model": "eleven_v4",
+ "characters": 267,
+ "made_at": "2026-12-09T01:27:35+00:00",
+ "text": "Ten years, Zoe, and you still quiz me before every test.\n\nLast night I took a picture of my notes, and Unspool turned them into reels and quizzes. I did every single one.\n\nCan you give this to Mr. Hart for me? It's my extra-credit lab. Tell him thanks for everything.",
+ "words": [
+  {
+   "text": "Ten",
+   "start": 0.0,
+   "end": 0.32,
+   "type": "word"
+  },
+  {
+   "text": "years,",
+   "start": 0.48,
+   "end": 0.92,
+   "type": "word"
+  },
+  {
+   "text": "Zoe,",
+   "start": 0.96,
+   "end": 1.6,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 1.68,
+   "end": 1.76,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 1.84,
+   "end": 1.92,
+   "type": "word"
+  },
+  {
+   "text": "still",
+   "start": 2.0,
+   "end": 2.32,
+   "type": "word"
+  },
+  {
+   "text": "quiz",
+   "start": 2.4,
+   "end": 2.64,
+   "type": "word"
+  },
+  {
+   "text": "me",
+   "start": 2.72,
+   "end": 2.8,
+   "type": "word"
+  },
+  {
+   "text": "before",
+   "start": 2.96,
+   "end": 3.12,
+   "type": "word"
+  },
+  {
+   "text": "every",
+   "start": 3.28,
+   "end": 3.6,
+   "type": "word"
+  },
+  {
+   "text": "test.",
+   "start": 3.68,
+   "end": 4.44,
+   "type": "word"
+  },
+  {
+   "text": "Last",
+   "start": 4.72,
+   "end": 4.96,
+   "type": "word"
+  },
+  {
+   "text": "night",
+   "start": 5.08,
+   "end": 5.2,
+   "type": "word"
+  },
+  {
+   "text": "I",
+   "start": 5.28,
+   "end": 5.36,
+   "type": "word"
+  },
+  {
+   "text": "took",
+   "start": 5.4,
+   "end": 5.44,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 5.52,
+   "end": 5.6,
+   "type": "word"
+  },
+  {
+   "text": "picture",
+   "start": 5.68,
+   "end": 5.92,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 5.96,
+   "end": 6.0,
+   "type": "word"
+  },
+  {
+   "text": "my",
+   "start": 6.08,
+   "end": 6.16,
+   "type": "word"
+  },
+  {
+   "text": "notes,",
+   "start": 6.24,
+   "end": 6.8,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 6.88,
+   "end": 6.96,
+   "type": "word"
+  },
+  {
+   "text": "Unspool",
+   "start": 7.04,
+   "end": 7.52,
+   "type": "word"
+  },
+  {
+   "text": "turned",
+   "start": 7.6,
+   "end": 7.76,
+   "type": "word"
+  },
+  {
+   "text": "them",
+   "start": 7.84,
+   "end": 7.92,
+   "type": "word"
+  },
+  {
+   "text": "into",
+   "start": 8.04,
+   "end": 8.16,
+   "type": "word"
+  },
+  {
+   "text": "reels",
+   "start": 8.24,
+   "end": 8.56,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 8.64,
+   "end": 8.88,
+   "type": "word"
+  },
+  {
+   "text": "quizzes.",
+   "start": 8.96,
+   "end": 9.52,
+   "type": "word"
+  },
+  {
+   "text": "I",
+   "start": 9.84,
+   "end": 9.92,
+   "type": "word"
+  },
+  {
+   "text": "did",
+   "start": 10.08,
+   "end": 10.24,
+   "type": "word"
+  },
+  {
+   "text": "every",
+   "start": 10.4,
+   "end": 10.56,
+   "type": "word"
+  },
+  {
+   "text": "single",
+   "start": 10.72,
+   "end": 10.96,
+   "type": "word"
+  },
+  {
+   "text": "one.",
+   "start": 11.04,
+   "end": 11.36,
+   "type": "word"
+  },
+  {
+   "text": "Can",
+   "start": 11.76,
+   "end": 11.84,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 11.92,
+   "end": 12.0,
+   "type": "word"
+  },
+  {
+   "text": "give",
+   "start": 12.08,
+   "end": 12.16,
+   "type": "word"
+  },
+  {
+   "text": "this",
+   "start": 12.24,
+   "end": 12.32,
+   "type": "word"
+  },
+  {
+   "text": "to",
+   "start": 12.36,
+   "end": 12.4,
+   "type": "word"
+  },
+  {
+   "text": "Mr.",
+   "start": 12.48,
+   "end": 12.64,
+   "type": "word"
+  },
+  {
+   "text": "Hart",
+   "start": 12.72,
+   "end": 12.96,
+   "type": "word"
+  },
+  {
+   "text": "for",
+   "start": 13.04,
+   "end": 13.12,
+   "type": "word"
+  },
+  {
+   "text": "me?",
+   "start": 13.2,
+   "end": 13.6,
+   "type": "word"
+  },
+  {
+   "text": "It's",
+   "start": 13.68,
+   "end": 13.8,
+   "type": "word"
+  },
+  {
+   "text": "my",
+   "start": 13.84,
+   "end": 13.92,
+   "type": "word"
+  },
+  {
+   "text": "extra-credit",
+   "start": 14.08,
+   "end": 14.48,
+   "type": "word"
+  },
+  {
+   "text": "lab.",
+   "start": 14.56,
+   "end": 14.88,
+   "type": "word"
+  },
+  {
+   "text": "Tell",
+   "start": 15.2,
+   "end": 15.28,
+   "type": "word"
+  },
+  {
+   "text": "him",
+   "start": 15.36,
+   "end": 15.44,
+   "type": "word"
+  },
+  {
+   "text": "thanks",
+   "start": 15.52,
+   "end": 15.76,
+   "type": "word"
+  },
+  {
+   "text": "for",
+   "start": 15.8,
+   "end": 15.84,
+   "type": "word"
+  },
+  {
+   "text": "everything.",
+   "start": 15.92,
+   "end": 16.72,
+   "type": "word"
+  }
+ ]
+}

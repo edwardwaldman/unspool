@@ -1,0 +1,297 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "n",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke",
+ "model": "eleven_v4",
+ "characters": 309,
+ "made_at": "2026-12-10T00:44:54+00:00",
+ "text": "Your cousin just got into Harvard. With your essay.\n\nYou emailed it to him for feedback. He changed one word.\n\nAunt Deb is reading it out loud.\n\nYou wrote that essay between finals: you took a picture of your notes, and Unspool turned them into reels and quizzes.\n\nNow your mom asks why yours isn't that good.",
+ "words": [
+  {
+   "text": "Your",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "text": "cousin",
+   "start": 0.24,
+   "end": 0.56
+  },
+  {
+   "text": "just",
+   "start": 0.64,
+   "end": 0.8
+  },
+  {
+   "text": "got",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "text": "into",
+   "start": 1.08,
+   "end": 1.2
+  },
+  {
+   "text": "Harvard.",
+   "start": 1.28,
+   "end": 2.04
+  },
+  {
+   "text": "With",
+   "start": 2.24,
+   "end": 2.4
+  },
+  {
+   "text": "your",
+   "start": 2.52,
+   "end": 2.64
+  },
+  {
+   "text": "essay.",
+   "start": 2.88,
+   "end": 3.28
+  },
+  {
+   "text": "You",
+   "start": 3.44,
+   "end": 3.6
+  },
+  {
+   "text": "emailed",
+   "start": 3.68,
+   "end": 4.0
+  },
+  {
+   "text": "it",
+   "start": 4.04,
+   "end": 4.08
+  },
+  {
+   "text": "to",
+   "start": 4.16,
+   "end": 4.24
+  },
+  {
+   "text": "him",
+   "start": 4.32,
+   "end": 4.4
+  },
+  {
+   "text": "for",
+   "start": 4.48,
+   "end": 4.64
+  },
+  {
+   "text": "feedback.",
+   "start": 4.92,
+   "end": 5.32
+  },
+  {
+   "text": "He",
+   "start": 5.44,
+   "end": 5.6
+  },
+  {
+   "text": "changed",
+   "start": 5.68,
+   "end": 6.0
+  },
+  {
+   "text": "one",
+   "start": 6.16,
+   "end": 6.32
+  },
+  {
+   "text": "word.",
+   "start": 6.4,
+   "end": 7.04
+  },
+  {
+   "text": "Aunt",
+   "start": 7.08,
+   "end": 7.28
+  },
+  {
+   "text": "Deb",
+   "start": 7.36,
+   "end": 7.6
+  },
+  {
+   "text": "is",
+   "start": 7.68,
+   "end": 7.76
+  },
+  {
+   "text": "reading",
+   "start": 7.84,
+   "end": 8.08
+  },
+  {
+   "text": "it",
+   "start": 8.12,
+   "end": 8.16
+  },
+  {
+   "text": "out",
+   "start": 8.24,
+   "end": 8.32
+  },
+  {
+   "text": "loud.",
+   "start": 8.4,
+   "end": 9.12
+  },
+  {
+   "text": "You",
+   "start": 9.2,
+   "end": 9.28
+  },
+  {
+   "text": "wrote",
+   "start": 9.32,
+   "end": 9.52
+  },
+  {
+   "text": "that",
+   "start": 9.6,
+   "end": 9.68
+  },
+  {
+   "text": "essay",
+   "start": 9.84,
+   "end": 10.0
+  },
+  {
+   "text": "between",
+   "start": 10.2,
+   "end": 10.4
+  },
+  {
+   "text": "finals:",
+   "start": 10.48,
+   "end": 11.28
+  },
+  {
+   "text": "you",
+   "start": 11.36,
+   "end": 11.44
+  },
+  {
+   "text": "took",
+   "start": 11.48,
+   "end": 11.52
+  },
+  {
+   "text": "a",
+   "start": 11.6,
+   "end": 11.64
+  },
+  {
+   "text": "picture",
+   "start": 11.68,
+   "end": 11.92
+  },
+  {
+   "text": "of",
+   "start": 12.0,
+   "end": 12.08
+  },
+  {
+   "text": "your",
+   "start": 12.16,
+   "end": 12.24
+  },
+  {
+   "text": "notes,",
+   "start": 12.44,
+   "end": 12.72
+  },
+  {
+   "text": "and",
+   "start": 12.84,
+   "end": 12.96
+  },
+  {
+   "text": "Unspool",
+   "start": 13.04,
+   "end": 13.68
+  },
+  {
+   "text": "turned",
+   "start": 13.76,
+   "end": 13.92
+  },
+  {
+   "text": "them",
+   "start": 14.0,
+   "end": 14.08
+  },
+  {
+   "text": "into",
+   "start": 14.2,
+   "end": 14.32
+  },
+  {
+   "text": "reels",
+   "start": 14.4,
+   "end": 14.72
+  },
+  {
+   "text": "and",
+   "start": 14.8,
+   "end": 14.88
+  },
+  {
+   "text": "quizzes.",
+   "start": 14.96,
+   "end": 15.76
+  },
+  {
+   "text": "Now",
+   "start": 15.84,
+   "end": 15.92
+  },
+  {
+   "text": "your",
+   "start": 16.0,
+   "end": 16.08
+  },
+  {
+   "text": "mom",
+   "start": 16.2,
+   "end": 16.32
+  },
+  {
+   "text": "asks",
+   "start": 16.4,
+   "end": 16.72
+  },
+  {
+   "text": "why",
+   "start": 16.84,
+   "end": 16.96
+  },
+  {
+   "text": "yours",
+   "start": 17.04,
+   "end": 17.36
+  },
+  {
+   "text": "isn't",
+   "start": 17.44,
+   "end": 17.6
+  },
+  {
+   "text": "that",
+   "start": 17.72,
+   "end": 17.84
+  },
+  {
+   "text": "good.",
+   "start": 18.0,
+   "end": 18.4
+  }
+ ]
+}

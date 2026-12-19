@@ -1,0 +1,232 @@
+[
+  {
+    "frame": 0,
+    "tag": "start",
+    "file": "00_t0.00_start.png"
+  },
+  {
+    "frame": 5,
+    "tag": "shot-s1-desk",
+    "file": "01_t0.17_shot-s1-desk.png"
+  },
+  {
+    "frame": 13,
+    "tag": "beat-s1.1-ringhl",
+    "file": "02_t0.43_beat-s1.1-ringhl.png"
+  },
+  {
+    "frame": 15,
+    "tag": "0.5s",
+    "file": "03_t0.50_0.5s.png"
+  },
+  {
+    "frame": 30,
+    "tag": "1.0s",
+    "file": "04_t1.00_1.0s.png"
+  },
+  {
+    "frame": 43,
+    "tag": "beat-s1.2-stampst1",
+    "file": "05_t1.43_beat-s1.2-stampst1.png"
+  },
+  {
+    "frame": 49,
+    "tag": "beat-s1.3-lifthl",
+    "file": "06_t1.63_beat-s1.3-lifthl.png"
+  },
+  {
+    "frame": 76,
+    "tag": "beat-s1.6-circlenote4",
+    "file": "07_t2.53_beat-s1.6-circlenote4.png"
+  },
+  {
+    "frame": 85,
+    "tag": "beat-s1.7-circlenote5",
+    "file": "08_t2.83_beat-s1.7-circlenote5.png"
+  },
+  {
+    "frame": 111,
+    "tag": "shot-s2-sketch",
+    "file": "09_t3.70_shot-s2-sketch.png"
+  },
+  {
+    "frame": 125,
+    "tag": "mascot-m0-count2",
+    "file": "10_t4.17_mascot-m0-count2.png"
+  },
+  {
+    "frame": 143,
+    "tag": "beat-s2.1-pick0",
+    "file": "11_t4.77_beat-s2.1-pick0.png"
+  },
+  {
+    "frame": 167,
+    "tag": "beat-s2.2-ring00",
+    "file": "12_t5.57_beat-s2.2-ring00.png"
+  },
+  {
+    "frame": 180,
+    "tag": "beat-s2.3-ring01",
+    "file": "13_t6.00_beat-s2.3-ring01.png"
+  },
+  {
+    "frame": 203,
+    "tag": "beat-s2.4-header00",
+    "file": "14_t6.77_beat-s2.4-header00.png"
+  },
+  {
+    "frame": 210,
+    "tag": "mascot-m2-point",
+    "file": "15_t7.00_mascot-m2-point.png"
+  },
+  {
+    "frame": 231,
+    "tag": "beat-s2.6-col10",
+    "file": "16_t7.70_beat-s2.6-col10.png"
+  },
+  {
+    "frame": 254,
+    "tag": "beat-s2.7-bar10",
+    "file": "17_t8.47_beat-s2.7-bar10.png"
+  },
+  {
+    "frame": 293,
+    "tag": "beat-s2.8-col11",
+    "file": "18_t9.77_beat-s2.8-col11.png"
+  },
+  {
+    "frame": 316,
+    "tag": "beat-s2.9-bar11",
+    "file": "19_t10.53_beat-s2.9-bar11.png"
+  },
+  {
+    "frame": 354,
+    "tag": "beat-s2.10-header11",
+    "file": "20_t11.80_beat-s2.10-header11.png"
+  },
+  {
+    "frame": 372,
+    "tag": "beat-s2.12-split2",
+    "file": "21_t12.40_beat-s2.12-split2.png"
+  },
+  {
+    "frame": 389,
+    "tag": "beat-s2.13-cram2",
+    "file": "22_t12.97_beat-s2.13-cram2.png"
+  },
+  {
+    "frame": 420,
+    "tag": "beat-s2.14-gap2",
+    "file": "23_t14.00_beat-s2.14-gap2.png"
+  },
+  {
+    "frame": 429,
+    "tag": "beat-s2.15-spaced2",
+    "file": "24_t14.30_beat-s2.15-spaced2.png"
+  },
+  {
+    "frame": 437,
+    "tag": "beat-s2.16-delta2",
+    "file": "25_t14.57_beat-s2.16-delta2.png"
+  },
+  {
+    "frame": 473,
+    "tag": "mascot-m7-pointup",
+    "file": "26_t15.77_mascot-m7-pointup.png"
+  },
+  {
+    "frame": 493,
+    "tag": "beat-s2.17-header22",
+    "file": "27_t16.43_beat-s2.17-header22.png"
+  },
+  {
+    "frame": 507,
+    "tag": "mascot-m8-stop",
+    "file": "28_t16.90_mascot-m8-stop.png"
+  },
+  {
+    "frame": 526,
+    "tag": "beat-s2.19-values175815minuteslater",
+    "file": "29_t17.53_beat-s2.19-values175815minuteslater.png"
+  },
+  {
+    "frame": 569,
+    "tag": "mascot-m9-shrug",
+    "file": "30_t18.97_mascot-m9-shrug.png"
+  },
+  {
+    "frame": 581,
+    "tag": "beat-s2.20-win11",
+    "file": "31_t19.37_beat-s2.20-win11.png"
+  },
+  {
+    "frame": 604,
+    "tag": "beat-s2.21-values156421weeklater",
+    "file": "32_t20.13_beat-s2.21-values156421weeklater.png"
+  },
+  {
+    "frame": 610,
+    "tag": "beat-s2.22-win10",
+    "file": "33_t20.33_beat-s2.22-win10.png"
+  },
+  {
+    "frame": 631,
+    "tag": "beat-s2.23-strike11",
+    "file": "34_t21.03_beat-s2.23-strike11.png"
+  },
+  {
+    "frame": 653,
+    "tag": "shot-s3-desk",
+    "file": "35_t21.77_shot-s3-desk.png"
+  },
+  {
+    "frame": 670,
+    "tag": "beat-s3.0-uiphone1",
+    "file": "36_t22.33_beat-s3.0-uiphone1.png"
+  },
+  {
+    "frame": 682,
+    "tag": "beat-s3.1-cam10001900125",
+    "file": "37_t22.73_beat-s3.1-cam10001900125.png"
+  },
+  {
+    "frame": 696,
+    "tag": "beat-s3.2-uiphone2",
+    "file": "38_t23.20_beat-s3.2-uiphone2.png"
+  },
+  {
+    "frame": 721,
+    "tag": "beat-s3.3-uiphone3",
+    "file": "39_t24.03_beat-s3.3-uiphone3.png"
+  },
+  {
+    "frame": 755,
+    "tag": "beat-s3.4-uiphone4",
+    "file": "40_t25.17_beat-s3.4-uiphone4.png"
+  },
+  {
+    "frame": 772,
+    "tag": "beat-s3.5-cam10001940134",
+    "file": "41_t25.73_beat-s3.5-cam10001940134.png"
+  },
+  {
+    "frame": 800,
+    "tag": "beat-s3.6-focushl",
+    "file": "42_t26.67_beat-s3.6-focushl.png"
+  },
+  {
+    "frame": 820,
+    "tag": "beat-s3.8-lowerhl",
+    "file": "43_t27.33_beat-s3.8-lowerhl.png"
+  },
+  {
+    "frame": 829,
+    "tag": "beat-s3.9-ringhl",
+    "file": "44_t27.63_beat-s3.9-ringhl.png"
+  },
+  {
+    "frame": 853,
+    "tag": "last",
+    "file": "45_t28.43_last.png"
+  }
+]

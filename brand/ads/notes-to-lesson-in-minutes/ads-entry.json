@@ -1,0 +1,33 @@
+{
+ "id": "notes-to-lesson-in-minutes",
+ "file": "brand/social/unspool-ad-notes-to-lesson-in-minutes.mp4",
+ "family": "notes-to-lesson-in-minutes",
+ "title": "Snap your notes, get a lesson in minutes",
+ "duration_s": 23.13,
+ "size": "1080x1920",
+ "caption_short_form": "bad test? 📉 snap your notes and Unspool turns them into narrated reels, graphs that draw themselves and a quick check after every reel · unspool.cc (link in bio)",
+ "caption_instagram": "bad test? 📉 snap your notes and Unspool turns them into narrated reels, graphs that draw themselves and a quick check after every reel · try it free at unspool.cc (link in bio)",
+ "eligible": true,
+ "format": "product-demo",
+ "format_why": "reel-system product ad (reel-system/output/notes-to-lesson-in-minutes): cut-for-cut timing, camera moves and intensity matched to an owner-supplied reference (structure only, nothing traced; beat map in notes.md), real app screens redrawn in code (studio composer, Unspooling card, reel player, quick check, share sheet)",
+ "series": null,
+ "voice": "narrated",
+ "voice_engine": "elevenlabs",
+ "voice_engine_why": "one ElevenLabs take, Jessica (eleven_v4), via reel-system voice stage, no edits",
+ "says_snap_line": true,
+ "says_snap_line_note": "says \"Snap your notes, and Unspool turns them into reels and quizzes\" at 7.0-10.5 s while the viewfinder, shutter and composer (\"Snap your notes, or upload a document.\") are on screen; unspool.cc is on screen at the end card and in the pinned comment",
+ "real_numbers": "61,653 views on the Locker Slam Instagram reel (Ayrshare analytics, 2026-12-13 20:19 UTC), shown with a source footnote; refresh before posting if wanted",
+ "ai_reel_test": true,
+ "ai_reel_test_why": "owner 2026-12-13: reel-system AI videos go on Instagram only, sporadically, as a test",
+ "topic_tags": [
+  "learnontiktok",
+  "highschool",
+  "studytok",
+  "biology"
+ ],
+ "topic_tags_why": "study product demo with a biology lesson inside: #learnontiktok + #highschool always, #studytok niche, #biology topic",
+ "music": "original bed generated in code (reel-system/pipeline/stages/synth.mjs)",
+ "ai_generated": true,
+ "ai_generated_why": "realistic AI voiceover (ElevenLabs) and code-made animation; carries the AI label",
+ "family_why": "its own family, so the no-reposts check does not treat it as a repost"
+}

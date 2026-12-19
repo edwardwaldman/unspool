@@ -1,0 +1,51 @@
+{
+ "id": "rage-science-fair-part-4",
+ "title": "The Science Fair · Part 4",
+ "hook": "part 4: you crashed state with your photos... then your best friend did THIS 😡",
+ "tags": ["school", "science fair", "chemistry", "storytime"],
+ "tags_why": "the series' state science fair, a chemistry project, the lab partner and the best friend who stole the credit",
+ "narrator": "Teke", "char_voice": "Liam", "tempo": 1.15,
+ "set": "stage", "subject": "chem", "snapper": "priya",
+ "key": ["tyler", "maya", "photos", "dates", "disqualified", "boos", "ten", "four", "medal", "anyway"],
+ "boards": {"stage": ["STATE SCIENCE FAIR", "FINALS"]},
+ "cast": {
+  "priya": {"name": "Priya", "skin": "f", "hair": "#1a120c", "style": "long", "shirt": "#2f8f6a", "pants": "#24345c", "glasses": true, "tagcol": "#2f8f6a"},
+  "tyler": {"name": "Tyler", "skin": "b", "hair": "#c89a4a", "style": "spiky", "shirt": "#1f2a44", "outfit": "blazer", "pants": "#3a3a44", "tagcol": "#c0392b"},
+  "maya": {"name": "Maya", "skin": "c", "hair": "#1a120c", "style": "ponytail", "shirt": "#f0b429", "pants": "#2a2f3a", "tagcol": "#c08a10"},
+  "judge": {"name": "Judge", "skin": "e", "hair": "#eeeeee", "style": "white", "shirt": "#3a3f48", "outfit": "suit", "glasses": true, "badge": true, "tagcol": "#3a3f48"}
+ },
+ "prev": {"title": "THE SCIENCE FAIR · PART 3", "q": ["WHAT DO", "YOU DO?"], "a": "Crash state with your photos", "b": "Make Maya tell the truth", "pick": "a"},
+ "opener_line": "You guys chose: crash state with your photos.",
+ "lines": [
+  {"who": "n", "opener": true, "text": "You guys chose: crash state with your photos."},
+  {"who": "n", "gap": 0.12, "text": "So you walk into the state finals, phone up.", "shots": [
+   {"w": 0, "type": "two", "who": ["tyler", "maya"], "face": {"tyler": "smug", "maya": "smug"}, "pose": {"tyler": "hold"}, "prop": {"tyler": "trophy"}, "crowd": "neutral", "names": {"tyler": "TYLER", "maya": "MAYA"}},
+   {"w": 6, "type": "cu", "who": ["priya"], "face": {"priya": "determined"}, "pose": {"priya": "phone"}, "prop": {"priya": "phone"}, "crowd": "none", "names": {"priya": "YOU"}, "tag": "STATE FINALS"}]},
+  {"who": "n", "gap": 0.1, "text": "Three photos of your notes, dated weeks before Tyler's.", "shots": [
+   {"w": 0, "type": "phone", "who": ["priya"], "screen": {"kind": "chat", "title": "my notes · photos", "sub": "camera roll", "msgs": [["me", "📸 chem notes · Oct 2"], ["me", "📸 chem notes · Oct 9"], ["me", "📸 chem notes · Oct 16"]]}, "face": {"priya": "determined"}}]},
+  {"who": "n", "gap": 0.1, "text": "But Maya steps up first. With her own photos.", "shots": [
+   {"w": 0, "type": "ots", "who": ["priya", "maya"], "face": {"priya": "shock", "maya": "smug"}, "pose": {"maya": "holdup"}, "prop": {"maya": "phone"}, "crowd": "stare", "hit": true}]},
+  {"who": "n", "gap": 0.1, "text": "Your notes. Your handwriting. With earlier dates.", "shots": [
+   {"w": 0, "type": "phone", "who": ["maya"], "screen": {"kind": "chat", "title": "maya's photos", "sub": "edited", "msgs": [["Maya", "📸 chem notes · Sep 20"], ["Maya", "📸 chem notes · Sep 27"], ["Maya", "📸 chem notes · Oct 1"]], "colors": {"Maya": "#f0b429"}}, "face": {"maya": "smug"}, "red": true, "hit": true}]},
+  {"who": "tyler", "gap": 0.12, "text": "See? She copies everyone.", "shots": [
+   {"w": 0, "type": "low", "who": ["tyler"], "face": {"tyler": "smug"}, "pose": {"tyler": "point"}, "prop": {"tyler": "trophy"}, "crowd": "none"}]},
+  {"who": "n", "gap": 0.12, "text": "The judge disqualifies you, for false claims. And the whole hall boos.", "shots": [
+   {"w": 0, "type": "two", "who": ["judge", "priya"], "face": {"judge": "angry", "priya": "cry"}, "pose": {"judge": "point"}, "prop": {"judge": "paper:DISQUALIFIED"}, "crowd": "angry", "hit": true},
+   {"w": 7, "type": "wide", "who": ["priya"], "face": {"priya": "cry"}, "crowd": "angry", "tag": "BOOOO 👎", "tagbg": "#e6402e", "tagfg": "#fff"}]},
+  {"who": "n", "gap": 0.1, "text": "Then the judge allows one challenge: a live chemistry quiz, you against Tyler.", "shots": [
+   {"w": 0, "type": "board", "who": [], "board": ["ONE CHALLENGE", "LIVE QUIZ · PRIYA vs TYLER"], "crowd": "none"},
+   {"w": 9, "type": "two", "who": ["priya", "tyler"], "face": {"priya": "determined", "tyler": "smug"}, "crowd": "stare", "flash": true}]},
+  {"who": "n", "gap": 0.1, "snap": true, "text": "So every night, you take a picture of your notes, and Unspool turns them into reels and quizzes."},
+  {"who": "n", "gap": 0.16, "text": "Saturday, you answer all ten. Tyler gets four.", "shots": [
+   {"w": 0, "type": "board", "who": [], "board": ["LIVE QUIZ", "PRIYA 10 · TYLER 4"], "crowd": "none", "hit": true},
+   {"w": 5, "type": "cu", "who": ["tyler"], "face": {"tyler": "worried"}, "zoom": true, "crowd": "none"}]},
+  {"who": "n", "gap": 0.1, "text": "But the judges give Tyler the state medal anyway: \"The project counts, not the quiz.\"", "shots": [
+   {"w": 0, "type": "two", "who": ["judge", "tyler"], "face": {"judge": "happy", "tyler": "grin"}, "pose": {"judge": "clap", "tyler": "holdup"}, "prop": {"tyler": "medal"}, "crowd": "clap", "red": true, "hit": true},
+   {"w": 8, "type": "cu", "who": ["priya"], "face": {"priya": "angry"}, "crowd": "none"}]},
+  {"who": "n", "gap": 0.1, "text": "Then Tyler texts you: \"state champ says hi lol.\"", "shots": [
+   {"w": 0, "type": "phone", "who": ["priya"], "screen": {"kind": "text", "time": "9:14", "app": "MESSAGES", "from": "Tyler", "msg": "state champ says hi lol 🥇😂"}, "face": {"priya": "angry"}, "red": true, "hit": true}]},
+  {"who": "n", "gap": 0.1, "text": "Do you show the whole school the quiz video... or make Maya admit she faked the dates?", "shots": [
+   {"w": 0, "type": "cu", "who": ["priya"], "face": {"priya": "determined"}, "crowd": "none"}]}
+ ],
+ "poll": {"q": ["WHAT DO", "YOU DO?"], "a": "Show the whole school the quiz video", "b": "Make Maya admit she faked the dates"}
+}

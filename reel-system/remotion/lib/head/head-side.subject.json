@@ -1,0 +1,30 @@
+{
+  "name": "head-side",
+  "about": "A person's head and neck from the side (lateral view), facing the viewer's LEFT. Local px; drawn by HeadSide.tsx. Shares its canvas with head-section. pin* layers draw nothing: they only carry anchors for labels.",
+  "size": [760, 940],
+  "layers": {
+    "shadow":     { "center": [380, 470], "bbox": [100, 50, 740, 940], "anchor": [380, 470] },
+    "skin":       { "center": [380, 470], "bbox": [104, 58, 702, 940], "anchor": [300, 560] },
+    "hair":       { "center": [380, 470], "bbox": [224, 48, 718, 548], "anchor": [520, 160] },
+    "ear":        { "center": [380, 470], "bbox": [446, 340, 540, 516], "anchor": [500, 400] },
+    "eye":        { "center": [380, 470], "bbox": [210, 330, 300, 400], "anchor": [256, 382] },
+    "muscles":    { "center": [380, 470], "bbox": [286, 216, 530, 652], "anchor": [380, 300] },
+    "pinJaw":     { "center": [380, 470], "bbox": [150, 560, 440, 720], "anchor": [300, 650] },
+    "pinMuscleT": { "center": [380, 470], "bbox": [286, 216, 530, 404], "anchor": [440, 290] },
+    "pinMuscleM": { "center": [380, 470], "bbox": [300, 444, 432, 652], "anchor": [372, 560] },
+    "pinEye":     { "center": [380, 470], "bbox": [210, 330, 300, 400], "anchor": [262, 382] }
+  },
+  "points": {
+    "center": [380, 470],
+    "mouth": [168, 575],
+    "mouthOut": [60, 600],
+    "mouthFar": [-60, 640],
+    "nose": [110, 470],
+    "eye": [256, 382],
+    "ear": [478, 424],
+    "chin": [168, 664],
+    "forehead": [215, 250],
+    "jawJoint": [432, 452],
+    "crown": [405, 58]
+  }
+}

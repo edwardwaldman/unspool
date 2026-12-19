@@ -1,0 +1,272 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "n",
+ "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+ "voice_name": "Laura",
+ "model": "eleven_v4",
+ "characters": 286,
+ "made_at": "2026-12-10T05:29:45+00:00",
+ "text": "You guys chose: run the lights.\n\nOpening night. Skye forgot her lines. Then she pointed at you.\n\nShe said your lights blinded her.\n\nYou had exams anyway: you took a picture of your notes. Unspool turned them into reels and quizzes.\n\nThen the video came out. Your light was never on her.",
+ "words": [
+  {
+   "text": "You",
+   "start": 0.0,
+   "end": 0.16
+  },
+  {
+   "text": "guys",
+   "start": 0.24,
+   "end": 0.48
+  },
+  {
+   "text": "chose:",
+   "start": 0.56,
+   "end": 1.24
+  },
+  {
+   "text": "run",
+   "start": 1.44,
+   "end": 1.6
+  },
+  {
+   "text": "the",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "text": "lights.",
+   "start": 1.84,
+   "end": 2.6
+  },
+  {
+   "text": "Opening",
+   "start": 2.88,
+   "end": 3.2
+  },
+  {
+   "text": "night.",
+   "start": 3.28,
+   "end": 3.84
+  },
+  {
+   "text": "Skye",
+   "start": 4.08,
+   "end": 4.36
+  },
+  {
+   "text": "forgot",
+   "start": 4.4,
+   "end": 4.72
+  },
+  {
+   "text": "her",
+   "start": 4.8,
+   "end": 4.88
+  },
+  {
+   "text": "lines.",
+   "start": 5.16,
+   "end": 5.6
+  },
+  {
+   "text": "Then",
+   "start": 5.76,
+   "end": 6.0
+  },
+  {
+   "text": "she",
+   "start": 6.16,
+   "end": 6.32
+  },
+  {
+   "text": "pointed",
+   "start": 6.44,
+   "end": 6.64
+  },
+  {
+   "text": "at",
+   "start": 6.72,
+   "end": 6.8
+  },
+  {
+   "text": "you.",
+   "start": 6.88,
+   "end": 7.44
+  },
+  {
+   "text": "She",
+   "start": 7.52,
+   "end": 7.6
+  },
+  {
+   "text": "said",
+   "start": 7.68,
+   "end": 7.84
+  },
+  {
+   "text": "your",
+   "start": 7.92,
+   "end": 8.0
+  },
+  {
+   "text": "lights",
+   "start": 8.08,
+   "end": 8.4
+  },
+  {
+   "text": "blinded",
+   "start": 8.48,
+   "end": 8.96
+  },
+  {
+   "text": "her.",
+   "start": 9.08,
+   "end": 9.68
+  },
+  {
+   "text": "You",
+   "start": 9.76,
+   "end": 9.84
+  },
+  {
+   "text": "had",
+   "start": 9.92,
+   "end": 10.0
+  },
+  {
+   "text": "exams",
+   "start": 10.08,
+   "end": 10.48
+  },
+  {
+   "text": "anyway:",
+   "start": 10.6,
+   "end": 11.28
+  },
+  {
+   "text": "you",
+   "start": 11.36,
+   "end": 11.44
+  },
+  {
+   "text": "took",
+   "start": 11.52,
+   "end": 11.6
+  },
+  {
+   "text": "a",
+   "start": 11.64,
+   "end": 11.68
+  },
+  {
+   "text": "picture",
+   "start": 11.84,
+   "end": 12.0
+  },
+  {
+   "text": "of",
+   "start": 12.04,
+   "end": 12.08
+  },
+  {
+   "text": "your",
+   "start": 12.16,
+   "end": 12.24
+  },
+  {
+   "text": "notes.",
+   "start": 12.32,
+   "end": 13.04
+  },
+  {
+   "text": "Unspool",
+   "start": 13.12,
+   "end": 13.6
+  },
+  {
+   "text": "turned",
+   "start": 13.72,
+   "end": 13.84
+  },
+  {
+   "text": "them",
+   "start": 13.88,
+   "end": 13.92
+  },
+  {
+   "text": "into",
+   "start": 14.0,
+   "end": 14.24
+  },
+  {
+   "text": "reels",
+   "start": 14.32,
+   "end": 14.64
+  },
+  {
+   "text": "and",
+   "start": 14.72,
+   "end": 14.8
+  },
+  {
+   "text": "quizzes.",
+   "start": 14.88,
+   "end": 15.76
+  },
+  {
+   "text": "Then",
+   "start": 15.88,
+   "end": 16.0
+  },
+  {
+   "text": "the",
+   "start": 16.08,
+   "end": 16.16
+  },
+  {
+   "text": "video",
+   "start": 16.36,
+   "end": 16.56
+  },
+  {
+   "text": "came",
+   "start": 16.68,
+   "end": 16.8
+  },
+  {
+   "text": "out.",
+   "start": 16.92,
+   "end": 17.36
+  },
+  {
+   "text": "Your",
+   "start": 17.48,
+   "end": 17.6
+  },
+  {
+   "text": "light",
+   "start": 17.72,
+   "end": 17.84
+  },
+  {
+   "text": "was",
+   "start": 17.96,
+   "end": 18.08
+  },
+  {
+   "text": "never",
+   "start": 18.16,
+   "end": 18.48
+  },
+  {
+   "text": "on",
+   "start": 18.56,
+   "end": 18.72
+  },
+  {
+   "text": "her.",
+   "start": 18.88,
+   "end": 19.28
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "source": "ElevenLabs eleven_v4 /with-timestamps (one take, word times from its alignment)",
+ "speaker": "coach",
+ "voice_id": "pqHfZKP75CvOlQylNhV4",
+ "voice_name": "Bill",
+ "model": "eleven_v4",
+ "characters": 33,
+ "made_at": "2026-12-14T00:22:01+00:00",
+ "text": "That's school footage. Not yours.",
+ "words": [
+  {
+   "text": "That's",
+   "start": 0.0,
+   "end": 0.32
+  },
+  {
+   "text": "school",
+   "start": 0.4,
+   "end": 0.72
+  },
+  {
+   "text": "footage.",
+   "start": 0.8,
+   "end": 1.36
+  },
+  {
+   "text": "Not",
+   "start": 1.76,
+   "end": 1.92
+  },
+  {
+   "text": "yours.",
+   "start": 2.0,
+   "end": 2.72
+  }
+ ]
+}

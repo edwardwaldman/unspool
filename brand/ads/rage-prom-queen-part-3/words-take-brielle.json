@@ -1,0 +1,78 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "brielle",
+ "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+ "voice_name": "Laura",
+ "model": "eleven_v4",
+ "characters": 64,
+ "made_at": "2026-12-11T07:07:02+00:00",
+ "text": "She photoshopped it. She's been jealous of me since fifth grade.",
+ "words": [
+  {
+   "text": "She",
+   "start": 0.0,
+   "end": 0.24,
+   "type": "word"
+  },
+  {
+   "text": "photoshopped",
+   "start": 0.32,
+   "end": 0.96,
+   "type": "word"
+  },
+  {
+   "text": "it.",
+   "start": 1.04,
+   "end": 1.6,
+   "type": "word"
+  },
+  {
+   "text": "She's",
+   "start": 1.68,
+   "end": 1.84,
+   "type": "word"
+  },
+  {
+   "text": "been",
+   "start": 1.96,
+   "end": 2.08,
+   "type": "word"
+  },
+  {
+   "text": "jealous",
+   "start": 2.16,
+   "end": 2.4,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 2.48,
+   "end": 2.56,
+   "type": "word"
+  },
+  {
+   "text": "me",
+   "start": 2.64,
+   "end": 2.8,
+   "type": "word"
+  },
+  {
+   "text": "since",
+   "start": 2.92,
+   "end": 3.04,
+   "type": "word"
+  },
+  {
+   "text": "fifth",
+   "start": 3.2,
+   "end": 3.36,
+   "type": "word"
+  },
+  {
+   "text": "grade.",
+   "start": 3.52,
+   "end": 4.24,
+   "type": "word"
+  }
+ ]
+}

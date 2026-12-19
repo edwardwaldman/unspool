@@ -1,0 +1,408 @@
+{
+ "source": "ElevenLabs /with-timestamps",
+ "speaker": "main",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke - Documentary Narrator",
+ "model": "eleven_v4",
+ "characters": 352,
+ "made_at": "2026-12-06T16:03:54+00:00",
+ "text": "This is the laziest way to actually understand your homework. Highlight the whole assignment. Copy it. Paste it into Unspool, and hit go. It researches every question. Then turns it into short reels that explain it. Each one ends with a quiz, so you know you've got it. Now you actually get it, before you write a word. Try it free, at unspool dot c c.",
+ "words": [
+  {
+   "text": "This",
+   "start": 0.0,
+   "end": 0.24,
+   "type": "word"
+  },
+  {
+   "text": "is",
+   "start": 0.32,
+   "end": 0.48,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 0.56,
+   "end": 0.64,
+   "type": "word"
+  },
+  {
+   "text": "laziest",
+   "start": 0.8,
+   "end": 1.28,
+   "type": "word"
+  },
+  {
+   "text": "way",
+   "start": 1.36,
+   "end": 1.52,
+   "type": "word"
+  },
+  {
+   "text": "to",
+   "start": 1.6,
+   "end": 1.76,
+   "type": "word"
+  },
+  {
+   "text": "actually",
+   "start": 2.0,
+   "end": 2.24,
+   "type": "word"
+  },
+  {
+   "text": "understand",
+   "start": 2.36,
+   "end": 2.72,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 2.76,
+   "end": 2.8,
+   "type": "word"
+  },
+  {
+   "text": "homework.",
+   "start": 2.88,
+   "end": 3.56,
+   "type": "word"
+  },
+  {
+   "text": "Highlight",
+   "start": 3.76,
+   "end": 4.08,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 4.16,
+   "end": 4.24,
+   "type": "word"
+  },
+  {
+   "text": "whole",
+   "start": 4.4,
+   "end": 4.64,
+   "type": "word"
+  },
+  {
+   "text": "assignment.",
+   "start": 4.96,
+   "end": 5.44,
+   "type": "word"
+  },
+  {
+   "text": "Copy",
+   "start": 5.6,
+   "end": 5.92,
+   "type": "word"
+  },
+  {
+   "text": "it.",
+   "start": 6.04,
+   "end": 6.28,
+   "type": "word"
+  },
+  {
+   "text": "Paste",
+   "start": 6.4,
+   "end": 6.64,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 6.68,
+   "end": 6.72,
+   "type": "word"
+  },
+  {
+   "text": "into",
+   "start": 6.84,
+   "end": 6.96,
+   "type": "word"
+  },
+  {
+   "text": "Unspool,",
+   "start": 7.04,
+   "end": 7.68,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 7.72,
+   "end": 7.76,
+   "type": "word"
+  },
+  {
+   "text": "hit",
+   "start": 7.84,
+   "end": 8.0,
+   "type": "word"
+  },
+  {
+   "text": "go.",
+   "start": 8.08,
+   "end": 8.4,
+   "type": "word"
+  },
+  {
+   "text": "It",
+   "start": 8.64,
+   "end": 8.72,
+   "type": "word"
+  },
+  {
+   "text": "researches",
+   "start": 8.8,
+   "end": 9.52,
+   "type": "word"
+  },
+  {
+   "text": "every",
+   "start": 9.6,
+   "end": 9.84,
+   "type": "word"
+  },
+  {
+   "text": "question.",
+   "start": 9.92,
+   "end": 10.52,
+   "type": "word"
+  },
+  {
+   "text": "Then",
+   "start": 10.64,
+   "end": 10.88,
+   "type": "word"
+  },
+  {
+   "text": "turns",
+   "start": 10.96,
+   "end": 11.2,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 11.24,
+   "end": 11.28,
+   "type": "word"
+  },
+  {
+   "text": "into",
+   "start": 11.4,
+   "end": 11.52,
+   "type": "word"
+  },
+  {
+   "text": "short",
+   "start": 11.6,
+   "end": 11.84,
+   "type": "word"
+  },
+  {
+   "text": "reels",
+   "start": 11.88,
+   "end": 12.16,
+   "type": "word"
+  },
+  {
+   "text": "that",
+   "start": 12.24,
+   "end": 12.32,
+   "type": "word"
+  },
+  {
+   "text": "explain",
+   "start": 12.56,
+   "end": 12.8,
+   "type": "word"
+  },
+  {
+   "text": "it.",
+   "start": 12.88,
+   "end": 13.2,
+   "type": "word"
+  },
+  {
+   "text": "Each",
+   "start": 13.32,
+   "end": 13.44,
+   "type": "word"
+  },
+  {
+   "text": "one",
+   "start": 13.52,
+   "end": 13.6,
+   "type": "word"
+  },
+  {
+   "text": "ends",
+   "start": 13.68,
+   "end": 13.84,
+   "type": "word"
+  },
+  {
+   "text": "with",
+   "start": 13.92,
+   "end": 14.0,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 14.04,
+   "end": 14.08,
+   "type": "word"
+  },
+  {
+   "text": "quiz,",
+   "start": 14.16,
+   "end": 14.56,
+   "type": "word"
+  },
+  {
+   "text": "so",
+   "start": 14.64,
+   "end": 14.72,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 14.8,
+   "end": 14.96,
+   "type": "word"
+  },
+  {
+   "text": "know",
+   "start": 15.08,
+   "end": 15.2,
+   "type": "word"
+  },
+  {
+   "text": "you've",
+   "start": 15.28,
+   "end": 15.44,
+   "type": "word"
+  },
+  {
+   "text": "got",
+   "start": 15.52,
+   "end": 15.6,
+   "type": "word"
+  },
+  {
+   "text": "it.",
+   "start": 15.68,
+   "end": 16.0,
+   "type": "word"
+  },
+  {
+   "text": "Now",
+   "start": 16.08,
+   "end": 16.32,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 16.4,
+   "end": 16.64,
+   "type": "word"
+  },
+  {
+   "text": "actually",
+   "start": 16.88,
+   "end": 17.12,
+   "type": "word"
+  },
+  {
+   "text": "get",
+   "start": 17.2,
+   "end": 17.28,
+   "type": "word"
+  },
+  {
+   "text": "it,",
+   "start": 17.36,
+   "end": 17.6,
+   "type": "word"
+  },
+  {
+   "text": "before",
+   "start": 17.8,
+   "end": 18.0,
+   "type": "word"
+  },
+  {
+   "text": "you",
+   "start": 18.08,
+   "end": 18.16,
+   "type": "word"
+  },
+  {
+   "text": "write",
+   "start": 18.28,
+   "end": 18.4,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 18.44,
+   "end": 18.48,
+   "type": "word"
+  },
+  {
+   "text": "word.",
+   "start": 18.56,
+   "end": 19.12,
+   "type": "word"
+  },
+  {
+   "text": "Try",
+   "start": 19.2,
+   "end": 19.28,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 19.36,
+   "end": 19.44,
+   "type": "word"
+  },
+  {
+   "text": "free,",
+   "start": 19.52,
+   "end": 19.92,
+   "type": "word"
+  },
+  {
+   "text": "at",
+   "start": 20.0,
+   "end": 20.08,
+   "type": "word"
+  },
+  {
+   "text": "unspool",
+   "start": 20.2,
+   "end": 20.64,
+   "type": "word"
+  },
+  {
+   "text": "dot",
+   "start": 20.72,
+   "end": 20.8,
+   "type": "word"
+  },
+  {
+   "text": "c",
+   "start": 20.96,
+   "end": 21.12,
+   "type": "word"
+  },
+  {
+   "text": "c.",
+   "start": 21.24,
+   "end": 21.68,
+   "type": "word"
+  }
+ ]
+}

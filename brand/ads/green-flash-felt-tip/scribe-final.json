@@ -1,0 +1,521 @@
+{
+ "language_code": "eng",
+ "language_probability": 0.934805691242218,
+ "text": "Only 1% can cap the felt tip when it flashes green. Wait for it, wait for it. Or just take a picture of your notes or upload a PDF and Unspool turns them into reels and quizzes.",
+ "words": [
+  {
+   "text": "Only",
+   "start": 0.24,
+   "end": 0.44,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 0.44,
+   "end": 0.6,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "1%",
+   "start": 0.64,
+   "end": 1.18,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 1.18,
+   "end": 1.24,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "can",
+   "start": 1.24,
+   "end": 1.38,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 1.38,
+   "end": 1.44,
+   "type": "spacing",
+   "logprob": -0.01
+  },
+  {
+   "text": "cap",
+   "start": 1.44,
+   "end": 1.6,
+   "type": "word",
+   "logprob": -0.01
+  },
+  {
+   "text": " ",
+   "start": 1.6,
+   "end": 1.64,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "the",
+   "start": 1.64,
+   "end": 1.72,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 1.72,
+   "end": 1.78,
+   "type": "spacing",
+   "logprob": -0.01
+  },
+  {
+   "text": "felt",
+   "start": 1.78,
+   "end": 1.98,
+   "type": "word",
+   "logprob": -0.01
+  },
+  {
+   "text": " ",
+   "start": 1.98,
+   "end": 2.02,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "tip",
+   "start": 2.02,
+   "end": 2.2,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 2.2,
+   "end": 2.24,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "when",
+   "start": 2.24,
+   "end": 2.32,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 2.32,
+   "end": 2.36,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "it",
+   "start": 2.36,
+   "end": 2.42,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 2.42,
+   "end": 2.46,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "flashes",
+   "start": 2.46,
+   "end": 2.78,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 2.78,
+   "end": 2.82,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "green.",
+   "start": 2.82,
+   "end": 3.12,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 3.12,
+   "end": 3.32,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Wait",
+   "start": 3.32,
+   "end": 3.5,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 3.5,
+   "end": 3.56,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "for",
+   "start": 3.56,
+   "end": 3.74,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 3.74,
+   "end": 3.82,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "it,",
+   "start": 3.82,
+   "end": 4.04,
+   "type": "word",
+   "logprob": -0.02
+  },
+  {
+   "text": " ",
+   "start": 4.04,
+   "end": 4.42,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "wait",
+   "start": 4.42,
+   "end": 4.68,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 4.68,
+   "end": 4.76,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "for",
+   "start": 4.76,
+   "end": 4.92,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 4.92,
+   "end": 5.0,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "it.",
+   "start": 5.0,
+   "end": 5.24,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 5.24,
+   "end": 5.52,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "Or",
+   "start": 5.52,
+   "end": 5.66,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 5.66,
+   "end": 5.84,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "just",
+   "start": 5.84,
+   "end": 5.98,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 5.98,
+   "end": 6.04,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "take",
+   "start": 6.04,
+   "end": 6.14,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 6.14,
+   "end": 6.18,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "a",
+   "start": 6.18,
+   "end": 6.22,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 6.22,
+   "end": 6.28,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "picture",
+   "start": 6.28,
+   "end": 6.52,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 6.52,
+   "end": 6.56,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "of",
+   "start": 6.56,
+   "end": 6.62,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 6.62,
+   "end": 6.66,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "your",
+   "start": 6.66,
+   "end": 6.74,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 6.74,
+   "end": 6.78,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "notes",
+   "start": 6.78,
+   "end": 7.06,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 7.06,
+   "end": 7.3,
+   "type": "spacing",
+   "logprob": -0.05
+  },
+  {
+   "text": "or",
+   "start": 7.3,
+   "end": 7.46,
+   "type": "word",
+   "logprob": -0.05
+  },
+  {
+   "text": " ",
+   "start": 7.46,
+   "end": 7.52,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "upload",
+   "start": 7.52,
+   "end": 7.76,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 7.76,
+   "end": 7.8,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "a",
+   "start": 7.8,
+   "end": 7.84,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 7.84,
+   "end": 7.88,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "PDF",
+   "start": 7.88,
+   "end": 8.32,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 8.32,
+   "end": 8.58,
+   "type": "spacing",
+   "logprob": -0.35
+  },
+  {
+   "text": "and",
+   "start": 8.58,
+   "end": 8.7,
+   "type": "word",
+   "logprob": -0.35
+  },
+  {
+   "text": " ",
+   "start": 8.7,
+   "end": 8.76,
+   "type": "spacing",
+   "logprob": -0.01
+  },
+  {
+   "text": "Unspool",
+   "start": 8.76,
+   "end": 9.16,
+   "type": "word",
+   "logprob": -0.03
+  },
+  {
+   "text": " ",
+   "start": 9.16,
+   "end": 9.26,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "turns",
+   "start": 9.26,
+   "end": 9.48,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 9.48,
+   "end": 9.52,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "them",
+   "start": 9.52,
+   "end": 9.6,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 9.6,
+   "end": 9.64,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "into",
+   "start": 9.64,
+   "end": 9.86,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 9.86,
+   "end": 9.92,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "reels",
+   "start": 9.92,
+   "end": 10.26,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 10.26,
+   "end": 10.3,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "and",
+   "start": 10.3,
+   "end": 10.42,
+   "type": "word",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 10.42,
+   "end": 10.48,
+   "type": "spacing",
+   "logprob": 0.0
+  },
+  {
+   "text": "quizzes.",
+   "start": 10.48,
+   "end": 10.88,
+   "type": "word",
+   "logprob": 0.0
+  }
+ ],
+ "transcription_id": "W4xjbCDtHA2rrQMikQMm",
+ "audio_duration_secs": 12.0,
+ "says_snap_line": true
+}

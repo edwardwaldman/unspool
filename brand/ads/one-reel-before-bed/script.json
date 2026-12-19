@@ -1,0 +1,27 @@
+{
+  "note": "One Reel Before Bed: the parent session's final script, read exactly. ME = the boyfriend (first-person narrator), MIA = his girlfriend. gen-take.py reads each speaker's lines in order as one text (one take per voice); build-vo.py lays MIA's lines in between ME's.",
+  "voices": {
+    "me": {"voice_id": "9rsicjjKdYCqJToSadMQ", "voice_name": "Toby - Young & Friendly, Storytelling"},
+    "mia": {"voice_id": "cgSgspJ2msm6clMCkdW9", "voice_name": "Jessica - Playful, Bright, Warm"}
+  },
+  "lines": [
+    ["me", "My girlfriend moves to the other side of the world in seven days, and I only found out tonight."],
+    ["me", "Last month I was failing chemistry. Like, actually failing."],
+    ["me", "So Mia did everything. She quizzed me at lunch. She hid flashcards in my hoodie pocket. She drew the periodic table on my pizza box."],
+    ["me", "And every night at two a.m., her phone lit up her whole room."],
+    ["mia", "Go to sleep."],
+    ["me", "Part of me wondered who she was texting."],
+    ["me", "Then tonight, her phone lit up on my desk. No texts. Just my notes. Hundreds of pictures of my notes."],
+    ["me", "Every night, she'd been taking a picture of my notes, and Unspool turned them into reels and quizzes. For me."],
+    ["me", "Why didn't you tell me you were leaving?"],
+    ["mia", "Because you'd stop studying and just look at me like that. Don't be sad for seven days. Just pass. One reel before bed, okay?"],
+    ["me", "So for seven days, I studied. She bossed me around. I got every quiz right."],
+    ["me", "At the airport, she squeezed my hand."],
+    ["mia", "One reel before bed, okay?"],
+    ["me", "Only if you make them."],
+    ["mia", "I will."],
+    ["me", "That night, at two a.m., my phone lit up. A new reel. Every night, a new one. She kept her promise."],
+    ["me", "The chemistry final came back. An A. I sent her a picture. She sent back two words."],
+    ["mia", "Told you."]
+  ]
+}
