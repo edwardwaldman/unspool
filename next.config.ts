@@ -52,6 +52,8 @@ const nextConfig: NextConfig = {
     "/api/jobs/process": ["./node_modules/ffmpeg-static/ffmpeg"],
     "/api/jobs/revoice": ["./node_modules/ffmpeg-static/ffmpeg"],
     "/api/cron/cleanup": ["./node_modules/ffmpeg-static/ffmpeg"],
+    // The owner's before/after reel maker reads and renders clips in-function, captions in its own font.
+    "/api/owner/reel-maker": ["./node_modules/ffmpeg-static/ffmpeg", "./assets/reel-maker-fonts/**/*"],
     "/r/**": ["./brand/fonts/Unbounded-700.ttf", "./brand/fonts/Syne-800.ttf", "./brand/fonts/InstrumentSans-500.ttf"],
   },
   async headers() {
