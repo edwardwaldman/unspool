@@ -1,0 +1,216 @@
+{
+ "source": "ElevenLabs eleven_v4 alignment (word times returned with the take)",
+ "speaker": "main",
+ "voice_id": "QlCjkPJUp6HlitA0KpSD",
+ "voice_name": "Teke",
+ "model": "eleven_v4",
+ "characters": 184,
+ "made_at": "2026-12-19T15:23:11+00:00",
+ "text": "Only one percent can cap the correction pen when it flashes green. Steady, steady. Or just take a picture of your notes, or upload a PDF, and Unspool turns them into reels and quizzes.",
+ "words": [
+  {
+   "text": "Only",
+   "start": 0.0,
+   "end": 0.32,
+   "type": "word"
+  },
+  {
+   "text": "one",
+   "start": 0.4,
+   "end": 0.56,
+   "type": "word"
+  },
+  {
+   "text": "percent",
+   "start": 0.64,
+   "end": 1.04,
+   "type": "word"
+  },
+  {
+   "text": "can",
+   "start": 1.12,
+   "end": 1.28,
+   "type": "word"
+  },
+  {
+   "text": "cap",
+   "start": 1.4,
+   "end": 1.52,
+   "type": "word"
+  },
+  {
+   "text": "the",
+   "start": 1.56,
+   "end": 1.6,
+   "type": "word"
+  },
+  {
+   "text": "correction",
+   "start": 1.68,
+   "end": 2.08,
+   "type": "word"
+  },
+  {
+   "text": "pen",
+   "start": 2.16,
+   "end": 2.32,
+   "type": "word"
+  },
+  {
+   "text": "when",
+   "start": 2.4,
+   "end": 2.48,
+   "type": "word"
+  },
+  {
+   "text": "it",
+   "start": 2.56,
+   "end": 2.6,
+   "type": "word"
+  },
+  {
+   "text": "flashes",
+   "start": 2.64,
+   "end": 3.04,
+   "type": "word"
+  },
+  {
+   "text": "green.",
+   "start": 3.12,
+   "end": 3.52,
+   "type": "word"
+  },
+  {
+   "text": "Steady,",
+   "start": 4.0,
+   "end": 4.88,
+   "type": "word"
+  },
+  {
+   "text": "steady.",
+   "start": 4.96,
+   "end": 5.52,
+   "type": "word"
+  },
+  {
+   "text": "Or",
+   "start": 5.92,
+   "end": 6.16,
+   "type": "word"
+  },
+  {
+   "text": "just",
+   "start": 6.4,
+   "end": 6.56,
+   "type": "word"
+  },
+  {
+   "text": "take",
+   "start": 6.64,
+   "end": 6.8,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 6.88,
+   "end": 6.92,
+   "type": "word"
+  },
+  {
+   "text": "picture",
+   "start": 6.96,
+   "end": 7.2,
+   "type": "word"
+  },
+  {
+   "text": "of",
+   "start": 7.24,
+   "end": 7.28,
+   "type": "word"
+  },
+  {
+   "text": "your",
+   "start": 7.36,
+   "end": 7.44,
+   "type": "word"
+  },
+  {
+   "text": "notes,",
+   "start": 7.64,
+   "end": 8.0,
+   "type": "word"
+  },
+  {
+   "text": "or",
+   "start": 8.12,
+   "end": 8.24,
+   "type": "word"
+  },
+  {
+   "text": "upload",
+   "start": 8.32,
+   "end": 8.64,
+   "type": "word"
+  },
+  {
+   "text": "a",
+   "start": 8.68,
+   "end": 8.72,
+   "type": "word"
+  },
+  {
+   "text": "PDF,",
+   "start": 8.76,
+   "end": 9.44,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 9.56,
+   "end": 9.68,
+   "type": "word"
+  },
+  {
+   "text": "Unspool",
+   "start": 9.76,
+   "end": 10.32,
+   "type": "word"
+  },
+  {
+   "text": "turns",
+   "start": 10.4,
+   "end": 10.64,
+   "type": "word"
+  },
+  {
+   "text": "them",
+   "start": 10.68,
+   "end": 10.72,
+   "type": "word"
+  },
+  {
+   "text": "into",
+   "start": 10.8,
+   "end": 11.04,
+   "type": "word"
+  },
+  {
+   "text": "reels",
+   "start": 11.12,
+   "end": 11.44,
+   "type": "word"
+  },
+  {
+   "text": "and",
+   "start": 11.52,
+   "end": 11.6,
+   "type": "word"
+  },
+  {
+   "text": "quizzes.",
+   "start": 11.68,
+   "end": 12.4,
+   "type": "word"
+  }
+ ]
+}

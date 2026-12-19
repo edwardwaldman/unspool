@@ -218,7 +218,13 @@
        "green-cap-gel-pen",
        "green-flash",
        "pixel-flash",
-       "fade-cut"
+       "fade-cut",
+       "green-cap-sharpie",
+       "green-cap-dry-erase",
+       "green-cap-fineliner",
+       "green-flash-felt-tip",
+       "green-flash-glitter-pen",
+       "green-flash-correction-pen"
       ],
       "why": "owner 2026-12-09: \"every story must start with you guys chose ___ ... except for the cheating one\"",
       "equals": {
@@ -302,7 +308,13 @@
       "green-cap-gel-pen",
       "green-flash",
       "pixel-flash",
-      "fade-cut"
+      "fade-cut",
+      "green-cap-sharpie",
+      "green-cap-dry-erase",
+      "green-cap-fineliner",
+      "green-flash-felt-tip",
+      "green-flash-glitter-pen",
+      "green-flash-correction-pen"
      ],
      "ads_why": "owner 2026-12-11: \"Keep publishing these [timing challenges] they are doing really well drop the stories for now also someone wants another part on the Jake story so only post those\"",
      "formats_was": "story-series",
