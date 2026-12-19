@@ -468,7 +468,8 @@ function quickFirstReel(source: QuickSource, doc: { id: string; user_id: string 
       const capV = flags.known_notes_cap;
       const cap = capV === true ? 480 : typeof capV === "number" && capV >= 250 && capV <= 1200 ? Math.round(capV) : 0;
       // Pipeline flag known_notes_lenient: everyday science, how-things-work and general advice count as known.
-      const lenient = flags.known_notes_lenient === true;
+      // On unless set to false: with it off, everyday typed topics waited on a web search and reel 1 took 15-17 s.
+      const lenient = flags.known_notes_lenient !== false;
       const knownNote = [cap ? `cap=${cap}` : "", lenient ? "len=1" : ""].filter(Boolean).join(" ");
       const k = await knownTopicNotes(ask, { ...(known === true ? {} : { model: known }), ...(cap ? { maxTokens: cap } : {}), ...(lenient ? { lenient } : {}), signal: stop.signal, report: callTiming(doc.id, "call_research_known", knownNote ? { note: knownNote } : {}) }).catch(() => null);
       if (stop.signal.aborted) return null;

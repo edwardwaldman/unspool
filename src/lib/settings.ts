@@ -284,7 +284,7 @@ export type PipelineFlags = {
    * A typed topic's known notes treat everyday science, how-things-work, history, life skills and general advice as
    * known instead of asking for a web search (which adds 5-7 s before reel 1); anything recent, priced, ranked, local,
    * niche, about a named product/company/person/course unit, or asking what is current still searches. Lab: 28/28
-   * topics routed as expected vs 26/28. Timing note on call_research_known: len=1. Default off.
+   * topics routed as expected vs 26/28. Timing note on call_research_known: len=1. Default on; set false to turn off.
    */
   known_notes_lenient?: boolean;
   /**
