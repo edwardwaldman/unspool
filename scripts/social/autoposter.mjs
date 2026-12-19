@@ -776,6 +776,7 @@ const toMin = (s) => { const [h, m] = String(s).split(":").map(Number); return h
 // config.min_gap_minutes from the platform's other posts that day.
 // config.platforms.<p>.quiet_hours {from, to} (ET, may wrap midnight): no post is planned in that window.
 // Instagram: owner 2026-12-14 4:22 am ET (correcting 3:37 am): posts only 3 PM-3 AM ET, so quiet_hours is 03:00-15:00.
+// 2026-12-19 to 2027-01-02 (temp_window, school break): 12 PM-3 AM ET on every posting platform.
 function inQuiet(q, s) {
   if (!q?.from || !q?.to || !s) return false;
   const m = toMin(s), a = toMin(q.from), b = toMin(q.to);
@@ -2657,6 +2658,18 @@ async function main() {
     let n = bankTags(bank, pc.tag_source).length;
     if (!n && pl === "twitter") n = bankTags(bank, "instagram").length;
     poolSize[pl] = n;
+  }
+  // config.platforms.<p>.temp_window {until, quote, after: {quiet_hours, default_slots}}: an owner-set posting
+  // window for a few days (owner 2026-12-19: "for the next two weeks do 12 pm - 3 am ET"). The day after
+  // `until` (ET), the `after` settings come back by themselves and the window is logged as ended.
+  const today = tzParts(new Date()).date;
+  for (const [pl, pc] of Object.entries(log.config.platforms)) {
+    const tw = pc.temp_window;
+    if (!tw?.until || today <= tw.until) continue;
+    Object.assign(pc, tw.after || {});
+    (pc.temp_window_ended ||= []).push({ ...tw, ended_at: nowIso() });
+    delete pc.temp_window;
+    (log.decisions ||= []).push({ at: nowIso(), kind: "slots", decision: `${pl}: the owner's temporary posting window ended (${tw.until}); back to ${JSON.stringify(tw.after)}`, why: tw.quote });
   }
   const run = { at: nowIso(), command: cmd };
   switch (cmd) {

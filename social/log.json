@@ -20,9 +20,9 @@
     "enabled": true,
     "per_day": 3,
     "default_slots": [
-     "07:00",
      "12:30",
-     "19:00"
+     "19:00",
+     "23:30"
     ],
     "tag_source": "tiktok",
     "queued_experiments": [
@@ -66,27 +66,45 @@
       "since": "2026-12-08T04:22:22Z",
       "why": "TikTok is holding our posts back (last posts 4-6 views; guard on until 10 Dec 19:26 UTC). Held until the owner has read TikTok's Account check, then one test post (owner, 2026-12-08: \"do all\" on the research report)"
      }
+    },
+    "temp_window": {
+     "from": "2026-12-19",
+     "until": "2027-01-02",
+     "quote": "Oh yeah for the next two weeks do 12 pm - 3 am ET because people not going to school make sure we have enough reels for today",
+     "at": "2026-12-19T15:18:27Z",
+     "after": {
+      "default_slots": [
+       "07:00",
+       "12:30",
+       "19:00"
+      ],
+      "quiet_hours": null
+     }
+    },
+    "quiet_hours": {
+     "from": "03:01",
+     "to": "12:00"
     }
    },
    "instagram": {
     "enabled": true,
     "per_day": 15,
     "default_slots": [
+     "12:00",
+     "13:00",
+     "14:00",
      "15:00",
-     "15:48",
-     "16:36",
-     "17:24",
-     "18:12",
+     "16:00",
+     "17:00",
+     "18:00",
      "19:00",
-     "19:48",
-     "20:36",
-     "21:24",
-     "22:12",
+     "20:00",
+     "21:00",
+     "22:00",
      "23:00",
-     "23:48",
-     "24:36",
-     "25:24",
-     "26:12"
+     "24:00",
+     "25:00",
+     "26:00"
     ],
     "tag_source": "instagram",
     "max_per_day": 15,
@@ -372,7 +390,7 @@
     },
     "quiet_hours": {
      "from": "03:01",
-     "to": "15:00"
+     "to": "12:00"
     },
     "owner_rule_2026_12_15": {
      "quote": "ALSO INSTAGRAM SHOULD BE 2x an HOUR AND SO SBOULD YOUTUBE STOP YOUTUBE ONLY TOMINGS AND INSTAHRAM SUCCESSFUL STORIES + TIMINGS NOT RANDOM ONES",
@@ -386,21 +404,50 @@
      "date": "2026-12-18",
      "quote": "No for both yt and insta keep it 9 for yt and 15 for insta no matter what from 3pm to 3am",
      "confirmed": "Yes spam guard off and keep pushing the dm reel it has good potential"
+    },
+    "temp_window": {
+     "from": "2026-12-19",
+     "until": "2027-01-02",
+     "quote": "Oh yeah for the next two weeks do 12 pm - 3 am ET because people not going to school make sure we have enough reels for today",
+     "at": "2026-12-19T15:18:27Z",
+     "after": {
+      "quiet_hours": {
+       "from": "03:01",
+       "to": "15:00"
+      },
+      "default_slots": [
+       "15:00",
+       "15:48",
+       "16:36",
+       "17:24",
+       "18:12",
+       "19:00",
+       "19:48",
+       "20:36",
+       "21:24",
+       "22:12",
+       "23:00",
+       "23:48",
+       "24:36",
+       "25:24",
+       "26:12"
+      ]
+     }
     }
    },
    "youtube": {
     "enabled": true,
     "per_day": 9,
     "default_slots": [
-     "15:00",
-     "16:30",
-     "18:00",
-     "19:30",
-     "21:00",
+     "12:00",
+     "13:45",
+     "15:30",
+     "17:15",
+     "19:00",
+     "20:45",
      "22:30",
-     "24:00",
-     "25:30",
-     "27:00"
+     "24:15",
+     "26:00"
     ],
     "tag_source": "youtube",
     "max_per_day": 9,
@@ -470,7 +517,7 @@
     },
     "quiet_hours": {
      "from": "03:01",
-     "to": "15:00"
+     "to": "12:00"
     },
     "spam_guard_off": true,
     "owner_fixed_per_day": {
@@ -484,14 +531,37 @@
      "by": "owner",
      "quote": "Yes spam guard off and keep pushing the dm reel it has good potential",
      "was_until": "2026-12-21T05:38:38.376Z"
+    },
+    "temp_window": {
+     "from": "2026-12-19",
+     "until": "2027-01-02",
+     "quote": "Oh yeah for the next two weeks do 12 pm - 3 am ET because people not going to school make sure we have enough reels for today",
+     "at": "2026-12-19T15:18:27Z",
+     "after": {
+      "quiet_hours": {
+       "from": "03:01",
+       "to": "15:00"
+      },
+      "default_slots": [
+       "15:00",
+       "16:30",
+       "18:00",
+       "19:30",
+       "21:00",
+       "22:30",
+       "24:00",
+       "25:30",
+       "27:00"
+      ]
+     }
     }
    },
    "facebook": {
     "enabled": true,
     "per_day": 2,
     "default_slots": [
-     "07:00",
-     "16:30"
+     "13:00",
+     "20:00"
     ],
     "tag_source": "instagram",
     "max_per_day": 7,
@@ -512,7 +582,24 @@
      "why": "Facebook, 2026-12-06: The Essay Part 3b had 202 views against 96 for the product demo and 29-50 for the two trend explainers. Two story-series parts a day."
     },
     "spam_guard_at": "2026-12-14T10:07:02.952Z",
-    "spam_guard_until": "2026-12-17T10:07:02.952Z"
+    "spam_guard_until": "2026-12-17T10:07:02.952Z",
+    "temp_window": {
+     "from": "2026-12-19",
+     "until": "2027-01-02",
+     "quote": "Oh yeah for the next two weeks do 12 pm - 3 am ET because people not going to school make sure we have enough reels for today",
+     "at": "2026-12-19T15:18:27Z",
+     "after": {
+      "default_slots": [
+       "07:00",
+       "16:30"
+      ],
+      "quiet_hours": null
+     }
+    },
+    "quiet_hours": {
+     "from": "03:01",
+     "to": "12:00"
+    }
    },
    "twitter": {
     "enabled": false,
@@ -73072,6 +73159,12 @@
    "kind": "report",
    "decision": "daily report emailed to the owner",
    "why": "owner (2026-12-07): report what worked, what didn't and how many posted every day"
+  },
+  {
+   "at": "2026-12-19T15:25:00Z",
+   "kind": "slots",
+   "decision": "School break posting window 12 PM-3 AM ET on Instagram (15 hourly, 12:00-02:00), YouTube (9, every 105 min, 12:00-02:00), TikTok (12:30, 19:00, 23:30) and Facebook (13:00, 20:00) through 2027-01-02; the old slots and quiet hours come back on 2027-01-03 by themselves. Daily counts unchanged.",
+   "why": "owner 2026-12-19: \"Oh yeah for the next two weeks do 12 pm - 3 am ET because people not going to school make sure we have enough reels for today\""
   }
  ],
  "breakouts": [
