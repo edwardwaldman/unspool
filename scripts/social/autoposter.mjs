@@ -2148,6 +2148,10 @@ function cmdDaily(log, ads) {
     ...(log.escalations || []).filter((e) => !e.resolved).map((e) => `Escalated ${e.platform} comment (${e.reason}): "${e.text}" ${e.post_url || ""}`),
     ...(log.decisions || []).filter((d) => d.needs_owner && !d.resolved && new Date(d.at) >= since).map((d) => `${d.decision}: ${d.why}`),
     ...runwayNeeds(log, ads),
+    // a platform planned under its daily count today (no never-posted ad left that its lineup allows): the owner decides (new ads, a wider lineup or reposts)
+    ...pls.filter((pl) => { const pc = log.config.platforms[pl] || {}; const n = pc.owner_fixed_per_day?.n ?? pc.per_day; return n && !pc.owner_off && todayPosts.filter((p) => p.platform === pl).length < n; })
+      .map((pl) => { const pc = log.config.platforms[pl], n = pc.owner_fixed_per_day?.n ?? pc.per_day, k = todayPosts.filter((p) => p.platform === pl).length;
+        return `${pl} is short today: ${k} of ${n} planned. No never-posted ad is left that its lineup allows (no reposts). Make new ads, widen the lineup, or allow reposts.`; }),
   ];
   const sections = [
     ["Posted", [`Yesterday (${yesterday}): ${yLive} posts went out${yc.map(([pl, c]) => ` · ${pl} ${c.live}${c.failed ? ` (${c.failed} failed)` : ""}${c.waiting ? ` (+${c.waiting} still waiting)` : ""}`).join("")}.`, `Today (${date}): ${todayPosts.length} planned${pls.map((pl) => ` · ${pl} ${todayPosts.filter((p) => p.platform === pl).length}`).join("")}.`]],
