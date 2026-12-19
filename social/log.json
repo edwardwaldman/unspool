@@ -67660,6 +67660,240 @@
    "status": "scheduled",
    "ayrshare_id": "sHyqJpdugV7AmaGV1m9t",
    "created_at": "2026-12-19T15:40:05.434Z"
+  },
+  {
+   "plan_date": "2026-12-19",
+   "platform": "instagram",
+   "slot": "21:00",
+   "scheduled_for": "2026-12-20T02:00:00Z",
+   "video": "green-cap-fountain-pen",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/98f0886216b89536586ad51da484c3a788adcc61/brand/social/unspool-ad-green-cap-fountain-pen.mp4",
+   "caption": "only 1% can cap the fountain pen in the green 👀 what did you get? turn your notes into reels at unspool.cc (link in bio) #pausegame #pausechallenge #reelschallenge #relatable",
+   "title": null,
+   "tags": [
+    "pausegame",
+    "pausechallenge",
+    "reelschallenge",
+    "relatable"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "21:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "timing (best not yet on instagram)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "9NKwN1QmGQR0M8JDe5Fk",
+   "created_at": "2026-12-19T15:55:33.313Z"
+  },
+  {
+   "plan_date": "2026-12-19",
+   "platform": "instagram",
+   "slot": "22:00",
+   "scheduled_for": "2026-12-20T03:00:00Z",
+   "video": "green-cap-brush-pen",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/98f0886216b89536586ad51da484c3a788adcc61/brand/social/unspool-ad-green-cap-brush-pen.mp4",
+   "caption": "only 1% can cap the brush pen in the green 👀 what did you get? turn your notes into reels at unspool.cc (link in bio) #pausegame #pausechallenge #reelschallenge #relatable",
+   "title": null,
+   "tags": [
+    "pausegame",
+    "pausechallenge",
+    "reelschallenge",
+    "relatable"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "22:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "timing (best not yet on instagram)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "tjQTP3NTk80XkNEWBeBC",
+   "created_at": "2026-12-19T15:55:34.300Z"
+  },
+  {
+   "plan_date": "2026-12-19",
+   "platform": "instagram",
+   "slot": "23:00",
+   "scheduled_for": "2026-12-20T04:00:00Z",
+   "video": "green-cap-paint-marker",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/98f0886216b89536586ad51da484c3a788adcc61/brand/social/unspool-ad-green-cap-paint-marker.mp4",
+   "caption": "only 1% can cap the paint marker in the green 👀 what did you get? turn your notes into reels at unspool.cc (link in bio) #pausegame #pausechallenge #reelschallenge #relatable",
+   "title": null,
+   "tags": [
+    "pausegame",
+    "pausechallenge",
+    "reelschallenge",
+    "relatable"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "23:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "timing (best not yet on instagram)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "HE0R8jGXv5NYaMEjrQW1",
+   "created_at": "2026-12-19T15:55:35.478Z"
+  },
+  {
+   "plan_date": "2026-12-19",
+   "platform": "instagram",
+   "slot": "24:00",
+   "scheduled_for": "2026-12-20T05:00:00Z",
+   "video": "green-flash-chalk-marker",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/98f0886216b89536586ad51da484c3a788adcc61/brand/social/unspool-ad-green-flash-chalk-marker.mp4",
+   "caption": "only 1% can cap the chalk marker on the green flash 👀 did you pause it? turn your notes into reels at unspool.cc (link in bio) #pausegame #pausechallenge #reelschallenge #relatable",
+   "title": null,
+   "tags": [
+    "pausegame",
+    "pausechallenge",
+    "reelschallenge",
+    "relatable"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "24:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "timing (best not yet on instagram)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "ZWVWR99GRp8GtGnDQ8qr",
+   "created_at": "2026-12-19T15:55:36.628Z"
+  },
+  {
+   "plan_date": "2026-12-19",
+   "platform": "instagram",
+   "slot": "25:00",
+   "scheduled_for": "2026-12-20T06:00:00Z",
+   "video": "green-flash-metallic-marker",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/98f0886216b89536586ad51da484c3a788adcc61/brand/social/unspool-ad-green-flash-metallic-marker.mp4",
+   "caption": "only 1% can cap the metallic marker on the green flash 👀 did you pause it? turn your notes into reels at unspool.cc (link in bio) #pausegame #pausechallenge #reelschallenge #relatable",
+   "title": null,
+   "tags": [
+    "pausegame",
+    "pausechallenge",
+    "reelschallenge",
+    "relatable"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "25:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "timing (best not yet on instagram)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "AixzNwbTCIJwrI7Y4F0k",
+   "created_at": "2026-12-19T15:55:37.641Z"
+  },
+  {
+   "plan_date": "2026-12-19",
+   "platform": "instagram",
+   "slot": "26:00",
+   "scheduled_for": "2026-12-20T07:00:00Z",
+   "video": "green-flash-neon-marker",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/98f0886216b89536586ad51da484c3a788adcc61/brand/social/unspool-ad-green-flash-neon-marker.mp4",
+   "caption": "only 1% can cap the neon marker on the green flash 👀 did you pause it? turn your notes into reels at unspool.cc (link in bio) #pausegame #pausechallenge #reelschallenge #relatable",
+   "title": null,
+   "tags": [
+    "pausegame",
+    "pausechallenge",
+    "reelschallenge",
+    "relatable"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "26:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "timing (best not yet on instagram)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "GLtmPor5sBEovgExK1Jn",
+   "created_at": "2026-12-19T15:55:38.725Z"
   }
  ],
  "comments": {
@@ -68537,10 +68771,6 @@
  },
  "runs": [
   {
-   "at": "2026-12-16T09:38:29.031Z",
-   "command": "collect"
-  },
-  {
    "at": "2026-12-16T10:05:43.446Z",
    "command": "status"
   },
@@ -69334,6 +69564,10 @@
   },
   {
    "at": "2026-12-19T15:39:57.161Z",
+   "command": "plan"
+  },
+  {
+   "at": "2026-12-19T15:55:31.877Z",
    "command": "plan"
   }
  ],
