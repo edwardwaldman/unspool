@@ -2620,7 +2620,8 @@
     ],
     "why": "owner 2026-12-16 (relayed): \"Put out the mikan stuff today btw\": mikan-style \"comment your closest time\" timing ads, Instagram tonight after the 9:30 PM ET post",
     "done": {
-     "instagram": "5jgmlLwm3YDihdjIFOBG"
+     "instagram": "5jgmlLwm3YDihdjIFOBG",
+     "youtube": "vL9vpH1tBprFui5xp1zH"
     },
     "why_youtube": "owner 2026-12-16 6:48 pm ET (relayed): \"Same amount as yesterday ? I want the same as yesterday for insta and yt\" (tonight until 3 am ET)"
    },
@@ -2632,7 +2633,8 @@
     ],
     "why": "owner 2026-12-16 (relayed): \"Put out the mikan stuff today btw\": mikan-style \"comment your closest time\" timing ads, Instagram tonight after the 9:30 PM ET post",
     "done": {
-     "instagram": "lY5AKfOqmFeJeGNn5aP8"
+     "instagram": "lY5AKfOqmFeJeGNn5aP8",
+     "youtube": "jdY7YDXXVm8lAk0rRwgd"
     },
     "why_youtube": "owner 2026-12-16 6:48 pm ET (relayed): \"Same amount as yesterday ? I want the same as yesterday for insta and yt\" (tonight until 3 am ET)"
    },
@@ -31973,6 +31975,33 @@
       "follows": 0
      },
      "baseline": "rolling: our last 21 posts at 48h"
+    },
+    "7d": {
+     "at": "2026-12-19T03:51:10.426Z",
+     "age_h": 174.9,
+     "metrics": {
+      "views": 1524,
+      "watch": 0.4079,
+      "avg_watch_s": 9.14,
+      "likes": 40,
+      "comments": 21,
+      "shares": 0,
+      "saves": 4,
+      "follows": 1,
+      "reach": 1060,
+      "duration_s": 6.409
+     },
+     "score": 4.189,
+     "ratios": {
+      "views": 5,
+      "watch": 5,
+      "likes": 5,
+      "comments": 4.74,
+      "shares": 0,
+      "saves": 3.65,
+      "follows": 3.5
+     },
+     "baseline": "rolling: our last 21 posts at 7d"
     }
    },
    "stats48h": {
@@ -32137,6 +32166,33 @@
       "follows": 4.4
      },
      "baseline": "rolling: our last 22 posts at 48h"
+    },
+    "7d": {
+     "at": "2026-12-19T03:51:11.301Z",
+     "age_h": 171.9,
+     "metrics": {
+      "views": 348,
+      "watch": 0.0311,
+      "avg_watch_s": 15.71,
+      "likes": 4,
+      "comments": 16,
+      "shares": 0,
+      "saves": 2,
+      "follows": 1,
+      "reach": 277,
+      "duration_s": 59.119
+     },
+     "score": 1.453,
+     "ratios": {
+      "views": 1.21,
+      "watch": 0.5,
+      "likes": 0.95,
+      "comments": 3.61,
+      "shares": 0,
+      "saves": 1.83,
+      "follows": 3.5
+     },
+     "baseline": "rolling: our last 21 posts at 7d"
     }
    },
    "stats48h": {
@@ -32448,6 +32504,31 @@
       "follows": 5
      },
      "baseline": "rolling: our last 19 posts at 48h"
+    },
+    "7d": {
+     "at": "2026-12-19T03:51:11.534Z",
+     "age_h": 175.4,
+     "metrics": {
+      "views": 27828,
+      "watch": 206.64,
+      "avg_watch_s": 14,
+      "likes": 244,
+      "comments": 26,
+      "shares": 1,
+      "saves": 30,
+      "follows": 23
+     },
+     "score": 4.445,
+     "ratios": {
+      "views": 5,
+      "watch": 2.86,
+      "likes": 5,
+      "comments": 4.94,
+      "shares": 3.8,
+      "saves": 5,
+      "follows": 5
+     },
+     "baseline": "rolling: our last 19 posts at 7d"
     }
    },
    "stats48h": {
@@ -32592,6 +32673,31 @@
       "follows": 5
      },
      "baseline": "rolling: our last 20 posts at 48h"
+    },
+    "7d": {
+     "at": "2026-12-19T03:51:11.859Z",
+     "age_h": 171.4,
+     "metrics": {
+      "views": 1310,
+      "watch": 49.06,
+      "avg_watch_s": 29,
+      "likes": 23,
+      "comments": 7,
+      "shares": 0,
+      "saves": 5,
+      "follows": 5
+     },
+     "score": 1.56,
+     "ratios": {
+      "views": 1.19,
+      "watch": 0.68,
+      "likes": 2.29,
+      "comments": 1.33,
+      "shares": 0,
+      "saves": 2.07,
+      "follows": 5
+     },
+     "baseline": "rolling: our last 19 posts at 7d"
     }
    },
    "stats48h": {
@@ -33106,6 +33212,28 @@
       "shares": 0
      },
      "baseline": "rolling: our last 30 posts at 48h"
+    },
+    "7d": {
+     "at": "2026-12-19T03:51:12.080Z",
+     "age_h": 174.4,
+     "metrics": {
+      "views": 256,
+      "watch": 23.564799999999998,
+      "avg_watch_s": 23.564799999999998,
+      "likes": 1,
+      "comments": 2,
+      "shares": 0,
+      "reach": 240
+     },
+     "score": 2.02,
+     "ratios": {
+      "views": 2.27,
+      "watch": 1.18,
+      "likes": 5,
+      "comments": 2,
+      "shares": 0
+     },
+     "baseline": "rolling: our last 30 posts at 7d"
     }
    },
    "stats48h": {
@@ -33248,6 +33376,28 @@
       "shares": 0
      },
      "baseline": "rolling: our last 30 posts at 48h"
+    },
+    "7d": {
+     "at": "2026-12-19T03:51:12.306Z",
+     "age_h": 171.4,
+     "metrics": {
+      "views": 214,
+      "watch": 18.147576923076922,
+      "avg_watch_s": 18.147576923076922,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "reach": 199
+     },
+     "score": 1.062,
+     "ratios": {
+      "views": 1.89,
+      "watch": 0.91,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0
+     },
+     "baseline": "rolling: our last 30 posts at 7d"
     }
    },
    "stats48h": {
@@ -33381,6 +33531,25 @@
       "shares": 0
      },
      "baseline": "rolling: our last 30 posts at 48h"
+    },
+    "7d": {
+     "at": "2026-12-19T03:51:14.207Z",
+     "age_h": 168.4,
+     "metrics": {
+      "views": 5,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "reach": 4
+     },
+     "score": 0.189,
+     "ratios": {
+      "views": 0.04,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0
+     },
+     "baseline": "rolling: our last 30 posts at 7d"
     }
    },
    "stats48h": {
@@ -33521,6 +33690,28 @@
       "shares": 0
      },
      "baseline": "rolling: our last 30 posts at 48h"
+    },
+    "7d": {
+     "at": "2026-12-19T03:51:15.202Z",
+     "age_h": 169.9,
+     "metrics": {
+      "views": 191,
+      "watch": 12.572142857142858,
+      "avg_watch_s": 12.572142857142858,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "reach": 175
+     },
+     "score": 0.916,
+     "ratios": {
+      "views": 1.69,
+      "watch": 0.63,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0
+     },
+     "baseline": "rolling: our last 30 posts at 7d"
     }
    },
    "stats48h": {
@@ -34195,6 +34386,30 @@
       "saves": 0.22
      },
      "baseline": "rolling: our last 30 posts at 48h"
+    },
+    "7d": {
+     "at": "2026-12-19T03:51:15.609Z",
+     "age_h": 176.9,
+     "metrics": {
+      "views": 3956,
+      "watch": 6.71,
+      "avg_watch_s": 6.71,
+      "likes": 28,
+      "comments": 3,
+      "shares": 0,
+      "saves": 2,
+      "reach": 2279
+     },
+     "score": 0.435,
+     "ratios": {
+      "views": 0.69,
+      "watch": 0.59,
+      "likes": 0.35,
+      "comments": 0.1,
+      "shares": 0,
+      "saves": 0.2
+     },
+     "baseline": "rolling: our last 30 posts at 7d"
     }
    },
    "stats48h": {
@@ -34346,6 +34561,30 @@
       "saves": 2.71
      },
      "baseline": "rolling: our last 30 posts at 48h"
+    },
+    "7d": {
+     "at": "2026-12-19T03:51:16.142Z",
+     "age_h": 175.9,
+     "metrics": {
+      "views": 80368,
+      "watch": 11.422,
+      "avg_watch_s": 11.422,
+      "likes": 1027,
+      "comments": 33,
+      "shares": 96,
+      "saves": 27,
+      "reach": 38077
+     },
+     "score": 3.431,
+     "ratios": {
+      "views": 5,
+      "watch": 1.01,
+      "likes": 5,
+      "comments": 1.1,
+      "shares": 5,
+      "saves": 2.76
+     },
+     "baseline": "rolling: our last 30 posts at 7d"
     }
    },
    "stats48h": {
@@ -34497,6 +34736,30 @@
       "saves": 0.32
      },
      "baseline": "rolling: our last 30 posts at 48h"
+    },
+    "7d": {
+     "at": "2026-12-19T03:51:16.338Z",
+     "age_h": 174.9,
+     "metrics": {
+      "views": 25539,
+      "watch": 11.944,
+      "avg_watch_s": 11.944,
+      "likes": 243,
+      "comments": 1,
+      "shares": 32,
+      "saves": 3,
+      "reach": 12210
+     },
+     "score": 2.654,
+     "ratios": {
+      "views": 4.47,
+      "watch": 1.06,
+      "likes": 3.04,
+      "comments": 0.03,
+      "shares": 5,
+      "saves": 0.31
+     },
+     "baseline": "rolling: our last 30 posts at 7d"
     }
    },
    "stats48h": {
@@ -34648,6 +34911,30 @@
       "saves": 0.2
      },
      "baseline": "rolling: our last 30 posts at 48h"
+    },
+    "7d": {
+     "at": "2026-12-19T03:51:17.231Z",
+     "age_h": 173.9,
+     "metrics": {
+      "views": 3550,
+      "watch": 6.865,
+      "avg_watch_s": 6.865,
+      "likes": 39,
+      "comments": 5,
+      "shares": 0,
+      "saves": 2,
+      "reach": 2055
+     },
+     "score": 0.437,
+     "ratios": {
+      "views": 0.62,
+      "watch": 0.61,
+      "likes": 0.49,
+      "comments": 0.17,
+      "shares": 0,
+      "saves": 0.2
+     },
+     "baseline": "rolling: our last 30 posts at 7d"
     }
    },
    "stats48h": {
@@ -35040,6 +35327,28 @@
       "shares": 0
      },
      "baseline": "rolling: our last 30 posts at 48h"
+    },
+    "7d": {
+     "at": "2026-12-19T03:51:17.454Z",
+     "age_h": 176.4,
+     "metrics": {
+      "views": 237,
+      "watch": 15.373775,
+      "avg_watch_s": 15.373775,
+      "likes": 1,
+      "comments": 1,
+      "shares": 0,
+      "reach": 200
+     },
+     "score": 1.729,
+     "ratios": {
+      "views": 2.1,
+      "watch": 0.77,
+      "likes": 5,
+      "comments": 1,
+      "shares": 0
+     },
+     "baseline": "rolling: our last 30 posts at 7d"
     }
    },
    "stats48h": {
@@ -35271,6 +35580,30 @@
       "saves": 0.7
      },
      "baseline": "rolling: our last 30 posts at 48h"
+    },
+    "7d": {
+     "at": "2026-12-19T03:51:17.804Z",
+     "age_h": 168.3,
+     "metrics": {
+      "views": 34764,
+      "watch": 12.277,
+      "avg_watch_s": 12.277,
+      "likes": 419,
+      "comments": 13,
+      "shares": 11,
+      "saves": 7,
+      "reach": 16149
+     },
+     "score": 3.147,
+     "ratios": {
+      "views": 5,
+      "watch": 1.08,
+      "likes": 5,
+      "comments": 0.43,
+      "shares": 5,
+      "saves": 0.71
+     },
+     "baseline": "rolling: our last 30 posts at 7d"
     }
    },
    "stats48h": {
@@ -35724,6 +36057,30 @@
       "saves": 0.1
      },
      "baseline": "rolling: our last 30 posts at 48h"
+    },
+    "7d": {
+     "at": "2026-12-19T03:51:18.041Z",
+     "age_h": 169.7,
+     "metrics": {
+      "views": 4866,
+      "watch": 7.439,
+      "avg_watch_s": 7.439,
+      "likes": 50,
+      "comments": 7,
+      "shares": 2,
+      "saves": 1,
+      "reach": 2811
+     },
+     "score": 0.639,
+     "ratios": {
+      "views": 0.85,
+      "watch": 0.66,
+      "likes": 0.63,
+      "comments": 0.23,
+      "shares": 0.92,
+      "saves": 0.1
+     },
+     "baseline": "rolling: our last 30 posts at 7d"
     }
    },
    "stats48h": {
@@ -35875,6 +36232,30 @@
       "saves": 0
      },
      "baseline": "rolling: our last 30 posts at 48h"
+    },
+    "7d": {
+     "at": "2026-12-19T03:51:18.280Z",
+     "age_h": 169.2,
+     "metrics": {
+      "views": 3344,
+      "watch": 7.888,
+      "avg_watch_s": 7.888,
+      "likes": 34,
+      "comments": 3,
+      "shares": 0,
+      "saves": 0,
+      "reach": 1845
+     },
+     "score": 0.408,
+     "ratios": {
+      "views": 0.58,
+      "watch": 0.7,
+      "likes": 0.42,
+      "comments": 0.1,
+      "shares": 0,
+      "saves": 0
+     },
+     "baseline": "rolling: our last 30 posts at 7d"
     }
    },
    "stats48h": {
@@ -36026,6 +36407,30 @@
       "saves": 0.3
      },
      "baseline": "rolling: our last 30 posts at 48h"
+    },
+    "7d": {
+     "at": "2026-12-19T03:51:18.828Z",
+     "age_h": 168.7,
+     "metrics": {
+      "views": 3397,
+      "watch": 8.049,
+      "avg_watch_s": 8.049,
+      "likes": 36,
+      "comments": 1,
+      "shares": 0,
+      "saves": 3,
+      "reach": 1915
+     },
+     "score": 0.444,
+     "ratios": {
+      "views": 0.59,
+      "watch": 0.71,
+      "likes": 0.45,
+      "comments": 0.03,
+      "shares": 0,
+      "saves": 0.31
+     },
+     "baseline": "rolling: our last 30 posts at 7d"
     }
    },
    "stats48h": {
@@ -36745,6 +37150,31 @@
       "follows": 2.33
      },
      "baseline": "rolling: our last 21 posts at 48h"
+    },
+    "7d": {
+     "at": "2026-12-19T03:51:19.278Z",
+     "age_h": 168.4,
+     "metrics": {
+      "views": 15466,
+      "watch": 159.65,
+      "avg_watch_s": 15,
+      "likes": 206,
+      "comments": 31,
+      "shares": 1,
+      "saves": 25,
+      "follows": 13
+     },
+     "score": 4.321,
+     "ratios": {
+      "views": 5,
+      "watch": 2.21,
+      "likes": 5,
+      "comments": 5,
+      "shares": 3.8,
+      "saves": 5,
+      "follows": 5
+     },
+     "baseline": "rolling: our last 19 posts at 7d"
     }
    },
    "stats48h": {
@@ -56689,8 +57119,72 @@
       "follows": 0.11
      },
      "baseline": "rolling: our last 30 posts at 24h"
+    },
+    "48h": {
+     "at": "2026-12-19T03:51:19.452Z",
+     "age_h": 51.9,
+     "metrics": {
+      "views": 604,
+      "watch": 0.1765,
+      "avg_watch_s": 6.33,
+      "likes": 13,
+      "comments": 7,
+      "shares": 0,
+      "saves": 2,
+      "follows": 1,
+      "reach": 401,
+      "duration_s": 9.614
+     },
+     "score": 0.363,
+     "ratios": {
+      "views": 0.06,
+      "watch": 1.29,
+      "likes": 0.07,
+      "comments": 0.51,
+      "shares": 0,
+      "saves": 0.19,
+      "follows": 0.1
+     },
+     "baseline": "rolling: our last 30 posts at 48h"
     }
-   }
+   },
+   "stats48h": {
+    "views": 604,
+    "watch": 0.1765,
+    "avg_watch_s": 6.33,
+    "likes": 13,
+    "comments": 7,
+    "shares": 0,
+    "saves": 2,
+    "follows": 1,
+    "reach": 401,
+    "duration_s": 9.614
+   },
+   "stats_age_hours": 51.9,
+   "not_measured": [],
+   "score": 0.363,
+   "score_ratios": {
+    "views": 0.06,
+    "watch": 1.29,
+    "likes": 0.07,
+    "comments": 0.51,
+    "shares": 0,
+    "saves": 0.19,
+    "follows": 0.1
+   },
+   "baseline": {
+    "source": "rolling: our last 30 posts at 48h",
+    "avg": {
+     "views": 9985.13,
+     "watch": 0.14,
+     "likes": 180.7,
+     "comments": 13.8,
+     "shares": 2.7,
+     "saves": 10.8,
+     "follows": 9.53
+    }
+   },
+   "scored_at": "2026-12-19T03:51:19.452Z"
   },
   {
    "plan_date": "2026-12-16",
@@ -56914,8 +57408,61 @@
       "comments": 0.83
      },
      "baseline": "rolling: our last 30 posts at 24h"
+    },
+    "48h": {
+     "at": "2026-12-19T03:51:19.673Z",
+     "age_h": 54.4,
+     "metrics": {
+      "views": 204,
+      "watch": 11.005030303030304,
+      "avg_watch_s": 11.005030303030304,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "reach": 192
+     },
+     "score": 0.5,
+     "ratios": {
+      "views": 0.42,
+      "watch": 0.7,
+      "likes": 0,
+      "comments": 0.83
+     },
+     "baseline": "rolling: our last 30 posts at 48h"
     }
-   }
+   },
+   "stats48h": {
+    "views": 204,
+    "watch": 11.005030303030304,
+    "avg_watch_s": 11.005030303030304,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "reach": 192
+   },
+   "stats_age_hours": 54.4,
+   "not_measured": [
+    "saves",
+    "follows"
+   ],
+   "score": 0.5,
+   "score_ratios": {
+    "views": 0.42,
+    "watch": 0.7,
+    "likes": 0,
+    "comments": 0.83
+   },
+   "baseline": {
+    "source": "rolling: our last 30 posts at 48h",
+    "avg": {
+     "views": 482.53,
+     "watch": 15.74,
+     "likes": 1.67,
+     "comments": 1.2,
+     "shares": 0
+    }
+   },
+   "scored_at": "2026-12-19T03:51:19.673Z"
   },
   {
    "plan_date": "2026-12-16",
@@ -56991,8 +57538,72 @@
       "follows": 0
      },
      "baseline": "rolling: our last 30 posts at 24h"
+    },
+    "48h": {
+     "at": "2026-12-19T03:51:19.950Z",
+     "age_h": 55.4,
+     "metrics": {
+      "views": 594,
+      "watch": 0.2018,
+      "avg_watch_s": 6.4,
+      "likes": 7,
+      "comments": 3,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0,
+      "reach": 381,
+      "duration_s": 9.614
+     },
+     "score": 0.338,
+     "ratios": {
+      "views": 0.06,
+      "watch": 1.47,
+      "likes": 0.04,
+      "comments": 0.22,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "baseline": "rolling: our last 30 posts at 48h"
     }
-   }
+   },
+   "stats48h": {
+    "views": 594,
+    "watch": 0.2018,
+    "avg_watch_s": 6.4,
+    "likes": 7,
+    "comments": 3,
+    "shares": 0,
+    "saves": 0,
+    "follows": 0,
+    "reach": 381,
+    "duration_s": 9.614
+   },
+   "stats_age_hours": 55.4,
+   "not_measured": [],
+   "score": 0.338,
+   "score_ratios": {
+    "views": 0.06,
+    "watch": 1.47,
+    "likes": 0.04,
+    "comments": 0.22,
+    "shares": 0,
+    "saves": 0,
+    "follows": 0
+   },
+   "baseline": {
+    "source": "rolling: our last 30 posts at 48h",
+    "avg": {
+     "views": 9985.13,
+     "watch": 0.14,
+     "likes": 180.7,
+     "comments": 13.8,
+     "shares": 2.7,
+     "saves": 10.8,
+     "follows": 9.53
+    }
+   },
+   "scored_at": "2026-12-19T03:51:19.950Z"
   },
   {
    "plan_date": "2026-12-16",
@@ -57219,8 +57830,66 @@
       "comments": 0.19
      },
      "baseline": "rolling: our last 30 posts at 24h"
+    },
+    "48h": {
+     "at": "2026-12-19T03:51:20.200Z",
+     "age_h": 56.8,
+     "metrics": {
+      "views": 16,
+      "watch": 0,
+      "avg_watch_s": 0,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "score": 0.015,
+     "ratios": {
+      "views": 0,
+      "watch": 0,
+      "comments": 0.13,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "baseline": "rolling: our last 30 posts at 48h"
     }
-   }
+   },
+   "stats48h": {
+    "views": 16,
+    "watch": 0,
+    "avg_watch_s": 0,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0,
+    "follows": 0
+   },
+   "stats_age_hours": 56.8,
+   "not_measured": [
+    "likes"
+   ],
+   "score": 0.015,
+   "score_ratios": {
+    "views": 0,
+    "watch": 0,
+    "comments": 0.13,
+    "shares": 0,
+    "saves": 0,
+    "follows": 0
+   },
+   "baseline": {
+    "source": "rolling: our last 30 posts at 48h",
+    "avg": {
+     "views": 4197.37,
+     "watch": 59.23,
+     "likes": 0,
+     "comments": 7.87,
+     "shares": 0.17,
+     "saves": 0.9,
+     "follows": 0.37
+    }
+   },
+   "scored_at": "2026-12-19T03:51:20.200Z"
   },
   {
    "plan_date": "2026-12-16",
@@ -57304,8 +57973,66 @@
       "comments": 0.2
      },
      "baseline": "rolling: our last 30 posts at 24h"
+    },
+    "48h": {
+     "at": "2026-12-19T03:51:20.859Z",
+     "age_h": 55.5,
+     "metrics": {
+      "views": 16,
+      "watch": 0,
+      "avg_watch_s": 0,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "score": 0.015,
+     "ratios": {
+      "views": 0,
+      "watch": 0,
+      "comments": 0.13,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "baseline": "rolling: our last 30 posts at 48h"
     }
-   }
+   },
+   "stats48h": {
+    "views": 16,
+    "watch": 0,
+    "avg_watch_s": 0,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0,
+    "follows": 0
+   },
+   "stats_age_hours": 55.5,
+   "not_measured": [
+    "likes"
+   ],
+   "score": 0.015,
+   "score_ratios": {
+    "views": 0,
+    "watch": 0,
+    "comments": 0.13,
+    "shares": 0,
+    "saves": 0,
+    "follows": 0
+   },
+   "baseline": {
+    "source": "rolling: our last 30 posts at 48h",
+    "avg": {
+     "views": 4197.37,
+     "watch": 59.23,
+     "likes": 0,
+     "comments": 7.87,
+     "shares": 0.17,
+     "saves": 0.9,
+     "follows": 0.37
+    }
+   },
+   "scored_at": "2026-12-19T03:51:20.859Z"
   },
   {
    "plan_date": "2026-12-16",
@@ -57389,8 +58116,66 @@
       "comments": 0.2
      },
      "baseline": "rolling: our last 30 posts at 24h"
+    },
+    "48h": {
+     "at": "2026-12-19T03:51:21.467Z",
+     "age_h": 54.1,
+     "metrics": {
+      "views": 46,
+      "watch": 156.82,
+      "avg_watch_s": 15,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "score": 0.606,
+     "ratios": {
+      "views": 0.01,
+      "watch": 2.65,
+      "comments": 0.13,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "baseline": "rolling: our last 30 posts at 48h"
     }
-   }
+   },
+   "stats48h": {
+    "views": 46,
+    "watch": 156.82,
+    "avg_watch_s": 15,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0,
+    "follows": 0
+   },
+   "stats_age_hours": 54.1,
+   "not_measured": [
+    "likes"
+   ],
+   "score": 0.606,
+   "score_ratios": {
+    "views": 0.01,
+    "watch": 2.65,
+    "comments": 0.13,
+    "shares": 0,
+    "saves": 0,
+    "follows": 0
+   },
+   "baseline": {
+    "source": "rolling: our last 30 posts at 48h",
+    "avg": {
+     "views": 4197.37,
+     "watch": 59.23,
+     "likes": 0,
+     "comments": 7.87,
+     "shares": 0.17,
+     "saves": 0.9,
+     "follows": 0.37
+    }
+   },
+   "scored_at": "2026-12-19T03:51:21.467Z"
   },
   {
    "plan_date": "2026-12-16",
@@ -57474,8 +58259,66 @@
       "comments": 0.2
      },
      "baseline": "rolling: our last 30 posts at 24h"
+    },
+    "48h": {
+     "at": "2026-12-19T03:51:21.609Z",
+     "age_h": 52.8,
+     "metrics": {
+      "views": 49,
+      "watch": 105.47,
+      "avg_watch_s": 10,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "score": 0.414,
+     "ratios": {
+      "views": 0.01,
+      "watch": 1.78,
+      "comments": 0.13,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "baseline": "rolling: our last 30 posts at 48h"
     }
-   }
+   },
+   "stats48h": {
+    "views": 49,
+    "watch": 105.47,
+    "avg_watch_s": 10,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0,
+    "follows": 0
+   },
+   "stats_age_hours": 52.8,
+   "not_measured": [
+    "likes"
+   ],
+   "score": 0.414,
+   "score_ratios": {
+    "views": 0.01,
+    "watch": 1.78,
+    "comments": 0.13,
+    "shares": 0,
+    "saves": 0,
+    "follows": 0
+   },
+   "baseline": {
+    "source": "rolling: our last 30 posts at 48h",
+    "avg": {
+     "views": 4197.37,
+     "watch": 59.23,
+     "likes": 0,
+     "comments": 7.87,
+     "shares": 0.17,
+     "saves": 0.9,
+     "follows": 0.37
+    }
+   },
+   "scored_at": "2026-12-19T03:51:21.609Z"
   },
   {
    "plan_date": "2026-12-16",
@@ -57558,8 +58401,66 @@
       "comments": 4.74
      },
      "baseline": "rolling: our last 30 posts at 24h"
+    },
+    "48h": {
+     "at": "2026-12-19T03:51:22.575Z",
+     "age_h": 51.5,
+     "metrics": {
+      "views": 23850,
+      "watch": 169.18,
+      "avg_watch_s": 16,
+      "comments": 44,
+      "shares": 0,
+      "saves": 8,
+      "follows": 2
+     },
+     "score": 3.968,
+     "ratios": {
+      "views": 5,
+      "watch": 2.86,
+      "comments": 5,
+      "shares": 0,
+      "saves": 5,
+      "follows": 5
+     },
+     "baseline": "rolling: our last 30 posts at 48h"
     }
-   }
+   },
+   "stats48h": {
+    "views": 23850,
+    "watch": 169.18,
+    "avg_watch_s": 16,
+    "comments": 44,
+    "shares": 0,
+    "saves": 8,
+    "follows": 2
+   },
+   "stats_age_hours": 51.5,
+   "not_measured": [
+    "likes"
+   ],
+   "score": 3.968,
+   "score_ratios": {
+    "views": 5,
+    "watch": 2.86,
+    "comments": 5,
+    "shares": 0,
+    "saves": 5,
+    "follows": 5
+   },
+   "baseline": {
+    "source": "rolling: our last 30 posts at 48h",
+    "avg": {
+     "views": 4197.37,
+     "watch": 59.23,
+     "likes": 0,
+     "comments": 7.87,
+     "shares": 0.17,
+     "saves": 0.9,
+     "follows": 0.37
+    }
+   },
+   "scored_at": "2026-12-19T03:51:22.575Z"
   },
   {
    "plan_date": "2026-12-16",
@@ -57650,8 +58551,67 @@
       "saves": 0.95
      },
      "baseline": "rolling: our last 30 posts at 24h"
+    },
+    "48h": {
+     "at": "2026-12-19T03:51:23.083Z",
+     "age_h": 51.9,
+     "metrics": {
+      "views": 4689,
+      "watch": 8.746,
+      "avg_watch_s": 8.746,
+      "likes": 40,
+      "comments": 10,
+      "shares": 1,
+      "saves": 3,
+      "reach": 2598
+     },
+     "score": 0.699,
+     "ratios": {
+      "views": 0.62,
+      "watch": 0.77,
+      "likes": 0.4,
+      "comments": 1.33,
+      "shares": 0.26,
+      "saves": 0.89
+     },
+     "baseline": "rolling: our last 30 posts at 48h"
     }
-   }
+   },
+   "stats48h": {
+    "views": 4689,
+    "watch": 8.746,
+    "avg_watch_s": 8.746,
+    "likes": 40,
+    "comments": 10,
+    "shares": 1,
+    "saves": 3,
+    "reach": 2598
+   },
+   "stats_age_hours": 51.9,
+   "not_measured": [
+    "follows"
+   ],
+   "score": 0.699,
+   "score_ratios": {
+    "views": 0.62,
+    "watch": 0.77,
+    "likes": 0.4,
+    "comments": 1.33,
+    "shares": 0.26,
+    "saves": 0.89
+   },
+   "baseline": {
+    "source": "rolling: our last 30 posts at 48h",
+    "avg": {
+     "views": 7528.73,
+     "watch": 11.35,
+     "likes": 101.03,
+     "comments": 7.5,
+     "shares": 3.87,
+     "saves": 3.37
+    }
+   },
+   "scored_at": "2026-12-19T03:51:23.083Z"
   },
   {
    "plan_date": "2026-12-16",
@@ -57742,8 +58702,67 @@
       "saves": 0.95
      },
      "baseline": "rolling: our last 30 posts at 24h"
+    },
+    "48h": {
+     "at": "2026-12-19T03:51:23.282Z",
+     "age_h": 51.4,
+     "metrics": {
+      "views": 2621,
+      "watch": 10.288,
+      "avg_watch_s": 10.288,
+      "likes": 27,
+      "comments": 1,
+      "shares": 1,
+      "saves": 3,
+      "reach": 1331
+     },
+     "score": 0.49,
+     "ratios": {
+      "views": 0.35,
+      "watch": 0.91,
+      "likes": 0.27,
+      "comments": 0.13,
+      "shares": 0.26,
+      "saves": 0.89
+     },
+     "baseline": "rolling: our last 30 posts at 48h"
     }
-   }
+   },
+   "stats48h": {
+    "views": 2621,
+    "watch": 10.288,
+    "avg_watch_s": 10.288,
+    "likes": 27,
+    "comments": 1,
+    "shares": 1,
+    "saves": 3,
+    "reach": 1331
+   },
+   "stats_age_hours": 51.4,
+   "not_measured": [
+    "follows"
+   ],
+   "score": 0.49,
+   "score_ratios": {
+    "views": 0.35,
+    "watch": 0.91,
+    "likes": 0.27,
+    "comments": 0.13,
+    "shares": 0.26,
+    "saves": 0.89
+   },
+   "baseline": {
+    "source": "rolling: our last 30 posts at 48h",
+    "avg": {
+     "views": 7528.73,
+     "watch": 11.35,
+     "likes": 101.03,
+     "comments": 7.5,
+     "shares": 3.87,
+     "saves": 3.37
+    }
+   },
+   "scored_at": "2026-12-19T03:51:23.282Z"
   },
   {
    "plan_date": "2026-12-16",
@@ -57834,8 +58853,67 @@
       "saves": 0.32
      },
      "baseline": "rolling: our last 30 posts at 24h"
+    },
+    "48h": {
+     "at": "2026-12-19T03:51:23.587Z",
+     "age_h": 50.9,
+     "metrics": {
+      "views": 3137,
+      "watch": 8.908,
+      "avg_watch_s": 8.908,
+      "likes": 39,
+      "comments": 2,
+      "shares": 1,
+      "saves": 1,
+      "reach": 1664
+     },
+     "score": 0.448,
+     "ratios": {
+      "views": 0.42,
+      "watch": 0.79,
+      "likes": 0.39,
+      "comments": 0.27,
+      "shares": 0.26,
+      "saves": 0.3
+     },
+     "baseline": "rolling: our last 30 posts at 48h"
     }
-   }
+   },
+   "stats48h": {
+    "views": 3137,
+    "watch": 8.908,
+    "avg_watch_s": 8.908,
+    "likes": 39,
+    "comments": 2,
+    "shares": 1,
+    "saves": 1,
+    "reach": 1664
+   },
+   "stats_age_hours": 50.9,
+   "not_measured": [
+    "follows"
+   ],
+   "score": 0.448,
+   "score_ratios": {
+    "views": 0.42,
+    "watch": 0.79,
+    "likes": 0.39,
+    "comments": 0.27,
+    "shares": 0.26,
+    "saves": 0.3
+   },
+   "baseline": {
+    "source": "rolling: our last 30 posts at 48h",
+    "avg": {
+     "views": 7528.73,
+     "watch": 11.35,
+     "likes": 101.03,
+     "comments": 7.5,
+     "shares": 3.87,
+     "saves": 3.37
+    }
+   },
+   "scored_at": "2026-12-19T03:51:23.587Z"
   },
   {
    "plan_date": "2026-12-16",
@@ -57926,8 +59004,67 @@
       "saves": 0.95
      },
      "baseline": "rolling: our last 30 posts at 24h"
+    },
+    "48h": {
+     "at": "2026-12-19T03:51:23.777Z",
+     "age_h": 50.4,
+     "metrics": {
+      "views": 10169,
+      "watch": 10.879,
+      "avg_watch_s": 10.879,
+      "likes": 147,
+      "comments": 7,
+      "shares": 0,
+      "saves": 3,
+      "reach": 5014
+     },
+     "score": 1.028,
+     "ratios": {
+      "views": 1.35,
+      "watch": 0.96,
+      "likes": 1.45,
+      "comments": 0.93,
+      "shares": 0,
+      "saves": 0.89
+     },
+     "baseline": "rolling: our last 30 posts at 48h"
     }
-   }
+   },
+   "stats48h": {
+    "views": 10169,
+    "watch": 10.879,
+    "avg_watch_s": 10.879,
+    "likes": 147,
+    "comments": 7,
+    "shares": 0,
+    "saves": 3,
+    "reach": 5014
+   },
+   "stats_age_hours": 50.4,
+   "not_measured": [
+    "follows"
+   ],
+   "score": 1.028,
+   "score_ratios": {
+    "views": 1.35,
+    "watch": 0.96,
+    "likes": 1.45,
+    "comments": 0.93,
+    "shares": 0,
+    "saves": 0.89
+   },
+   "baseline": {
+    "source": "rolling: our last 30 posts at 48h",
+    "avg": {
+     "views": 7528.73,
+     "watch": 11.35,
+     "likes": 101.03,
+     "comments": 7.5,
+     "shares": 3.87,
+     "saves": 3.37
+    }
+   },
+   "scored_at": "2026-12-19T03:51:23.778Z"
   },
   {
    "plan_date": "2026-12-16",
@@ -58018,8 +59155,67 @@
       "saves": 0.67
      },
      "baseline": "rolling: our last 30 posts at 24h"
+    },
+    "48h": {
+     "at": "2026-12-19T03:51:24.160Z",
+     "age_h": 49.9,
+     "metrics": {
+      "views": 30430,
+      "watch": 10.555,
+      "avg_watch_s": 10.555,
+      "likes": 323,
+      "comments": 6,
+      "shares": 6,
+      "saves": 2,
+      "reach": 14089
+     },
+     "score": 2.237,
+     "ratios": {
+      "views": 4.04,
+      "watch": 0.93,
+      "likes": 3.2,
+      "comments": 0.8,
+      "shares": 1.55,
+      "saves": 0.59
+     },
+     "baseline": "rolling: our last 30 posts at 48h"
     }
-   }
+   },
+   "stats48h": {
+    "views": 30430,
+    "watch": 10.555,
+    "avg_watch_s": 10.555,
+    "likes": 323,
+    "comments": 6,
+    "shares": 6,
+    "saves": 2,
+    "reach": 14089
+   },
+   "stats_age_hours": 49.9,
+   "not_measured": [
+    "follows"
+   ],
+   "score": 2.237,
+   "score_ratios": {
+    "views": 4.04,
+    "watch": 0.93,
+    "likes": 3.2,
+    "comments": 0.8,
+    "shares": 1.55,
+    "saves": 0.59
+   },
+   "baseline": {
+    "source": "rolling: our last 30 posts at 48h",
+    "avg": {
+     "views": 7528.73,
+     "watch": 11.35,
+     "likes": 101.03,
+     "comments": 7.5,
+     "shares": 3.87,
+     "saves": 3.37
+    }
+   },
+   "scored_at": "2026-12-19T03:51:24.160Z"
   },
   {
    "plan_date": "2026-12-16",
@@ -58110,8 +59306,67 @@
       "saves": 0.33
      },
      "baseline": "rolling: our last 30 posts at 24h"
+    },
+    "48h": {
+     "at": "2026-12-19T03:51:24.556Z",
+     "age_h": 49.4,
+     "metrics": {
+      "views": 7234,
+      "watch": 9.374,
+      "avg_watch_s": 9.374,
+      "likes": 82,
+      "comments": 5,
+      "shares": 1,
+      "saves": 1,
+      "reach": 3821
+     },
+     "score": 0.73,
+     "ratios": {
+      "views": 0.96,
+      "watch": 0.83,
+      "likes": 0.81,
+      "comments": 0.67,
+      "shares": 0.26,
+      "saves": 0.3
+     },
+     "baseline": "rolling: our last 30 posts at 48h"
     }
-   }
+   },
+   "stats48h": {
+    "views": 7234,
+    "watch": 9.374,
+    "avg_watch_s": 9.374,
+    "likes": 82,
+    "comments": 5,
+    "shares": 1,
+    "saves": 1,
+    "reach": 3821
+   },
+   "stats_age_hours": 49.4,
+   "not_measured": [
+    "follows"
+   ],
+   "score": 0.73,
+   "score_ratios": {
+    "views": 0.96,
+    "watch": 0.83,
+    "likes": 0.81,
+    "comments": 0.67,
+    "shares": 0.26,
+    "saves": 0.3
+   },
+   "baseline": {
+    "source": "rolling: our last 30 posts at 48h",
+    "avg": {
+     "views": 7528.73,
+     "watch": 11.35,
+     "likes": 101.03,
+     "comments": 7.5,
+     "shares": 3.87,
+     "saves": 3.37
+    }
+   },
+   "scored_at": "2026-12-19T03:51:24.556Z"
   },
   {
    "plan_date": "2026-12-17",
@@ -58595,6 +59850,25 @@
       "comments": 0.95
      },
      "baseline": "rolling: our last 30 posts at 6h"
+    },
+    "24h": {
+     "at": "2026-12-19T03:51:24.968Z",
+     "age_h": 32.8,
+     "metrics": {
+      "views": 2341,
+      "watch": 0,
+      "avg_watch_s": 0,
+      "comments": 3,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "score": 0.418,
+     "ratios": {
+      "views": 0.44,
+      "comments": 0.34
+     },
+     "baseline": "rolling: our last 30 posts at 24h"
     }
    }
   },
@@ -58702,6 +59976,25 @@
       "comments": 0.33
      },
      "baseline": "rolling: our last 30 posts at 6h"
+    },
+    "24h": {
+     "at": "2026-12-19T03:51:27.437Z",
+     "age_h": 30.1,
+     "metrics": {
+      "views": 44,
+      "watch": 0,
+      "avg_watch_s": 0,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "score": 0.034,
+     "ratios": {
+      "views": 0.01,
+      "comments": 0.11
+     },
+     "baseline": "rolling: our last 30 posts at 24h"
     }
    }
   },
@@ -58768,6 +60061,25 @@
       "comments": 0.33
      },
      "baseline": "rolling: our last 30 posts at 6h"
+    },
+    "24h": {
+     "at": "2026-12-19T03:51:33.152Z",
+     "age_h": 28.8,
+     "metrics": {
+      "views": 76,
+      "watch": 0,
+      "avg_watch_s": 0,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "score": 0.039,
+     "ratios": {
+      "views": 0.01,
+      "comments": 0.11
+     },
+     "baseline": "rolling: our last 30 posts at 24h"
     }
    }
   },
@@ -58833,6 +60145,25 @@
       "comments": 0.33
      },
      "baseline": "rolling: our last 30 posts at 6h"
+    },
+    "24h": {
+     "at": "2026-12-19T03:51:33.623Z",
+     "age_h": 27.5,
+     "metrics": {
+      "views": 3164,
+      "watch": 0,
+      "avg_watch_s": 0,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "score": 0.479,
+     "ratios": {
+      "views": 0.6,
+      "comments": 0.11
+     },
+     "baseline": "rolling: our last 30 posts at 24h"
     }
    },
    "analytics_error": "YouTube API rate limit reached. This is a temporary limit, not a permissions problem — please wait a few minutes and retry."
@@ -58899,6 +60230,25 @@
       "comments": 1.33
      },
      "baseline": "rolling: our last 30 posts at 6h"
+    },
+    "24h": {
+     "at": "2026-12-19T03:51:34.238Z",
+     "age_h": 26.2,
+     "metrics": {
+      "views": 3724,
+      "watch": 0,
+      "avg_watch_s": 0,
+      "comments": 9,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "score": 0.783,
+     "ratios": {
+      "views": 0.71,
+      "comments": 1.01
+     },
+     "baseline": "rolling: our last 30 posts at 24h"
     }
    },
    "link_tagged_at": "2026-12-18T07:37:55.807Z"
@@ -58965,6 +60315,25 @@
       "comments": 0.33
      },
      "baseline": "rolling: our last 30 posts at 6h"
+    },
+    "24h": {
+     "at": "2026-12-19T03:51:34.691Z",
+     "age_h": 24.9,
+     "metrics": {
+      "views": 3930,
+      "watch": 0,
+      "avg_watch_s": 0,
+      "comments": 6,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "score": 0.728,
+     "ratios": {
+      "views": 0.75,
+      "comments": 0.67
+     },
+     "baseline": "rolling: our last 30 posts at 24h"
     }
    }
   },
@@ -59074,6 +60443,30 @@
       "saves": 0
      },
      "baseline": "rolling: our last 30 posts at 6h"
+    },
+    "24h": {
+     "at": "2026-12-19T03:51:35.562Z",
+     "age_h": 31.4,
+     "metrics": {
+      "views": 1169,
+      "watch": 10.765,
+      "avg_watch_s": 10.765,
+      "likes": 12,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0,
+      "reach": 607
+     },
+     "score": 0.295,
+     "ratios": {
+      "views": 0.14,
+      "watch": 0.96,
+      "likes": 0.12,
+      "comments": 0.2,
+      "shares": 0,
+      "saves": 0
+     },
+     "baseline": "rolling: our last 30 posts at 24h"
     }
    }
   },
@@ -59142,6 +60535,30 @@
       "saves": 3.13
      },
      "baseline": "rolling: our last 30 posts at 6h"
+    },
+    "24h": {
+     "at": "2026-12-19T03:51:35.919Z",
+     "age_h": 30.9,
+     "metrics": {
+      "views": 11020,
+      "watch": 10.643,
+      "avg_watch_s": 10.643,
+      "likes": 177,
+      "comments": 6,
+      "shares": 3,
+      "saves": 6,
+      "reach": 5646
+     },
+     "score": 1.321,
+     "ratios": {
+      "views": 1.31,
+      "watch": 0.95,
+      "likes": 1.82,
+      "comments": 1.18,
+      "shares": 1.01,
+      "saves": 2.05
+     },
+     "baseline": "rolling: our last 30 posts at 24h"
     }
    }
   },
@@ -59210,6 +60627,30 @@
       "saves": 0
      },
      "baseline": "rolling: our last 30 posts at 6h"
+    },
+    "24h": {
+     "at": "2026-12-19T03:51:36.093Z",
+     "age_h": 30.4,
+     "metrics": {
+      "views": 3942,
+      "watch": 9.746,
+      "avg_watch_s": 9.746,
+      "likes": 59,
+      "comments": 1,
+      "shares": 2,
+      "saves": 0,
+      "reach": 2175
+     },
+     "score": 0.513,
+     "ratios": {
+      "views": 0.47,
+      "watch": 0.87,
+      "likes": 0.61,
+      "comments": 0.2,
+      "shares": 0.67,
+      "saves": 0
+     },
+     "baseline": "rolling: our last 30 posts at 24h"
     }
    }
   },
@@ -59278,6 +60719,30 @@
       "saves": 3.75
      },
      "baseline": "rolling: our last 30 posts at 6h"
+    },
+    "24h": {
+     "at": "2026-12-19T03:51:36.284Z",
+     "age_h": 29.9,
+     "metrics": {
+      "views": 68207,
+      "watch": 10.623,
+      "avg_watch_s": 10.623,
+      "likes": 1224,
+      "comments": 24,
+      "shares": 29,
+      "saves": 15,
+      "reach": 47120
+     },
+     "score": 4.07,
+     "ratios": {
+      "views": 5,
+      "watch": 0.95,
+      "likes": 5,
+      "comments": 4.74,
+      "shares": 5,
+      "saves": 5
+     },
+     "baseline": "rolling: our last 30 posts at 24h"
     }
    }
   },
@@ -59346,6 +60811,30 @@
       "saves": 0.63
      },
      "baseline": "rolling: our last 30 posts at 6h"
+    },
+    "24h": {
+     "at": "2026-12-19T03:51:38.853Z",
+     "age_h": 29.4,
+     "metrics": {
+      "views": 3048,
+      "watch": 9.146,
+      "avg_watch_s": 9.146,
+      "likes": 32,
+      "comments": 3,
+      "shares": 0,
+      "saves": 1,
+      "reach": 1650
+     },
+     "score": 0.442,
+     "ratios": {
+      "views": 0.36,
+      "watch": 0.81,
+      "likes": 0.33,
+      "comments": 0.59,
+      "shares": 0,
+      "saves": 0.34
+     },
+     "baseline": "rolling: our last 30 posts at 24h"
     }
    }
   },
@@ -59414,6 +60903,30 @@
       "saves": 1.88
      },
      "baseline": "rolling: our last 30 posts at 6h"
+    },
+    "24h": {
+     "at": "2026-12-19T03:51:39.800Z",
+     "age_h": 28.9,
+     "metrics": {
+      "views": 4981,
+      "watch": 10.217,
+      "avg_watch_s": 10.217,
+      "likes": 79,
+      "comments": 4,
+      "shares": 1,
+      "saves": 5,
+      "reach": 2959
+     },
+     "score": 0.805,
+     "ratios": {
+      "views": 0.59,
+      "watch": 0.91,
+      "likes": 0.81,
+      "comments": 0.79,
+      "shares": 0.34,
+      "saves": 1.7
+     },
+     "baseline": "rolling: our last 30 posts at 24h"
     }
    }
   },
@@ -59482,6 +60995,30 @@
       "saves": 2.5
      },
      "baseline": "rolling: our last 30 posts at 6h"
+    },
+    "24h": {
+     "at": "2026-12-19T03:51:39.955Z",
+     "age_h": 28.4,
+     "metrics": {
+      "views": 55066,
+      "watch": 11.888,
+      "avg_watch_s": 11.888,
+      "likes": 1068,
+      "comments": 29,
+      "shares": 16,
+      "saves": 14,
+      "reach": 34986
+     },
+     "score": 4.099,
+     "ratios": {
+      "views": 5,
+      "watch": 1.06,
+      "likes": 5,
+      "comments": 5,
+      "shares": 5,
+      "saves": 4.77
+     },
+     "baseline": "rolling: our last 30 posts at 24h"
     }
    }
   },
@@ -59550,6 +61087,30 @@
       "saves": 0
      },
      "baseline": "rolling: our last 30 posts at 6h"
+    },
+    "24h": {
+     "at": "2026-12-19T03:51:41.242Z",
+     "age_h": 27.9,
+     "metrics": {
+      "views": 141,
+      "watch": 6.752,
+      "avg_watch_s": 6.752,
+      "likes": 31,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0,
+      "reach": 1449
+     },
+     "score": 0.196,
+     "ratios": {
+      "views": 0.02,
+      "watch": 0.6,
+      "likes": 0.32,
+      "comments": 0.2,
+      "shares": 0,
+      "saves": 0
+     },
+     "baseline": "rolling: our last 30 posts at 24h"
     }
    }
   },
@@ -59618,6 +61179,30 @@
       "saves": 0
      },
      "baseline": "rolling: our last 30 posts at 6h"
+    },
+    "24h": {
+     "at": "2026-12-19T03:51:41.468Z",
+     "age_h": 27.4,
+     "metrics": {
+      "views": 146,
+      "watch": 5.358,
+      "avg_watch_s": 5.358,
+      "likes": 33,
+      "comments": 1,
+      "shares": 1,
+      "saves": 0,
+      "reach": 1585
+     },
+     "score": 0.209,
+     "ratios": {
+      "views": 0.02,
+      "watch": 0.48,
+      "likes": 0.34,
+      "comments": 0.2,
+      "shares": 0.34,
+      "saves": 0
+     },
+     "baseline": "rolling: our last 30 posts at 24h"
     }
    }
   },
@@ -59686,6 +61271,30 @@
       "saves": 0
      },
      "baseline": "rolling: our last 30 posts at 6h"
+    },
+    "24h": {
+     "at": "2026-12-19T03:51:41.650Z",
+     "age_h": 26.9,
+     "metrics": {
+      "views": 9268,
+      "watch": 8.016,
+      "avg_watch_s": 8.016,
+      "likes": 112,
+      "comments": 4,
+      "shares": 1,
+      "saves": 1,
+      "reach": 6772
+     },
+     "score": 0.818,
+     "ratios": {
+      "views": 1.1,
+      "watch": 0.71,
+      "likes": 1.15,
+      "comments": 0.79,
+      "shares": 0.34,
+      "saves": 0.34
+     },
+     "baseline": "rolling: our last 30 posts at 24h"
     }
    }
   },
@@ -59754,6 +61363,30 @@
       "saves": 1.28
      },
      "baseline": "rolling: our last 30 posts at 6h"
+    },
+    "24h": {
+     "at": "2026-12-19T03:51:43.077Z",
+     "age_h": 26.4,
+     "metrics": {
+      "views": 32950,
+      "watch": 12.887,
+      "avg_watch_s": 12.887,
+      "likes": 492,
+      "comments": 18,
+      "shares": 18,
+      "saves": 15,
+      "reach": 16098
+     },
+     "score": 3.626,
+     "ratios": {
+      "views": 3.93,
+      "watch": 1.15,
+      "likes": 5,
+      "comments": 3.55,
+      "shares": 5,
+      "saves": 5
+     },
+     "baseline": "rolling: our last 30 posts at 24h"
     }
    }
   },
@@ -59863,6 +61496,30 @@
       "saves": 0
      },
      "baseline": "rolling: our last 30 posts at 6h"
+    },
+    "24h": {
+     "at": "2026-12-19T03:51:44.948Z",
+     "age_h": 25.4,
+     "metrics": {
+      "views": 2848,
+      "watch": 8.621,
+      "avg_watch_s": 8.621,
+      "likes": 23,
+      "comments": 2,
+      "shares": 0,
+      "saves": 0,
+      "reach": 1531
+     },
+     "score": 0.354,
+     "ratios": {
+      "views": 0.34,
+      "watch": 0.77,
+      "likes": 0.24,
+      "comments": 0.39,
+      "shares": 0,
+      "saves": 0
+     },
+     "baseline": "rolling: our last 30 posts at 24h"
     }
    }
   },
@@ -59931,6 +61588,30 @@
       "saves": 1.3
      },
      "baseline": "rolling: our last 30 posts at 6h"
+    },
+    "24h": {
+     "at": "2026-12-19T03:51:46.179Z",
+     "age_h": 24.9,
+     "metrics": {
+      "views": 4642,
+      "watch": 8.55,
+      "avg_watch_s": 8.55,
+      "likes": 52,
+      "comments": 5,
+      "shares": 8,
+      "saves": 2,
+      "reach": 2639
+     },
+     "score": 0.898,
+     "ratios": {
+      "views": 0.55,
+      "watch": 0.76,
+      "likes": 0.53,
+      "comments": 0.99,
+      "shares": 2.7,
+      "saves": 0.68
+     },
+     "baseline": "rolling: our last 30 posts at 24h"
     }
    }
   },
@@ -60023,8 +61704,67 @@
       "saves": 3.67
      },
      "baseline": "rolling: our last 30 posts at 24h"
+    },
+    "48h": {
+     "at": "2026-12-19T03:51:46.896Z",
+     "age_h": 48.9,
+     "metrics": {
+      "views": 51005,
+      "watch": 11.019,
+      "avg_watch_s": 11.019,
+      "likes": 562,
+      "comments": 11,
+      "shares": 9,
+      "saves": 11,
+      "reach": 23499
+     },
+     "score": 3.223,
+     "ratios": {
+      "views": 5,
+      "watch": 0.97,
+      "likes": 5,
+      "comments": 1.47,
+      "shares": 2.33,
+      "saves": 3.27
+     },
+     "baseline": "rolling: our last 30 posts at 48h"
     }
-   }
+   },
+   "stats48h": {
+    "views": 51005,
+    "watch": 11.019,
+    "avg_watch_s": 11.019,
+    "likes": 562,
+    "comments": 11,
+    "shares": 9,
+    "saves": 11,
+    "reach": 23499
+   },
+   "stats_age_hours": 48.9,
+   "not_measured": [
+    "follows"
+   ],
+   "score": 3.223,
+   "score_ratios": {
+    "views": 5,
+    "watch": 0.97,
+    "likes": 5,
+    "comments": 1.47,
+    "shares": 2.33,
+    "saves": 3.27
+   },
+   "baseline": {
+    "source": "rolling: our last 30 posts at 48h",
+    "avg": {
+     "views": 7528.73,
+     "watch": 11.35,
+     "likes": 101.03,
+     "comments": 7.5,
+     "shares": 3.87,
+     "saves": 3.37
+    }
+   },
+   "scored_at": "2026-12-19T03:51:46.896Z"
   },
   {
    "plan_date": "2026-12-16",
@@ -60115,8 +61855,67 @@
       "saves": 0.33
      },
      "baseline": "rolling: our last 30 posts at 24h"
+    },
+    "48h": {
+     "at": "2026-12-19T03:51:47.069Z",
+     "age_h": 48.4,
+     "metrics": {
+      "views": 9956,
+      "watch": 9.93,
+      "avg_watch_s": 9.93,
+      "likes": 126,
+      "comments": 2,
+      "shares": 0,
+      "saves": 1,
+      "reach": 5204
+     },
+     "score": 0.837,
+     "ratios": {
+      "views": 1.32,
+      "watch": 0.88,
+      "likes": 1.25,
+      "comments": 0.27,
+      "shares": 0,
+      "saves": 0.3
+     },
+     "baseline": "rolling: our last 30 posts at 48h"
     }
-   }
+   },
+   "stats48h": {
+    "views": 9956,
+    "watch": 9.93,
+    "avg_watch_s": 9.93,
+    "likes": 126,
+    "comments": 2,
+    "shares": 0,
+    "saves": 1,
+    "reach": 5204
+   },
+   "stats_age_hours": 48.4,
+   "not_measured": [
+    "follows"
+   ],
+   "score": 0.837,
+   "score_ratios": {
+    "views": 1.32,
+    "watch": 0.88,
+    "likes": 1.25,
+    "comments": 0.27,
+    "shares": 0,
+    "saves": 0.3
+   },
+   "baseline": {
+    "source": "rolling: our last 30 posts at 48h",
+    "avg": {
+     "views": 7528.73,
+     "watch": 11.35,
+     "likes": 101.03,
+     "comments": 7.5,
+     "shares": 3.87,
+     "saves": 3.37
+    }
+   },
+   "scored_at": "2026-12-19T03:51:47.069Z"
   },
   {
    "plan_date": "2026-12-16",
@@ -60291,8 +62090,66 @@
       "comments": 3.75
      },
      "baseline": "rolling: our last 30 posts at 24h"
+    },
+    "48h": {
+     "at": "2026-12-19T03:51:47.661Z",
+     "age_h": 50.9,
+     "metrics": {
+      "views": 8967,
+      "watch": 159.96,
+      "avg_watch_s": 15,
+      "comments": 48,
+      "shares": 0,
+      "saves": 3,
+      "follows": 1
+     },
+     "score": 2.541,
+     "ratios": {
+      "views": 2.14,
+      "watch": 2.7,
+      "comments": 5,
+      "shares": 0,
+      "saves": 3.33,
+      "follows": 2.73
+     },
+     "baseline": "rolling: our last 30 posts at 48h"
     }
-   }
+   },
+   "stats48h": {
+    "views": 8967,
+    "watch": 159.96,
+    "avg_watch_s": 15,
+    "comments": 48,
+    "shares": 0,
+    "saves": 3,
+    "follows": 1
+   },
+   "stats_age_hours": 50.9,
+   "not_measured": [
+    "likes"
+   ],
+   "score": 2.541,
+   "score_ratios": {
+    "views": 2.14,
+    "watch": 2.7,
+    "comments": 5,
+    "shares": 0,
+    "saves": 3.33,
+    "follows": 2.73
+   },
+   "baseline": {
+    "source": "rolling: our last 30 posts at 48h",
+    "avg": {
+     "views": 4197.37,
+     "watch": 59.23,
+     "likes": 0,
+     "comments": 7.87,
+     "shares": 0.17,
+     "saves": 0.9,
+     "follows": 0.37
+    }
+   },
+   "scored_at": "2026-12-19T03:51:47.661Z"
   },
   {
    "plan_date": "2026-12-16",
@@ -60375,8 +62232,66 @@
       "comments": 0.16
      },
      "baseline": "rolling: our last 30 posts at 24h"
+    },
+    "48h": {
+     "at": "2026-12-19T03:51:48.402Z",
+     "age_h": 50.1,
+     "metrics": {
+      "views": 7238,
+      "watch": 127.69,
+      "avg_watch_s": 12,
+      "comments": 7,
+      "shares": 1,
+      "saves": 1,
+      "follows": 1
+     },
+     "score": 2.135,
+     "ratios": {
+      "views": 1.72,
+      "watch": 2.16,
+      "comments": 0.89,
+      "shares": 5,
+      "saves": 1.11,
+      "follows": 2.73
+     },
+     "baseline": "rolling: our last 30 posts at 48h"
     }
-   }
+   },
+   "stats48h": {
+    "views": 7238,
+    "watch": 127.69,
+    "avg_watch_s": 12,
+    "comments": 7,
+    "shares": 1,
+    "saves": 1,
+    "follows": 1
+   },
+   "stats_age_hours": 50.1,
+   "not_measured": [
+    "likes"
+   ],
+   "score": 2.135,
+   "score_ratios": {
+    "views": 1.72,
+    "watch": 2.16,
+    "comments": 0.89,
+    "shares": 5,
+    "saves": 1.11,
+    "follows": 2.73
+   },
+   "baseline": {
+    "source": "rolling: our last 30 posts at 48h",
+    "avg": {
+     "views": 4197.37,
+     "watch": 59.23,
+     "likes": 0,
+     "comments": 7.87,
+     "shares": 0.17,
+     "saves": 0.9,
+     "follows": 0.37
+    }
+   },
+   "scored_at": "2026-12-19T03:51:48.402Z"
   },
   {
    "plan_date": "2026-12-16",
@@ -60988,6 +62903,33 @@
       "follows": 0
      },
      "baseline": "rolling: our last 30 posts at 6h"
+    },
+    "24h": {
+     "at": "2026-12-19T03:51:49.665Z",
+     "age_h": 27.9,
+     "metrics": {
+      "views": 1387,
+      "watch": 0.1734,
+      "avg_watch_s": 5.96,
+      "likes": 24,
+      "comments": 2,
+      "shares": 0,
+      "saves": 1,
+      "follows": 0,
+      "reach": 0,
+      "duration_s": 9.614
+     },
+     "score": 0.297,
+     "ratios": {
+      "views": 0.14,
+      "watch": 1.09,
+      "likes": 0.13,
+      "comments": 0.15,
+      "shares": 0,
+      "saves": 0.1,
+      "follows": 0
+     },
+     "baseline": "rolling: our last 30 posts at 24h"
     }
    }
   },
@@ -61133,6 +63075,27 @@
       "comments": 0.94
      },
      "baseline": "rolling: our last 30 posts at 6h"
+    },
+    "24h": {
+     "at": "2026-12-19T03:51:50.426Z",
+     "age_h": 30.4,
+     "metrics": {
+      "views": 284,
+      "watch": 13.805846153846154,
+      "avg_watch_s": 13.805846153846154,
+      "likes": 2,
+      "comments": 1,
+      "shares": 0,
+      "reach": 188
+     },
+     "score": 0.818,
+     "ratios": {
+      "views": 0.61,
+      "watch": 0.89,
+      "likes": 1.28,
+      "comments": 0.83
+     },
+     "baseline": "rolling: our last 30 posts at 24h"
     }
    }
   },
@@ -61502,6 +63465,33 @@
       "follows": 5
      },
      "baseline": "rolling: our last 30 posts at 6h"
+    },
+    "24h": {
+     "at": "2026-12-19T03:51:51.744Z",
+     "age_h": 31.4,
+     "metrics": {
+      "views": 109483,
+      "watch": 0.1944,
+      "avg_watch_s": 6.51,
+      "likes": 2082,
+      "comments": 90,
+      "shares": 18,
+      "saves": 103,
+      "follows": 114,
+      "reach": 1016,
+      "duration_s": 9.614
+     },
+     "score": 4.244,
+     "ratios": {
+      "views": 5,
+      "watch": 1.22,
+      "likes": 5,
+      "comments": 5,
+      "shares": 5,
+      "saves": 5,
+      "follows": 5
+     },
+     "baseline": "rolling: our last 30 posts at 24h"
     }
    }
   },
@@ -61569,6 +63559,25 @@
       "comments": 0.65
      },
      "baseline": "rolling: our last 30 posts at 6h"
+    },
+    "24h": {
+     "at": "2026-12-19T03:51:52.278Z",
+     "age_h": 31.5,
+     "metrics": {
+      "views": 7500,
+      "watch": 0,
+      "avg_watch_s": 0,
+      "comments": 17,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "score": 1.545,
+     "ratios": {
+      "views": 1.43,
+      "comments": 1.9
+     },
+     "baseline": "rolling: our last 30 posts at 24h"
     }
    }
   },
@@ -61637,6 +63646,30 @@
       "saves": 0
      },
      "baseline": "rolling: our last 30 posts at 6h"
+    },
+    "24h": {
+     "at": "2026-12-19T03:51:53.543Z",
+     "age_h": 25.9,
+     "metrics": {
+      "views": 95,
+      "watch": 5.041,
+      "avg_watch_s": 5.041,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0,
+      "reach": 154
+     },
+     "score": 0.125,
+     "ratios": {
+      "views": 0.01,
+      "watch": 0.45,
+      "likes": 0,
+      "comments": 0.2,
+      "shares": 0,
+      "saves": 0
+     },
+     "baseline": "rolling: our last 30 posts at 24h"
     }
    }
   },
@@ -61705,6 +63738,30 @@
       "saves": 0.63
      },
      "baseline": "rolling: our last 30 posts at 6h"
+    },
+    "24h": {
+     "at": "2026-12-19T03:51:54.860Z",
+     "age_h": 31.9,
+     "metrics": {
+      "views": 5417,
+      "watch": 11.993,
+      "avg_watch_s": 11.993,
+      "likes": 73,
+      "comments": 5,
+      "shares": 2,
+      "saves": 1,
+      "reach": 2827
+     },
+     "score": 0.758,
+     "ratios": {
+      "views": 0.65,
+      "watch": 1.07,
+      "likes": 0.75,
+      "comments": 0.99,
+      "shares": 0.67,
+      "saves": 0.34
+     },
+     "baseline": "rolling: our last 30 posts at 24h"
     }
    }
   },
@@ -61820,7 +63877,35 @@
    "posted_at": "2026-12-18T17:30:00Z",
    "social_id": "7720697914321849613",
    "url": "https://www.tiktok.com/@unspoolccads/video/7720697914321849613",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-19T03:51:55.770Z",
+     "age_h": 10.4,
+     "metrics": {
+      "views": 686,
+      "watch": 0.1572,
+      "avg_watch_s": 5.41,
+      "likes": 10,
+      "comments": 1,
+      "shares": 0,
+      "saves": 1,
+      "follows": 1,
+      "reach": 0,
+      "duration_s": 9.614
+     },
+     "score": 0.498,
+     "ratios": {
+      "views": 0.46,
+      "watch": 0.88,
+      "likes": 0.36,
+      "comments": 0.21,
+      "shares": 0,
+      "saves": 0.51,
+      "follows": 0.75
+     },
+     "baseline": "rolling: our last 30 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-18",
@@ -61857,9 +63942,13 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "hKjODa0mmDwpV5hppJ9j",
-   "created_at": "2026-12-18T05:40:26.832Z"
+   "created_at": "2026-12-18T05:40:26.832Z",
+   "posted_at": "2026-12-19T00:00:00Z",
+   "social_id": "7720798515038817549",
+   "url": "https://www.tiktok.com/@unspoolccads/video/7720798515038817549",
+   "checkpoints": {}
   },
   {
    "plan_date": "2026-12-18",
@@ -61896,9 +63985,38 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "fa2B84bvLlRb9pQQtCua",
-   "created_at": "2026-12-18T05:40:28.136Z"
+   "created_at": "2026-12-18T05:40:28.136Z",
+   "posted_at": "2026-12-18T20:07:00Z",
+   "social_id": "18118735655138591",
+   "url": "https://www.instagram.com/reel/DhGk2DuhhsR/",
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-19T03:51:58.134Z",
+     "age_h": 7.7,
+     "metrics": {
+      "views": 3489,
+      "watch": 8.428,
+      "avg_watch_s": 8.428,
+      "likes": 44,
+      "comments": 1,
+      "shares": 1,
+      "saves": 1,
+      "reach": 1979
+     },
+     "score": 0.718,
+     "ratios": {
+      "views": 0.79,
+      "watch": 0.85,
+      "likes": 0.57,
+      "comments": 0.29,
+      "shares": 0.81,
+      "saves": 0.7
+     },
+     "baseline": "rolling: our last 30 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-18",
@@ -62205,9 +64323,35 @@
    "series": null,
    "utm_source": "facebook",
    "link": "https://unspool.cc/go?utm_source=facebook",
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "WRYZHsCbMq76CqjdQ7RM",
-   "created_at": "2026-12-18T05:40:37.307Z"
+   "created_at": "2026-12-18T05:40:37.307Z",
+   "posted_at": "2026-12-18T21:30:00Z",
+   "social_id": "1751195019851951",
+   "url": "https://www.facebook.com/reel/1751195019851951",
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-19T03:51:59.082Z",
+     "age_h": 6.4,
+     "metrics": {
+      "views": 247,
+      "watch": 14.763454545454547,
+      "avg_watch_s": 14.763454545454547,
+      "likes": 1,
+      "comments": 1,
+      "shares": 0,
+      "reach": 169
+     },
+     "score": 1.292,
+     "ratios": {
+      "views": 1.57,
+      "watch": 0.95,
+      "likes": 1.5,
+      "comments": 0.94
+     },
+     "baseline": "rolling: our last 30 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-18",
@@ -62224,9 +64368,41 @@
    "is_experiment": false,
    "bucket": null,
    "ayrshare_id": "YycR22wdtOiP068mQojC",
-   "status": "scheduled",
+   "status": "posted",
    "created_at": "2026-12-18T05:41:04Z",
-   "adopted": "found on Ayrshare, made by a run whose log wasn't saved"
+   "adopted": "found on Ayrshare, made by a run whose log wasn't saved",
+   "posted_at": "2026-12-18T20:30:00Z",
+   "social_id": "7720744117738720526",
+   "url": "https://www.tiktok.com/@unspoolccads/video/7720744117738720526",
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-19T03:52:00.344Z",
+     "age_h": 7.4,
+     "metrics": {
+      "views": 255,
+      "watch": 0.1463,
+      "avg_watch_s": 5.88,
+      "likes": 10,
+      "comments": 1,
+      "shares": 0,
+      "saves": 1,
+      "follows": 0,
+      "reach": 0,
+      "duration_s": 9.614
+     },
+     "score": 0.324,
+     "ratios": {
+      "views": 0.17,
+      "watch": 0.82,
+      "likes": 0.36,
+      "comments": 0.21,
+      "shares": 0,
+      "saves": 0.51,
+      "follows": 0
+     },
+     "baseline": "rolling: our last 30 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-18",
@@ -62278,7 +64454,7 @@
    "variant_id": null,
    "hook_text": null,
    "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/3f321d45decb7d00e200a02be6144aeb0ad724cf/brand/social/unspool-ad-dm-now-b.mp4",
-   "caption": "if you DM me right now, I'll respond 📩⚡ every single DM, day or night. try me.\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "caption": "if you DM me right now, I'll respond 📩⚡ every single DM, day or night. try me.\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube-j4kdpwyz\n\n#studytok #learnontiktok #highschool #challenge",
    "title": "If You DM Me Right Now, I WILL Respond! 📩",
    "tags": [
     "studytok",
@@ -62302,11 +64478,17 @@
    "bucket_pool": "owner 2026-12-17: \"Do Australian voice for the second one and post it first thing at 3 pm est\"; owner 2026-12-17: \"Post this at the time most of our most successful posts have been posted look at our data to find that\" -> 9 PM ET; owner 2026-12-18: \"keep pushing the dm reel it has good potential\" -> YouTube, TikTok and Facebook too",
    "format": "trend-explainer",
    "series": null,
-   "utm_source": "youtube",
-   "link": "https://unspool.cc/go?utm_source=youtube",
-   "status": "scheduled",
+   "utm_source": "youtube-j4kdpwyz",
+   "link": "https://unspool.cc/go?utm_source=youtube-j4kdpwyz",
+   "status": "posted",
    "ayrshare_id": "J4kDpWyzhEUqxV2IRkeu",
-   "created_at": "2026-12-18T08:40:40.788Z"
+   "created_at": "2026-12-18T08:40:40.788Z",
+   "posted_at": "2026-12-19T02:00:00Z",
+   "social_id": "ZM0uDqx6r28",
+   "url": "https://youtu.be/ZM0uDqx6r28",
+   "link_tries": 1,
+   "link_tagged_at": "2026-12-19T03:51:03.111Z",
+   "checkpoints": {}
   },
   {
    "plan_date": "2026-12-18",
@@ -62317,7 +64499,7 @@
    "variant_id": null,
    "hook_text": null,
    "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/888205e6737ee133a2481bb1e0b50b354b35704c/brand/social/unspool-ad-the-text-part-8.mp4",
-   "caption": "part 8: you put Jake's sales list on the projector AND switched lab partners to Mia... then Mia did THIS 😤 A: expose Mia · B: make Jake pay back your $140. comment A or B 👇\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#school #friendship #quiz #storytime",
+   "caption": "part 8: you put Jake's sales list on the projector AND switched lab partners to Mia... then Mia did THIS 😤 A: expose Mia · B: make Jake pay back your $140. comment A or B 👇\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube-m17xpsfz\n\n#school #friendship #quiz #storytime",
    "title": "The Text · Part 8",
    "tags": [
     "school",
@@ -62341,11 +64523,38 @@
    "bucket_pool": "top",
    "format": "story-series",
    "series": "the-text",
-   "utm_source": "youtube",
-   "link": "https://unspool.cc/go?utm_source=youtube",
-   "status": "scheduled",
+   "utm_source": "youtube-m17xpsfz",
+   "link": "https://unspool.cc/go?utm_source=youtube-m17xpsfz",
+   "status": "posted",
    "ayrshare_id": "m17xpSfzaQLxM8I55jdG",
-   "created_at": "2026-12-18T08:40:41.529Z"
+   "created_at": "2026-12-18T08:40:41.529Z",
+   "posted_at": "2026-12-18T21:30:00Z",
+   "social_id": "Tj5PdhMPnpE",
+   "url": "https://youtu.be/Tj5PdhMPnpE",
+   "link_tries": 1,
+   "link_tagged_at": "2026-12-19T03:51:04.618Z",
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-19T03:52:01.644Z",
+     "age_h": 6.4,
+     "metrics": {
+      "views": 168,
+      "watch": 0,
+      "avg_watch_s": 0,
+      "likes": 0,
+      "comments": 2,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "score": 0.248,
+     "ratios": {
+      "views": 0.11,
+      "comments": 0.67
+     },
+     "baseline": "rolling: our last 30 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-18",
@@ -62356,7 +64565,7 @@
    "variant_id": null,
    "hook_text": null,
    "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/b1034c12ceff5e34cf9ab1e5b53fcbf0c2e98bd8/brand/social/unspool-ad-rage-thanksgiving-essay.mp4",
-   "caption": "your aunt bragged your cousin got into Harvard... with YOUR college essay 😡 at Thanksgiving dinner. A: Read your email out loud at the table · B: Report it to Harvard. comment A or B 👇\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#family #college #thanksgiving #storytime",
+   "caption": "your aunt bragged your cousin got into Harvard... with YOUR college essay 😡 at Thanksgiving dinner. A: Read your email out loud at the table · B: Report it to Harvard. comment A or B 👇\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube-9n0mj7bp\n\n#family #college #thanksgiving #storytime",
    "title": "The Essay",
    "tags": [
     "family",
@@ -62380,11 +64589,17 @@
    "bucket_pool": "story (story-series)",
    "format": "story-series",
    "series": "rage-thanksgiving-essay",
-   "utm_source": "youtube",
-   "link": "https://unspool.cc/go?utm_source=youtube",
-   "status": "scheduled",
+   "utm_source": "youtube-9n0mj7bp",
+   "link": "https://unspool.cc/go?utm_source=youtube-9n0mj7bp",
+   "status": "posted",
    "ayrshare_id": "9N0mJ7BpsDcFelySHpjX",
-   "created_at": "2026-12-18T08:40:42.285Z"
+   "created_at": "2026-12-18T08:40:42.285Z",
+   "posted_at": "2026-12-18T23:00:00Z",
+   "social_id": "y1LygY7AjTo",
+   "url": "https://youtu.be/y1LygY7AjTo",
+   "link_tries": 1,
+   "link_tagged_at": "2026-12-19T03:51:05.385Z",
+   "checkpoints": {}
   },
   {
    "plan_date": "2026-12-18",
@@ -62395,7 +64610,7 @@
    "variant_id": null,
    "hook_text": null,
    "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/dc72e91a3acc2330c4bfd021a6b1b180206f33db/brand/social/unspool-ad-stats-not-the-problem.mp4",
-   "caption": "6 hours vs 1 hour. same test 👀 which one are you?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytips #study #studymotivation #studentlife",
+   "caption": "6 hours vs 1 hour. same test 👀 which one are you?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube-lslcpqkw\n\n#studytips #study #studymotivation #studentlife",
    "title": "6 Hours vs 1 Hour",
    "tags": [
     "studytips",
@@ -62419,11 +64634,17 @@
    "bucket_pool": "untested (best format: direct-pitch)",
    "format": "direct-pitch",
    "series": null,
-   "utm_source": "youtube",
-   "link": "https://unspool.cc/go?utm_source=youtube",
-   "status": "scheduled",
+   "utm_source": "youtube-lslcpqkw",
+   "link": "https://unspool.cc/go?utm_source=youtube-lslcpqkw",
+   "status": "posted",
    "ayrshare_id": "LSLcPqKWrv2DeRl4nPmT",
-   "created_at": "2026-12-18T08:40:43.104Z"
+   "created_at": "2026-12-18T08:40:43.104Z",
+   "posted_at": "2026-12-19T00:30:00Z",
+   "social_id": "malPmGXVZB0",
+   "url": "https://youtu.be/malPmGXVZB0",
+   "link_tries": 1,
+   "link_tagged_at": "2026-12-19T03:51:05.986Z",
+   "checkpoints": {}
   },
   {
    "plan_date": "2026-12-18",
@@ -62434,7 +64655,7 @@
    "variant_id": null,
    "hook_text": null,
    "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/0f8ad6b4065881f1988fb36e2f64a253c1939e41/brand/social/unspool-ad-lightning-flash.mp4",
-   "caption": "pause it right when the lightning flashes ⚡ what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "caption": "pause it right when the lightning flashes ⚡ what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube-rqhvztr9\n\n#studytok #learnontiktok #highschool #challenge",
    "title": "Pause When The Lightning Flashes! Can You Actually Stop at 0 ms?",
    "tags": [
     "studytok",
@@ -62458,11 +64679,37 @@
    "bucket_pool": "untested",
    "format": "trend-explainer",
    "series": null,
-   "utm_source": "youtube",
-   "link": "https://unspool.cc/go?utm_source=youtube",
-   "status": "scheduled",
+   "utm_source": "youtube-rqhvztr9",
+   "link": "https://unspool.cc/go?utm_source=youtube-rqhvztr9",
+   "status": "posted",
    "ayrshare_id": "rQHVzTR9CL6XrlFSh1n8",
-   "created_at": "2026-12-18T08:40:43.679Z"
+   "created_at": "2026-12-18T08:40:43.679Z",
+   "posted_at": "2026-12-18T20:00:00Z",
+   "social_id": "C_4NpnH8QAk",
+   "url": "https://youtu.be/C_4NpnH8QAk",
+   "link_tries": 1,
+   "link_tagged_at": "2026-12-19T03:51:07.285Z",
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-19T03:52:02.430Z",
+     "age_h": 7.9,
+     "metrics": {
+      "views": 1990,
+      "watch": 0,
+      "avg_watch_s": 0,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0,
+      "follows": 0
+     },
+     "score": 1.042,
+     "ratios": {
+      "views": 1.28,
+      "comments": 0.33
+     },
+     "baseline": "rolling: our last 30 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-18",
@@ -62473,7 +64720,7 @@
    "variant_id": null,
    "hook_text": null,
    "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/501f377da832f5ad95940cb0fe70a5db99bbdde0/brand/social/unspool-ad-bite-force-prehistoric.mp4",
-   "caption": "was T. rex really the hardest biter ever? 🦖 8 prehistoric bites ranked, dire wolf to Deinosuchus, every number a published model estimate (sources: Wroe 2005, McHenry 2007, Anderson & Westneat 2007, Bates & Falkingham 2012, Aureliano 2015, Erickson 2012). Studying for bio?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#learnontiktok #highschool #studytok #dinosaurs #edutok",
+   "caption": "was T. rex really the hardest biter ever? 🦖 8 prehistoric bites ranked, dire wolf to Deinosuchus, every number a published model estimate (sources: Wroe 2005, McHenry 2007, Anderson & Westneat 2007, Bates & Falkingham 2012, Aureliano 2015, Erickson 2012). Studying for bio?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube-vumnedqe\n\n#learnontiktok #highschool #studytok #dinosaurs #edutok",
    "title": "Bite Force, Prehistoric: Dire Wolf to Deinosuchus",
    "tags": [
     "learnontiktok",
@@ -62498,11 +64745,17 @@
    "bucket_pool": "untested (best format: trend-explainer)",
    "format": "trend-explainer",
    "series": null,
-   "utm_source": "youtube",
-   "link": "https://unspool.cc/go?utm_source=youtube",
-   "status": "scheduled",
+   "utm_source": "youtube-vumnedqe",
+   "link": "https://unspool.cc/go?utm_source=youtube-vumnedqe",
+   "status": "posted",
    "ayrshare_id": "vUmnEdqeBqbSXIWKjb4G",
-   "created_at": "2026-12-18T08:40:44.990Z"
+   "created_at": "2026-12-18T08:40:44.990Z",
+   "posted_at": "2026-12-19T03:30:00Z",
+   "social_id": "NdAxkl1jOdQ",
+   "url": "https://youtu.be/NdAxkl1jOdQ",
+   "link_tries": 1,
+   "link_tagged_at": "2026-12-19T03:51:09.293Z",
+   "checkpoints": {}
   },
   {
    "plan_date": "2026-12-18",
@@ -62740,9 +64993,13 @@
    "series": null,
    "utm_source": "facebook",
    "link": "https://unspool.cc/go?utm_source=facebook",
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "XCBUI3WoIrR2soiDbm9r",
-   "created_at": "2026-12-18T08:43:57.738Z"
+   "created_at": "2026-12-18T08:43:57.738Z",
+   "posted_at": "2026-12-19T02:00:00Z",
+   "social_id": "1490908279310798",
+   "url": "https://www.facebook.com/reel/1490908279310798",
+   "checkpoints": {}
   },
   {
    "plan_date": "2026-12-18",
@@ -62779,9 +65036,13 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "7qEKGHQdzukfCTORPzMy",
-   "created_at": "2026-12-18T08:43:58.819Z"
+   "created_at": "2026-12-18T08:43:58.819Z",
+   "posted_at": "2026-12-19T02:00:00Z",
+   "social_id": "7720829175992503566",
+   "url": "https://www.tiktok.com/@unspoolccads/video/7720829175992503566",
+   "checkpoints": {}
   },
   {
    "plan_date": "2026-12-18",
@@ -62818,9 +65079,38 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "vYPAeiHxOzFQFVCXhBim",
-   "created_at": "2026-12-18T09:29:09.997Z"
+   "created_at": "2026-12-18T09:29:09.997Z",
+   "posted_at": "2026-12-18T20:48:00Z",
+   "social_id": "17918590755476148",
+   "url": "https://www.instagram.com/reel/DhGpcR0h_Oi/",
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-19T03:52:02.707Z",
+     "age_h": 7.1,
+     "metrics": {
+      "views": 13205,
+      "watch": 8.191,
+      "avg_watch_s": 8.191,
+      "likes": 145,
+      "comments": 5,
+      "shares": 0,
+      "saves": 2,
+      "reach": 7655
+     },
+     "score": 1.712,
+     "ratios": {
+      "views": 3.01,
+      "watch": 0.83,
+      "likes": 1.89,
+      "comments": 1.44,
+      "shares": 0,
+      "saves": 1.4
+     },
+     "baseline": "rolling: our last 30 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-18",
@@ -62898,9 +65188,13 @@
    "series": "rage-thanksgiving-essay",
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "apgYgvhKuCovi47UtGcl",
-   "created_at": "2026-12-18T09:29:12.424Z"
+   "created_at": "2026-12-18T09:29:12.424Z",
+   "posted_at": "2026-12-18T22:24:00Z",
+   "social_id": "18150294082594410",
+   "url": "https://www.instagram.com/reel/DhG0cL4wq3T/",
+   "checkpoints": {}
   },
   {
    "plan_date": "2026-12-18",
@@ -62937,9 +65231,13 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "ZfhA3NPU2TOClfVo0BLe",
-   "created_at": "2026-12-18T09:29:13.604Z"
+   "created_at": "2026-12-18T09:29:13.604Z",
+   "posted_at": "2026-12-18T23:12:00Z",
+   "social_id": "18001411200119794",
+   "url": "https://www.instagram.com/reel/DhG6I6MAHFt/",
+   "checkpoints": {}
   },
   {
    "plan_date": "2026-12-18",
@@ -62976,9 +65274,13 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "K0at1zfQZ6peCRB79sos",
-   "created_at": "2026-12-18T09:29:14.750Z"
+   "created_at": "2026-12-18T09:29:14.750Z",
+   "posted_at": "2026-12-19T00:00:00Z",
+   "social_id": "18113276927353490",
+   "url": "https://www.instagram.com/reel/DhG_tIUBKy7/",
+   "checkpoints": {}
   },
   {
    "plan_date": "2026-12-18",
@@ -63097,9 +65399,13 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "UbHTcEDtH5HL4aD6Xuig",
-   "created_at": "2026-12-18T09:29:18.313Z"
+   "created_at": "2026-12-18T09:29:18.313Z",
+   "posted_at": "2026-12-19T02:24:00Z",
+   "social_id": "18102734453474381",
+   "url": "https://www.instagram.com/reel/DhHQFIshkav/",
+   "checkpoints": {}
   },
   {
    "plan_date": "2026-12-18",
@@ -63136,9 +65442,13 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "mQKDhtkP3wwY9Ua3pNxF",
-   "created_at": "2026-12-18T09:29:19.504Z"
+   "created_at": "2026-12-18T09:29:19.504Z",
+   "posted_at": "2026-12-19T03:12:00Z",
+   "social_id": "17950324011387695",
+   "url": "https://www.instagram.com/reel/DhHVquBvJGi/",
+   "checkpoints": {}
   },
   {
    "plan_date": "2026-12-18",
@@ -63362,7 +65672,29 @@
    "posted_at": "2026-12-18T17:30:00Z",
    "social_id": "1918150872511616",
    "url": "https://www.facebook.com/reel/1918150872511616",
-   "checkpoints": {}
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-19T03:52:03.745Z",
+     "age_h": 10.4,
+     "metrics": {
+      "views": 227,
+      "watch": 11.344081967213114,
+      "avg_watch_s": 11.344081967213114,
+      "likes": 1,
+      "comments": 2,
+      "shares": 0,
+      "reach": 191
+     },
+     "score": 1.309,
+     "ratios": {
+      "views": 1.44,
+      "watch": 0.73,
+      "likes": 1.5,
+      "comments": 1.88
+     },
+     "baseline": "rolling: our last 30 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-18",
@@ -63399,9 +65731,13 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "nmF3x5wnggRSRe85BNx9",
-   "created_at": "2026-12-18T12:22:48.294Z"
+   "created_at": "2026-12-18T12:22:48.294Z",
+   "posted_at": "2026-12-19T01:12:00Z",
+   "social_id": "18039799319904781",
+   "url": "https://www.instagram.com/reel/DhHH2gWBW8M/",
+   "checkpoints": {}
   },
   {
    "plan_date": "2026-12-18",
@@ -63438,9 +65774,38 @@
    "series": null,
    "utm_source": null,
    "link": null,
-   "status": "scheduled",
+   "status": "posted",
    "ayrshare_id": "vy4ezYs87QILVZkELqoK",
-   "created_at": "2026-12-18T17:57:25.926Z"
+   "created_at": "2026-12-18T17:57:25.926Z",
+   "posted_at": "2026-12-18T21:36:00Z",
+   "social_id": "18212349199372553",
+   "url": "https://www.instagram.com/reel/DhGvMgdJYev/",
+   "checkpoints": {
+    "6h": {
+     "at": "2026-12-19T03:52:04.704Z",
+     "age_h": 6.3,
+     "metrics": {
+      "views": 2392,
+      "watch": 7.076,
+      "avg_watch_s": 7.076,
+      "likes": 22,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0,
+      "reach": 1723
+     },
+     "score": 0.405,
+     "ratios": {
+      "views": 0.54,
+      "watch": 0.72,
+      "likes": 0.29,
+      "comments": 0.29,
+      "shares": 0,
+      "saves": 0
+     },
+     "baseline": "rolling: our last 30 posts at 6h"
+    }
+   }
   },
   {
    "plan_date": "2026-12-18",
@@ -63597,6 +65962,669 @@
    "status": "scheduled",
    "ayrshare_id": "hg3Oqm7Ghlw3FalPLZO6",
    "created_at": "2026-12-18T17:57:34.141Z"
+  },
+  {
+   "plan_date": "2026-12-19",
+   "platform": "tiktok",
+   "slot": "07:00",
+   "scheduled_for": "2026-12-19T12:00:00Z",
+   "video": "jump-rope",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/4265ba9805120e24bd570b7a806eb716668da2e5/brand/social/unspool-ad-jump-rope.mp4",
+   "caption": "pause it right when the rope hits the ground 🪢 what ms did you get? turn your notes into study reels at unspool.cc #studytok #learnontiktok #highschool #challenge",
+   "title": null,
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "07:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "breakout",
+   "bucket_pool": "breakout from instagram",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "HGqlY4UORI5uO1UQArbR",
+   "created_at": "2026-12-19T03:54:46.738Z"
+  },
+  {
+   "plan_date": "2026-12-19",
+   "platform": "tiktok",
+   "slot": "12:30",
+   "scheduled_for": "2026-12-19T17:30:00Z",
+   "video": "ruler-twang",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/6faf89d15969ee00ebf24280a525161b7663b46e/brand/social/unspool-ad-ruler-twang.mp4",
+   "caption": "pause it right when the ruler twangs 📏 what ms did you get? turn your notes into study reels at unspool.cc #studytok #learnontiktok #highschool #challenge",
+   "title": null,
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "12:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "breakout",
+   "bucket_pool": "breakout from instagram",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "w9DEGn8s8yTKCS5s9ak9",
+   "created_at": "2026-12-19T03:54:47.937Z"
+  },
+  {
+   "plan_date": "2026-12-19",
+   "platform": "tiktok",
+   "slot": "19:00",
+   "scheduled_for": "2026-12-20T00:00:00Z",
+   "video": "water-balloon",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/8420d47c921689739794b2e176f370311c511ff8/brand/social/unspool-ad-water-balloon.mp4",
+   "caption": "pause it right when the water balloon splashes 💦 what ms did you get? turn your notes into study reels at unspool.cc #studytok #learnontiktok #highschool #challenge",
+   "title": null,
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "19:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "breakout",
+   "bucket_pool": "breakout from instagram",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "ueQ0cweuRJuRsfd6XneJ",
+   "created_at": "2026-12-19T03:54:48.969Z"
+  },
+  {
+   "plan_date": "2026-12-19",
+   "platform": "instagram",
+   "slot": "15:00",
+   "scheduled_for": "2026-12-19T20:00:00Z",
+   "video": "green-flash",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/ca27a8d8984b797054d70dcd3ad1a29d96c2b761/brand/social/unspool-ad-green-flash.mp4",
+   "caption": "only 1% can catch the green flash 👀 did you pause it? turn your notes into reels at unspool.cc (link in bio) #pausegame #pausechallenge #reelschallenge #relatable",
+   "title": null,
+   "tags": [
+    "pausegame",
+    "pausechallenge",
+    "reelschallenge",
+    "relatable"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "15:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "timing (best not yet on instagram)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "jfqmlogSCECy07Q736ac",
+   "created_at": "2026-12-19T03:54:50.210Z"
+  },
+  {
+   "plan_date": "2026-12-19",
+   "platform": "instagram",
+   "slot": "15:48",
+   "scheduled_for": "2026-12-19T20:48:00Z",
+   "video": "pixel-flash",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/ca27a8d8984b797054d70dcd3ad1a29d96c2b761/brand/social/unspool-ad-pixel-flash.mp4",
+   "caption": "pause it on the green flash 👀 what did you get? turn your notes into reels at unspool.cc (link in bio) #pausegame #pausechallenge #reelschallenge #relatable",
+   "title": null,
+   "tags": [
+    "pausegame",
+    "pausechallenge",
+    "reelschallenge",
+    "relatable"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "15:48"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "timing (best not yet on instagram)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "wUS9bMeY4rnNanm6N1Bv",
+   "created_at": "2026-12-19T03:54:51.304Z"
+  },
+  {
+   "plan_date": "2026-12-19",
+   "platform": "instagram",
+   "slot": "16:36",
+   "scheduled_for": "2026-12-19T21:36:00Z",
+   "video": "fade-cut",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/3468af33c5aaf95d11478c8ee2e94a601e97a370/brand/social/unspool-ad-fade-cut.mp4",
+   "caption": "stop at the green for a clean fade 💀 too far and he's bald. what did you get? turn your notes into reels at unspool.cc (link in bio) #pausegame #pausechallenge #reelschallenge #relatable",
+   "title": null,
+   "tags": [
+    "pausegame",
+    "pausechallenge",
+    "reelschallenge",
+    "relatable"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "16:36"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "timing (best not yet on instagram)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "oqcecNBagY87UuFmeqh2",
+   "created_at": "2026-12-19T03:54:52.640Z"
+  },
+  {
+   "plan_date": "2026-12-19",
+   "platform": "youtube",
+   "slot": "15:00",
+   "scheduled_for": "2026-12-19T20:00:00Z",
+   "video": "laptop-slam",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/680c2dfc488d0b4666e6ad348518482b27a4bc38/brand/social/unspool-ad-laptop-slam.mp4",
+   "caption": "pause it right when the laptop slams shut 💻 comment your closest time 👇 I got −27 ms 😩 what's yours?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "Pause When The Laptop Slams Shut! Can You Actually Stop at 0 ms?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "15:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "timing (queued) owner 2026-12-16 (relayed): \"Put out the mikan stuff today btw\": mikan-style \"comment your closest time\" timing ads, Instagram tonight after the 9:30 PM ET post",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "vL9vpH1tBprFui5xp1zH",
+   "created_at": "2026-12-19T03:54:53.409Z"
+  },
+  {
+   "plan_date": "2026-12-19",
+   "platform": "youtube",
+   "slot": "16:30",
+   "scheduled_for": "2026-12-19T21:30:00Z",
+   "video": "textbook-drop",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/680c2dfc488d0b4666e6ad348518482b27a4bc38/brand/social/unspool-ad-textbook-drop.mp4",
+   "caption": "pause it right when the textbook hits the floor 📕 comment your closest time 👇 I got +33 ms 😩 what's yours?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "Pause When The Textbook Hits The Floor! Can You Actually Stop at 0 ms?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "16:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "queued",
+   "bucket_pool": "timing (queued) owner 2026-12-16 (relayed): \"Put out the mikan stuff today btw\": mikan-style \"comment your closest time\" timing ads, Instagram tonight after the 9:30 PM ET post",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "jdY7YDXXVm8lAk0rRwgd",
+   "created_at": "2026-12-19T03:54:54.626Z"
+  },
+  {
+   "plan_date": "2026-12-19",
+   "platform": "youtube",
+   "slot": "18:00",
+   "scheduled_for": "2026-12-19T23:00:00Z",
+   "video": "apple-bite",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/89c2950b87acc54c9bcfb2623023c8c27f73d0dd/brand/social/unspool-ad-apple-bite.mp4",
+   "caption": "pause it right when she bites the apple 🍎 what ms did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "Pause When She Bites The Apple! Can You Actually Stop at 0 ms?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "18:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "timing (best not yet on youtube)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "mQSCaICnfTsfPm08cPMH",
+   "created_at": "2026-12-19T03:54:55.342Z"
+  },
+  {
+   "plan_date": "2026-12-19",
+   "platform": "youtube",
+   "slot": "19:30",
+   "scheduled_for": "2026-12-20T00:30:00Z",
+   "video": "paper-toss",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/3e91b23809dc50c2390d465da5334b8e3a35af2a/brand/social/unspool-ad-paper-toss.mp4",
+   "caption": "pause it right when the paper ball hits the bin 🗑️ comment your closest time 👇 I got −33 ms 😩 what's yours?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "Pause When The Paper Ball Hits The Bin! Can You Actually Stop at 0 ms?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "19:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "timing (best not yet on youtube)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "qoASYDoYyRtCNouyOLBZ",
+   "created_at": "2026-12-19T03:54:56.248Z"
+  },
+  {
+   "plan_date": "2026-12-19",
+   "platform": "youtube",
+   "slot": "21:00",
+   "scheduled_for": "2026-12-20T02:00:00Z",
+   "video": "dm-send",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/bd56a2d26dc290a9e5afa00342b617e2e86434a9/brand/social/unspool-ad-dm-send.mp4",
+   "caption": "pause it right when the DM sends 📩 DM me your closest time, I answer every DM ⚡ I got −33 ms 😩 what's yours?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "Pause When The DM Sends! Can You Actually Stop at 0 ms?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "21:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "timing (best not yet on youtube)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "OXANiuQC9b8O62Uac7YD",
+   "created_at": "2026-12-19T03:54:56.879Z"
+  },
+  {
+   "plan_date": "2026-12-19",
+   "platform": "youtube",
+   "slot": "22:30",
+   "scheduled_for": "2026-12-20T03:30:00Z",
+   "video": "green-cap",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/9145b1caad17e0687f37f1d0742e7f7fb15ddfbf/brand/social/unspool-ad-green-cap.mp4",
+   "caption": "only 1% can pause it in the green 👀 what did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "Only 1% Can Cap It In The GREEN! Pause When The Arrow Hits Green 👀",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "22:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "timing (best not yet on youtube)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "GuyMRuN2VPhJEKAqgOBK",
+   "created_at": "2026-12-19T03:54:57.782Z"
+  },
+  {
+   "plan_date": "2026-12-19",
+   "platform": "youtube",
+   "slot": "24:00",
+   "scheduled_for": "2026-12-20T05:00:00Z",
+   "video": "green-cap-highlighter",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/68736d8b06106de11d5a827627d93982fc7f0063/brand/social/unspool-ad-green-cap-highlighter.mp4",
+   "caption": "only 1% can cap the highlighter in the green 👀 what did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "Only 1% Can Cap The Highlighter In GREEN! Pause When The Arrow Hits Green 👀",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "24:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "timing (best not yet on youtube)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "kcqEEtTsb9Ja8VgvngQa",
+   "created_at": "2026-12-19T03:54:58.696Z"
+  },
+  {
+   "plan_date": "2026-12-19",
+   "platform": "youtube",
+   "slot": "25:30",
+   "scheduled_for": "2026-12-20T06:30:00Z",
+   "video": "green-cap-glue",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/68736d8b06106de11d5a827627d93982fc7f0063/brand/social/unspool-ad-green-cap-glue.mp4",
+   "caption": "only 1% can cap the glue stick in the green 👀 what did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "Only 1% Can Cap The Glue Stick In GREEN! Pause When The Arrow Hits Green 👀",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "25:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "timing (best not yet on youtube)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "5rZBfFrViterUnyxhzg5",
+   "created_at": "2026-12-19T03:54:59.285Z"
+  },
+  {
+   "plan_date": "2026-12-19",
+   "platform": "youtube",
+   "slot": "27:00",
+   "scheduled_for": "2026-12-20T08:00:00Z",
+   "video": "green-cap-pen",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/68736d8b06106de11d5a827627d93982fc7f0063/brand/social/unspool-ad-green-cap-pen.mp4",
+   "caption": "only 1% can cap the pen in the green 👀 what did you get?\n\nTurn your notes into study reels: https://unspool.cc/go?utm_source=youtube\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "Only 1% Can Cap The Pen In GREEN! Pause When The Arrow Hits Green 👀",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "title",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "27:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "timing (best not yet on youtube)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "youtube",
+   "link": "https://unspool.cc/go?utm_source=youtube",
+   "status": "scheduled",
+   "ayrshare_id": "cjwFQT9kKNTxMgTZw7BH",
+   "created_at": "2026-12-19T03:54:59.859Z"
+  },
+  {
+   "plan_date": "2026-12-19",
+   "platform": "facebook",
+   "slot": "07:00",
+   "scheduled_for": "2026-12-19T12:00:00Z",
+   "video": "jump-rope",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/4265ba9805120e24bd570b7a806eb716668da2e5/brand/social/unspool-ad-jump-rope.mp4",
+   "caption": "pause it right when the rope hits the ground 🪢 what ms did you get?\n\nturn your notes into study reels at unspool.cc\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "pause it right when the rope hits the ground 🪢 what ms did you get?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "07:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "breakout",
+   "bucket_pool": "breakout from instagram",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "facebook",
+   "link": "https://unspool.cc/go?utm_source=facebook",
+   "status": "scheduled",
+   "ayrshare_id": "QvYJMlojpRk3lT2e6oDY",
+   "created_at": "2026-12-19T03:55:00.567Z"
+  },
+  {
+   "plan_date": "2026-12-19",
+   "platform": "facebook",
+   "slot": "16:30",
+   "scheduled_for": "2026-12-19T21:30:00Z",
+   "video": "ruler-twang",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/6faf89d15969ee00ebf24280a525161b7663b46e/brand/social/unspool-ad-ruler-twang.mp4",
+   "caption": "pause it right when the ruler twangs 📏 what ms did you get?\n\nturn your notes into study reels at unspool.cc\n\n#studytok #learnontiktok #highschool #challenge",
+   "title": "pause it right when the ruler twangs 📏 what ms did you get?",
+   "tags": [
+    "studytok",
+    "learnontiktok",
+    "highschool",
+    "challenge"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "16:30"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "breakout",
+   "bucket_pool": "breakout from instagram",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": "facebook",
+   "link": "https://unspool.cc/go?utm_source=facebook",
+   "status": "scheduled",
+   "ayrshare_id": "PRZnv9hPeAASrwR4fYwu",
+   "created_at": "2026-12-19T03:55:01.192Z"
   }
  ],
  "comments": {
@@ -64421,52 +67449,32 @@
   },
   "2026-12-18": {
    "tiktok": {
-    "followers": 235,
-    "total_views": 382551,
-    "total_likes": 7652,
-    "posts": 74
+    "followers": 259,
+    "total_views": 393189,
+    "total_likes": 8497,
+    "posts": 77
    },
    "instagram": {
-    "followers": 645,
+    "followers": 667,
     "total_views": null,
-    "total_likes": 20976,
-    "posts": 156
+    "total_likes": 21747,
+    "posts": 165
    },
    "youtube": {
-    "followers": 213,
-    "total_views": 214344,
-    "total_likes": 3209,
-    "posts": 85
+    "followers": 239,
+    "total_views": 286190,
+    "total_likes": 4318,
+    "posts": 91
    },
    "facebook": {
     "followers": 6,
-    "total_views": 17940,
+    "total_views": 18525,
     "total_likes": null,
     "posts": null
    }
   }
  },
  "runs": [
-  {
-   "at": "2026-12-15T23:37:39.457Z",
-   "command": "collect"
-  },
-  {
-   "at": "2026-12-16T01:38:09.826Z",
-   "command": "sync"
-  },
-  {
-   "at": "2026-12-16T01:38:37.220Z",
-   "command": "collect"
-  },
-  {
-   "at": "2026-12-16T03:37:41.831Z",
-   "command": "sync"
-  },
-  {
-   "at": "2026-12-16T03:37:47.200Z",
-   "command": "collect"
-  },
   {
    "at": "2026-12-16T03:50:40.416Z",
    "command": "sync"
@@ -65246,6 +68254,26 @@
   {
    "at": "2026-12-18T18:11:26.425Z",
    "command": "status"
+  },
+  {
+   "at": "2026-12-19T03:50:54.875Z",
+   "command": "sync"
+  },
+  {
+   "at": "2026-12-19T03:51:09.975Z",
+   "command": "collect"
+  },
+  {
+   "at": "2026-12-19T03:52:04.851Z",
+   "command": "snapshot"
+  },
+  {
+   "at": "2026-12-19T03:52:17.025Z",
+   "command": "rank"
+  },
+  {
+   "at": "2026-12-19T03:54:45.525Z",
+   "command": "nightly"
   }
  ],
  "manual_matches": {
@@ -65948,58 +68976,61 @@
   }
  ],
  "ranking_summary": {
-  "at": "2026-12-18T18:11:24.235Z",
-  "tested": 143,
-  "untested": 131,
+  "at": "2026-12-19T03:52:17.034Z",
+  "tested": 153,
+  "untested": 123,
   "top": [
    "the-text-part-2-walk",
+   "coffee-spill",
+   "marker-cap",
    "toast-pop",
-   "blind-snap",
+   "door-close",
    "locked-in",
    "pencil-snap",
+   "dice-roll",
    "water-fountain",
    "splat-drop",
    "locker-slam",
    "calc-slide",
+   "blind-snap",
+   "the-text-part-8",
    "rubber-band",
    "ball-hoop",
-   "the-text-part-8",
-   "type-a-topic",
    "rage-mvp-part-2",
+   "type-a-topic",
    "rage-concert-ticket-part-2",
    "backpack-zip",
    "the-text-part-6",
+   "rage-college-fund-part-2",
    "popcorn-pop",
    "bell-ring",
-   "rage-college-fund-part-2",
    "the-text-part-2-slap",
    "the-text-part-5",
+   "paper-tear",
    "cap-flip",
-   "high-five",
    "bubble-pop",
+   "high-five",
    "the-text-part-7",
-   "pen-click",
    "rage-science-fair-part-3",
-   "ruler-twang",
+   "pen-click",
    "volcano-erupt",
-   "juice-squirt",
    "rage-fake-screenshot-part-2",
-   "hypergamy",
+   "ruler-twang",
    "rage-prom-queen-part-2",
-   "teacher-turn",
-   "paper-plane",
-   "bottle-flip",
+   "juice-squirt",
+   "hypergamy",
    "rage-thanksgiving-essay",
-   "book-stack",
+   "bottle-flip",
+   "paper-plane",
    "rage-college-fund-part-3",
+   "teacher-turn",
+   "book-stack",
    "the-text-part-9",
-   "stapler-slam",
-   "vending-drop",
    "chair-tip",
-   "phone-catch",
+   "stapler-slam",
    "rage-wrong-kid-part-2",
-   "rage-college-fund",
-   "rage-fake-screenshot-part-3"
+   "vending-drop",
+   "phone-catch"
   ],
   "retired": [
    "pdf-to-reels"
@@ -66212,89 +69243,25 @@
    "units_used": 1212,
    "organic_50k_plus": 207,
    "wrote": "social/trends/2026-12-18-animated.json"
+  },
+  {
+   "at": "2026-12-19T03:52:53.805Z",
+   "source": "youtube",
+   "purpose": "trend research",
+   "units_used": 1212,
+   "organic_50k_plus": 168,
+   "wrote": "social/trends/2026-12-19.json"
+  },
+  {
+   "at": "2026-12-19T03:52:59.366Z",
+   "source": "youtube",
+   "purpose": "trend research (animated)",
+   "units_used": 1212,
+   "organic_50k_plus": 205,
+   "wrote": "social/trends/2026-12-19-animated.json"
   }
  ],
  "decisions": [
-  {
-   "at": "2026-12-10T00:41:06.821Z",
-   "kind": "schedule",
-   "platform": "instagram",
-   "decision": "added 5 new rage-story short(s) to the library and the Instagram queue: rage-fake-screenshot, rage-library-ban, rage-mvp, rage-stolen-painting, rage-stolen-pitch",
-   "why": "owner 2026-12-09: \"Post the stories 3 times an hour make new stories and make sure they are always different\""
-  },
-  {
-   "at": "2026-12-10T01:11:46.366Z",
-   "kind": "post",
-   "decision": "cancelled instagram rage-college-fund at 2026-12-10T01:20:00Z",
-   "why": "owner 2026-12-09: \"every story must start with you guys chose ___\"; this cut does not, it is re-cut with the opener and re-scheduled"
-  },
-  {
-   "at": "2026-12-10T01:11:47.054Z",
-   "kind": "post",
-   "decision": "cancelled instagram rage-prom-queen at 2026-12-10T01:40:00Z",
-   "why": "owner 2026-12-09: \"every story must start with you guys chose ___\"; this cut does not, it is re-cut with the opener and re-scheduled"
-  },
-  {
-   "at": "2026-12-10T01:11:47.650Z",
-   "kind": "post",
-   "decision": "cancelled instagram rage-wrong-kid at 2026-12-10T02:00:00Z",
-   "why": "owner 2026-12-09: \"every story must start with you guys chose ___\"; this cut does not, it is re-cut with the opener and re-scheduled"
-  },
-  {
-   "at": "2026-12-10T01:11:48.811Z",
-   "kind": "post",
-   "decision": "cancelled instagram the-answer-key-part-1 at 2026-12-10T02:30:00Z",
-   "why": "owner 2026-12-09: \"every story must start with you guys chose ___\"; this cut does not, it is re-cut with the opener and re-scheduled"
-  },
-  {
-   "at": "2026-12-10T01:11:49.286Z",
-   "kind": "post",
-   "decision": "cancelled instagram rage-fake-screenshot at 2026-12-10T03:00:00Z",
-   "why": "owner 2026-12-09: \"every story must start with you guys chose ___\"; this cut does not, it is re-cut with the opener and re-scheduled"
-  },
-  {
-   "at": "2026-12-10T01:11:49.916Z",
-   "kind": "post",
-   "decision": "cancelled instagram rage-library-ban at 2026-12-10T03:20:00Z",
-   "why": "owner 2026-12-09: \"every story must start with you guys chose ___\"; this cut does not, it is re-cut with the opener and re-scheduled"
-  },
-  {
-   "at": "2026-12-10T01:11:50.554Z",
-   "kind": "post",
-   "decision": "cancelled instagram rage-mvp at 2026-12-10T03:40:00Z",
-   "why": "owner 2026-12-09: \"every story must start with you guys chose ___\"; this cut does not, it is re-cut with the opener and re-scheduled"
-  },
-  {
-   "at": "2026-12-10T01:11:51.278Z",
-   "kind": "post",
-   "decision": "cancelled instagram rage-stolen-painting at 2026-12-10T04:00:00Z",
-   "why": "owner 2026-12-09: \"every story must start with you guys chose ___\"; this cut does not, it is re-cut with the opener and re-scheduled"
-  },
-  {
-   "at": "2026-12-10T01:11:51.827Z",
-   "kind": "post",
-   "decision": "cancelled instagram rage-stolen-pitch at 2026-12-10T04:20:00Z",
-   "why": "owner 2026-12-09: \"every story must start with you guys chose ___\"; this cut does not, it is re-cut with the opener and re-scheduled"
-  },
-  {
-   "at": "2026-12-10T01:11:52.408Z",
-   "kind": "post",
-   "decision": "cancelled instagram the-text-part-5 at 2026-12-11T00:30:00Z",
-   "why": "owner 2026-12-09: \"every story must start with you guys chose ___\"; this cut does not, it is re-cut with the opener and re-scheduled"
-  },
-  {
-   "at": "2026-12-10T01:13:52Z",
-   "kind": "schedule",
-   "decision": "Instagram now plans only stories flagged opens_you_chose (Speak Now exempt); pulled the 10 scheduled cuts without the opener",
-   "why": "owner 2026-12-09: \"every story must start with you guys chose ___ ... except for the cheating one and start it with something very direct like you guys chose slap him\""
-  },
-  {
-   "at": "2026-12-10T01:36:08.648Z",
-   "kind": "schedule",
-   "platform": "instagram",
-   "decision": "re-cut with the \"You guys chose\" opener, back in the Instagram queue: rage-college-fund, rage-fake-screenshot, rage-library-ban, rage-mvp, rage-prom-queen, rage-science-fair, rage-stolen-painting",
-   "why": "owner 2026-12-09: \"every story must start with you guys chose ___\""
-  },
   {
    "at": "2026-12-10T01:36:08.648Z",
    "kind": "schedule",
@@ -69308,6 +72275,90 @@
    "kind": "ad",
    "decision": "coin-flip: untested -> bottom",
    "why": "score 0.012 over 1 post(s) on youtube; fewer slots"
+  },
+  {
+   "at": "2026-12-19T03:52:17.041Z",
+   "kind": "ad",
+   "decision": "coffee-spill: untested -> top",
+   "why": "score 2.745 over 1 post(s) on instagram; more top slots"
+  },
+  {
+   "at": "2026-12-19T03:52:17.041Z",
+   "kind": "ad",
+   "decision": "marker-cap: untested -> top",
+   "why": "score 2.479 over 1 post(s) on youtube; more top slots"
+  },
+  {
+   "at": "2026-12-19T03:52:17.041Z",
+   "kind": "ad",
+   "decision": "door-close: untested -> top",
+   "why": "score 2.271 over 2 post(s) on youtube+instagram; more top slots"
+  },
+  {
+   "at": "2026-12-19T03:52:17.041Z",
+   "kind": "ad",
+   "decision": "dice-roll: untested -> top",
+   "why": "score 2.072 over 1 post(s) on youtube; more top slots"
+  },
+  {
+   "at": "2026-12-19T03:52:17.041Z",
+   "kind": "ad",
+   "decision": "paper-tear: untested -> top",
+   "why": "score 1.146 over 2 post(s) on youtube+instagram; more top slots"
+  },
+  {
+   "at": "2026-12-19T03:52:17.041Z",
+   "kind": "ad",
+   "decision": "rage-college-fund: top -> middle",
+   "why": "score 0.782 over 1 post(s) on instagram; normal rotation"
+  },
+  {
+   "at": "2026-12-19T03:52:17.041Z",
+   "kind": "ad",
+   "decision": "rage-fake-screenshot-part-3: top -> middle",
+   "why": "score 0.773 over 1 post(s) on instagram; normal rotation"
+  },
+  {
+   "at": "2026-12-19T03:52:17.041Z",
+   "kind": "ad",
+   "decision": "alarm-clock: untested -> middle",
+   "why": "score 0.738 over 2 post(s) on youtube+instagram; normal rotation"
+  },
+  {
+   "at": "2026-12-19T03:52:17.041Z",
+   "kind": "ad",
+   "decision": "laptop-slam: untested -> middle",
+   "why": "score 0.725 over 1 post(s) on instagram; normal rotation"
+  },
+  {
+   "at": "2026-12-19T03:52:17.041Z",
+   "kind": "ad",
+   "decision": "rage-anniversary-gift: untested -> middle",
+   "why": "score 0.547 over 1 post(s) on facebook; normal rotation"
+  },
+  {
+   "at": "2026-12-19T03:52:17.041Z",
+   "kind": "ad",
+   "decision": "hiding-it: middle -> bottom",
+   "why": "score 0.385 over 4 post(s) on facebook+tiktok+instagram+youtube; fewer slots"
+  },
+  {
+   "at": "2026-12-19T03:52:17.041Z",
+   "kind": "ad",
+   "decision": "light-switch: untested -> bottom",
+   "why": "score 0.209 over 2 post(s) on youtube+instagram; fewer slots"
+  },
+  {
+   "at": "2026-12-19T03:52:17.041Z",
+   "kind": "ad",
+   "decision": "cup-stack: untested -> bottom",
+   "why": "score 0.198 over 2 post(s) on youtube+instagram; fewer slots"
+  },
+  {
+   "at": "2026-12-19T03:55:01.200Z",
+   "kind": "plan",
+   "decision": "planned 2026-12-19 at the end of 2026-12-18",
+   "why": "tiktok: left out product-demo; instagram: left out product-demo; youtube: no format left out; facebook: left out direct-pitch"
   }
  ],
  "breakouts": [
@@ -69987,7 +73038,10 @@
    "checkpoint": "6h",
    "score": 3.173,
    "views_ratio": 3.28,
-   "pushed": []
+   "pushed": [
+    "tiktok",
+    "facebook"
+   ]
   },
   {
    "at": "2026-12-18T01:38:31.987Z",
@@ -70011,7 +73065,10 @@
    "checkpoint": "6h",
    "score": 3.635,
    "views_ratio": 5,
-   "pushed": []
+   "pushed": [
+    "tiktok",
+    "facebook"
+   ]
   },
   {
    "at": "2026-12-18T05:38:32.688Z",
@@ -70023,7 +73080,10 @@
    "checkpoint": "24h",
    "score": 2.633,
    "views_ratio": 3.35,
-   "pushed": []
+   "pushed": [
+    "tiktok",
+    "facebook"
+   ]
   },
   {
    "at": "2026-12-18T05:38:36.625Z",
@@ -70038,6 +73098,44 @@
    "pushed": [
     "facebook"
    ]
+  },
+  {
+   "at": "2026-12-19T03:51:39.955Z",
+   "ad": "water-balloon",
+   "variant_id": null,
+   "platform": "instagram",
+   "post_id": "HqgPIpspWIYmmVa4dkG4",
+   "url": "https://www.instagram.com/reel/DhEXRput7SU/",
+   "checkpoint": "24h",
+   "score": 4.099,
+   "views_ratio": 5,
+   "pushed": [
+    "tiktok"
+   ]
+  },
+  {
+   "at": "2026-12-19T03:51:43.077Z",
+   "ad": "cookie-snap",
+   "variant_id": null,
+   "platform": "instagram",
+   "post_id": "3151lhjrdpbuoUfg0lYP",
+   "url": "https://www.instagram.com/reel/DhElKYVSWrR/",
+   "checkpoint": "24h",
+   "score": 3.626,
+   "views_ratio": 3.93,
+   "pushed": []
+  },
+  {
+   "at": "2026-12-19T03:52:02.708Z",
+   "ad": "soda-fizz",
+   "variant_id": null,
+   "platform": "instagram",
+   "post_id": "vYPAeiHxOzFQFVCXhBim",
+   "url": "https://www.instagram.com/reel/DhGpcR0h_Oi/",
+   "checkpoint": "6h",
+   "score": 1.712,
+   "views_ratio": 3.01,
+   "pushed": []
   }
  ],
  "snapshot_series": [
@@ -71109,6 +74207,35 @@
     "facebook": {
      "followers": 6,
      "total_views": 17940,
+     "total_likes": null,
+     "posts": null
+    }
+   }
+  },
+  {
+   "at": "2026-12-19T03:52:16.876Z",
+   "snap": {
+    "tiktok": {
+     "followers": 259,
+     "total_views": 393189,
+     "total_likes": 8497,
+     "posts": 77
+    },
+    "instagram": {
+     "followers": 667,
+     "total_views": null,
+     "total_likes": 21747,
+     "posts": 165
+    },
+    "youtube": {
+     "followers": 239,
+     "total_views": 286190,
+     "total_likes": 4318,
+     "posts": 91
+    },
+    "facebook": {
+     "followers": 6,
+     "total_views": 18525,
      "total_likes": null,
      "posts": null
     }
