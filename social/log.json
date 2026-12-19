@@ -67414,6 +67414,240 @@
    "status": "scheduled",
    "created_at": "2026-12-19T05:41:28Z",
    "adopted": "found on Ayrshare, made by a run whose log wasn't saved"
+  },
+  {
+   "plan_date": "2026-12-19",
+   "platform": "instagram",
+   "slot": "12:00",
+   "scheduled_for": "2026-12-19T17:00:00Z",
+   "video": "green-cap-sharpie",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/7d0d4486a4f7c49a4d03d0017fdb63c2c99b5c52/brand/social/unspool-ad-green-cap-sharpie.mp4",
+   "caption": "only 1% can cap the sharpie in the green 👀 what did you get? turn your notes into reels at unspool.cc (link in bio) #pausegame #pausechallenge #reelschallenge #relatable",
+   "title": null,
+   "tags": [
+    "pausegame",
+    "pausechallenge",
+    "reelschallenge",
+    "relatable"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "12:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "timing (best not yet on instagram)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "rzotUGemOwIB0Bh4wH4w",
+   "created_at": "2026-12-19T15:39:58.546Z"
+  },
+  {
+   "plan_date": "2026-12-19",
+   "platform": "instagram",
+   "slot": "13:00",
+   "scheduled_for": "2026-12-19T18:00:00Z",
+   "video": "green-cap-dry-erase",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/7d0d4486a4f7c49a4d03d0017fdb63c2c99b5c52/brand/social/unspool-ad-green-cap-dry-erase.mp4",
+   "caption": "only 1% can cap the dry erase marker in the green 👀 what did you get? turn your notes into reels at unspool.cc (link in bio) #pausegame #pausechallenge #reelschallenge #relatable",
+   "title": null,
+   "tags": [
+    "pausegame",
+    "pausechallenge",
+    "reelschallenge",
+    "relatable"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "13:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "timing (best not yet on instagram)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "jNrb5zpHCagkeXVfkPTc",
+   "created_at": "2026-12-19T15:39:59.666Z"
+  },
+  {
+   "plan_date": "2026-12-19",
+   "platform": "instagram",
+   "slot": "14:00",
+   "scheduled_for": "2026-12-19T19:00:00Z",
+   "video": "green-cap-fineliner",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/7d0d4486a4f7c49a4d03d0017fdb63c2c99b5c52/brand/social/unspool-ad-green-cap-fineliner.mp4",
+   "caption": "only 1% can cap the fineliner in the green 👀 what did you get? turn your notes into reels at unspool.cc (link in bio) #pausegame #pausechallenge #reelschallenge #relatable",
+   "title": null,
+   "tags": [
+    "pausegame",
+    "pausechallenge",
+    "reelschallenge",
+    "relatable"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "14:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "timing (best not yet on instagram)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "rWRcF9eqi7Oen7a98rca",
+   "created_at": "2026-12-19T15:40:01.056Z"
+  },
+  {
+   "plan_date": "2026-12-19",
+   "platform": "instagram",
+   "slot": "18:00",
+   "scheduled_for": "2026-12-19T23:00:00Z",
+   "video": "green-flash-felt-tip",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/7d0d4486a4f7c49a4d03d0017fdb63c2c99b5c52/brand/social/unspool-ad-green-flash-felt-tip.mp4",
+   "caption": "only 1% can cap the felt tip on the green flash 👀 did you pause it? turn your notes into reels at unspool.cc (link in bio) #pausegame #pausechallenge #reelschallenge #relatable",
+   "title": null,
+   "tags": [
+    "pausegame",
+    "pausechallenge",
+    "reelschallenge",
+    "relatable"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "18:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "timing (best not yet on instagram)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "UlSCOsrElkF7XUtVzNcI",
+   "created_at": "2026-12-19T15:40:02.814Z"
+  },
+  {
+   "plan_date": "2026-12-19",
+   "platform": "instagram",
+   "slot": "19:00",
+   "scheduled_for": "2026-12-20T00:00:00Z",
+   "video": "green-flash-glitter-pen",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/7d0d4486a4f7c49a4d03d0017fdb63c2c99b5c52/brand/social/unspool-ad-green-flash-glitter-pen.mp4",
+   "caption": "only 1% can cap the glitter pen on the green flash 👀 did you pause it? turn your notes into reels at unspool.cc (link in bio) #pausegame #pausechallenge #reelschallenge #relatable",
+   "title": null,
+   "tags": [
+    "pausegame",
+    "pausechallenge",
+    "reelschallenge",
+    "relatable"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "19:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "timing (best not yet on instagram)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "GO3KNgGBhp4rDRrmJlUG",
+   "created_at": "2026-12-19T15:40:04.089Z"
+  },
+  {
+   "plan_date": "2026-12-19",
+   "platform": "instagram",
+   "slot": "20:00",
+   "scheduled_for": "2026-12-20T01:00:00Z",
+   "video": "green-flash-correction-pen",
+   "variant_id": null,
+   "hook_text": null,
+   "video_url": "https://raw.githubusercontent.com/edwardwaldman/unspool/7d0d4486a4f7c49a4d03d0017fdb63c2c99b5c52/brand/social/unspool-ad-green-flash-correction-pen.mp4",
+   "caption": "only 1% can cap the correction pen on the green flash 👀 did you pause it? turn your notes into reels at unspool.cc (link in bio) #pausegame #pausechallenge #reelschallenge #relatable",
+   "title": null,
+   "tags": [
+    "pausegame",
+    "pausechallenge",
+    "reelschallenge",
+    "relatable"
+   ],
+   "tag_source": "topic",
+   "setting": {
+    "hook": "caption",
+    "length": "standard",
+    "tag_count": 4,
+    "tag_set": "top",
+    "description": "cta",
+    "slot": "20:00"
+   },
+   "variable_tested": "none",
+   "variant": null,
+   "is_experiment": false,
+   "bucket": "top",
+   "bucket_pool": "timing (best not yet on instagram)",
+   "format": "trend-explainer",
+   "series": null,
+   "utm_source": null,
+   "link": null,
+   "status": "scheduled",
+   "ayrshare_id": "sHyqJpdugV7AmaGV1m9t",
+   "created_at": "2026-12-19T15:40:05.434Z"
   }
  ],
  "comments": {
@@ -68291,10 +68525,6 @@
  },
  "runs": [
   {
-   "at": "2026-12-16T09:38:20.065Z",
-   "command": "sync"
-  },
-  {
    "at": "2026-12-16T09:38:29.031Z",
    "command": "collect"
   },
@@ -69089,6 +69319,10 @@
   {
    "at": "2026-12-19T10:10:30.073Z",
    "command": "daily"
+  },
+  {
+   "at": "2026-12-19T15:39:57.161Z",
+   "command": "plan"
   }
  ],
  "manual_matches": {
@@ -70078,18 +70312,6 @@
   }
  ],
  "decisions": [
-  {
-   "at": "2026-12-10T03:00:22.988Z",
-   "kind": "post",
-   "decision": "cancelled instagram rage-stolen-painting at 2026-12-10T04:00:00Z",
-   "why": "owner 2026-12-09 21:53: the opener card goes over the clear first frame of the reel, not a dark blur; replaced by that re-cut"
-  },
-  {
-   "at": "2026-12-10T03:00:41.530Z",
-   "kind": "post",
-   "decision": "cancelled instagram the-answer-key-part-1 at 2026-12-10T12:20:00Z",
-   "why": "owner 2026-12-09 21:53: the opener card goes over the clear first frame of the reel, not a dark blur; replaced by that re-cut"
-  },
   {
    "at": "2026-12-10T03:02:03.340Z",
    "kind": "post",
